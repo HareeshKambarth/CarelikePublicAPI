@@ -1,4 +1,4 @@
-﻿// T4 code generation is enabled for model 'E:\Projects\SJM\Carelike\Sourcetree\AndraCarelike\Carelike\Models\CarelikeTheme.edmx'. 
+﻿// T4 code generation is enabled for model 'D:\Projects\Git\CarelikePublicAPI\CarelikePublicAPI\Carelike\Models\CarelikeTheme.edmx'. 
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.

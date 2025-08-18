@@ -30,6 +30,7 @@
           <Property Name="ResetId" Type="nvarchar" MaxLength="72" />
           <Property Name="ImporterCompanyId" Type="int" />
           <Property Name="ImporterUserId" Type="int" />
+          <Property Name="PasswordHash" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="Tbl_API">
           <Key>
@@ -354,6 +355,7 @@
           <Property Name="ResetId" Type="String" MaxLength="72" FixedLength="false" Unicode="true" />
           <Property Name="ImporterCompanyId" Type="Int32" />
           <Property Name="ImporterUserId" Type="Int32" />
+          <Property Name="PasswordHash" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Tbl_API">
           <Key>
@@ -624,6 +626,7 @@
           <EntitySetMapping Name="Tbl_AdminPanelUserMaster">
             <EntityTypeMapping TypeName="CarelikeThemeModel.Tbl_AdminPanelUserMaster">
               <MappingFragment StoreEntitySet="Tbl_AdminPanelUserMaster">
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
                 <ScalarProperty Name="ImporterUserId" ColumnName="ImporterUserId" />
                 <ScalarProperty Name="ImporterCompanyId" ColumnName="ImporterCompanyId" />
                 <ScalarProperty Name="ResetId" ColumnName="ResetId" />

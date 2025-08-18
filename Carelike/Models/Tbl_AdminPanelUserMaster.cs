@@ -35,5 +35,6 @@ namespace Carelike.Models
         public string ResetId { get; set; }
         public Nullable<int> ImporterCompanyId { get; set; }
         public Nullable<int> ImporterUserId { get; set; }
+        public string PasswordHash { get; set; }
     }
 }

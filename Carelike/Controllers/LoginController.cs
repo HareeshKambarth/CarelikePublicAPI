@@ -8,6 +8,7 @@ using System.Web.Mvc;
 using Carelike.Enum;
 using Carelike.Helper;
 using Carelike.Models;
+using Microsoft.AspNet.Identity;
 
 namespace Carelike.Controllers
 {
@@ -21,7 +22,7 @@ namespace Carelike.Controllers
         /// </summary>
         /// <returns> Login View</returns>
         public ActionResult Login()
-        {            
+        {
             var userId = CheckForCookieUserId();
             if (!string.IsNullOrEmpty(userId))
             {
@@ -71,10 +72,14 @@ namespace Carelike.Controllers
                 {
                     var userList = (from u in db.Tbl_AdminPanelUserMaster
                                     join r in db.Tbl_RoleMaster on u.RoleId equals r.RoleId
-                                    where u.Username == username && u.Password == password && u.IsActive && u.IsDeleted == false
-                                    select new { u.CreatedBy, u.Name, u.UserId, u.Username, u.RoleId, r.RoleName, u.ImagePath, u.CustomerId }).FirstOrDefault();
+                                    where u.Username == username && u.IsActive && u.IsDeleted == false
+                                    select new { u.CreatedBy, u.Name, u.UserId, u.Username, u.RoleId, r.RoleName, u.ImagePath, u.CustomerId, u.PasswordHash }).FirstOrDefault();
 
-                    if (userList != null)
+                    //var PasswordHash = db.Database.SqlQuery<string>("SELECT PasswordHash FROM Tbl_AdminPanelUserMaster WHERE UserId = @p0", userList.UserId).FirstOrDefault();
+                    var hasher = new PasswordHasher();
+                    var result = hasher.VerifyHashedPassword(userList.PasswordHash, password);
+                    if (result == PasswordVerificationResult.Success)
+                    //if (userList !=null)
                     {
                         Session["RoleId"] = userList.RoleId;
                         Session["UserId"] = userList.UserId;
@@ -84,15 +89,15 @@ namespace Carelike.Controllers
                         Session["Role"] = userList.RoleName;
                         Session["Image"] = !string.IsNullOrEmpty(userList.ImagePath) ? userList.ImagePath : "..\\Content\\images\\avatar.jpg";
                         Session["CustomerID"] = userList.CustomerId;
-                        if(userList.RoleId == (int)UserRole.Healthlink)
+                        if (userList.RoleId == (int)UserRole.Healthlink)
                         {
                             Session["AppLogo"] = "..\\Content\\carelike\\images\\healthlink-logo.png";
                         }
-                        else if(userList.RoleId == (int)UserRole.MsSociety)
+                        else if (userList.RoleId == (int)UserRole.MsSociety)
                         {
                             Session["AppLogo"] = "..\\Content\\carelike\\images\\ms-logo.png";
                         }
-                        else if(userList.RoleId == (int)UserRole.Epic || userList.RoleId == (int)UserRole.UIHealth || userList.RoleId == (int)UserRole.TrinityHealth)
+                        else if (userList.RoleId == (int)UserRole.Epic || userList.RoleId == (int)UserRole.UIHealth || userList.RoleId == (int)UserRole.TrinityHealth)
                         {
                             if (userList.Username.ToLower().Contains("trinity") || userList.Username.ToLower().Contains("trhealth"))
                             {
@@ -358,7 +363,7 @@ namespace Carelike.Controllers
             try
             {
                 string ip = System.Web.HttpContext.Current.Request.ServerVariables["REMOTE_ADDR"];
-                LogFile.PrintLog("Carelike PublicApi access from Ip: "+ ip);
+                LogFile.PrintLog("Carelike PublicApi access from Ip: " + ip);
             }
             catch (Exception ex)
             {
