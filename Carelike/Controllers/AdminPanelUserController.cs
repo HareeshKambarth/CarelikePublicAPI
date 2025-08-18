@@ -49,7 +49,7 @@ namespace Carelike.Controllers
         public ActionResult AdminPanelUser(AdminPanelUserModel users)
         {
             ViewBag.SelectedRole = "User";
-            if (!string.IsNullOrEmpty(TempData["UserImage"].ToString()))
+            if (TempData["UserImage"] != null && !string.IsNullOrEmpty(TempData["UserImage"].ToString()))
                 users.Image = TempData["UserImage"].ToString();
             var status = _userRepo.SaveUser(users);
             if (status)

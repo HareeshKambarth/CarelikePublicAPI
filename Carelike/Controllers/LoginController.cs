@@ -71,7 +71,7 @@ namespace Carelike.Controllers
                 using (var db = new CarelikeThemeEntities())
                 {
                     var userList = (from u in db.Tbl_AdminPanelUserMaster
-                                    join r in db.Tbl_RoleMaster on u.RoleId equals r.RoleId
+                                    join r in db.Tbl_RoleMaster on u.RoleId equals r.RoleId 
                                     where u.Username == username && u.IsActive && u.IsDeleted == false
                                     select new { u.CreatedBy, u.Name, u.UserId, u.Username, u.RoleId, r.RoleName, u.ImagePath, u.CustomerId, u.PasswordHash }).FirstOrDefault();
 

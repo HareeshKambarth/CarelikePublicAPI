@@ -5,6 +5,8 @@ using System.Linq;
 using System.Web;
 using Carelike.Models.AdminModel;
 using Carelike.Helper;
+using Microsoft.AspNet.Identity;
+
 
 namespace Carelike.Models.Repository
 {
@@ -75,7 +77,9 @@ namespace Carelike.Models.Repository
             try
             {
                 var userdata = _db.Tbl_AdminPanelUserMaster.Find(users.UserId);
-                var userTable = new Tbl_AdminPanelUserMaster();
+                var userTable = new Tbl_AdminPanelUserMaster();                
+                var hasher = new PasswordHasher(); 
+                string hashedPassword = hasher.HashPassword(users.Password);
                 if (userdata == null)
                 {
                     userTable.ImagePath = users.Image;
@@ -90,6 +94,7 @@ namespace Carelike.Models.Repository
                     userTable.IsActive = true;
                     userTable.ModifiedDate = DateTime.Now;
                     userTable.ModifiedBy = Convert.ToInt32(HttpContext.Current.Session["UserId"]);
+                    userTable.PasswordHash = hashedPassword;
                     _db.Tbl_AdminPanelUserMaster.Add(userTable);
                 }
                 else
@@ -103,6 +108,7 @@ namespace Carelike.Models.Repository
                     userdata.Username = users.Username;
                     userdata.RoleId = users.RoleId;
                     userdata.ImagePath = users.Image;
+                    userdata.PasswordHash = hashedPassword;
                 }
                 _db.SaveChanges();
                 return true;
