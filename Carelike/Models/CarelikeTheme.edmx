@@ -82,6 +82,7 @@
           <Property Name="Address" Type="nvarchar(max)" />
           <Property Name="Latitude" Type="float" />
           <Property Name="Longitude" Type="float" />
+          <Property Name="PasswordHash" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="Tbl_MailSettings">
           <Key>
@@ -407,6 +408,7 @@
           <Property Name="Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="Latitude" Type="Double" />
           <Property Name="Longitude" Type="Double" />
+          <Property Name="PasswordHash" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Tbl_MailSettings">
           <Key>
@@ -687,6 +689,7 @@
           <EntitySetMapping Name="Tbl_Client">
             <EntityTypeMapping TypeName="CarelikeThemeModel.Tbl_Client">
               <MappingFragment StoreEntitySet="Tbl_Client">
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
                 <ScalarProperty Name="Longitude" ColumnName="Longitude" />
                 <ScalarProperty Name="Latitude" ColumnName="Latitude" />
                 <ScalarProperty Name="Address" ColumnName="Address" />

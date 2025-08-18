@@ -15,6 +15,7 @@ using System.Web;
 using Carelike.Helper;
 using Carelike.Models.AdminModel;
 using Newtonsoft.Json.Linq;
+using Microsoft.AspNet.Identity;
 
 namespace Carelike.Models.Repository
 {
@@ -107,6 +108,8 @@ namespace Carelike.Models.Repository
             {
                 var aUserdata = _db.Tbl_Client.Find(users.ClientId);
                 var aUserTable = new Tbl_Client();
+                var hasher = new PasswordHasher();
+                string hashedPassword = hasher.HashPassword(users.Password);
                 if (aUserdata == null)
                 {
                     aUserTable.Firstname = users.Firstname;
@@ -123,6 +126,7 @@ namespace Carelike.Models.Repository
                     aUserTable.Longitude = users.Longitude;
                     aUserTable.Logo = users.Logo;
                     aUserTable.Address = users.Address;
+                    aUserTable.PasswordHash= hashedPassword;
                     _db.Tbl_Client.Add(aUserTable);
 
                     #region AdminPanelUserMaster
@@ -158,6 +162,7 @@ namespace Carelike.Models.Repository
                     aUserdata.ClientName = users.ClientName;
                     aUserdata.Logo = users.Logo;
                     aUserdata.IsDeleted = false;
+                    aUserdata.PasswordHash = hashedPassword;
 
                     #region Update AdminPanelUserMasters
                     //var userTable = _db.Tbl_AdminPanelUserMaster.FirstOrDefault(a => a.Username == users.Username);
@@ -185,9 +190,10 @@ namespace Carelike.Models.Repository
                     Email = users.Email,
                     Name = users.Firstname + " " + users.Lastname,
                     IsActive = users.IsActive,
-                    RoleId = General.RoleId.Client
+                    RoleId = General.RoleId.Client,
+                    
                 };
-                SaveAdminUser(userModel);
+                SaveAdminUser(userModel,hashedPassword);
 
                 return true;
             }
@@ -198,7 +204,7 @@ namespace Carelike.Models.Repository
             }
         }
 
-        public bool SaveAdminUser(AdminPanelUserModel users)
+        public bool SaveAdminUser(AdminPanelUserModel users,string hashedPassword)
         {
             try
             {
@@ -218,6 +224,7 @@ namespace Carelike.Models.Repository
                     userTable.IsActive = true;
                     userTable.ModifiedDate = DateTime.Now;
                     userTable.ModifiedBy = Convert.ToInt32(HttpContext.Current.Session["UserId"]);
+                    userTable.PasswordHash = hashedPassword;
                     _db.Tbl_AdminPanelUserMaster.Add(userTable);
                 }
                 else
@@ -232,6 +239,7 @@ namespace Carelike.Models.Repository
                     userTable.IsActive = users.IsActive;
                     userdata.RoleId = userdata.RoleId;
                     userdata.ImagePath = users.Image;
+                    userdata.PasswordHash = hashedPassword;
                 }
                 _db.SaveChanges();
                 return true;

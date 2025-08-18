@@ -29,5 +29,6 @@ namespace Carelike.Models
         public string Address { get; set; }
         public Nullable<double> Latitude { get; set; }
         public Nullable<double> Longitude { get; set; }
+        public string PasswordHash { get; set; }
     }
 }
