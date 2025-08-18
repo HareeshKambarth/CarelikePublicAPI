@@ -1,0 +1,75 @@
+﻿@model Carelike.Models.AdminModel.SearchUserModel
+
+@if (!string.IsNullOrEmpty(Session["UserId"].ToString()))
+{
+    using (Ajax.BeginForm("SearchUser", "SearchUser", FormMethod.Post, new AjaxOptions { OnSuccess = "Onsuccess();fnReset();OnComplete();", OnComplete = "datatablelist();OnComplete();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data", id = "defaultForm" }))
+    {
+        <div class="card">
+            <div class="card-body">
+                @if (ViewBag.Edit == "Edit")
+                {
+                    @Html.HiddenFor(x => x.Id)
+                }
+                @Html.HiddenFor(x => x.IsDeleted)
+                @Html.HiddenFor(x => x.IsActive)
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Name">Whitelist</label>
+                            @Html.TextBoxFor(model => model.Domain, new { @class = "form-control", name = "Domain", required = "", maxlength = "50", title = "Domain name is required.", onchange = "checkDomain();" })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="LoginLink">Whitelist Login</label>
+                            <a id="LoginLink" class="form-control" href="@ViewBag.LoginLink">@ViewBag.LoginLink</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clearfix"></div>
+
+            </div>
+            <br />
+            <br />
+            <div class="card-actionbar">
+                <div class="card-actionbar-row">
+                    @if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+                    {
+                        <button class="btn ink-reaction btn-raised btn-primary" type="submit">Save</button>
+                    }
+                    <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset(); OnComplete(); scrolltop(); ClearFields();">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function checkDomain() {
+                if ($('#divEdit').css('divList') == 'none') {
+                    var domainName = document.getElementById("Domain").value;
+                    var id = '';
+                    if (document.getElementById("Id")) {
+                        id = $("#Id").val();
+                    }
+                    $('#errormsg').empty();
+                    if (userName !== "") {
+                        $.ajax({
+                            type: 'Get',
+                            url: '@Url.Action("CheckDomainValidation")',
+                            datatype: 'html',
+                            data: { domainName: domainName, id: id },
+                            success: function (i) {
+                                var flag = i.flag;
+                                if (flag == true) {
+                                    document.getElementById("Domain").value = "";
+                                    $('#errormsg').append("This domain is already exist. Please try another.");
+                                }
+                            }
+                        });
+                    }
+                }
+            }
+        </script>
+    }
+}

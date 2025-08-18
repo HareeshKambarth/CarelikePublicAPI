@@ -1,0 +1,115 @@
+﻿<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+<div class="table-responsive">
+    <table id="ratingDatatable" class="table table-bordered table-striped table-hover" style="width: 100% !important;">
+        <thead>
+            <tr>
+                <th>Filename</th>
+                <th>Category</th>
+                <th>Total Records</th>
+                <th>Updated Records</th>
+                <th>Remaining Records</th>
+                <th>Upload Date</th>
+                <th>Is InProcess?</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.UploadedFiles != null)
+            {
+                foreach (var item in ViewBag.UploadedFiles)
+                {
+                    var remainintCount = (item.TotalRecords - item.UpdatedRecords);
+                    <tr>
+                        <td>@item.FileName</td>
+                        <td>@item.Category</td>
+                        <td align="center">
+                            @if (item.TotalRecords > 0)
+                            {
+                                if (item.InProcess == true)
+                                {
+                                    <a class="btn ink-reaction btn-sm btn-primary disabled">@item.TotalRecords</a>
+                                }
+                                else
+                                {
+                                    <a class="btn ink-reaction btn-sm btn-primary" onclick="ShowRatingRecords('@item.FileId','All');">@item.TotalRecords</a>
+                                }
+                            }
+                            else
+                            {
+                                <span>0</span>
+                            }
+                        </td>
+                        <td align="center">
+                            @if (item.UpdatedRecords > 0)
+                            {
+                                if (item.InProcess == true)
+                                {
+                                    <a class="btn ink-reaction btn-sm btn-primary disabled">@item.UpdatedRecords</a>
+                                }
+                                else
+                                {
+                                    <a class="btn ink-reaction btn-sm btn-primary" onclick="ShowRatingRecords('@item.FileId','Updated');">@item.UpdatedRecords</a>
+                                }
+                            }
+                            else
+                            {
+                                <span>0</span>
+                            }
+                        </td>
+                        <td align="center">
+                            @if (remainintCount > 0)
+                            {
+                                if (item.InProcess == true)
+                                {
+                                    <a class="btn ink-reaction btn-sm btn-primary disabled">@remainintCount</a>
+                                }
+                                else
+                                {
+                                    <a class="btn ink-reaction btn-sm btn-primary" onclick="ShowRatingRecords('@item.FileId','Remaining');">@remainintCount</a>
+                                }
+                            }
+                            else
+                            {
+                                <span>0</span>
+                            }
+                        </td>
+                        <td>@item.UploadDate</td>
+                        <td>
+                            @if (item.InProcess == true)
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                        <td>
+                            @if (remainintCount > 0)
+                            {
+                                if (item.InProcess == true)
+                                {
+                                    <a class="btn ink-reaction btn-sm btn-primary disabled">Update</a>
+                                }
+                                else
+                                {
+                                    <a class="btn ink-reaction btn-sm btn-primary" onclick="UpdateRatingFile('@item.FileId');">Update</a>
+                                }
+                            }
+                            @if (item.InProcess == true)
+                            {
+                                <a class="btn ink-reaction btn-sm btn-danger disabled">Delete</a>
+                            }
+                            else
+                            {
+                                <a class="btn ink-reaction btn-sm btn-danger" onclick="DeleteRatingFile('@item.FileId');">Delete</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,231 @@
+﻿<div class="row">
+    <div class="col-md-12">
+        <div role="tabpanel" class="tab-pane fade active in" id="Rules" aria-labelledby="Rules-tab">
+            <fieldset class="scheduler-border">
+                <legend>Manage Parent Category</legend>
+                <div class="row groupmaster">
+                    <div class="col-lg-3 col-md-3 col-sm-3">
+                        <label>Select Category Group: </label>
+                        @if (ViewBag.CategoryGroupList != null)
+                        {
+                            @Html.DropDownList("ddlpCatId", (IEnumerable<SelectListItem>)ViewBag.CategoryGroupList, new { @class = "form-control", title = "CategoryGroup" })
+                        }
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2">
+                        <label>Name: </label>
+                        <input type="text" id="txtCatName" maxlength="200" required="required" />
+                    </div>
+                    <div class="col-lg-7 col-md-7 col-sm-7">
+                        <label>Description: </label>
+                        <input type="text" id="txtCatDescription" style="width:95%;" />
+                    </div>
+                </div>
+                <div class="row groupmaster">
+                    <div class="col-lg-2 col-md-2 col-sm-2">
+                        <label>Display Order: </label>
+                        <input type="number" id="txtCatDisplayOrder" maxlength="3" />
+                    </div>
+                    <div class="col-lg-1 col-md-1 col-sm-1">
+                        <label style="margin-top:25px;">NSP: </label>
+                        <input type="checkbox" id="chkNsp" />
+                    </div>
+                    <div class="col-lg-1 col-md-1 col-sm-1">
+                        <label style="margin-top:25px;">Display: </label>
+                        <input type="checkbox" id="chkDisplay" />
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2" style="margin-top:20px;">
+                        <input type="hidden" id="hdnReferralTypeId" />
+                        <button type="button" onclick="AddNewCat();" id="btnAddCat" class="btn ink-reaction btn-raised btn-primary">Save</button>
+                        <button type="button" onclick="ClearCat();" id="btnClearCat" class="btn ink-reaction btn-raised btn-danger">Clear</button>
+                    </div>
+                </div>
+            </fieldset>
+            <br />
+            <table class="rwd-table" id="tblCat">
+                <tr>
+                    <th>Name</th>
+                    <th>Group</th>
+                    <th>Description</th>
+                    <th>Display?</th>
+                    <th>IsNSP?</th>
+                    <th>Display Order</th>
+                    <th style="text-align: center !important;">Action</th>
+                </tr>
+                @if (ViewBag.APICustomCategoryList != null)
+                {
+                    foreach (var cgData in ViewBag.APICustomCategoryList)
+                    {
+                        <tr id="rtId_@cgData.ReferralTypeId">
+                            <td>@cgData.ReferralTypeName</td>
+                            <td>@cgData.ReferralCategoryName</td>
+                            <td>@cgData.ReferralDescription</td>
+                            <td>
+                                @if (cgData.IsDisplay == true)
+                                {
+                                    <span>Yes</span>
+                                }
+                                else
+                                {
+                                    <span>No</span>
+                                }
+                            </td>
+                            <td>
+                                @if (cgData.IsNSP == true)
+                                {
+                                    <span>Yes</span>
+                                }
+                                else
+                                {
+                                    <span>No</span>
+                                }
+                            </td>
+                            <td>@cgData.DisplayOrder</td>
+                            <td style="text-align: center !important;">
+                                <a href="javascript:void(0);" onclick="EditCategory('@cgData.ReferralTypeId');"><i class="fa fa-edit green" aria-hidden="true" title="Edit"></i></a>
+                                <a href="javascript:void(0);" onclick="DeleteCategory('@cgData.ReferralTypeId');" style="margin-left:7px;"><i class="fa fa-trash-o red" aria-hidden="true" title="Delete"></i></a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    function AddNewCat() {
+        let name = $("#txtCatName").val();
+        let description = $("#txtCatDescription").val();
+        let catDisplayOrder = $("#txtCatDisplayOrder").val();
+        let isNsp = $("#chkNsp").prop('checked');
+        if (isNsp == undefined) {
+            isNsp = false;
+        }
+        let isDisplay = $("#chkDisplay").prop('checked');
+        if (isDisplay == undefined) {
+            isDisplay = false;
+        }
+        let apiId = $("#APIId").val();
+        let referralTypeId = $("#hdnReferralTypeId").val();
+        let refCatId = $("#ddlpCatId").val();
+        if (referralTypeId == "") {
+            referralTypeId = 0;
+        }
+        debugger;
+        if (name != "" && apiId != "" && refCatId != "") {
+            $.ajax({
+                url: "@Url.Action("SaveCustomCategory")",
+                datatype: 'html',
+                type: 'Get',
+                data: { name: name, description: description, displayOrder: catDisplayOrder, refCatId: refCatId, referralTypeId: referralTypeId, apiId: apiId, isNsp: isNsp, isDisplay: isDisplay },
+                success: function (i) {
+                    console.log(i.saved);
+                    if (i.saved == true) {
+                        let disp = 'No';
+                        let dispNsp = 'No';
+                        if (isNsp == true) {
+                            dispNsp = 'Yes';
+                        }
+                        if (isDisplay == true) {
+                            disp = 'Yes';
+                        }
+                        let trow = "<tr id='rtId_" + referralTypeId + "'><td>" + name + "</td><td>" + $("#ddlpCatId option:selected").text() + "</td><td>" + description + "</td><td>" + disp + "</td><td>" + dispNsp + "</td><td>" + catDisplayOrder + "</td><td style='text-align: center !important; '><a href='javascript: void(0);' onclick=EditCategory('" + referralTypeId + "')><i class='fa fa-edit green' aria-hidden='true' title='Edit'></i></a><a href='javascript: void(0);' onclick=DeleteCategory('" + referralTypeId + "') style='margin-left: 7px;'><i class='fa fa-trash - o red' aria-hidden='true' title='Delete'></i></a></td></tr>";
+                        if (referralTypeId != 0) {
+                            $("#tblCat tr#rtId_" + referralTypeId).replaceWith(trow);
+                        }
+                        else {
+                            $("#tblCat").append(trow);
+                        }
+                        $("#txtCatName").val('');
+                        $("#txtCatDescription").val('');
+                        $("#txtCatDisplayOrder").val('');
+                        $("#hdnReferralTypeId").val('');
+                        //$("#txtColumnNumber").val('');
+                        $("#chkNsp").removeAttr("checked");
+                        $("#chkDisplay").removeAttr("checked");
+                    }
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                }
+            });
+        } else {
+            if (groupName == "") {
+                ShowError('Please enter Group name. :(');
+            }
+        }
+    }
+
+    function EditCategory(catId) {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetCustomCategoryById")',
+            datatype: 'json',
+            data: { catId: catId},
+            success: function (i) {
+                debugger;
+                $("#txtCatName").val(i.catData.ReferralTypeName);
+                $("#txtCatDescription").val(i.catData.ReferralDescription);
+                $("#txtCatDisplayOrder").val(i.catData.DisplayOrder);
+                $("#hdnReferralTypeId").val(catId);
+                //$("#txtColumnNumber").val(i.catData.ColumnNumber);
+                $("#ddlpCatId").val(i.catData.ReferralCategoryId);
+                if (i.catData.IsNSP == true)
+                    $("#chkNsp").attr("checked", "checked");
+                else
+                    $("#chkNsp").removeAttr("checked");
+                if (i.catData.IsDisplay == true)
+                    $("#chkDisplay").attr("checked", "checked");
+                else
+                    $("#chkDisplay").removeAttr("checked");
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function ClearCat() {
+        $("#txtCatName").val('');
+        $("#txtCatDescription").val('');
+        $("#txtCatDisplayOrder").val('');
+        $("#hdnReferralTypeId").val('');
+        $("#chkNsp").removeAttr("checked");
+        $("#chkDisplay").removeAttr("checked");
+    }
+
+    function DeleteCategory(catId) {
+        $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this Category?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            url: '@Url.Action("DeleteCustomCategory")',
+                            datatype: 'json',
+                            data: { catId: catId},
+                            success: function (i) {
+                               if (i.isDeleted == true || i.isDeleted == 'true') {
+                                   $("#tblCat tr#rtId_" + catId).remove();
+                                  ShowSuccess("Category deleted successfully.");
+                               }
+                            },
+                            error: function () {
+                                 $("#dvLoading").css("display", "none");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+
+</script>

@@ -1,0 +1,468 @@
+﻿@model Carelike.Models.AdminModel.CldbLogModels
+@{
+    ViewBag.Title = "AnalyticsAllbusiness";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<!--animate-->
+<link href="~/Content/Toolbox/css/animate.css" rel="stylesheet" type="text/css" media="all">
+
+@*<script src="~/Content/Toolbox/js/wow.min.js"></script>*@
+@*<script>
+        new WOW().init();
+    </script>*@
+<link href="~/Content/Toolbox/css/style.css" rel='stylesheet' type='text/css' />
+<link rel="stylesheet" href="~/Content/Toolbox/css/lc_switch.css">
+<link href="~/Content/Toolbox/css/custom.css" rel="stylesheet">
+<script src="~/Scripts/highchar/highcharts.js"></script>
+@*<script src="~/Scripts/highchar/exporting.js"></script>*@
+<link href="~/Content/c3.min.css" rel="stylesheet">
+
+<!-- main content start-->
+<h3 class="title1">Analytics | All Businesses</h3>
+<div class="blank-page widget-shadow scroll" id="style-2 div1" style="display:table; width:100%;">
+    <div class="analytics">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                    <div class="detail-box profile-view">
+                        <i class="fa fa-eye" aria-hidden="true"></i>
+                        Profile Views<br><span>@Model.GetProviderDetailedViewlogsCount</span><br> in last 90 days
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                    <input id="chkProfileViews" type="checkbox" name="check-1" value="4" class="lcs_check" autocomplete="" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                    <div class="detail-box searches">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        Appeared in Searches<br><span>@Model.GetSearchLogsCount</span><br> in last 90 days
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                    <input id="chkAppSearch" type="checkbox" name="check-1" value="4" class="lcs_check" autocomplete="" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                    <div class="detail-box carematch">
+                        <i class="fa fa-puzzle-piece" aria-hidden="true"></i>
+                        Appeared in CareMatches<br><span>@Model.GetCareMatchLogsCount</span><br> in last 90 days
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                    <input id="chkAppCareMatches" type="checkbox" name="check-1" value="4" class="lcs_check" autocomplete="" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                    <div class="detail-box profile-saves">
+                        <i class="fa fa-bookmark" aria-hidden="true"></i>
+                        Profile Saves<br><span>@Model.GetSavedProviderLogsCount</span><br> in last 90 days
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                    <input id="chkProfileSaves" type="checkbox" name="check-1" value="4" class="lcs_check" autocomplete="" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                    <div class="detail-box web-clicks">
+                        <i class="fa fa-check-circle-o" aria-hidden="true"></i>
+                        Website Clicks<br><span>@Model.GetWebsiteProviderLogsCount</span><br> in last 90 days
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                    <input id="chkWebsiteClicks" type="checkbox" name="check-1" value="4" class="lcs_check" autocomplete="" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                    <div class="detail-box Phones">
+                        <i class="fa fa-phone" aria-hidden="true"></i>
+                        Phone Numbers Reveals<br><span>@Model.GetContactProviderLogsForPhonesCount</span><br> in last 90 days
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                    <input id="chkPhoneNumberReveals" type="checkbox" name="check-1" value="4" class="lcs_check" autocomplete="" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                    <div class="detail-box message">
+                        <i class="fa fa-envelope" aria-hidden="true"></i>
+                        Message sent<br><span>@Model.GetContactProviderLogsCount</span><br> in last 90 days
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                    <input id="chkMessageSent" type="checkbox" name="check-1" value="4" class="lcs_check" autocomplete="" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                    <div class="detail-box review">
+                        <i class="fa fa-pencil" aria-hidden="true"></i>
+                        Reviews Received<br><span>NA</span><br> in last 90 days
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                    <input id="chkReviewsReceived" type="checkbox" name="check-1" value="4" class="lcs_check" autocomplete="" />
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="analytics-chart">
+            <div class="col-lg-10 col-md-10 col-sm-10 col-xs-12">
+                <div id="container"></div>
+                <div id="lineChart"></div>
+            </div>
+            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12 radio-btn">
+                <input id="chkSummaryGraph" type="checkbox" name="check-1" value="4" class="lcs_check" autocomplete="" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="widget-shadow ">
+    <div class="form-title">
+        <h4>Analytics Listing</h4>
+    </div>
+    <div class="form-body">
+        <div id="P_List">
+            @Html.Partial("P_List")
+        </div>
+    </div>
+</div>
+
+<!-- Classie -->
+<script src="~/Content/Toolbox/js/scripts.js"></script>
+<script src="~/Scripts/c3.min.js"></script>
+<script src="~/Scripts/d3.min.js"></script>
+<!--//scrolling js-->
+<!-- Bootstrap Core JavaScript -->
+
+<script src="~/Content/Toolbox/js/lc_switch.js" type="text/javascript"></script>
+<script type="text/javascript">
+    window.history.pushState({}, document.title, "/" + "AnalyticsAllbusiness/AnalyticsAllbusiness");
+    $(document).ready(function (e) {
+        $("#showLeftPush").click();
+        $("#showLeftPush").hide();
+        fnSetAnalyticsAllbusines();
+        $('input').lc_switch();
+        // triggered each time a field changes status
+        $('body').delegate('.lcs_check', 'lcs-statuschange', function () {
+            var actionType = $(this).parent().find(':checkbox')[0].id;
+            var userAction = ($(this).is(':checked')) ? 'checked' : 'unchecked';
+            fnAnalyticsAllbusines(actionType, userAction);
+        });
+        datatablelist();
+        //LineChart();
+    });
+
+        //if ($("#P_Dashboard")) {
+        //    $("#P_Dashboard").hide();
+        //}
+        //if ($("#P_9")) {
+        //    $("#P_9").hide();
+        //}
+        //if ($("#P_1")) {
+        //    $("#P_1").hide();
+        //}
+        //if ($("#P_ClientApplication")) {
+        //    $("#P_ClientApplication").hide();
+        //}
+        //if ($("#P_7")) {
+        //    $("#P_7").hide();
+        //}
+        //if ($("#P_Customer")) {
+        //    $("#P_Customer").hide();
+        //}
+        //if ($("#P_ImporterCompany")) {
+        //    $("#P_ImporterCompany").hide();
+        //}
+        //if ($("#P_ResourceProvider")) {
+        //    $("#P_ResourceProvider").hide();
+        //}
+        //if ($("#P_41")) {
+        //    $("#P_41").hide();
+        //}
+
+
+
+            var monthNames = [
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+
+            function diff(from, to) {
+                var arr = [];
+                var datFrom = new Date(from);
+                var datTo = new Date(to);
+                var fromYear = datFrom.getFullYear();
+                var toYear = datTo.getFullYear();
+                var diffYear = (12 * (toYear - fromYear)) + datTo.getMonth();
+                for (var i = datFrom.getMonth(); i <= diffYear; i++) {
+                    arr.push(monthNames[i % 12] + " " + Math.floor(fromYear + (i / 12)));
+                }
+                return arr;
+            }
+
+            var model = @Html.Raw(Json.Encode(Model));
+
+            //To create months
+            var lineChartData = [];
+            var now = new Date();
+            var toUTCDate = new Date(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds());
+            var toDate = (toUTCDate.getMonth() + 1) + "/" + toUTCDate.getDate() + "/" + toUTCDate.getFullYear();
+            var fromUTCTimeStamp = new Date(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds()).setDate(toUTCDate.getUTCDate() - 90);
+            var fromUTCDate = new Date(fromUTCTimeStamp);
+            var fromDate = (fromUTCDate.getMonth() + 1) + "/" + fromUTCDate.getDate() + "/" + fromUTCDate.getFullYear();
+            var months = diff(fromDate, toDate);
+
+            lineChartData[0] = ['x'];
+            lineChartData[1] = ['Profile_Views'];
+            lineChartData[2] = ['Appeared_in_Searches'];
+            lineChartData[3] = ['Appeared_in_CareMatch'];
+            lineChartData[4] = ['Profile_Saves'];
+            lineChartData[5] = ['Website_Clicks'];
+            lineChartData[6] = ['Phone_Number'];
+            lineChartData[7] = ['Messages_Sent'];
+
+            for (var i in months) {
+                if (months.hasOwnProperty(i)) {
+                    var monthName = months[i];
+                    lineChartData[0].push(monthName);
+                    //var firstDay = new Date('1 ' + months[i]);
+                    //firstDay = new Date(firstDay.toDateString());
+                    //var lastDay = new Date(firstDay.getFullYear(), firstDay.getMonth() + 1, 0);
+                    //lastDay = new Date(lastDay.toDateString());
+                    lineChartData[1].push(getCount(model.GetProviderDetailedViewLog));
+                    lineChartData[2].push(getCount(model.GetSearchLog));
+                    lineChartData[3].push(getCount(model.GetCareMatchLog));
+                    lineChartData[4].push(getCount(model.GetSavedProviderLog));
+                    lineChartData[5].push(getCount(model.GetWebsiteProviderLog));
+                    lineChartData[6].push(getCount(model.GetContactProviderPhoneLog));
+                    lineChartData[7].push(getCount(model.GetContactProviderLog));
+                }
+            }
+
+            function getCount(modelDetail) {
+                var viewsCount = 0;
+                $.each(modelDetail, function (i, v) {
+                    var rec = modelDetail[i];
+                    if (monthName == rec.CreatedDate) {
+                        viewsCount = viewsCount + rec.LogCount;
+                    }
+                    //var date = new Date(rec.CreatedDate.match(/\d+/)[0] * 1);
+                    //date = new Date(date.toDateString());
+                    //if (firstDay <= date && lastDay >= date) {
+                    //    viewsCount = viewsCount + 1;
+                    //}
+                });
+                return viewsCount;
+            }
+
+            c3.generate({
+                bindto: '#lineChart',
+                data: {
+                    x: 'x',
+                    columns: lineChartData,
+                    colors: {
+                        Profile_Views: '#8e44ad',
+                        Appeared_in_Searches: '#1e2f4c',
+                        Appeared_in_CareMatch: '#2ecc71',
+                        Profile_Saves: '#ff5442',
+                        Website_Clicks: '#bdc3c7',
+                        Phone_Number: '#c7a4d5',
+                        Messages_Sent: '#94acd5' //,
+                        //Reviews_Received: '#3c4042'
+                    }
+                },
+                axis: {
+                    x: {
+                        type: 'category' // this needed to load string x value
+                    }
+                }
+            });
+        //});
+
+
+    function LineChart() {
+        $('#container').highcharts({
+            chart: {
+                type: 'line'
+            },
+            title: {
+                text: 'Average Line Graph'
+            },
+            subtitle: {
+                text: ''
+            },
+            xAxis: {
+                categories: [
+                    'October',
+                    'November',
+                    'December'
+                ],
+                crosshair: true
+            },
+            yAxis: {
+                min: 0,
+                title: {
+                    text: ''
+                }
+            },
+            tooltip: {
+                headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                    '<td style="padding:0"><b>{point.y:.0f}</b></td></tr>',
+                footerFormat: '</table>',
+                shared: true,
+                useHTML: true
+            },
+            plotOptions: {
+                column: {
+                    pointPadding: 0.2,
+                    borderWidth: 0
+                }
+            },
+            series: [{
+                name: 'Profile Views',
+                data: [5, 10, 15]
+            }, {
+                name: 'Appeared in Searches',
+                data: [12, 13, 20]
+            }, {
+                name: 'Appeared in CareMatches',
+                data: [12, 20, 10]
+            }, {
+                name: 'Profile Saves',
+                data: [10, 21, 12]
+
+            }, {
+                name: 'Website Clicks',
+                data: [12, 10, 16]
+            }, {
+                name: 'Phone Numbers Reveals',
+                data: [8, 5, 7]
+            }, {
+                name: 'Message sent',
+                data: [5, 10, 22]
+            }, {
+                name: 'Reviews Received',
+                data: [9, 8, 5]
+             }],
+        });
+    }
+
+    function fnSetAnalyticsAllbusines() {
+        //alert(actionType + '-' + userAction);
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("SetActionType")',
+            datatype: 'json',
+            data: {},
+            success: function (data) {
+                if (data.isData != null) {
+                    if (data.isData.ProfileViews) {
+                        $($('#chkProfileViews').parent().find('div')[0]).removeClass('lcs_off').addClass('lcs_on');
+                    }
+                    if (data.isData.AppSearch) {
+                        $($('#chkAppSearch').parent().find('div')[0]).removeClass('lcs_off').addClass('lcs_on');
+                    }
+                    if (data.isData.AppCareMatches) {
+                        $($('#chkAppCareMatches').parent().find('div')[0]).removeClass('lcs_off').addClass('lcs_on');
+                    }
+                    if (data.isData.ProfileSaves) {
+                        $($('#chkProfileSaves').parent().find('div')[0]).removeClass('lcs_off').addClass('lcs_on');
+                    }
+                    if (data.isData.WebsiteClicks) {
+                        $($('#chkWebsiteClicks').parent().find('div')[0]).removeClass('lcs_off').addClass('lcs_on');
+                    }
+                    if (data.isData.PhoneNumberReveals) {
+                        $($('#chkPhoneNumberReveals').parent().find('div')[0]).removeClass('lcs_off').addClass('lcs_on');
+                    }
+                    if (data.isData.MessageSent) {
+                        $($('#chkMessageSent').parent().find('div')[0]).removeClass('lcs_off').addClass('lcs_on');
+                    }
+                    if (data.isData.ReviewsReceived) {
+                        $($('#chkReviewsReceived').parent().find('div')[0]).removeClass('lcs_off').addClass('lcs_on');
+                    }
+                    if (data.isData.SummaryGraph) {
+                        $($('#chkSummaryGraph').parent().find('div')[0]).removeClass('lcs_off').addClass('lcs_on');
+                    }
+                }
+            }
+        });
+    }
+
+    function fnAnalyticsAllbusines(actionType, userAction) {
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("SaveActionType")',
+            datatype: 'html',
+            data: { actionType: actionType, userAction: userAction },
+            success: function (i) {
+                datatablelist();
+            }
+        });
+    }
+
+    function datatablelist() {
+        //$('#errormsg').empty();
+        $('#example1').DataTable().destroy();
+        $('#example1').dataTable({
+            "filter": false,
+            "aoColumnDefs": [
+                { 'bSortable': false, 'aTargets': [0,1, 2, 3, 4, 5, 6, 7, 8] }
+            ],
+            "aoColumns": [
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" }
+            ],
+            "bPaginate": false,
+            "paging": false,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging", "AnalyticsAllbusiness")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push();
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging", "AnalyticsAllbusiness")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#example1").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                        $($('#example1_wrapper').find('div')[0]).hide();
+
+                    },
+                error: function (xhr, textStatus, error) {
+                    if (typeof console == "object") {
+                        console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                    }}
+                });
+            }
+        });
+    }
+</script>
+
+
+

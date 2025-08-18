@@ -1,0 +1,238 @@
+﻿<div class="row">
+    <div class="col-md-12">
+        <fieldset class="scheduler-border">
+            <legend>Mange Images</legend>
+            <div class="row groupmaster">
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <label>Title: </label>
+                    <input type="text" id="txtTitle" maxlength="200" required="required" style="width:95%;"/>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                    <label>Target Url: </label>
+                    <input type="url" id="txtTargetUrl" style="width:95%;" />
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2">
+                    <label>Display Order: </label>
+                    <input type="number" id="txtBottomSequence" maxlength="3" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="uploadBottom">Upload Images</label>
+                    <input type="file" class="default" id="uploadBottom" onchange="readBottomURL(this);" accept="image/png, image/jpeg" />
+                    <input type="hidden" id="hdnBottomImage" />
+                    <div class="fileupload-preview fileupload-exists thumbnail" style="max-width: 150px; max-height: 150px; line-height: 20px; margin-top: 15px;">
+                        @if (ViewBag.BottomImage != null)
+                        {
+                            <img src="@ViewBag.BottomImage" alt="" id="BottomImage" />
+                        }
+                        else
+                        {
+                            <img src="../../Content/images/notavailable.png" alt="no image" id="BottomImage" />
+                        }
+                    </div>
+                    <div id="divchangebottom">
+                        <span class="btn btn-info btn-file">
+                            <span class="fileupload-exists" onclick="$('#uploadBottom').click();"><i class="fa fa-undo"></i> Change</span>
+                        </span>&nbsp;
+                        <a href="javascript:void(0);" class="btn btn-danger fileupload-exists" onclick="RemoveBottom();"><i class="fa fa-trash-o"></i> Remove</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2 col-md-2 col-sm-2" style="margin-top:20px;">
+                    <input type="hidden" id="hdnContentId" />
+                    @if (ViewBag.ContentType != null)
+                    {
+                        <input type="hidden" id="hdnContentType" value="@ViewBag.ContentType"/>
+                    }
+                    <button type="button" onclick="SavePortalBottom();" id="btnAddPcat" class="btn ink-reaction btn-raised btn-primary">Save</button>
+                    <button type="button" onclick="ClearPortalBottom();" id="btnClearPCat" class="btn ink-reaction btn-raised btn-danger">Clear</button>
+                </div>
+            </div>
+        </fieldset>
+        <br />
+        <table class="rwd-table" id="tblPortalBottom">
+            <tr>
+                <th>Title</th>
+                <th>Target Url</th>
+                <th>Image</th>
+                <th>Display Order</th>
+                <th style="text-align: center !important;">Action</th>
+            </tr>
+            @if (ViewBag.PortalBottomImages != null)
+            {
+                foreach (var cgData in ViewBag.PortalBottomImages)
+                {
+                    <tr id="pbId_@cgData.Content_Id">
+                        <td>@cgData.Title_Text</td>
+                        <td>@cgData.Target_URL</td>
+                        <td>
+                            <img src="@cgData.Content_Image" height="50" width="50" title="Bottom Image" />
+                        </td>
+                        <td>@cgData.Sequence_Num</td>
+                        <td style="text-align: center !important;">
+                            <a href="javascript:void(0);" onclick="EditPortalBottom('@cgData.Content_Id');"><i class="fa fa-edit green" aria-hidden="true" title="Edit"></i></a>
+                            <a href="javascript:void(0);" onclick="DeletePortalBottom('@cgData.Content_Id');" style="margin-left:7px;"><i class="fa fa-trash-o red" aria-hidden="true" title="Delete"></i></a>
+                        </td>
+                    </tr>
+                }
+            }
+        </table>
+    </div>
+</div>
+
+<script>
+    function readBottomURL(input) {
+        let ctype = $("#hdnContentType").val();
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                $('#BottomImage').attr('src', e.target.result);
+                //$('#divchange').css('display', 'block');
+                var data = new FormData();
+                data.append('file', $('#uploadBottom')[0].files[0]);
+                data.append('type', ctype);
+                $.ajax({
+                    type: "POST",
+                    url: '/APIGenerator/UploadPortalBottom',
+                    data: data,
+                    dataType: 'json',
+                    contentType: false,
+                    processData: false,
+                    success: function (_result) {
+                        if (_result.IsSuccess) {
+                            $('#BottomImage').attr('src', _result.ImagePath);
+                            $('#hdnBottomImage').val(_result.ImagePath);
+                            $('#divchangebottom').css('display', 'block');
+                        }
+                        else {
+                            $('#BottomImage').attr('src', '../Content/images/notavailable.png');
+                            $('#hdnBottomImage').val('');
+                            $("#uploadBottom").val("");
+                            $('#divchangebottom').css('display', 'none');
+                            ShowError(_result.Message);
+                        }
+                    }
+                });
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function RemoveBanner() {
+        $('#BottomImage').attr('src', '../Content/images/notavailable.png');
+        $("#uploadBottom").val("");
+        $('#hdnBottomImage').val('');
+        $('#divchangebottom').css('display', 'none');
+    }
+
+    function EditPortalBottom(contentId) {        
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetPortalBottomById")',
+            datatype: 'json',
+            data: { contentId: contentId},
+            success: function (i) {
+                debugger;
+                $("#txtTitle").val(i.portalContent.Title_Text);
+                $("#txtTargetUrl").val(i.portalContent.Target_URL);
+                $("#txtBottomSequence").val(i.portalContent.Sequence_Num);                
+                $("#hdnBottomImage").val(i.portalContent.Content_Image)
+                $("#hdnContentId").val(contentId)
+                $("#BottomImage").attr("src", i.portalContent.Content_Image);
+                $('#divchangebottom').css('display', 'block');
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function ClearPortalBottom() {
+        $("#txtTitle").val('');
+        $("#txtTargetUrl").val('');
+        $("#txtBottomSequence").val('');
+        $("#hdnBottomImage").val('');
+        $("#hdnContentId").val('')
+        $('#BottomImage').attr('src', '../Content/images/notavailable.png');
+        $('#divchangebottom').css('display', 'none');
+    }
+
+    function SavePortalBottom() {
+        let title = $("#txtTitle").val();
+        let targetUrl = $("#txtTargetUrl").val();
+        let sequence = $("#txtBottomSequence").val();
+        let apiId = $("#APIId").val();
+        let contentImage = $("#hdnBottomImage").val();
+        let contentId = $("#hdnContentId").val();
+        if (contentId == "") {
+            contentId = 0;
+        }
+        let ctype = $("#hdnContentType").val();
+        debugger;
+        if (title != "" && apiId != "") {
+            $.ajax({
+                url: "@Url.Action("SavePortalBottom")",
+                datatype: 'html',
+                type: 'Get',
+                data: { contentId: contentId, apiId: apiId, title: title, targetUrl: targetUrl, sequence: sequence, contentImage: contentImage, contentType: ctype },
+                success: function (i) {
+                    if (i.saved == true) {
+                        debugger;
+                        let trow = "<tr id='pbId_" + contentId + "'><td>" + title + "</td><td>" + targetUrl + "</td><td><img src='" + contentImage + "' height='50' width='50' title='Bottom Image'/></td><td>" + sequence + "</td><td style='text-align: center !important; '><a href='javascript: void(0);' onclick=EditPortalBottom('" + contentId + "')><i class='fa fa-edit green' aria-hidden='true' title='Edit'></i></a><a href='javascript: void(0);' onclick=DeletePortalBottom('" + contentId + "') style='margin-left: 7px;'><i class='fa fa-trash - o red' aria-hidden='true' title='Delete'></i></a></td></tr>";
+                        if (contentId != 0) {
+                            $("#tblPortalBottom tr#pbId_" + contentId).replaceWith(trow);
+                        }
+                        else {
+                            $("#tblPortalBottom").append(trow);
+                        }
+                        ClearPortalBottom();
+                    }
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                }
+            });
+        } else {
+            if (groupName == "") {
+                ShowError('Please enter Title. :(');
+            }
+        }
+    }
+    
+    function DeletePortalBottom(contentId) {
+        if (contentId != '') {
+            $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this Content?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            url: '@Url.Action("DeletePortalBottom")',
+                            datatype: 'json',
+                            data: { contentId: contentId},
+                            success: function (i) {
+                                if (i.isDeleted == true || i.isDeleted == 'true') {
+                                    $("#tblPortalBottom tr#pbId_" + contentId).remove();
+                                    ShowSuccess("Content deleted successfully.");
+                                }
+                            },
+                            error: function () {
+                                $("#dvLoading").css("display", "none");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+            });
+        }
+    }
+</script>

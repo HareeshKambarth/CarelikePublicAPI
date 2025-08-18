@@ -1,0 +1,148 @@
+﻿<div class="row">
+    <div class="col-md-12">
+        <div role="tabpanel" class="tab-pane fade active in" id="Rules" aria-labelledby="Rules-tab">
+            <fieldset class="scheduler-border">
+                <legend>Mange Portal Menu</legend>
+                <div class="row groupmaster">
+                    <div class="col-lg-2">
+                        <label>Menu Name: </label>
+                        <input type="text" id="txtMenuName" maxlength="200" required="required" />
+                    </div>
+                    <div class="col-lg-2">
+                        <label>Display Order: </label>
+                        <input type="number" id="txtDisplayOrder" maxlength="3" />
+                    </div>
+                    <div class="col-lg-2" style="margin-top:20px;">
+                        <input type="hidden" id="hdnPortalMenuId" />
+                        <button type="button" onclick="AddPortalMenu();" id="btnAddPortalMenu" class="btn ink-reaction btn-raised btn-primary">Save</button>
+                        <button type="button" onclick="ClearPortalMenu();" id="btnClearPortalMenu" class="btn ink-reaction btn-raised btn-danger">Clear</button>
+                    </div>
+                </div>
+            </fieldset>
+            <br />
+            <div id="P_MenuList">
+                @Html.Partial("P_MenuList")
+            </div>            
+        </div>
+    </div>
+</div>
+<script>
+    function AddPortalMenu() {
+        let menuName = $("#txtMenuName").val();
+        let displayOrder = $("#txtDisplayOrder").val();
+        let apiId = $("#APIId").val();
+        let portalMenuId = $("#hdnPortalMenuId").val();
+        if (portalMenuId == "") {
+            portalMenuId = 0;
+        }
+        if (menuName != "" && apiId != "") {
+            $.ajax({
+                url: "@Url.Action("SavePortalMenu")",
+                datatype: 'html',
+                type: 'Get',
+                data: { menuName: menuName, displayOrder: displayOrder, menuId: portalMenuId, apiId: apiId },
+                success: function (i) {
+                    if (i.saved == true) {
+                        //let trow = "<tr id='pmId_" + portalMenuId + "'><td>" + menuName + "</td><td>" + displayOrder + "</td><td style='text-align: center !important; '><a href='javascript: void(0);' onclick=EditPortalMenu('" + portalMenuId + "')><i class='fa fa-edit green' aria-hidden='true' title='Edit'></i></a><a href='javascript: void(0);' onclick=DeletePortalMenu('" + portalMenuId + "') style='margin-left: 7px;'><i class='fa fa-trash-o red' aria-hidden='true' title='Delete'></i></a></td></tr>";
+                        //if (portalMenuId != 0) {
+                        //    $("#tblPMenu tr#pmId_" + portalMenuId).replaceWith(trow);
+                        //}else {
+                        //    $("#tblPMenu").append(trow);
+                        //}
+                        GetPortalMenuList();
+                        $("#txtMenuName").val('');
+                        $("#txtDisplayOrder").val('');
+                        $("#hdnPortalMenuId").val('');
+                    }
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                }
+            });
+        } else {
+            if (groupName == "") {
+                ShowError('Please enter Menu Name. :(');
+            }
+        }
+    }
+
+    function ClearPortalMenu() {
+        $("#txtMenuName").val('');
+        $("#txtDisplayOrder").val('');
+        $("#hdnPortalMenuId").val('');
+    }
+
+    function DeletePortalMenu(menuId) {
+        if (menuId != '') {
+            $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this Menu?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            url: '@Url.Action("DeletePortalMenu")',
+                            datatype: 'json',
+                            data: { menuId: menuId},
+                            success: function (i) {
+                                if (i.isDeleted == true || i.isDeleted == 'true') {
+                                    //$("#tblPMenu tr#pmId_" + menuId).remove();
+                                    //$("#tblPMenu").dataTable();
+                                    GetPortalMenuList();
+                                    ShowSuccess("Menu deleted successfully.");
+                                }
+                            },
+                            error: function () {
+                                $("#dvLoading").css("display", "none");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+            });
+        }
+    }
+
+    function EditPortalMenu(menuId) {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetPortalMenuById")',
+            datatype: 'json',
+            data: { menuId: menuId},
+            success: function (i) {
+                $("#txtMenuName").val(i.portalMenuData.MenuName);
+                $("#txtDisplayOrder").val(i.portalMenuData.DisplayOrder);
+                $("#hdnPortalMenuId").val(menuId);
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    // Portal SubMenu
+    function GetPortalMenuList() {
+        $('#P_MenuList').empty();
+        let apiId = $("#APIId").val();
+        $.ajax({
+           type: 'Get',
+           url: '@Url.Action("GetPortalMenuList")',
+           datatype: 'html',
+            data: { apiId: apiId},
+            success: function (i) {
+                $('#P_MenuList').empty();
+                $('#P_MenuList').append(i);
+                $("#tblPMenu").dataTable();
+           },
+           error: function () {
+                $("#dvLoading").css("display", "none");
+              }
+        });
+    }
+</script>

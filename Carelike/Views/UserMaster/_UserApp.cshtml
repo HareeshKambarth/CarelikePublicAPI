@@ -1,0 +1,64 @@
+﻿@model Carelike.Models.AdminModel.UserModel
+@{
+    string Appids = string.Empty;
+}
+<style type="text/css">
+    .txtLinces {
+        font-size:15px;
+        /*padding-left:2%;*/
+        text-align: center;
+        width:50%;
+        border: 1px solid rgba(12, 12, 12, 0.12);
+    }
+</style>
+<div class="row">
+    @foreach (var item in Model.ApplicationList)
+    {
+
+        <div class="col-sm-3">
+            <div id="UserAppChkSetting" class="form-group text-center">
+                @if (item.AppSelected == "yes")
+                {
+
+                    <input type="checkbox" id="chk_@item.AppId" value="@item.AppId" name="chkUserApp" onclick="AppendAppid()" checked="checked" />
+                    if (!string.IsNullOrEmpty(item.AppLogo))
+                    {
+                        <img src="@item.AppLogo" style="height: 30%; width: 30%;" />
+                        <br />
+                        <label for="@item.AppName" style="font-size: 14px;">@item.AppName</label>
+                    }
+                    else
+                    {
+                        <label for="@item.AppName" style="font-size: 20px;">@item.AppName</label>
+                    }
+                    <div id="div_@item.AppId" style="padding-top: 5px; visibility: hidden; display: none;">
+                        <input id="txt_@item.AppId" type="text" class="txtLinces numeric form-control" value="1" placeholder="No Of License" maxlength="3" style="visibility: hidden; display: none;" />
+                    </div>
+                }
+                else
+                {
+
+                    <input type="checkbox" id="chk_@item.AppId" value="@item.AppId" name="chkUserApp" onclick="AppendAppid()" />
+
+                    if (!string.IsNullOrEmpty(item.AppLogo))
+                    {
+
+                        <img src="@item.AppLogo" style="height: 30%; width: 30%; " />
+                        <br />
+                        <label for="@item.AppName" style="font-size: 14px;">@item.AppName</label>
+                    }
+                    else
+                    {
+                        <label for="@item.AppName" style="font-size: 20px;">@item.AppName</label>
+                    }
+                    <div id="div_@item.AppId" style="padding-top: 5px; visibility: hidden; display: none;">
+                        <input id="txt_@item.AppId" type="text" class="txtLinces numeric form-control" value="1" placeholder="No Of License" maxlength="3" style="visibility: hidden; display: none;" />
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+@Html.Hidden("AppIds", Appids)
+
+

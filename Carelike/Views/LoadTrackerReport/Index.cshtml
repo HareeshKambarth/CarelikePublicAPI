@@ -1,0 +1,101 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+
+    #datatable2 thead tr th:first-child,
+    #datatable2 tbody tr td:first-child {
+        max-width: 50vw;
+        overflow: auto !important;
+    }
+</style>
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h3 class="title1">Load Tracking Report</h3>
+            </div>
+            <div class="form-body">
+                <div id="P_List" class="clearfix margin-top">
+                    <div class="table-responsive table-border">
+                        <table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">State</th>
+                                    <th rowspan="2">Category</th>
+                                    <th rowspan="2">Uploaded Date</th>
+                                    <th rowspan="2">Total Reocrds</th>
+                                    <th rowspan="2">File Name</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <style>
+                        .circle {
+                            text-align: center;
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        DataTableWithPaging();
+        
+    });
+
+     function DataTableWithPaging() {
+        var table = $('#datatable2').DataTable();
+        table.destroy();
+        $("#datatable2").show();
+        table = $('#datatable2').dataTable({            
+            "filter": true,
+            "aoColumnDefs": [{ 'bSortable': false, 'aTargets': [0, 1] }],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bFilter": true,
+            "bInfo": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "searching": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnPagination")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("fnPagination")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        debugger;
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>

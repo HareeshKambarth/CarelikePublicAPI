@@ -1,0 +1,327 @@
+﻿@using Carelike.Enum
+@using Carelike.Helper
+@model Carelike.Models.AdminModel.CompareModel
+@{
+    var stageData = Model.StageDataList != null ? Model.StageDataList.FirstOrDefault() : null;
+    var feedId = General.GetRandomNumber(0, 9999);
+    var reviewId = General.GetRandomNumber(0, 999999);
+    var importerProviderId = 0;
+    var isEscalate = false;
+    var isLocked = false;
+    var lockingUser = false;
+    if (stageData != null)
+    {
+        importerProviderId = stageData.PartyId;
+        if (stageData.IsEscalate != null)
+        {
+            isEscalate = (bool)stageData.IsEscalate;
+        }
+    }
+}
+<div class="widget-shadow scroll" id="style-2 div1">
+    <!--<a class="settings" href=""><i class="fa fa-cog" aria-hidden="true"></i></a>-->
+    <div class="form-body">
+        <form class="form-horizontal">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <label>Category: </label>
+                        <span id="dataSourceName"></span>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <label>File: </label>
+                        <span id="uploadedFileName"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <label>Feed Id</label>
+                        <span>
+                            @(stageData != null ? stageData.PartyId : feedId)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <label>Date and Time : </label>
+                        <span>@DateTime.Now</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 hidden">
+                    <div class="form-group">
+                        <label>Identity review Id : </label>
+                        <span>@reviewId</span>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="clearfix">
+        <div class="comparedata col-lg-12">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" id="divSearchedData">
+
+            </div>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                @if (stageData != null)
+                {
+                    <table id="feedData" class="table table-bordered" style="background:#f9f9f9;">
+                        <tbody>
+                            <tr>
+                                <td colspan="2" align="center"><strong>Incoming Data</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Name</th>
+                                <td>
+                                    @*<input type="text" id="txtProviderName" value="@stageData.Name" class="form-control" readonly="readonly"/>*@
+                                    <span id="txtProviderName" class="">@stageData.Name</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Physical Address</th>
+                                <td>
+                                    <div>
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <span>Address:<br />
+                                                @*<input type="text" id="txtPhysicalAddress" value="@stageData.SpAddress" class="form-control" maxlength="200" readonly="readonly" />*@
+                                                <span id="txtPhysicalAddress" class="">@stageData.SpAddress</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                            <span>City:
+                                                @*<input type="text" id="txtPhysicalCity" value="@stageData.SpCity" class="form-control" maxlength="50" readonly="readonly" />*@
+                                                <span id="txtPhysicalCity" class="">@stageData.SpCity</span>
+                                            </span>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                            <span>State:
+                                                @*<input type="text" id="txtPhysicalState" value="@stageData.SpState" class="form-control" maxlength="2" readonly="readonly" />*@
+                                                <span id="txtPhysicalState" class="">@stageData.SpState</span>
+                                            </span>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                            <span>Zip:
+                                                @*<input type="text" id="txtPhysicalZip" value="@stageData.SpZip" class="form-control" maxlength="5" readonly="readonly" />*@
+                                                <span id="txtPhysicalZip" class="">@stageData.SpZip"</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Mailing Address</th>
+                                <td>
+                                    <div>
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <span>Address: <br/>
+                                                @*<input type="text" id="txtMailingAddress" value="@stageData.SmAddress" class="form-control" maxlength="200" readonly="readonly" />*@
+                                                <span id="txtMailingAddress" class="">@stageData.SmAddress</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                            <span>City:
+                                                @*<input type="text" id="txtMailingCity" value="@stageData.SmCity" class="form-control" maxlength="50" readonly="readonly" />*@
+                                                <span id="txtMailingCity" class="">@stageData.SmCity</span>
+                                            </span>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                            <span>State:
+                                                @*<input type="text" id="txtMailingState" value="@stageData.SmState" class="form-control" maxlength="2" readonly="readonly" />*@
+                                                <span id="txtMailingState" class="">@stageData.SmState</span>
+                                            </span>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                            <span>Zip:
+                                                @*<input type="text" id="txtMailingZip" value="@stageData.SmZip" class="form-control" maxlength="5" readonly="readonly" />*@
+                                                <span id="txtMailingZip" class="">@stageData.SmZip</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Phone</th>
+                                <td>
+                                    @*<input type="tel" maxlength="14" id="txtProviderPhone" value="@stageData.Phone" class="form-control" onkeypress="return formatPhone(this);" readonly="readonly" />*@
+                                    <span id="txtProviderPhone" class="">@stageData.Phone</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Fax</th>
+                                <td>
+                                    @*<input type="text" id="txtProviderFax" value="@stageData.Fax" class="form-control" maxlength="8" onkeypress="return formatFax(this);" readonly="readonly" />*@
+                                    <span id="txtProviderFax" class="">@stageData.Fax</span>
+                                </td>
+                            </tr>
+                            <tr class="display">
+                                <th>Email</th>
+                                <td>
+                                    @*<input type="email" id="txtProviderEmail" value="@stageData.Email" class="form-control" readonly="readonly" />*@
+                                    <span id="txtProviderEmail" class="">@stageData.Email</span>
+                                </td>
+                            </tr>
+                            <tr class="display">
+                                <th>Category</th>
+                                <td>
+                                    @*<input type="text" id="txtProviderCategory" value="@stageData.Category" readonly="readonly" class="form-control" />*@
+                                    <span id="txtProviderCategory" class="">@stageData.Category</span>
+                                </td>
+                            </tr>
+                            <tr class="display">
+                                <th>Provider Id</th>
+                                <td></td>
+                            </tr>
+                            <tr class="display">
+                                <th>License#</th>
+                                <td>@stageData.LicenseNumber</td>
+                            </tr>
+                            <tr class="display">
+                                <th>Facility Id</th>
+                                <td>@stageData.FacilityId</td>
+                            </tr>
+                            <tr class="display">
+                                <th>Website Url</th>
+                                <td>
+                                    @*<input type="text" id="txtSWebsiteUrl" value="@stageData.SWebsiteUrl" class="form-control" readonly="readonly" />*@
+                                    <span id="txtSWebsiteUrl" class="">@stageData.SWebsiteUrl</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <span><b>Map</b></span>
+                    <div id="Stagemap" class="" style="height:37vh;"></div>
+                }
+            </div>
+        </div>
+        <div class="form-group form-body">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <a style="cursor: pointer;margin-top: 10px;" onclick="LoadMoreDetail();" class="pull-right" id="annkmoreinfo">More Information</a>
+                </div>
+            </div>
+        </div>
+        <!-- <a id="morecompare" class="pull-right">More Information</a>-->
+        <div class="clearfix"></div>
+        <div class="bottombuttons hidden">
+            <form class="form-horizontal">
+                <div class="form-group form-body" style="margin-right:0px;">
+                    <div class="row">
+                        <div class="col-lg-1 col-md-1 col-sm-1">
+                            <label for="txtareaComment" class="control-label">Comment</label>
+                        </div>
+                        <div class="col-lg-11 col-md-11 col-sm-11">
+                            @*<textarea name="txtareaComment" id="txtareaComment" cols="50" rows="4" class="form-control1">@stageData.Comment</textarea>*@
+                            <span id="txtareaComment">@stageData.Comment</span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+    var stagemap;
+    var place = "";
+    var address = "";
+    var latitude = "";
+    var longitude = "";
+    var geocoder;
+
+    $(document).ready(function () {
+        HideMoreDetail();
+        LoadMap();
+        LoadStageAddressMap();
+    });
+
+    function HideMoreDetail() {
+        $('.display').css('display', 'none');
+    }
+
+    function LoadMoreDetail() {
+        if ($('.display').css('display') == 'none') {
+            $('#annkmoreinfo').html('Less Information');
+            $('.display').css('display', '');
+        } else {
+            $('#annkmoreinfo').html('More Information');
+            $('.display').css('display', 'none');
+        }
+    }
+
+    function LoadMap() {
+        stagemap = new window.google.maps.Map(document.getElementById('Stagemap'), {
+            center: { lat: 34.096334, lng: -84.262320 },
+            zoom: 17,
+            zoomControl: true,
+            mapTypeControl: false,
+            scaleControl: true,
+            streetViewControl: true,
+            rotateControl: true,
+            fullscreenControl: false,
+            scrollwheel: false,
+            navigationControl: false,
+            draggable: true
+        });
+    }
+
+    function codeAddress(address, map) {
+        geocoder.geocode({ 'address': address }, function (results, status) {
+            if (status == window.google.maps.GeocoderStatus.OK) {
+                map.setCenter(results[0].geometry.location);
+                var marker = new window.google.maps.Marker({
+                    map: map,
+                    position: results[0].geometry.location
+                });
+            } else {
+                //alert('Geocode was not successful for the following reason: ' + status);
+            }
+        });
+    }
+
+    function LoadStageAddressMap() {
+        var stagePhysicaladdress = '@stageData.SpAddress' + ',' + '@stageData.SpCity' + ',' + '@stageData.SpState' + ',' + '@stageData.SpZip';
+        var stageMailingaddress = '@stageData.SmAddress' + ',' + '@stageData.SmCity' + ',' + '@stageData.SmState' + ',' + '@stageData.SmZip';
+        geocoder = new window.google.maps.Geocoder();
+        if (stagePhysicaladdress != ',,,') {
+            codeAddress(stagePhysicaladdress, stagemap);
+        }
+        if (stageMailingaddress != ',,,') {
+            codeAddress(stageMailingaddress, stagemap);
+        }
+    }
+
+    function formatPhone(obj) {
+        if (obj.id == undefined && obj.value == undefined) {
+            obj = obj[0];
+        }
+        var numbers = obj.value.replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+        obj.value = '';
+        for (var i = 0; i < numbers.length; i++) {
+            obj.value += (char[i] || '') + numbers[i];
+        }
+        $("#" + obj.id).val(obj.value);
+    }
+
+    function formatFax(obj) {
+        if (obj.id == undefined && obj.value == undefined) {
+            obj = obj[0];
+        }
+        var numbers = obj.value.replace(/\D/g, ''), char = { 3: '-' };
+        obj.value = '';
+        for (var i = 0; i < numbers.length; i++) {
+            obj.value += (char[i] || '') + numbers[i];
+        }
+        $("#" + obj.id).val(obj.value);
+    }
+
+    if ($("#txtProviderPhone"))
+        formatPhone($("#txtProviderPhone"));
+    if ($("#txtProviderFax"))
+        formatFax($("#txtProviderFax"));
+</script>

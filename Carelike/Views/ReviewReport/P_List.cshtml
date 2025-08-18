@@ -1,0 +1,235 @@
+﻿<div class="table-responsive table-border">
+    <table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">
+        <thead>
+            <tr>
+                <th rowspan="2">FileName/ApiUrl</th>
+                <th rowspan="2">Source</th>
+                <th rowspan="2">Type</th>
+                <th rowspan="2">Is In Process</th>
+                <th rowspan="2">Staging Records</th>
+                <th colspan="3" class="text-center">Need Review for:</th>
+                <th colspan="2" class="text-center" style="background-color: darkgray;">Commit</th>
+                <th rowspan="2">InUse</th>
+                <th rowspan="2">Esc.</th>
+            </tr>
+            <tr>
+                <th>Identity</th>
+                <th>Data Fields</th>
+                <th>Membership</th>
+
+                <th style="background-color: darkgray;">File Data</th>
+                <th style="background-color: darkgray;">Membership</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.ReviewList != null)
+            {
+                foreach (var item in ViewBag.ReviewList)
+                {
+                    <tr>
+                        <td>@item.FileName</td>
+                        <td>@item.Source</td>
+                        <td class="text-center">@item.FileType</td>
+                        <td class="text-center">@item.IsInMelissaProcess</td>
+                        <td class="text-center">
+                            @if (item.RecordCount != 0)
+                            {
+                                @item.RecordCount.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                            }
+                            else
+                            {
+                                <span>0</span>
+                            }
+                        </td>
+
+                        <td class="text-center">
+                            @{
+                                var remainingreview = ((item.RecordCount) - (item.IdentityReviewCount + item.DataFieldCount));
+                                if (remainingreview < 0)
+                                {
+                                    remainingreview = 0;
+                                }
+                            }
+                            @if (item.IsInMelissaProcess == "In Process")
+                            {
+                                if (remainingreview != 0)
+                                {
+                                    @remainingreview.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                            else
+                            {
+                                if (remainingreview != 0)
+                                {
+                                    <a href='/Compare/Compare?categoryName=@item.CategoryName&stateName=@item.StateName&fileId=@item.FileId'>
+                                        @remainingreview.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (item.IsInMelissaProcess == "In Process")
+                            {
+                                if (item.IdentityReviewCount != 0)
+                                {
+                                    @item.IdentityReviewCount.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                            else
+                            {
+                                if (item.IdentityReviewCount != 0)
+                                {
+                                    <a href='/Compare/DataFieldCompare?categoryName=@item.CategoryName&stateName=@item.StateName&fileId=@item.FileId&IsEscalated=false'>
+                                        @item.IdentityReviewCount.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (item.IsInMelissaProcess == "In Process")
+                            {
+                                if (item.MembershipCount != 0)
+                                {
+                                    @item.MembershipCount.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                            else
+                            {
+                                if (item.MembershipCount != 0)
+                                {
+                                    <a href='/ReviewReport/Membership?categoryName=@item.CategoryName&stateName=@item.StateName&fileId=@item.FileId'>
+                                        @item.MembershipCount.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                        </td>
+
+                        <td class="text-center" style="background-color: lightgray;">
+                            @if (item.IsInMelissaProcess == "In Process")
+                            {
+                                if (item.CommitCount != 0)
+                                {
+                                    @item.CommitCount.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                            else
+                            {
+                                if (item.CommitCount != 0)
+                                {
+                                    <a href='/Compare/MembershipCompare?categoryName=@item.CategoryName&stateName=@item.StateName&fileId=@item.FileId'>
+                                        @item.CommitCount.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                            @if (item.InProgress > 0 && item.CommitCount > 0)
+                            {
+                                                                <span>(@item.InProgress)</span>
+                                
+                            }
+                        </td>
+                        <td class="text-center" style="background-color: lightgray;">
+                            @if (item.IsInMelissaProcess == "In Process")
+                            {
+                                if (item.MembershipCommitCount != 0)
+                                {
+                                    @item.MembershipCommitCount.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                            else
+                            {
+                                if (item.MembershipCommitCount != 0)
+                                {
+                                    <a href='/ReviewReport/MembershipCommit?categoryName=@item.CategoryName&stateName=@item.StateName&fileId=@item.FileId'>
+                                        @item.MembershipCommitCount.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>0</span>
+                                }
+                            }
+                        </td>
+
+                        @if (item.InUse > 0)
+                        {
+                            <td class="text-center escalation">
+                                <i class="fa fa-circle inuse" aria-hidden="true">
+                                </i>
+                            </td>
+                        }
+                        else
+                        {
+                            <td class="text-center"></td>
+                        }
+                        @if (item.Escalate > 0)
+                        {
+                            <td class="text-center escalation" style="background: #f5bb1e;">
+                                @if (item.Escalate != 0)
+                                {
+                                    <div class="circle">
+                                        <a href='/Compare/DataFieldCompare?categoryName=@item.CategoryName&stateName=@item.StateName&fileId=@item.FileId&IsEscalated=true'>
+                                            @item.Escalate.ToString("#,#", System.Globalization.CultureInfo.InvariantCulture)
+                                        </a>
+                                    </div>
+                                }
+                            </td>
+                        }
+                        else
+                        {
+                            <td class="text-center"></td>
+                        }
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9">
+                        No data found. Please <a href="/Upload/Upload">Click here</a> to upload files.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<style>
+    .circle {
+        text-align: center;
+    }
+</style>

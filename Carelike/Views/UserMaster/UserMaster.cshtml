@@ -1,0 +1,587 @@
+﻿@model Carelike.Models.AdminModel.UserModel
+@{
+    ViewBag.Title = "User";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divEdit">
+        <div class="form-title">
+            <h4>User</h4>
+            <span class="pull-right" onclick="showList();"><i class="fa fa-list" aria-hidden="true"></i></span>
+            @*<span class="right-align" onclick="showList();">+</span>*@
+        </div>
+        <div class="form-body">
+            <div id="P_Main">
+                @Html.Partial("P_Main")
+            </div>
+        </div>
+    </div>
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4>User Listing</h4>
+                @if (ViewBag.RightAdd == "True")
+                {
+                    <span class="pull-right" onclick="fnReset(); ClearSelection(); showEdit();"><i class="fa fa-plus-circle" aria-hidden="true"></i></span>
+                }
+            </div>
+            <div class="form-body">
+                <div id="P_List">
+                    @Html.Partial("P_List")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.Hidden("UserId", "")
+<div class="modal inmodal fade" id="ApplicationModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:60%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title">Application List</h4>
+            </div>
+            <div class="modal-body" style="position: relative; line-height: 25px;">
+                <input type="hidden" id="hdnPostCardId" />
+                <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 col-lg-10">
+                        <div class="container">
+                            <div class="table-responsive">
+                                <div id="_UserApp" style="width:85%">
+                                    @Html.Partial("_UserApp", Model)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="return MapApplication()">Submit</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal inmodal fade" id="DirectLoginModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title">Direct Login</h4>
+            </div>
+            <div class="modal-body" style="position: relative; line-height: 25px;">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <div class="table-responsive">
+                            <div id="_DirectLogin">
+                                @Html.Partial("_DirectLogin", Model)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal inmodal fade" id="StateModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:60%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title">State List</h4>
+            </div>
+            <div class="modal-body" style="position: relative; line-height: 25px;">
+                <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 col-lg-10">
+                        <div class="container">
+                            <div class="table-responsive">
+                                <div id="_UserState" style="width:85%">
+                                    @Html.Partial("_UserState", Model)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="return MapUserStates()">Submit</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var appidlist = "";
+    var stateidlist = "";
+    $(document).ready(function () {
+        $('input').attr('autocomplete', 'false');
+        datatablelist();
+        OnComplete();
+    });
+    function ClearSelection() {
+        $("#Username").removeAttr("readonly");
+        $("#Username").attr("onchange", "checkusername();");
+    }
+    function onBegin() { }
+
+    function editcharCount() { }
+
+    function SetActiveDeactive(id, active) {
+        var msg = "activate";
+        if (active === 'Y') {
+            msg = "de-activate";
+        }
+        var cnf = "Activation";
+        if (active === 'Y') {
+            cnf = "De-activation";
+        }
+        $.confirm({
+            'title': '' + cnf + ' Confirmation',
+            'message': 'Are you sure, you want to ' + msg + ' this user?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            url: '@Url.Action("SetActiveDeactive")',
+                            datatype: 'html',
+                            data: { UserId: id },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                ShowSuccess("User " + msg + "d successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    };
+    function SetUserId(UserId) {
+        $('#UserId').val(UserId);
+        $.ajax({
+            type: 'Post',
+            datatype: 'html',
+            url: '@Url.Action("FillUserAppdata")',
+            data: { UserId: UserId },
+            success: function (i) {
+                $('#_UserApp').html(i);
+            }
+        });
+    }
+    function DirectLogin(UserId) {
+        $.ajax({
+            type: 'Post',
+            datatype: 'html',
+            url: '@Url.Action("DirectLogin")',
+            data: { UserId: UserId },
+            success: function (i) {
+                $('#_DirectLogin').html(i);
+            }
+        });
+    }
+
+    function AppendAppid() {
+        appidlist = "";
+        $('#AppIds').val("");
+        //$("input:checked").each(function () {
+        //    var id = $(this).attr("id");
+        //    appidlist += $('#' + id).val() + ",";
+        //});
+
+        $('input[type=checkbox]').each(function () {
+            //  debugger;
+            // var id = $(this).attr("id");
+            if (this.checked) {
+                let txtValue = "";
+                let chkId = $(this).attr("id");
+                let txtId = chkId.replace("chk_", "txt_");
+                if (document.getElementById(txtId)) {
+                    txtValue = document.getElementById(txtId).value;
+                    document.getElementById(txtId).style.visibility = "visible";
+                }
+                appidlist += $('#' + chkId).val() + "~" + txtValue + ",";
+            }
+            else {
+                let chkId = $(this).attr("id");
+                let txtId = chkId.replace("chk_", "txt_");
+                if (document.getElementById(txtId)) {
+                    document.getElementById(txtId).style.visibility = "hidden";
+                }
+            }
+        });
+        $('#AppIds').val(appidlist);
+
+    }
+    function MapApplication() {
+        debugger;
+        var uid = $('#UserId').val();
+        appidlist = "";
+        var flag = true;
+        //return false;
+        $('input[type=checkbox]').each(function () {
+            if (this.checked) {
+                debugger;
+                var txtValue = "";
+                var chkId = $(this).attr("id");
+                var txtId = chkId.replace("chk_", "txt_");
+                if (document.getElementById(txtId)) {
+                   var txtValue = document.getElementById(txtId).value;
+                   //if (txtValue == "" || txtValue == null || txtValue == "null") {
+
+                   //     flag = false;
+                   //}
+                   //else
+                   //{
+                       appidlist += $('#' + chkId).val() + "~" + txtValue + ",";
+                   //}
+                }
+            }
+        });
+        //if (flag) {
+            // $('#AppIds').val(appidlist);
+            $.ajax({
+                type: 'Post',
+                datatype: 'html',
+                url: '@Url.Action("User_AppMapping")',
+                data: { userId: uid, appidlist: appidlist },
+                success: function (i) {
+                    if (i) {
+                        ShowSuccess("Application mapped successfully.");
+                        $('#ApplicationModal').modal('hide');
+                    } else {
+
+                    }
+                }
+            });
+        //}
+        //else {
+        //    ShowError("Please enter No Of Linces. ");
+        //}
+    };
+
+    function Ondelete(uid) {
+        $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this user?',
+            'buttons': {
+                'Yes': {
+                    'class': 'blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("Delete")',
+                            data: { userId: uid },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                fnReset();
+                                OnComplete();
+                                ShowSuccess("User deleted successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+    function OnComplete() {
+        fnReset();
+        showList();
+    }
+
+    function clearClient() {
+        return false;
+    }
+
+    function clearTextarea() {
+        $('#textarea_desc').text('');
+        $('#textarea_desc').text('Characters left: 200');
+    }
+
+    function showList() {
+        $("#divEdit").hide();
+        $("#divList").show();
+    }
+
+    function showEdit() {
+        $("#divEdit").show();
+        $("#divList").hide();
+    }
+
+    function checkEmail(type) {
+        var email = document.getElementById("Email").value;
+        var clientId = "";
+        if (document.getElementById("ClientId")) {
+            clientId = document.getElementById("ClientId").value;
+        }
+        $('#errormsg').empty();
+        if (email !== "") {
+            $.ajax({
+                type: 'Get',
+                url: '@Url.Action("CheckEmailExist")',
+                datatype: 'html',
+                data: { email: email, clientId: clientId },
+                success: function (i) {
+                    var flag = i.flag;
+                    if (flag === true) {
+                        document.getElementById("Email").value = "";
+                        document.getElementById("Email").focus();
+                        ShowError("This email is already exist. Please try another.");
+                    }
+                }
+            });
+        }
+    }
+
+    function DeleteAll() {
+        var usersIds = getCheckedBoxes("chk_checkbox");
+        if (usersIds === "") {
+            ShowError('Please select users to delete. :(');
+            return false;
+        }
+
+        $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete these selected users?',
+            'buttons': {
+                'Yes': {
+                    'class': 'blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("DeleteAll")',
+                            data: { userIds: usersIds },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                fnReset();
+                                OnComplete();
+                                ShowSuccess("Selected users deleted successfully. :)");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'gray ink-reaction',
+                    'action': function () {
+                    }
+                }
+            }
+        });
+        return true;
+    }
+
+    function getCheckedBoxes(chkboxName) {
+        var checkboxes = document.getElementsByClassName(chkboxName);
+        var checkboxesChecked = "";
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].checked) {
+                checkboxesChecked = checkboxesChecked + (checkboxes[i].id.replace('chk_', '')) + ',';
+            }
+        }
+        return checkboxesChecked;
+    }
+
+    $(document).ready(function () {
+        $("input:text").attr("autocomplete", "off");
+        datatablelist();
+        $("#userFile").change(function () {
+            readURL(this);
+        });
+    });
+
+    function readURL(input) {
+        var width, height;
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var img = new Image();
+                img.onload = function () {
+                    width = this.width;
+                    height = this.height;
+                }
+                img.src = e.target.result;
+                var path = e.target.result;
+                setTimeout(function () {
+                    uploadImage(width, height, path);
+                }, 500);
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function uploadImage(width, height, path) {
+        if (width === 400 && height === 400) {
+            $('#Image').attr('src', path);
+            $('#divchange').css('display', 'block');
+            var data = new FormData();
+            data.append('file', $('#userFile')[0].files[0]);
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("Upload")',
+                data: data,
+                dataType: 'json',
+                contentType: false,
+                processData: false,
+                success: function () {
+                }
+            });
+        }
+        else {
+            ShowError("Required logo size is 400 X 400. :(");
+            RemoveImage();
+            //RemoveImage();
+        }
+    }
+
+    function RemoveImage() {
+        $('#Image').attr('src', '../Content/images/notavailable.png');
+        $("#userFile").val("");
+        $('#divchange').css('display', 'none');
+    }
+
+    //Autocomplete Geocode
+    //function initialize() {
+    //    var input = document.getElementById('Address');
+    //    var autocomplete = new window.google.maps.places.Autocomplete(input);
+    //    window.google.maps.event.addListener(autocomplete, 'place_changed', function () {
+    //        var place = autocomplete.getPlace();
+    //        document.getElementById('Latitude').value = place.geometry.location.lat();
+    //        document.getElementById('Longitude').value = place.geometry.location.lng();
+    //    });
+    //}
+
+    //window.google.maps.event.addDomListener(window, 'load', initialize);
+
+    function MapStates(UserId) {
+        $('#UserId').val(UserId);
+        $.ajax({
+            type: 'Post',
+            datatype: 'html',
+            url: '@Url.Action("FillUserStateData")',
+            data: { UserId: UserId },
+            success: function (i) {
+                $('#_UserState').html(i);
+            }
+        });
+    }
+    function AppendStateid() {
+        stateidlist = "";
+        $('#StateIds').val("");
+        $(".statescheckbox input:checked").each(function () {
+            var id = $(this).attr("id");
+            stateidlist += $('#' + id).val() + ",";
+        });
+        $('#StateIds').val(stateidlist);
+    }
+
+    function MapUserStates() {
+        let uid = $('#UserId').val();
+        stateidlist = "";
+        $('.statescheckbox input[type=checkbox]').each(function () {
+            if (this.checked) {
+                var chkId = $(this).attr("id");
+                stateidlist += $('#' + chkId).val() + ",";
+            }
+        });
+            $.ajax({
+                type: 'Post',
+                datatype: 'html',
+                url: '@Url.Action("User_StateMapping")',
+                data: { userId: uid, statelist: stateidlist },
+                success: function (i) {
+                    if (i) {
+                        ShowSuccess("States mapped successfully.");
+                        $('#StateModal').modal('hide');
+                    } else {
+
+                    }
+                }
+            });
+    }
+</script>
+
+<!-- Paging , Document ready  OnComplete  -->
+<script type="text/javascript">
+
+    function datatablelist() {
+        $('#errormsg').empty();
+        $("#datatable2").dataTable().fnDestroy();
+        $('#datatable2').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+               { 'bSortable': false, 'aTargets': [2, 4] }
+            ],
+            "aoColumns": [
+            { "sWidth": "23%" },
+            { "sWidth": "28%" },
+            { "sWidth": "13%" },
+            { "sWidth": "10%" },
+            { "sWidth": "8%" },
+            { "sWidth": "18%" }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push();
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#datatable2").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>

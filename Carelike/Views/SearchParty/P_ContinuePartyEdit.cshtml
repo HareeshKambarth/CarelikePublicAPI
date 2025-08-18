@@ -1,0 +1,63 @@
+﻿@model Carelike.Models.AdminModel.ContinuePartyEditList
+<div class="form-body" style="padding:0;">
+    <form class="form-horizontal">
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+            <div class="form-group">
+                <label for="">Provider Id: @Model.PartyId</label>
+                <input type="hidden" id="hdnContinuePartyId" value="@Model.PartyId" />
+                <input type="hidden" id="hdnUserRoleId" value="@Model.RoleId" />
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+            <div class="form-group">
+                <label for="">Provider Name: @Model.PartyName</label>
+                <input type="hidden" id="hdnPartyName" value="@Model.PartyName" />
+                <input type="hidden" id="hdnPartyEmails" value="@Model.PartyEmails" />
+            </div>
+        </div>
+        <div class="fieldreview">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th style="width:30%;">Field</th>
+                        <th style="width:30%;">Current</th>
+                        <th style="width:30%;">New Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.PartyEditData != null && Model.PartyEditData.Any())
+                    {
+                        foreach (var item in Model.PartyEditData)
+                        {
+                            var fieldId = item.FieldId;
+                            if (item.PartyEditList.Count > 1)
+                            {
+                                <tr style="background-color: #EAEAEA; border-bottom: 1px solid #D6D5D5;">
+                                    <td colspan="4">
+                                        <span style="color: #6F6F6F;">@item.PartyEditList[0].FieldName.Split(':')[0]</span>
+                                    </td>
+                                </tr>
+                            }
+                            foreach (var pItem in item.PartyEditList)
+                            {
+                                <tr>
+                                    <td>@pItem.FieldName.Replace("PhysicalAddress:", "").Replace("MailingAddress:", "")</td>
+                                    <td>@pItem.OldValue</td>
+                                    <td>@pItem.NewValue</td>                                    
+                                </tr>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" style="text-align: center;color: red;">
+                                No changes
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </form>
+</div>

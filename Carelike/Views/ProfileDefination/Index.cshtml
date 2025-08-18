@@ -1,0 +1,142 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+
+    #datatable2 thead tr th:first-child,
+    #datatable2 tbody tr td:first-child {
+        max-width: 50vw;
+        overflow: auto !important;
+    }
+</style>
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h3 class="title1">Profile Defination </h3>
+            </div>
+            <div class="form-body">
+
+                <div id="P_List" class="clearfix margin-top">
+                    <div class="table-responsive table-border">
+                        <table id="datatable2" class="table order-column hover table-striped " style="width: 100% !important;">
+                            <thead>
+                                <tr>
+                                    <th>Profile Defination</th>
+                                    <th>Priority</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <style>
+                        .circle {
+                            text-align: center;
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var table;
+    var isPageLoad = true;
+    $(document).ready(function () {
+        DataTableWithPaging();
+        table = $('#datatable2').dataTable();
+        isPageLoad = true;
+    });
+
+    function DataTableWithPaging() {
+
+        if (table != undefined) {
+            table.fnDestroy();
+        }
+        //$("#datatable2").show();
+        table = $('#datatable2').dataTable({
+            "filter": true,
+            //"aoColumnDefs": [{ 'bSortable': false, 'aTargets': [1] }],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bFilter": true,
+            "bInfo": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "searching": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnPagination")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                if (isPageLoad) {
+                    callTable(aoData, fnCallback);
+                    isPageLoad = false;
+                }
+                else {
+
+                    SaveTacker(aoData, fnCallback);
+                }
+            },
+            "fnDrawCallback": function (oSettings) {
+                // alert('DataTables has redrawn the table');
+            }
+        });
+    }
+</script>
+
+<script>
+    function callTable(aoData, fnCallback) {
+        $.ajax({
+                        "dataType": 'json',
+                        "contentType": "application/json; charset=utf-8",
+                        "type": "GET",
+                        "url": "@Url.Action("fnPagination")",
+                        "data": aoData,
+                        "success": function (sb) {
+                            debugger;
+                            var oldfeeds = sb.recordsTotal;
+                            fnCallback(sb);
+                            
+                        },
+                        error: function (xhr, textStatus, error) {
+                            if (typeof console == "object") {
+                                console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                            }
+                        }
+                    });
+    }
+    function SaveTacker(aoData, fnCallback) {
+        debugger;
+
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("SaveProfileDefination")',
+            datatype: 'json',
+            data: {
+                definationLists: Array.from(document.getElementsByName('MinRecords')).map(e => ({ id: e.id, priority: $('#' + e.id).val() }))},
+            success: function (que) {
+                callTable(aoData, fnCallback);
+            }
+        });
+    }
+
+
+</script>
+
+
+
+

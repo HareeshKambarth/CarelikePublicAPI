@@ -1,0 +1,234 @@
+﻿
+@{
+    ViewBag.Title = "Tracker";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+
+    #datatable2 thead tr th:first-child,
+    #datatable2 tbody tr td:first-child {
+        max-width: 50vw;
+        overflow: auto !important;
+    }
+</style>
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h3 class="title1">Load Tracking Master</h3>
+            </div>
+            <div class="form-body">
+                <div id="P_Form" class="clearfix margin-top">
+
+                    <div class="row">
+                        <input type="hidden" id="id" name="id" />
+                        <div class="col-md-2">
+                            <label>State</label>
+                            <div class="form-group">
+                                <select id="State" name="State" class="form-control"></select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Category</label>
+                            <div class="form-group">
+                                <select id="Category" name="Category" class="form-control"></select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label>Frequency</label>
+                            <div class="form-group">
+                                <input id="Frequency" name="Frequency" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label>MinRecords</label>
+                            <div class="form-group">
+                                <input id="MinRecords" name="MinRecords" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label>&nbsp;</label>
+                            <div class="form-group">
+                                <button class="btn btn-primary" type="button" onclick="SaveTacker()">Save</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="P_List" class="clearfix margin-top">
+                    <div class="table-responsive table-border">
+                        <table id="datatable2" class="table order-column hover table-striped " style="width: 100% !important;">
+                            <thead>
+                                <tr>
+                                    <th>State</th>
+                                    <th>Category</th>
+                                    <th>Frequency</th>
+                                    <th>MinRecords</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <style>
+                        .circle {
+                            text-align: center;
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var table;
+
+    $(document).ready(function () {
+        FillDll();
+        DataTableWithPaging();
+        table = $('#datatable2').dataTable();
+
+    });
+
+    function DataTableWithPaging() {
+        if (table != undefined) {
+            table.fnDestroy();
+        }
+        //$("#datatable2").show();
+        table = $('#datatable2').dataTable({
+            "filter": true,
+            "aoColumnDefs": [{ 'bSortable': false, 'aTargets': [2,3,4] }],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bFilter": true,
+            "bInfo": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "searching": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnTrackerPagination")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("fnTrackerPagination")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        debugger;
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>
+
+<script>
+    function FillDll() {
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("FillDll")',
+            datatype: 'json',
+            data: {},
+            success: function (que) {
+                $('#State').html('<option value="0">Select</option>' + que.StateList.map(e => `<option value="${e.Value}">${e.Text}</option>`).join(''));
+                $('#Category').html('<option value="0">Select</option>' + que.CategoryList.map(e => `<option value="${e.Value}">${e.Text}</option>`).join(''));
+            }
+        });
+    }
+    function SaveTacker() {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("SaveTracker")',
+            datatype: 'json',
+            data: {
+                tracker: { Id: $('#id').val(), State: $('#State').val(), Category: $('#Category').val(), Frequency: $('#Frequency').val(), MinRecords: $('#MinRecords').val()}},
+            success: function (que) {
+                clear();
+                DataTableWithPaging();
+                if (que.indexOf('success') >= 0)
+                    ShowSuccess(que);
+                else
+                    ShowError(que);
+            }
+        });
+    }
+
+    function EditTacker(id) {
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetById")',
+            datatype: 'json',
+            data: { Id: id},
+            success: function (que) {
+                $('#id').val(que.Id);
+                $('#State').val(que.State);
+                $('#Category').val(que.Category);
+                $('#Frequency').val(que.Frequency);
+                $('#MinRecords').val(que.MinRecords);
+                $('#State').attr('disabled', true);
+                $('#Category').attr('disabled', true);
+            }
+        });
+    }
+
+    function DeleteTacker(id) {
+            $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this record?',
+            'buttons': {
+                'Yes': {
+                    'class': 'blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'json',
+                            url: '@Url.Action("DeleteTracker")',
+                            data: { Id: id },
+                            success: function (i) {
+                                DataTableWithPaging();
+                                ShowSuccess("Record deleted successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+    function clear() {
+        $('#id').val(0);
+        $('#State').val(0);
+        $('#Category').val(0);
+        $('#Frequency').val('');
+        $('#MinRecords').val('');
+        $('#State').attr('disabled', false);
+        $('#Category').attr('disabled', false);
+    }
+</script>
+
+

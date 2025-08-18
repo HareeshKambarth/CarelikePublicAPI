@@ -1,0 +1,31 @@
+﻿
+
+<div class="form-body addlicense">
+    @if (!string.IsNullOrEmpty(Convert.ToString(Session["UserId"])))
+            {
+    <a class="settingsicn pull-left" href="/ResourceProvider/ResourceProvider" style="cursor: pointer;" title="go back"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+}
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+            <div class="form-group">
+                <label for="selector1" class="col-sm-2 control-label">Company Name</label>
+                <div class="col-sm-10">
+                    <input type="text" id="txtContent" class="form-control1" value="">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+            <a href="#" class="btn btn-primary" onclick="datatablelist()">Search</a>
+        </div>
+    </div>
+    <div id="linkClipboard" style="display: none;" class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="form-group">
+                <br/>
+                <a href="#" target="_blank" id="lblLink"></a>
+                &nbsp;&nbsp;&nbsp;<a href="#" class="btn btn-sm btn-primary" onclick="copyText('lblLink')">Copy</a>
+                &nbsp;&nbsp;&nbsp;<a href="#" class="btn btn-sm btn-primary" onclick="$('#linkClipboard').hide()">Hide</a>
+            </div>
+        </div>
+    </div>
+</div>

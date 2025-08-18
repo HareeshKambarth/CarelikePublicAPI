@@ -1,0 +1,87 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="~/Content/whitelist/img/favicon.ico">
+    <title>Carelike</title>
+
+    <!-- Bootstrap -->
+    <link href="~/Content/whitelist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href='https://fonts.googleapis.com/css?family=Lato:400,100,100italic,300,300italic,400italic,700,700italic,900,900italic' rel='stylesheet' type='text/css'>
+    <link href="~/Content/whitelist/css/style.css" rel="stylesheet">
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+          <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+          <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+        <![endif]-->
+</head>
+<body>
+    <div class="container-fluid login">
+        <div class="center-block container-table">
+            <div class="vertical-center-row">
+                <div class="logo"><a href="#"><img src="~/Content/whitelist/img/logoLogin.png" /></a></div>
+                @using (Html.BeginForm("Login", "SearchLogin", FormMethod.Post, new { enctype = "multipart/form-data", id = "forms", autocomplete = "off", @class = "form form-validate form-signin" }))
+                {
+                    <h2 class="form-signin-heading">Login</h2>
+                    <div class="input-group">
+                        <input type="email" id="email" class="m-input" name="email" autocomplete="off" required autofocus title="EmailId is required.">                        
+                        <label for="first">Email address</label>
+                    </div>
+                    <button class="btn btn-lg carebtn" type="submit">GO</button>
+                }
+            </div>
+        </div>
+    </div>
+    <!-- /container -->
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; @DateTime.Now.Year HealthLink Dimensions, LLC. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+    <input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+
+    <script src="~/Content/whitelist/css/ie10-viewport-bug-workaround"></script>
+    <script src="~/Content/whitelist/js/main.js"></script>
+
+    <script src="~/Scripts/jquery-1.11.2.min.js"></script>
+    <script src="~/Scripts/jquery-migrate-1.2.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/spin.min.js"></script>
+    <script src="~/Scripts/jquery.autosize.min.js"></script>
+    <script src="~/Scripts/jquery.nanoscroller.min.js"></script>
+    <script src="~/Scripts/toastr.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/additional-methods.min.js"></script>
+    <script src="~/Scripts/63d0445130d69b2868a8d28c93309746.js"></script>
+    <script src="~/Scripts/Demo.js"></script>
+    <script src="~/Scripts/DevScript.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var msg = document.getElementById('SuccessMessage').value;
+            var errmsg = document.getElementById('ErrorMessage').value;
+            if (msg !== "" && msg != null) {
+                ShowError(msg);
+            }
+            else if (errmsg !== "" && errmsg != null) {
+                ShowError(errmsg);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+﻿
+@model Carelike.Models.AdminModel.LicenseModel
+
+@using (Ajax.BeginForm("License", "LicenseMaster", FormMethod.Post, new AjaxOptions { OnSuccess = "Onsuccess();fnReset();OnComplete();", OnComplete = "datatablelist();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data" }))
+{
+    <div class="card">
+        <div class="card-body">
+            @Html.HiddenFor(model => model.LicenseId)
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="FirstName">FirstName* </label>
+                        @Html.TextBoxFor(m => m.FirstName, new { required = "required", @class = "form-control ", name = "FirstName", maxlength = "50", title = "FirstName is required." })
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="LastName">LastName* </label>
+                        @Html.TextBoxFor(m => m.LastName, new { required = "required", @class = "form-control ", name = "LastName", maxlength = "50", title = "LastName is required." })
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label for="Address1">Address1 </label>
+                        @Html.TextAreaFor(m => m.Address1, new { @class = "form-control ", name = "Address1", maxlength = "500", rows = "1", title = "Address-1 is required." })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label for="Address2">Address2 </label>
+                        @Html.TextAreaFor(m => m.Address2, new { @class = "form-control ", name = "Address2", maxlength = "500", rows = "1", title = "Address-2 is required." })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="Pincode">Pincode* </label>
+                        @Html.TextBoxFor(m => m.Pincode, new { required = "required", @class = "form-control", name = "Pincode", maxlength = "50", title = "Pincode is required." })
+                    </div>
+                </div>
+
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="State">State* </label>
+                        @Html.TextBoxFor(m => m.State, new { required = "required", @class = "form-control", name = "State", maxlength = "50", title = "State is required." })
+                    </div>
+                </div>
+                
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label for="Country">Country* </label>
+                        @Html.TextBoxFor(m => m.Country, new { required = "required", @class = "form-control", name = "Country", maxlength = "50", title = "Country is required." })
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Phone">Phone* </label>
+                        @Html.TextBoxFor(m => m.Phone, new { required = "required", @class = "form-control", name = "Phone", maxlength = "50", title = "Phone is required." })
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Fax">Fax </label>
+                        @Html.TextBoxFor(m => m.Fax, new {  @class = "form-control", name = "Fax", maxlength = "50", title = "Fax is required." })
+                    </div>
+                </div>
+
+                
+            </div>
+            
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Email">Email* </label>
+                        @Html.TextBoxFor(m => m.Email, new { required = "required", @class = "form-control", name = "Email", maxlength = "100", title = "Email is required." })
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="WebSite">WebSite* </label>
+                        @Html.TextBoxFor(m => m.WebSite, new { required = "required", @class = "form-control", name = "WebSite", maxlength = "500", title = "WebSite is required." })
+                    </div>
+                </div>
+
+
+            </div>
+            
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="CategoryGroupId">Category* </label>
+                        @if (ViewBag.CategoryGroupList != null)
+                        {
+                            @Html.DropDownListFor(m => m.CategoryGroupId, (IEnumerable<SelectListItem>)ViewBag.CategoryGroupList, new { @class = "form-control formcontrol", title = "Category Group", @onchange = "GetProfileDefinition();" })
+                        }
+                        else
+                        {
+                            <select id="CategoryGroupId" class="form-control formcontrol required">
+                                <option></option>
+                            </select>
+                        }
+                    </div>
+                </div>
+                
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="ProfileDefinitionId">Sub Category* </label>
+                        @if (ViewBag.ProfileDefinitionList != null)
+                        {
+                            @Html.DropDownListFor(m => m.ProfileDefinitionId, (IEnumerable<SelectListItem>)ViewBag.ProfileDefinitionList, new { @class = "form-control formcontrol", title = "Profile Definition " })
+                        }
+                        else
+                        {
+                            <select id="ProfileDefinitionId" class="form-control formcontrol required">
+                                <option></option>
+                            </select>
+                        }
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="card-actionbar">
+                <div class="card-actionbar-row">
+                    @if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+                    {
+                        <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                    }
+                    <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset();clearTextarea();scrolltop();">Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+
+

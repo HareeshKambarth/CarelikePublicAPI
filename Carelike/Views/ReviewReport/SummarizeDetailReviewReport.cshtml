@@ -1,0 +1,172 @@
+﻿@{
+    ViewBag.Title = "SummarizeDetailReviewReport";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<input type="hidden" id="hdnFileId" value="@ViewBag.FileId" />
+<input type="hidden" id="hdnStatusType" value="@ViewBag.StatusType" />
+<input type="hidden" id="hdnCategoryName" value="@ViewBag.CategoryName" />
+<input type="hidden" id="hdnStateName" value="@ViewBag.StateName" />
+
+<div class="forms CheckActive1" id="ReviewReport">
+    <div class="form-grids row">
+        <h3 class="title1">Summarize Detail Review Report</h3>
+        <div class="blank-page widget-shadow scroll" id="divList">
+            <a class="settingsicn pull-left" href="/ReviewReport/SummarizeReviewReport" style="cursor: pointer;" title="go back"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+            <div class="form-body">
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                    <div class="form-group">
+                        <label>File </label><br />
+                        <span>@ViewBag.FileName</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <label>Upload Date </label><br />
+                        <span>@ViewBag.UploadDate</span>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <br />
+                <div id="P_List">
+                    @Html.Partial("P_SummarizedDetail_List")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="feedMatchModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="feedMatchModalLabel">Data Feed</h4>
+            </div>
+            <div class="" id="divCompare" style="max-height: 600px; overflow: auto;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        datatablelist();
+        $("#P_ReviewReport a").addClass("active");
+    });
+    function datatablelist() {
+        var fileId = $("#hdnFileId").val();
+        var StatusType = $("#hdnStatusType").val();
+
+        $('#errormsg').empty();
+        $('#Summarizedlistdatable').DataTable().destroy();
+        $('#Summarizedlistdatable').dataTable({
+            "filter": true,
+            "aoColumnDefs": [],
+            "aoColumns": [
+                { "sWidth": "10%" },
+                { "sWidth": "15%" },
+                { "sWidth": "15%" },
+                { "sWidth": "15%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "5%" },
+                { "sWidth": "5%" },
+                { "sWidth": "5%" }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [[1, "asc"]],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnSummarizedPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "FileId", "value": fileId }, { "name": "type", "value": StatusType });//
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnSummarizedPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#Summarizedlistdatable tr").each(function () {
+                            if ($(this).find("td:eq(9)").text() != '') {
+                                if ($(this).find("td:eq(9)").text().toLowerCase().indexOf("rejected") >= 0) {
+                                    var colorRuleArr = $(this).find("td:eq(9)").text().split('-');
+                                    if (colorRuleArr.length == 5) {
+                                        $(this).find("td:eq(9)").html("<span class='label label-danger'>" + colorRuleArr[0] + "</span>");
+                                        $(this).css("background", colorRuleArr[1]);
+                                        $(this).css("color", colorRuleArr[2]);
+                                        if (colorRuleArr[3] == 'True') {
+                                            $(this).css("text-decoration", 'line-through');
+                                        }
+                                        if (colorRuleArr[4] == 'True') {
+                                            $(this).css("text-decoration", 'underline');
+                                        }
+                                    }
+
+                                }
+                                if ($(this).find("td:eq(9)").text().toLowerCase().indexOf("new") >= 0) {
+                                    var colorNewRuleArr = $(this).find("td:eq(9)").text().split('-');
+                                    if (colorNewRuleArr.length == 5) {
+                                        //$(this).find("td:eq(9)").text(colorNewRuleArr[0]);
+                                        $(this).find("td:eq(9)").html("<span class='label label-success'>" + colorNewRuleArr[0] + "</span>");
+                                        $(this).css("background", colorNewRuleArr[1]);
+                                        $(this).css("color", colorNewRuleArr[2]);
+                                        if (colorNewRuleArr[3] == 'True') {
+                                            $(this).css("text-decoration", 'line-through');
+                                        }
+                                        if (colorNewRuleArr[4] == 'True') {
+                                            $(this).css("text-decoration", 'underline');
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                        $("#Summarizedlistdatable").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    function CompareWithLegacyData(partyId) {
+        var statename = $("#hdnStateName").val();
+        var categoryName = $('#hdnCategoryName').val();
+        $.ajax({
+            url: "@Url.Action("CompareData")",
+            datatype: 'html',
+        type: 'Get',
+        data: { partyId: partyId, CategoryName: categoryName, StateName: statename },
+        success: function (i) {
+            $('#divCompare').empty();
+            $('#divCompare').append(i);
+            try {
+                $("#uploadedFileName").text('@ViewBag.FileName');
+                $("#dataSourceName").text($('#hdnCategoryName').val());
+            }
+            catch (err) { }
+
+        },
+        error: function () {
+            ShowError('Some error occured. :(');
+        }
+    });
+    }
+</script>
+
+

@@ -1,0 +1,302 @@
+﻿@{
+    ViewBag.Title = "MembershipCompare";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .form-body {
+        padding: 1em 2em;
+    }
+
+    .modal .row {
+        margin: 0 0;
+    }
+
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+</style>
+<div class="forms CheckActive1" id="ReviewReport">
+    <div class="form-grids row">
+        <h3 class="title1">Items for file data review</h3>
+        <input type="hidden" id="hdnIsLargeData" value="@ViewBag.LargeData" />
+        <div class="blank-page widget-shadow scroll" id="divList">
+            <a class="settingsicn pull-left" href="/ReviewReport/ReviewReport" style="cursor: pointer;" title="go back"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+            <div class="col-lg-11 col-md-11 col-sm-11 col-xs-12 text-center">
+                <b>Category: </b>
+                <span>@ViewBag.CategoryName</span>
+            </div>
+
+            <div class="form-body">
+                <form class="form-horizontal">
+                    @if (ViewBag.UserFileList != null)
+                    {
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                            <div class="form-group">
+                                <label for="FileId">File </label>
+                                @Html.DropDownList("FileId", (IEnumerable<SelectListItem>)ViewBag.UserFileList, new { @class = "form-control formcontrol", title = "Files", @onchange = "GetFileData(this);" })
+                            </div>
+                        </div>
+                    }
+                    <div class="clearfix"></div>
+                </form>
+
+                <div id="P_List">
+                    @Html.Partial("P_MembershipList")
+                </div>
+
+                <form class="form-horizontal">
+                    <div class="text-center clearfix">
+                        <button id="btnCommitAll" type="button" class="btn btn-primary btn-lg" onclick="CommitAll();">Commit All</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="feedMatchModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="feedMatchModalLabel">File data Review</h4>
+            </div>
+            <div class="" id="divCompare">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('#datatable2 #checkAll').click(function () {
+        var isLargeData = $("#hdnIsLargeData").val();
+        if (isLargeData == "true") {
+            if ($("#checkAll").prop('checked')) {
+                $('#datatable2 .checkBox').prop('checked', true);
+            }
+            else {
+                $('#datatable2 .checkBox').prop('checked', false);
+            }
+        }
+        else {
+            if ($("#datatable2 #checkAll").is(':checked')) {
+                $("#datatable2 input[type=checkbox]").each(function () {
+                    if (this.id != "checkAll") {
+                        $(this).attr('checked', 'checked');
+                    }
+                });
+            } else {
+                $("#datatable2 input[type=checkbox]").each(function () {
+                    if (this.id != "checkAll") {
+                        $(this).removeAttr('checked');
+                    }
+                });
+            }
+        }
+    });
+
+    function CommitAll() {
+        
+        $("#btnCommitAll").attr("disabled", "disabled");
+        var data = new FormData();
+        var i = 0;
+
+        $("input:checkbox").each(function () {
+            var $this = $(this);
+            if ($this.is(":checked")) {
+                if ($this[0].id != "checkAll") {
+                    data.append("ProvidersList[" + i + "].ProviderId", $this[0].id);
+                    data.append("ProvidersList[" + i + "].FileId", $("#FileId").val());
+                    i++;
+                }
+            }
+        });
+
+        $.ajax({
+            url: '/Compare/CommitSelected', //HL-812 change, for group commit
+           /* url: '/Compare/CommitSelected1',*/
+            type: "POST",
+            data: data,
+            processData: false,
+            contentType: false,
+            success: function (result) {
+                if (result.isCommited) {
+                    ShowSuccess("Selected providers committed successfully. :)");
+                    GetSavedFilteredList();
+                }
+                else {
+                    ShowError('Some error occured. :(');
+                }
+
+                $('#btnCommitAll').removeAttr('disabled');
+            },
+            error: function (result) {
+                ShowError('Some error occured. :(');
+                $('#btnCommitAll').removeAttr('disabled');
+            }
+        });
+    }
+</script>
+
+<script>
+    function DataTableWithPaging() {
+        var table = $('#datatable2').DataTable();
+        table.destroy();
+        $("#datatable2").show();
+        table = $('#datatable2').dataTable({
+            "aLengthMenu": [[25, 50, 100, 200, 500, 1000, 5000, 10000, -1], [25, 50, 100, 200, 500, 1000, 5000, 10000, "All"]],
+            "iDisplayLength": 10000,
+            "filter": true,
+            "aoColumnDefs": [{ 'bSortable': false, 'aTargets': [0, 1, 2, 3, 4, 5] }],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bFilter": true,
+            "bInfo": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "searching": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnMembershipReviewPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "FileId", "value": $("#FileId").val() });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnMembershipReviewPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        debugger;
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            },
+            scrollY: 400
+        });
+    }
+
+    var showCount = 0;
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        $("#P_ReviewReport a").addClass("active");
+        var isLargeData = $("#hdnIsLargeData").val();
+        if (isLargeData == "true") {
+            DataTableWithPaging();
+        }
+        else {
+            $('#datatable2').DataTable({
+                aLengthMenu: [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]],
+                iDisplayLength: -1,
+                "aoColumnDefs": [{ 'bSortable': false, 'aTargets': [0] }],
+                "order": [[2, 'asc']]
+            });
+        }
+    });
+
+    function GetFilteredList() {
+        var isLargeData = $("#hdnIsLargeData").val();
+        if (isLargeData == "true") {
+            DataTableWithPaging();
+        }
+        else {
+            var fileId = $("#FileId").val();
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("GetDataFieldCommitData")',
+                datatype: 'html',
+                data: { fileId: fileId },
+                success: function (i) {
+                    $("#P_List").empty();
+                    $("#P_List").html(i);
+                    $("#datatable2").DataTable({
+                        aLengthMenu: [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]],
+                        iDisplayLength: -1,
+                        "aoColumnDefs": [{ 'bSortable': false, 'aTargets': [0] }],
+                        "order": [[2, 'asc']]
+                    });
+                }
+            });
+        }
+    }
+
+    function GetSavedFilteredList() {
+        var isLargeData = $("#hdnIsLargeData").val();
+        if (isLargeData == "true") {
+            DataTableWithPaging();
+        }
+        else {
+            var fileId = $("#FileId").val();
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("GetSavedDataFieldCommitData")',
+                datatype: 'html',
+                data: { fileId: fileId },
+                success: function (i) {
+                    $("#P_List").empty();
+                    $("#P_List").html(i);
+                    $("#datatable2").DataTable({
+                        aLengthMenu: [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]],
+                        iDisplayLength: -1,
+                        "aoColumnDefs": [{ 'bSortable': false, 'aTargets': [0] }],
+                        "order": [[2, 'asc']]
+                    });
+
+                    $('#datatable2 #checkAll').click(function () {
+                        if ($("#datatable2 #checkAll").is(':checked')) {
+                            $("#datatable2 input[type=checkbox]").each(function () {
+                                if (this.id != "checkAll") {
+                                    $(this).attr('checked', 'checked');
+                                }
+                            });
+
+                        } else {
+                            $("#datatable2 input[type=checkbox]").each(function () {
+                                if (this.id != "checkAll") {
+                                    $(this).removeAttr('checked');
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+    }
+
+    function GetFileData() {
+        GetFilteredList();
+    }
+
+    function CompareWithLegacyData(partyId, importerproviderid) {
+        var fileId = $("#FileId").val();
+        $.ajax({
+            url: "@Url.Action("MembershipCompareData")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId, categoryName: "", statename: "", fileId: fileId, importerProviderId: importerproviderid },
+            success: function (i) {
+                $('#divCompare').empty();
+                $('#divCompare').append(i);
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+</script>

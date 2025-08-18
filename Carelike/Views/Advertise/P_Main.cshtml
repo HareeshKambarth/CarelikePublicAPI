@@ -1,0 +1,471 @@
+﻿@model Carelike.Models.BannerAd
+
+@{
+    string currentUrl = string.Empty;
+    Uri myuri = new Uri(HttpContext.Current.Request.Url.AbsoluteUri);
+    string pathQuery = myuri.PathAndQuery;
+    currentUrl = myuri.ToString().Replace(pathQuery, "") + "/";
+}
+<link href="~/Content/Css/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3>Banner</h3>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <div class="form-group row">
+                        <label for="BannerName">Campaign Name</label>
+                        @Html.HiddenFor(m => m.Id)
+                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control", @name = "Campaign Name" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12">
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="form-group row">
+                            <label for="FirstPageBannerName">First Page Banner Name</label>
+                            @Html.TextBoxFor(m => m.FirstPageBannerName, new { @class = "form-control", @name = "First Page Banner Name", @maxlength = "200" })
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group row">
+                            <label for="FirstPageBannerURL">First Page Banner URL</label>
+                            @Html.TextBoxFor(m => m.FirstPageBannerURL, new { @class = "form-control", @name = "First Page Banner URL" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group row">
+                            <label for="SecondPageBannerName">Second Page Banner Name</label>
+                            @Html.TextBoxFor(m => m.SecondPageBannerName, new { @class = "form-control", @name = "Second Page Banner Name", @maxlength = "200" })
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group row">
+                            <label for="SecondPageBannerURL">Second Page Banner URL</label>
+                            @Html.TextBoxFor(m => m.SecondPageBannerURL, new { @class = "form-control", @name = "Second Page Banner URL" })
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group row">
+                            <label for="StartDate">Start Date</label>
+                            @Html.TextBoxFor(m => m.StartDate, "{0:MM/dd/yyyy}", new { @id = "StartDate", @class = "form-control", @name = "Start Date" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group row">
+                            <label for="ExpiryDate">Expiry Date</label>
+                            @Html.TextBoxFor(m => m.ExpiryDate, "{0:MM/dd/yyyy}", new { @id = "ExpiryDate", @class = "form-control", @name = "Expiry Date" })
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group row">
+                            <label for="TimeZone">Time Zone</label>
+                            @Html.DropDownListFor(m => m.TimeZone, (IEnumerable<SelectListItem>)ViewBag.TimeZoneList, new { @class = "form-control", name = "TimeZone", title = "TimeZone" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group row">
+                            <label for="Type">Type</label>
+                            @*HL-2098changed text box to dropdown list *@
+                            @*@Html.TextBoxFor(m => m.Type, new { @class = "form-control", @name = "Type" })*@
+                            @Html.DropDownListFor(m => m.Type, (IEnumerable<SelectListItem>)ViewBag.categoryTypeList, new { @class = "form-control", name = "Type", title = "Type", onchange = "onCategoryTypeChange(this)" })
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label for="uploadFirstPageBanner">First Page Banner</label>
+                        <input type="file" class="default" id="uploadFirstPageBanner" onchange="readBannerURL(this,'firstbanner');" accept="image/png, image/jpeg" />
+                        @Html.HiddenFor(m => m.FirstPageBanner)
+                        <div class="fileupload-preview fileupload-exists thumbnail" style="max-width: 200px; max-height: 160px; line-height: 20px; margin-top: 15px;">
+                            @if (Model != null)
+                            {
+                                if (Model.FirstPageBanner != null)
+                                {
+                                    <img src="@Model.FirstPageBanner" alt="" id="FirstPageBannerImage"   style="max-height: 150px;" />
+                                }
+                                else
+                                {
+                                    <img src="../../Content/images/notavailable.png" alt="no image" id="FirstPageBannerImagenoimage" style="max-height: 150px;" />
+                                }
+                            }
+                            else
+                            {
+                                <img src="../../Content/images/notavailable.png" alt="no image" id="FirstPageBannerImagenoimage"  style="max-height: 150px;" />
+                            }
+                        </div>
+                        <div id="divchangeFirstPageBanner">
+                            <span class="btn btn-info btn-file" >
+                                <span class="fileupload-exists" onclick="$('#uploadFirstPageBanner').click();"><i class="fa fa-undo"></i> Change</span>
+                            </span>&nbsp;
+                            <a href="javascript:void(0);" class="btn btn-danger fileupload-exists" onclick="RemoveBannerImages('firstbanner');"><i class="fa fa-trash-o"></i> Remove</a>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <label for="uploadSecondPageBanner">Second Page Banner</label>
+                        <input type="file" class="default" id="uploadSecondPageBanner" onchange="readBannerURL(this,'secondbanner');" accept="image/png, image/jpeg" />
+                        @Html.HiddenFor(m => m.SecondPageBanner)
+                        <div class="fileupload-preview fileupload-exists thumbnail" style="max-width: 200px; max-height: 160px; line-height: 20px; margin-top: 15px;">
+                            @if (Model != null)
+                            {
+                                if (Model.SecondPageBanner != null)
+                                { 
+                                    <img src="@Model.SecondPageBanner" alt="" id="SecondPageBannerImage"  style="max-height: 150px;" />
+                                }
+                                else
+                                {
+                                    <img src="../../Content/images/notavailable.png" alt="no image" id="SecondPageBannerImagenoimage"   style="max-height: 150px;"/>
+                                }
+                            }
+                            else
+                            {
+                                <img src="../../Content/images/notavailable.png" alt="no image" id="SecondPageBannerImagenoimage"  style="max-height: 150px;" />
+                            }
+                        </div>
+                        <div id="divchangeSecondPageBanner">
+                            <span class="btn btn-info btn-file">
+                                <span class="fileupload-exists" onclick="$('#uploadSecondPageBanner').click();"><i class="fa fa-undo"></i> Change</span>
+                            </span>&nbsp;
+                            <a href="javascript:void(0);" class="btn btn-danger fileupload-exists" onclick="RemoveBannerImages('secondbanner');"><i class="fa fa-trash-o"></i> Remove</a>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        @*HL-2098 increase font size*@
+                        <div class="form-group row">
+                            <h4>Select States</h4>
+                        </div>
+                        @*<h4>Select States</h4>*@
+                        <label class="" style="padding-left:15px;padding-top:10px;"><input type="checkbox" class="quechk" id="selectAllState" name="selectAllState" onchange="fnchange('All')">  Select All </label>
+                        <div id="stateDiv" class="" style="padding-top:10px;">
+
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group row">
+                            <h4> Select Categories</h4>
+                        </div>
+                            <label class="" style="padding-left:15px;padding-top:10px;"><input type="checkbox" class="quechk" id="selectAllCat" name="selectAllCat" onchange="fnCatchange('All')">  Select All </label>
+                            <div id="CatDiv" class="" style="padding-top:10px;padding-bottom:10px;">
+                                @*<input type="checkbox" class="quechk" id="" name=""> Alzheimer’s Association Chapters
+            <input type="checkbox" class="quechk" id="" name=""> Alzheimer’s Early Stage Programs*@
+                            </div>
+                       
+                    
+
+                    </div>
+
+                        <div class="col-md-12">
+                            <div id="line_space" style="padding-top:10px;"></div>
+                            <button class="btn ink-reaction btn-raised btn-primary" type="button" id="bannersubmitbtn" onclick="SaveBanner()">Submit</button>
+                        </div>
+
+                    </div>
+
+                <!-- Report Link -->
+                <div class="row">
+                    @if (Model != null && Model.APIId > 0)
+                    {
+                        string path = currentUrl + "BannerReport/Index?Id=" + ViewBag.APIKey;
+                        <div class="col-sm-12">
+                            <div class="form-group row">
+                                <label><strong>Banner Click Count Report:</strong></label>
+                                <a href="@path" target="_blank" id="bannerreportlink">@path</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+</div>
+
+<script src="/Content/carelike/js/bootstrap-datepicker.js"></script>
+<script src="/Content/carelike/js/bootstrap-datetimepicker.min.js"></script>
+<script>
+    //******************* Start Upload Banner Image *******************//
+    function readBannerURL(input, imageFor) {
+        if (input.files && input.files[0]) {
+            let fileUploadControlId = '', imgId = '', imgSource = '', divButtons = '';
+            if (imageFor == 'firstbanner') {
+                fileUploadControlId = 'uploadFirstPageBanner';
+                imgId = 'FirstPageBannerImage';
+                imgSource = 'Banner_FirstPage';
+                divButtons = 'divchangeFirstPageBanner';
+            } else if (imageFor == 'secondbanner') {
+                fileUploadControlId = 'uploadSecondPageBanner';
+                imgId = 'SecondPageBannerImage';
+                imgSource = 'Banner_SecondPage';
+                divButtons = 'divchangeSecondPageBanner';
+            }
+
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                $('#' + imgId + '').attr('src', e.target.result);
+                var data = new FormData();
+
+                data.append('file', $('#' + fileUploadControlId + '')[0].files[0]);
+                data.append('imageFor', imageFor);
+                $.ajax({
+                    type: "POST",
+                    url: '/Advertise/UploadBannerImages',
+                    data: data,
+                    dataType: 'json',
+                    contentType: false,
+                    processData: false,
+                    success: function (_result) {
+                        if (_result.IsSuccess) {
+                            $('#' + imgId + '').attr('src', _result.ImagePath);
+                            $('#' + imgSource + '').val(_result.ImagePath);
+                            $('#' + divButtons + '').css('display', 'block');
+                        }
+                        else {
+                            $('#' + imgId + '').attr('src', '../Content/images/notavailable.png');
+                            $('#' + imgSource + '').val('');
+                            $('#' + fileUploadControlId + '').val("");
+                            $('#' + divButtons + '').css('display', 'none');
+                            ShowError(_result.Message);
+                        }
+                    }
+                });
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function RemoveBannerImages(imageFor) {
+        let fileUploadControlId = '', imgId = '', imgSource = '', divButtons = '';
+        if (imageFor == 'firstbanner') {
+            fileUploadControlId = 'uploadFirstPageBanner';
+            imgId = 'FirstPageBannerImage';
+            imgSource = 'Banner_FirstPage';
+            divButtons = 'divchangeFirstPageBanner';
+        } else if (imageFor == 'secondbanner') {
+            fileUploadControlId = 'uploadSecondPageBanner';
+            imgId = 'SecondPageBannerImage';
+            imgSource = 'Banner_SecondPage';
+            divButtons = 'divchangeSecondPageBanner';
+        }
+
+        $('#' + imgId + '').attr('src', '../Content/images/notavailable.png');
+        $('#' + imgSource + '').val('');
+        $('#' + fileUploadControlId + '').val("");
+        $('#' + divButtons + '').css('display', 'none');
+    }
+
+    //******************* End Upload Banner Image *******************//
+</script>
+<script>
+    function SaveBanner() {
+        debugger;
+        var formdata = new FormData();
+        formdata.append('APIId', $('#APIId').val());
+        formdata.append('BannerId', $('#Id').val());
+        formdata.append('FirstPageBannerName', $('#FirstPageBannerName').val());
+        formdata.append('FirstPageBannerURL', $('#FirstPageBannerURL').val());
+        formdata.append('SecondPageBannerName', $('#SecondPageBannerName').val());
+        formdata.append('SecondPageBannerURL', $('#SecondPageBannerURL').val());
+        formdata.append('ExpiryDate', $('#ExpiryDate').val());
+        formdata.append('StartDate', $('#StartDate').val());
+        formdata.append('TimeZone', $('#TimeZone').val());
+        formdata.append('BannerName', $('#Name').val());
+        formdata.append('Type', $('#Type').val());
+        formdata.append('FirstPageBanner', $('#uploadFirstPageBanner')[0].files[0]);
+        formdata.append('SecondPageBanner', $('#uploadSecondPageBanner')[0].files[0]);
+        formdata.append('FirstPageBannerUrlstr', $('#uploadFirstPageBanner')[0].files.length == 0 ? ($('#FirstPageBannerImage')[0] != undefined ? $('#FirstPageBannerImage')[0].src : '') : '');
+        formdata.append('SecondPageBannerUrlstr', $('#uploadSecondPageBanner')[0].files.length == 0 ? ($('#SecondPageBannerImage')[0] != undefined ? $('#SecondPageBannerImage')[0].src : '') : '');
+        var stateList = [];
+        $('[name="state"]:checked').each(function (e, i) { stateList.push(i.value) });
+
+        formdata.append('StateList', stateList.join(','));
+        var categoryList = [];
+        $('[name="category"]:checked').each(function (e, i) { categoryList.push(i.value) });
+        formdata.append('CategoryList', categoryList.join(','));
+
+            $.ajax({
+           type: 'POST',
+           url: '@Url.Action("SaveBanner")',
+           datatype: 'JSON',
+                data: formdata,
+                contentType: false,
+                processData: false,
+                success: function (i) {
+                    debugger;
+                    resetBanner();
+                    ShowSuccess('Record saved successfully');
+                    showList();
+                    datatablelistB();
+           },
+           error: function () {
+                $("#dvLoading").css("display", "none");
+              }
+        });
+    }
+</script>
+
+<script>
+    function EditBanner(id) {
+        debugger;
+        $.ajax({
+            type: 'GEt',
+            url: '@Url.Action("GetBannerById")',
+            datatype: 'JSON',
+            data: { Id: id },
+            success: function (data) {
+                debugger;
+                var i = data.data;
+                    $('#FirstPageBannerName').val(i.FirstPageBannerName);
+                    $('#FirstPageBannerURL').val(i.FirstPageBannerURL);
+                    $('#SecondPageBannerName').val(i.SecondPageBannerName);
+                $('#SecondPageBannerURL').val(i.SecondPageBannerURL);
+                $('#ExpiryDate').val(data.ExpiryDatestr.replace('-', '/').replace('-', '/'));
+                $('#StartDate').val(data.StartDateStr.replace('-', '/').replace('-', '/'));
+                    $('#TimeZone').val(i.TimeZone);
+                    $('#Name').val(i.Name);
+                    $('#Id').val(i.Id);
+                $('#Type').val(i.Type);
+                if (i.FirstPageBanner != '') {
+                    if ($('#FirstPageBannerImage')[0] == undefined) {
+                        $('#FirstPageBannerImagenoimage')[0].id = 'FirstPageBannerImage';
+                    }
+                    $('#FirstPageBannerImage')[0].src = i.FirstPageBanner;
+                }
+                if (i.SecondPageBanner != '') {
+                    if ($('#SecondPageBannerImage')[0] == undefined) {
+                        $('#SecondPageBannerImagenoimage')[0].id = 'SecondPageBannerImage';
+                    }
+                    $('#SecondPageBannerImage')[0].src = i.SecondPageBanner;
+                }
+                setState();
+                addnew('edit');   // HL-2098 comment for calling while edit
+                GetCategoriesForBanner($('#Type').val()); // HL-2098 Bind category 
+
+           },
+           error: function () {
+                $("#dvLoading").css("display", "none");
+              }
+        });
+    }
+    function resetBanner()
+    {
+        $('#FirstPageBannerName').val('');
+        $('#FirstPageBannerURL').val('');
+        $('#SecondPageBannerName').val('');
+        $('#SecondPageBannerURL').val('');
+        $('#ExpiryDate').val('');
+        $('#StartDate').val('');
+        $('#TimeZone').val('');
+        $('#Name').val('');
+        $('#Id').val(0);
+        $('#Type').val('');
+        $('#selectAllState')[0].checked = false;
+        RemoveBannerImages('firstbanner');
+        RemoveBannerImages('secondbanner');
+        fnchange('All');
+        
+    }
+    function setState() {       
+        debugger;
+        $('#stateDiv').empty();
+        $.ajax({
+            type: 'GEt',
+            url: '@Url.Action("GetStateList")',
+            datatype: 'JSON',
+            data: { Id: $('#Id').val() },
+            success: function (data) {
+                $('#stateDiv').html(data.StateList.map(e => (`
+                    <div class="col-md-2">
+                        <label  class="">
+                            <input type="checkbox" class="quechk"  id="state_${e}" name="state" value="${e}" onchange="fnchange('')">${e}
+                        </label></div>`)).join(''));
+                for (var i = 0; i < data.SelectedState.length; i++) {
+                    $('#state_' + data.SelectedState[i])[0].checked = true
+                }
+           },
+           error: function () {
+                $("#dvLoading").css("display", "none");
+              }
+        });
+    }
+
+    function fnchange(type) {
+        if (type == 'All') {
+            $('[name="state"]').each(function (e, i) { i.checked = $('#selectAllState')[0].checked });
+        }
+        if ($('[name="state"]').length == $('[name="state"]:checked').length) {
+            $('#selectAllState')[0].checked = true;
+        } else {
+            $('#selectAllState')[0].checked = false;
+        }
+    }
+    // HL-2098 Get category function 
+     function GetCategoriesForBanner(type) {
+         debugger;
+         var selectedValue = type // Get the selected category type 
+         $('#CatDiv').empty();
+        $.ajax({
+            type: 'GEt',
+            url: '@Url.Action("GetAARPCategoriesForBanner")',
+            datatype: 'JSON',
+            data: { Id: $('#Id').val(), Type: selectedValue },
+            success: function (data) {               
+                $('#CatDiv').html(data.CategoryList.map(e => (`
+                    <div class="col-md-3">
+                        <label  class="">
+                            <input type="checkbox" class="quechk" name="category"  id="${e.Id}"  value="${e.Id}" onchange="fnchange('')"> ${e.Name}
+                        </label></div>`)).join(''));
+                for (var i = 0; i < data.SelectedCategories.length; i++) {                  
+                    $('#'+data.SelectedCategories[i])[0].checked = true
+                }
+           },
+           error: function () {
+                $("#dvLoading").css("display", "none");
+              }
+        });
+    }
+    function fnCatchange(type) {
+        if (type == 'All') {
+            $('[name="category"]').each(function (e, i) { i.checked = $('#selectAllCat')[0].checked });
+        }
+        if ($('[name="category"]').length == $('[name="category"]:checked').length) {
+            $('#selectAllCat')[0].checked = true;
+        } else {
+            $('#selectAllCat')[0].checked = false;
+        }
+    }
+    function onCategoryTypeChange(dropdown) {
+        var selectedValue = dropdown.value;      
+        GetCategoriesForBanner(selectedValue);
+        
+    }
+
+</script>
+<script>
+    $(document).ready(function () {
+        $('#ExpiryDate').val('');   
+        $('#ExpiryDate').datetimepicker({
+            //forceParse: false,
+            //calendarWeeks: true,
+            //autoclose: true,
+            format: "mm/dd/yyyy hh:ii",
+            //todayHighlight: true,
+        });
+        $('#StartDate').datetimepicker({
+            //forceParse: false,
+            //calendarWeeks: true,
+            //autoclose: true,
+            format: "mm/dd/yyyy hh:ii",
+            //todayHighlight: true,
+        });
+    })
+</script>

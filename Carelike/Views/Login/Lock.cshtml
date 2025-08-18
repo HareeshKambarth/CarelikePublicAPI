@@ -1,0 +1,95 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+@{
+    var name = ViewBag.Name;
+    var userId = ViewBag.EncUserId;
+    var userName = ViewBag.UserName;
+    var image = ViewBag.ImagePath;
+}
+<head>
+    <title>Carelike- Lock</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Roboto:300italic,400italic,300,400,500,700,900' rel='stylesheet' type='text/css' />
+    <link type="text/css" rel="stylesheet" href="~/Content/bootstrap.css" />
+    <link type="text/css" rel="stylesheet" href="~/Content/materialadmin.css">
+    <link type="text/css" rel="stylesheet" href="~/Content/font-awesome.min.css">
+    <link type="text/css" rel="stylesheet" href="~/Content/material-design-iconic-font.min.css">
+    <link type="text/css" rel="stylesheet" href="~/Content/toastr.css?1422823298" />
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script type="text/javascript" src="http://www.codecovers.eu/assets/js/modules/materialadmin/libs/utils/html5shiv.js?1422823601"></script>
+    <script type="text/javascript" src="http://www.codecovers.eu/assets/js/modules/materialadmin/libs/utils/respond.min.js?1422823601"></script>
+    <![endif]-->
+</head>
+
+<body class="menubar-hoverable header-fixed ">
+    <section class="section-account">
+        @*<div class="headerTopImage"></div>*@
+        <div class="card contain-xs style-transparent">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <img class="img-circle" src="@image" alt="" />
+                        <h2>@name</h2>
+                        @using (Html.BeginForm("Lock", "Login", FormMethod.Post, new { enctype = "multipart/form-data", id = "forms", autocomplete = "off", @class = "form form-validate floating-label" }))
+                        {
+                            <div class="form-group floating-label">
+                                <div class="input-group">
+                                    <div class="input-group-content">
+                                        <input type="password" id="password" class="form-control" name="password" required autocomplete="off" title="Password is required.">
+                                        <label for="password">Password</label>
+                                        <p class="help-block">
+                                            <a href="../Login/Logout">Not @ViewBag.Name?</a>
+                                        </p>
+                                        <input type="hidden" id="encuId" class="form-control" name="encuId" value="@userId">
+                                        <input type="hidden" id="username" class="form-control" name="username" value="@userName">
+                                    </div>
+                                    <div class="input-group-btn">
+                                        <button class="btn btn-floating-action btn-primary ink-reaction" type="submit">
+                                            <i class="fa fa-unlock"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+    <input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+    <script src="~/Scripts/jquery-1.11.2.min.js"></script>
+    <script src="~/Scripts/jquery-migrate-1.2.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/spin.min.js"></script>
+    <script src="~/Scripts/jquery.autosize.min.js"></script>
+    <script src="~/Scripts/jquery.nanoscroller.min.js"></script>
+    <script src="~/Scripts/toastr.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/additional-methods.min.js"></script>
+    <script src="~/Scripts/63d0445130d69b2868a8d28c93309746.js"></script>
+    <script src="~/Scripts/Demo.js"></script>
+    <script src="~/Scripts/DevScript.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var msg = document.getElementById('SuccessMessage').value;
+            var errmsg = document.getElementById('ErrorMessage').value;
+            if (msg !== "" && msg != null) {
+                ShowError(msg);
+            }
+            else if (errmsg !== "" && errmsg != null) {
+                ShowError(errmsg);
+            }
+        });
+    </script>
+</body>
+</html>

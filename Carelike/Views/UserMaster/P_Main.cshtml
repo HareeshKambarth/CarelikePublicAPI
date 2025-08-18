@@ -1,0 +1,164 @@
+﻿@model Carelike.Models.AdminModel.UserModel
+
+@using (Ajax.BeginForm("UserMaster", "UserMaster", FormMethod.Post, new AjaxOptions { OnSuccess = "Onsuccess();fnReset();OnComplete();", OnComplete = "datatablelist();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+    <div class="card">
+        <div class="card-body">
+            @if (ViewBag.Edit == "Edit")
+            {
+                @Html.HiddenFor(model => model.ClientId)
+                @Html.HiddenFor(x => x.IsDeleted)
+                @Html.HiddenFor(x => x.IsActive)
+            }
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Firstname">Firstname</label>
+                        @Html.TextBoxFor(m => m.Firstname, new { required = "required", @class = "form-control", name = "Firstname", maxlength = "200", title = "Firstname is required." })                        
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Lastname">Lastname</label>
+                        @Html.TextBoxFor(m => m.Lastname, new { required = "required", @class = "form-control", name = "Lastname", maxlength = "200", title = "Lastname is required." })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Username">Username</label>
+                        @if (ViewBag.Edit == "Edit")
+                        {
+                            @Html.TextBoxFor(model => model.Username, new { maxlength = "50", @class = "form-control", @readonly = "readonly", required = "required", title = "Username is required.", @autocomplete = "off" })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => model.Username, new { maxlength = "50", @class = "form-control", required = "required", title = "Username is required.", onchange = "checkusername();", @autocomplete = "off" })
+                        }
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Password">Password</label>
+                        @Html.TextBoxFor(model => model.Password, new { maxlength = "50", minlength = "8", @class = "form-control", type = "password", name = "Password", required = "required", title = "Password is required or it must be greater than 8 character.", @autocomplete = "off" })                        
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Email">E-mail</label>
+                        @if (ViewBag.Edit == "Edit")
+                        {
+                            @Html.TextBoxFor(model => model.Email, new { maxlength = "100", @class = "form-control", name = "Email", required = "required", type = "email", title = "Enter a valid E-mail also required.", onchange = "checkEmail('edit');" })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => model.Email, new { maxlength = "100", @class = "form-control", name = "Email", required = "required", type = "email", title = "Enter a valid E-mail also required.", onchange = "checkEmail('insert');" })
+                        }                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <br />
+        <div class="card-actionbar">
+            <div class="card-actionbar-row">
+                @if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+                {
+                    <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                }
+                <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick=" fnReset(); clearTextarea(); scrolltop(); Removereadonly(); ClearSelection();">Clear</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $("#userFile").change(function () {
+                readURL(this);
+            });
+        });
+        function Removereadonly() {
+            $('input').removeAttr('readonly');
+        }
+        function readURL(input) {
+            var width, height;
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    var img = new Image();
+                    img.onload = function () {
+                        width = this.width;
+                        height = this.height;
+                    }
+                    img.src = e.target.result;
+                    var path = e.target.result;
+                    setTimeout(function () {
+                        uploadImage(width, height, path);
+                    }, 500);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function uploadImage(width, height, path) {
+            if (width === 400 && height === 400) {
+                $('#Image').attr('src', path);
+                $('#divchange').css('display', 'block');
+                var data = new FormData();
+                data.append('file', $('#userFile')[0].files[0]);
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("Upload")',
+                    data: data,
+                    dataType: 'json',
+                    contentType: false,
+                    processData: false,
+                    success: function () {
+                    }
+                });
+            }
+            else {
+                ShowError("Required logo size is 400 X 400. :(");
+                RemoveImage();
+                //RemoveImage();
+            }
+        }
+
+        function RemoveImage() {
+            $('#Image').attr('src', '../Content/images/notavailable.png');
+            $("#userFile").val("");
+            $('#divchange').css('display', 'none');
+        }
+
+        function checkusername() {            
+            if ($('#divEdit').css('divList') == 'none') {
+                var userName = $("#Username").val();
+                $('#errormsg').empty();
+                if (userName !== "") {
+                    $.ajax({
+                        type: 'Get',
+                        url: '@Url.Action("Checkusernamevalidation")',
+                        datatype: 'json',
+                        data: { cUserName: userName },
+                        success: function (i) {
+                            var flag = i.flag;
+                            if (flag == true) {
+                                console.log(flag);
+                                $("#Username").val('');
+                                if ($('#divList').css('display') == 'none') {
+                                    ShowError("This user name is already exist. Please try another.");
+                                }
+                                $("#Username").focus();
+                            }
+                        }
+                    });
+                }
+            }            
+        }
+    </script>
+}
+

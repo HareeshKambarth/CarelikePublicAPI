@@ -1,0 +1,1115 @@
+﻿@using Microsoft.Ajax.Utilities
+@model Carelike.Models.AdminModel.MapDataModel
+@{
+    ViewBag.Title = "Upload";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+    string columnName = string.Empty;
+    string columnType = string.Empty;
+}
+
+<style type="text/css">
+    [id^="_defaultcolumntags_"] span {
+        border: 1px solid #efefef;
+        background: black;
+        padding: 5px;
+        color: #ffffff;
+        float: left;
+    }
+
+    [id^="_tagdata_"] span {
+        border: 1px solid #efefef;
+        background: black;
+        padding: 5px;
+        color: #ffffff;
+        float: left;
+    }
+
+    /*New Table for language*/
+    .accordion-containerLanguage {
+        margin: 0 0 10px;
+    }
+
+    .accordion-toggleLanguage {
+        position: relative;
+        display: block;
+        padding: 8px;
+        font-size: 1em;
+        font-weight: 300;
+        background: #c7c7c7;
+        color: #fff;
+        text-decoration: none;
+    }
+
+        .accordion-toggleLanguage span.toggle-icon {
+            position: absolute;
+            top: 9px;
+            right: 20px;
+            font-size: 1.5em;
+        }
+
+    .accordion-contentLanguage {
+        display: none;
+        padding: 20px;
+        overflow: auto;
+    }
+
+        .accordion-contentLanguage a {
+            color: #FFF;
+        }
+
+    .select-Box {
+        width: 54.7%;
+    }
+
+    .Innertable:hover {
+        background-color: transparent !important;
+    }
+</style>
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+@*<link href="~/Content/Css/jquery.multiselect.css" rel="stylesheet" type="text/css">
+    <script src="~/Content/js/jquery.multiselect.js"></script>*@
+<link href="~/Content/Css/fSelect.css" rel="stylesheet" />
+<script src="~/Content/Js/fSelect.js"></script>
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row">
+        <h3 class="title1">Map Data</h3>
+        <div class="blank-page widget-shadow scroll" id="style-2 div1">
+            <a class="settingsicn pull-left" onclick="window.history.back();" style="cursor: pointer;" title="go back"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+            @*<a class="settingsicn" href="" data-toggle="modal" data-target="#gridSystemModal" style="display: block;"><i class="fa fa-cog" aria-hidden="true"></i></a>*@
+            <div class="form-body">
+                <form class="form-horizontal">
+                    @Html.HiddenFor(m => m.FileId)
+                    @Html.HiddenFor(m => m.FileFormatId)
+                    @Html.HiddenFor(m => m.FileUploadId)
+                    @Html.HiddenFor(m => m.CategoryName)
+                    @Html.HiddenFor(m => m.FileName)
+                    @Html.HiddenFor(m => m.FileType)
+                    @Html.HiddenFor(m => m.FromRow)
+                    @Html.HiddenFor(m => m.ToRow)
+                    @Html.HiddenFor(m => m.MapData)
+
+                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+                        <div class="form-group">
+                            <b>Category Name: </b>
+                            <span>@Model.CategoryName</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                        <div class="form-group">
+                            <b>File type: </b>
+                            <span>.@Model.FileType</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                        <div class="form-group">
+                            <b>File Name/ApiUrl: </b>
+                            <span>@Model.FileName</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-1 col-md-1 col-sm-1 col-xs-12">
+                        <div class="form-group">
+                            <b>Is MS File?: </b>
+                            <span>
+                                @if (Model.IsMsFile != null && Model.IsMsFile == true)
+                                {
+                                    <input checked="checked" id="IsMsFile" name="IsMsFile" type="checkbox" onchange=SetMsFileOrNot('@Model.FileId');>
+                                }
+                                else
+                                {
+                                    <input id="IsMsFile" name="IsMsFile" type="checkbox" onchange=SetMsFileOrNot('@Model.FileId');>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <hr>
+                    <button onclick="fnopencustomcolumn()" class="pull-right btn btn-primary" style="margin:10px;" type="button">Add Custom Column</button>
+                    <table class="table table-bordered table-striped table-hover dataTable" id="tblMapData">
+                        <thead>
+                            <tr>
+                                <th style="display: none;">Id</th>
+                                <th style="display: none;">Table</th>
+                                <th width="25%">Carelike DB Fields</th>
+                                <th width="30%">Incoming Feed Fields</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr>
+                                <th style="display: none;">Id</th>
+                                <th style="display: none;">Table</th>
+                                <th width="25%">Carelike DB Fields</th>
+                                <th width="30%">Incoming Feed Fields</th>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            @if (Model.TableList != null && Model.TableList.Any())
+                            {
+                                var lstAccordion = "Address,Contact,Language,Payment,Accessibility,Questions,Responses".Split(',').ToList();
+                                var count = 0;
+
+                                foreach (var item in Model.TableList)
+                                {
+                                    columnType = item.ColumnName.Split(':').Length > 1 ? item.ColumnName.Split(':')[0] : item.ColumnName.Split(':')[0];
+
+                                    if (!lstAccordion.Any(y => columnType.Contains(y)))
+                                    {
+                                        <tr>
+                                            <td style="display: none;">@item.Id</td>
+                                            <td style="display: none;">@item.TableName</td>
+                                            <td>@item.ColumnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                            <td>
+                                                @Html.DropDownListFor(m => item.ColumnForMapping, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping", @id = "ColumnForMapping_" + @item.Sequence })
+                                            </td>
+                                        </tr>
+                                    }
+                                    count++;
+
+                                    if (Model.HasMultiCatColumn && count == Model.TableList.Count())
+                                    {
+                                        <tr>
+                                            <td>Category Columns</td>
+                                            <td>
+                                                @Html.HiddenFor(x => x.MultiCatColumns)
+                                                @Html.DropDownListFor(m => m.MultiCatColumns, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping1 multiSelect", @id = "ColumnForMapping_" + @count, multiple = "multiple" })
+                                                @*@Html.DropDownList("MiltuCatDDl", @item.HeaderForMappingList, new { @class = "form-control ColumnForMapping multiSelect", @id = "MiltuCatDDl", multiple = "multiple" })*@
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+
+                                <tr class="Innertable">
+                                    <td colspan="2" style="padding: 4px !important; margin-bottom: 0px !important; ">
+                                        <a href="#" class="accordion-toggleLanguage">Address</a>
+                                        <table class="table table-bordered table-striped table-hover accrodianTable accordion-contentLanguage ">
+                                            <tbody>
+                                                @foreach (var item in Model.TableList.Where(x => !string.IsNullOrEmpty(x.ColumnType) && x.ColumnType.Contains("Address")))
+                                                {
+                                                    columnType = item.ColumnName.Split(':').Length > 1 ? item.ColumnName.Split(':')[0] : item.ColumnName.Split(':')[0];
+                                                    columnName = item.ColumnName;
+                                                    //if (item.ColumnName.Split(':').Length > 1)
+                                                    //{
+                                                    //    columnName = item.ColumnName.Split(':')[1];
+                                                    //}
+                                                    if (item.ColumnType.Contains("Address"))
+                                                    {
+                                                        <tr>
+                                                            <td style="display: none;">@item.Id</td>
+                                                            <td style="display: none;">@item.TableName</td>
+                                                            <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                            <td class="select-Box">
+                                                                @Html.DropDownListFor(m => item.ColumnForMapping, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping", @id = "ColumnForMapping_" + @item.Sequence })
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                                <tr>
+                                                    <td style="display: none;"></td>
+                                                    <td style="display: none;"></td>
+                                                    <td></td>
+                                                    <td class="select-Box"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <tr class="Innertable">
+                                    <td colspan="2" style="padding: 4px !important; margin-bottom: 0px !important; ">
+                                        <a href="#" class="accordion-toggleLanguage">Provider Contacts</a>
+                                        <table class="table table-bordered table-striped table-hover accrodianTable accordion-contentLanguage ">
+                                            <tbody>
+                                                @foreach (var item in Model.TableList.Where(x => !string.IsNullOrEmpty(x.ColumnType) && x.ColumnType.Contains("Contact")))
+                                                {
+                                                    columnType = item.ColumnName.Split(':').Length > 1 ? item.ColumnName.Split(':')[0] : item.ColumnName.Split(':')[0];
+                                                    columnName = item.ColumnName;
+                                                    if (item.ColumnType.Contains("Contact"))
+                                                    {
+                                                        <tr>
+                                                            <td style="display: none;">@item.Id</td>
+                                                            <td style="display: none;">@item.TableName</td>
+                                                            <td>@columnName  @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                            <td class="select-Box">
+                                                                @Html.DropDownListFor(m => item.ColumnForMapping, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping", @id = "ColumnForMapping_" + @item.Sequence })
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                                <tr>
+                                                    <td style="display: none;"></td>
+                                                    <td style="display: none;"></td>
+                                                    <td></td>
+                                                    <td class="select-Box"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <tr class="Innertable">
+                                    <td colspan="2" style="padding: 4px !important; margin-bottom: 0px !important; ">
+                                        <a href="#" class="accordion-toggleLanguage">Payment Option</a>
+                                        <table class="table table-bordered table-striped table-hover accrodianTable accordion-contentLanguage ">
+                                            <tbody>
+                                                @foreach (var item in Model.TableList.Where(x => !string.IsNullOrEmpty(x.ColumnType) && x.ColumnType.Contains("Payment")))
+                                                {
+                                                    columnName = item.ColumnName;
+                                                    if (item.ColumnName.Split(':').Length > 1)
+                                                    {
+                                                        columnName = item.ColumnName.Split(':')[1];
+                                                    }
+                                                    if (item.ColumnType.Contains("Payment"))
+                                                    {
+                                                        <tr>
+                                                            <td style="display: none;">@item.Id</td>
+                                                            <td style="display: none;">@item.TableName</td>
+                                                            <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                            <td class="select-Box">
+                                                                @Html.DropDownListFor(m => item.ColumnForMapping, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping", @id = "ColumnForMapping_" + @item.Sequence })
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                                <tr>
+                                                    <td style="display: none;"></td>
+                                                    <td style="display: none;"></td>
+                                                    <td></td>
+                                                    <td class="select-Box"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <tr class="Innertable">
+                                    <td colspan="2" style="padding: 4px !important; margin-bottom: 0px !important; ">
+                                        <a href="#" class="accordion-toggleLanguage">Accessibility</a>
+                                        <table class="table accrodianTable accordion-contentLanguage table-bordered table-striped table-hover">
+                                            <tbody>
+                                                @foreach (var item in Model.TableList.Where(x => !string.IsNullOrEmpty(x.ColumnType) && x.ColumnType.Contains("Accessibility")))
+                                                {
+                                                    columnName = item.ColumnName;
+                                                    if (item.ColumnName.Split(':').Length > 1)
+                                                    {
+                                                        columnName = item.ColumnName.Split(':')[1];
+                                                    }
+                                                    if (item.ColumnType.Contains("Accessibility"))
+                                                    {
+                                                        <tr>
+                                                            <td style="display: none;">@item.Id</td>
+                                                            <td style="display: none;">@item.TableName</td>
+                                                            <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                            <td class="select-Box">
+                                                                @Html.DropDownListFor(m => item.ColumnForMapping, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping", @id = "ColumnForMapping_" + @item.Sequence })
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                                <tr>
+                                                    <td style="display: none;"></td>
+                                                    <td style="display: none;"></td>
+                                                    <td></td>
+                                                    <td class="select-Box"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <tr class="Innertable">
+                                    <td colspan="2" style="padding: 4px !important; margin-bottom: 0px !important; ">
+                                        <a href="#" class="accordion-toggleLanguage">Language Spoken</a>
+                                        <table class="table accrodianTable accordion-contentLanguage table-bordered table-striped table-hover">
+                                            <tbody>
+                                                @foreach (var item in Model.TableList.Where(x => !string.IsNullOrEmpty(x.ColumnType) && x.ColumnType.Contains("Language")))
+                                                {
+                                                    columnName = item.ColumnName;
+                                                    if (item.ColumnName.Split(':').Length > 1)
+                                                    {
+                                                        columnName = item.ColumnName.Split(':')[1];
+                                                    }
+                                                    if (item.ColumnType.Contains("Language"))
+                                                    {
+                                                        <tr>
+                                                            <td style="display: none;">@item.Id</td>
+                                                            <td style="display: none;">@item.TableName</td>
+                                                            <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                            <td class="select-Box">
+                                                                @Html.DropDownListFor(m => item.ColumnForMapping, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping", @id = "ColumnForMapping_" + @item.Sequence })
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                                <tr>
+                                                    <td style="display: none;"></td>
+                                                    <td style="display: none;"></td>
+                                                    <td></td>
+                                                    <td class="select-Box"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <tr class="Innertable">
+                                    <td colspan="2" style="padding: 4px !important; margin-bottom: 0px !important; ">
+                                        <a href="#" class="accordion-toggleLanguage">Questions</a>
+                                        <table class="table table-bordered table-striped table-hover accrodianTable accordion-contentLanguage ">
+                                            <tbody>
+                                                @foreach (var item in Model.TableList.Where(x => !string.IsNullOrEmpty(x.ColumnType) && x.ColumnType.Contains("Questions")))
+                                                {
+                                                    columnName = item.ColumnName;
+                                                    if (item.ColumnName.Split(':').Length > 1)
+                                                    {
+                                                        columnName = item.ColumnName.Split(':')[1];
+                                                    }
+                                                    if (item.ColumnType.Contains("Questions"))
+                                                    {
+                                                        if (item.Sequence == 240)
+                                                        {
+                                                            <tr>
+                                                                <td style="display: none;">@item.Id</td>
+                                                                <td style="display: none;">@item.TableName</td>
+                                                                <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                                <td class="select-Box">
+                                                                    @Html.HiddenFor(x => x.MultiResponseColumns240)
+                                                                    @Html.DropDownListFor(m => m.MultiResponseColumns240, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping2 multiSelectResponse multiSelect_" + @item.Sequence + "", @id = "ColumnForMapping_" + @item.Sequence, multiple = "multiple" })
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                        else if (item.Sequence == 241)
+                                                        {
+                                                            <tr>
+                                                                <td style="display: none;">@item.Id</td>
+                                                                <td style="display: none;">@item.TableName</td>
+                                                                <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                                <td class="select-Box">
+                                                                    @Html.HiddenFor(x => x.MultiResponseColumns241)
+                                                                    @Html.DropDownListFor(m => m.MultiResponseColumns241, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping2 multiSelectResponse multiSelect_" + @item.Sequence + "", @id = "ColumnForMapping_" + @item.Sequence, multiple = "multiple" })
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                        else if (item.Sequence == 242)
+                                                        {
+                                                            <tr>
+                                                                <td style="display: none;">@item.Id</td>
+                                                                <td style="display: none;">@item.TableName</td>
+                                                                <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                                <td class="select-Box">
+                                                                    @Html.HiddenFor(x => x.MultiResponseColumns242)
+                                                                    @Html.DropDownListFor(m => m.MultiResponseColumns242, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping2 multiSelectResponse multiSelect_" + @item.Sequence + "", @id = "ColumnForMapping_" + @item.Sequence, multiple = "multiple" })
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                        else if (item.Sequence == 244)
+                                                        {
+                                                            <tr>
+                                                                <td style="display: none;">@item.Id</td>
+                                                                <td style="display: none;">@item.TableName</td>
+                                                                <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                                <td class="select-Box">
+                                                                    @Html.HiddenFor(x => x.MultiResponseColumns244)
+                                                                    @Html.DropDownListFor(m => m.MultiResponseColumns244, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping2 multiSelectResponse multiSelect_" + @item.Sequence + "", @id = "ColumnForMapping_" + @item.Sequence, multiple = "multiple" })
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                        else if (item.Sequence == 245)
+                                                        {
+                                                            <tr>
+                                                                <td style="display: none;">@item.Id</td>
+                                                                <td style="display: none;">@item.TableName</td>
+                                                                <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                                <td class="select-Box">
+                                                                    @Html.HiddenFor(x => x.MultiResponseColumns245)
+                                                                    @Html.DropDownListFor(m => m.MultiResponseColumns245, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping2 multiSelectResponse multiSelect_" + @item.Sequence + "", @id = "ColumnForMapping_" + @item.Sequence, multiple = "multiple" })
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                        else if (item.Sequence == 246)
+                                                        {
+                                                            <tr>
+                                                                <td style="display: none;">@item.Id</td>
+                                                                <td style="display: none;">@item.TableName</td>
+                                                                <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                                <td class="select-Box">
+                                                                    @Html.HiddenFor(x => x.MultiResponseColumns246)
+                                                                    @Html.DropDownListFor(m => m.MultiResponseColumns246, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping2 multiSelectResponse multiSelect_" + @item.Sequence + "", @id = "ColumnForMapping_" + @item.Sequence, multiple = "multiple" })
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                        else
+                                                        {
+                                                            <tr>
+                                                                <td style="display: none;">@item.Id</td>
+                                                                <td style="display: none;">@item.TableName</td>
+                                                                <td>@columnName @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                                <td class="select-Box">
+                                                                    @Html.DropDownListFor(m => item.ColumnForMapping, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping", @id = "ColumnForMapping_" + @item.Sequence })
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <tr class="Innertable">
+                                    <td colspan="2" style="padding: 4px !important; margin-bottom: 0px !important; ">
+                                        <a href="#" class="accordion-toggleLanguage">Responses</a>
+                                        <table class="table table-bordered table-striped table-hover accrodianTable accordion-contentLanguage ">
+                                            <tbody>
+                                                @foreach (var item in Model.TableList.Where(x => !string.IsNullOrEmpty(x.ColumnType) && x.ColumnType.Contains("Responses")))
+                                                {
+                                                    columnName = item.ColumnName;
+                                                    //if (item.ColumnName.Split(':').Length > 1)
+                                                    //{
+                                                    //    columnName = item.ColumnName.Split(':')[1];
+                                                    //}
+                                                    if (item.ColumnType.Contains("Responses"))
+                                                    {
+                                                        <tr>
+                                                            <td style="display: none;">@item.Id</td>
+                                                            <td style="display: none;">@item.TableName</td>
+                                                            <td>@columnName.Replace("Responses:", "") @(item.Maxlength != null && item.Maxlength > 0 ? "(Max Allowed Length: " + item.Maxlength + ")" : "")</td>
+                                                            <td class="select-Box">
+                                                                @Html.DropDownListFor(m => item.ColumnForMapping, @item.HeaderForMappingList, "Select", new { @class = "form-control ColumnForMapping", @id = "ColumnForMapping_" + @item.Sequence })
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="DeferData" style="display: none;">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Table</th>
+                                    <th>Excel</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span>MembershipId</span></td>
+                                    <td>
+                                        <span>licenceNumber</span>
+                                        <label>
+                                            <input type="checkbox">
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span>issuer </span></td>
+                                    <td>
+                                        <span>DataOwner</span>
+                                        <label>
+                                            <input type="checkbox">
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span>UntilDate</span></td>
+                                    <td>
+                                        <span>Agency</span>
+                                        <label>
+                                            <input type="checkbox">
+                                        </label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="actionfordefer" style="display: none;">
+                        <span>Settings</span>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="chkAllowInsertNewRows">
+                                    Allow insert new rows
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="chkFirstRowColumnHeader">
+                                    first row contains column header
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="chkAllowDeleteRows">
+                                    Allow delete rows
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="chkExportAllRows">
+                                    Export all rows below saction that contains data
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-actionbar">
+                        <div class="card-actionbar-row">
+                            <button class="btn ink-reaction btn-raised btn-primary pull-right" type="button" onclick="GetMappedData()" id="btnMapData">Next</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="popupCustomColumn" tabindex="-1" role="dialog" aria-labelledby="gridErrorCountLabel">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">
+                    Add Custom Column
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div id="formatedcolumnsdiv">
+
+                </div>
+                <div>
+                    <input type="hidden" id="defaultcolumnstr" name="defaultcolumnstr" />
+                    <button onclick="fnAddColumn()" type="button" class="btn btn-primary"> Add Column</button>
+                </div>
+                <div id="customColumndiv"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" onclick="fnSaveCustomColumn();">Save</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+
+<script type="text/javascript">
+    var previousValue = "";
+    var previousId = "";
+    $(document).ready(function () {
+        //$('#MiltuCatDDl').multiselect({
+        //    columns: 3,
+        //    //placeholder: 'Select options',
+        //    selectAll: false
+        //});
+
+        $('.accordion-toggleLanguage').on('click', function (event) {
+            event.preventDefault();
+            // create accordion variables
+            var accordion = $(this);
+            var accordionContent = accordion.next('.accordion-contentLanguage');
+
+            // toggle accordion link open class
+            accordion.toggleClass("open");
+            // toggle accordion content
+            accordionContent.slideToggle(250);
+
+        });
+
+        $("#showLeftPush").click();
+        // uncomment these two lines for removing selected options
+
+        GetMappedColumns();
+        $('.multiSelect').fSelect();
+        $('.multiSelectResponse').fSelect();
+        AddRemoedColumns();
+    });
+
+    function sortSelectOptions(selector, skipFirst) {
+        var options = (skipFirst) ? $(selector + ' option:not(:first)') : $(selector + ' option');
+        var arr = options.map(function (_, o) { return { t: $(o).text(), v: o.value, s: $(o).prop('selected') }; }).get();
+        arr.sort(function (o1, o2) {
+            var t1 = o1.t.toLowerCase(), t2 = o2.t.toLowerCase();
+            return t1 > t2 ? 1 : t1 < t2 ? -1 : 0;
+        });
+        options.each(function (i, o) {
+            o.value = arr[i].v;
+            $(o).text(arr[i].t);
+            if (arr[i].s) {
+                $(o).attr('selected', 'selected').prop('selected', true);
+            } else {
+                $(o).removeAttr('selected');
+                $(o).prop('selected', false);
+            }
+        });
+    }
+
+    function AddRemoedColumns() {
+        $(".ColumnForMapping").focus(function () {
+            previousValue = this.value;
+            previousId = this.id;
+        }).change(function () {
+            $('.ColumnForMapping').each(function () {
+                var id = this.id;
+                if (id != previousId && previousValue != "") {
+                    $('#' + id).append($('<option>', {
+                        value: previousValue,
+                        text: previousValue
+                    }));
+                    sortSelectOptions('#' + id, true);
+                }
+            });
+            GetMappedColumns();
+            previousValue = this.value;
+            previousId = this.Id;
+            //$('.multiSelect').fSelect('reload');
+        });
+    }
+
+    function GetMappedColumns() {
+        $('.ColumnForMapping').each(function () {
+            var id = this.id;
+            if ($("#" + id).val() != "") {
+                removeMappedColumns(id, $("#" + id).val());
+            }
+        });
+        //$(".ColumnForMapping1 option[value=\"" + value + "\"]").each(function (id, val) {
+        //    debugger;
+        //    var id = "";
+        //    if (val.parentElement != null && val.parentElement != undefined) {
+        //        id = val.parentElement.id;
+        //        if ($("#MultiCatColumns").val() != "" && $("#MultiCatColumns").val() != null && $("#MultiCatColumns").val() != undefined) {
+        //            var selectedValues = $("#MultiCatColumns").val().split(',');
+        //            for (var i = 0; i < selectedValues.length; i++) {
+        //                debugger;
+        //                //$($("#" + id) + ' > option').each(function () {
+        //                //    if (selectedValues[i] == $(this).val())
+        //                //        $(this).attr("selected", "selected");
+        //                //});
+        //            }
+        //        }
+        //    }
+        //});
+        $('.ColumnForMapping1').each(function () {
+            var id = this.id;
+            if ($("#MultiCatColumns").val() != "" && $("#MultiCatColumns").val() != null && $("#MultiCatColumns").val() != undefined) {
+                var selectedValues = $("#MultiCatColumns").val().split(',');
+                for (var i = 0; i < selectedValues.length; i++) {
+                    $("#" + id + '  option').each(function () {
+                        if (selectedValues[i] == $(this).val())
+                            $(this).attr("selected", "selected");
+                    });
+                }
+            }
+        });
+        $('.multiSelect_240').each(function () {
+            var id = this.id;
+            if ($("#MultiResponseColumns240").val() != "" && $("#MultiResponseColumns240").val() != null && $("#MultiResponseColumns240").val() != undefined) {
+                var selectedValues = $("#MultiResponseColumns240").val().split(',');
+                for (var i = 0; i < selectedValues.length; i++) {
+                    $("#" + id + '  option').each(function () {
+                        if (selectedValues[i] == $(this).val())
+                            $(this).attr("selected", "selected");
+                    });
+                }
+            }
+        });
+        $('.multiSelect_241').each(function () {
+            var id = this.id;
+            if ($("#MultiResponseColumns241").val() != "" && $("#MultiResponseColumns241").val() != null && $("#MultiResponseColumns241").val() != undefined) {
+                var selectedValues = $("#MultiResponseColumns241").val().split(',');
+                for (var i = 0; i < selectedValues.length; i++) {
+                    $("#" + id + '  option').each(function () {
+                        if (selectedValues[i] == $(this).val())
+                            $(this).attr("selected", "selected");
+                    });
+                }
+            }
+        });
+        $('.multiSelect_242').each(function () {
+            var id = this.id;
+            if ($("#MultiResponseColumns242").val() != "" && $("#MultiResponseColumns242").val() != null && $("#MultiResponseColumns242").val() != undefined) {
+                var selectedValues = $("#MultiResponseColumns242").val().split(',');
+                for (var i = 0; i < selectedValues.length; i++) {
+                    $("#" + id + '  option').each(function () {
+                        if (selectedValues[i] == $(this).val())
+                            $(this).attr("selected", "selected");
+                    });
+                }
+            }
+        });
+
+    }
+
+    function removeMappedColumns(selectId, value) {
+        //$('.ColumnForMapping').each(function () {
+        //    var id = this.id;
+        //    if (id != selectId) {
+        //        //$("#" + id + " option[value=\"" + value + "\"]").remove();
+        //        //if ($("#" + id).hasClass('multiSelect')) {
+        //        //    $('.multiSelect').fSelect('reload');
+        //        //}
+        //    }
+
+        //});
+        $(".ColumnForMapping option[value=\"" + value + "\"]").each(function (i, val) {
+            var id = "";
+            if (val.parentElement != null && val.parentElement != undefined) {
+                id = val.parentElement.id;
+                if (id != selectId) {
+                    if (!$(val.parentElement).hasClass('multiSelect')) {
+                        $("#" + id + " option[value=\"" + value + "\"]").remove();
+                    } else {
+                        $("#" + id + " option[value=\"" + value + "\"]").attr("disabled", "disabled");
+                    }
+                }
+            }
+        });
+    }
+
+    function GetMappedData() {
+        //debugger;
+        //alert(1);
+        //debugger;
+        var facilityMapped = false;
+        var multicatxml = false;
+        $('#btnMapData').attr('disabled', true);
+        var table = document.getElementById("tblMapData");
+        var mapData = "";
+        var rowdata = "";
+
+        for (var i = 0, row; row = table.rows[i]; i++) {
+            rowdata = "";
+            let fieldname = "";
+            try {
+                fieldname = row.innerText.trim().split("Select")[0].toString().trim();
+            } catch{ }
+
+            if (fieldname != "" && fieldname != "Carelike DB Fields	Incoming Feed Fields" && fieldname != 'Category Columns') {
+                //if (row.innerText.indexOf("Address") == -1 && row.innerText.indexOf("Payment Option") == -1 && row.innerText.indexOf("Accessibility") == -1 && row.innerText.indexOf("Language Spoken") == -1 && row.innerText.indexOf("Questions") == -1) {
+                if (fieldname.startsWith("Address") != true && fieldname != "Payment Option" && fieldname != "Accessibility" && fieldname != "Language Spoken" && fieldname != "Questions" && fieldname.startsWith("Contact") != true && fieldname.startsWith("Provider Contacts") != true){
+                    if ($(row.cells[3]).find('select.form-control').val() != "") {
+                        for (var j = 0, col; col = row.cells[j]; j++) {
+                            if (j != 3) {
+                                rowdata += col.innerHTML + "$$";
+                            } else {
+                                rowdata += $(col).find('select.form-control').val() + "$$";
+                            }
+                        }
+                        mapData += rowdata + "##";
+                    }
+                }
+            }
+        }
+        mapData = mapData.indexOf("<a ") != -1 ? mapData.split("<a ")[0] : mapData;
+        //For Getting Selected Table Payment Option,Accessibility,Language Spoken
+        var lstInnertable = $($($("#tblMapData")[0].rows).find("table"));
+        for (var k = 0; k < lstInnertable.length; k++) {
+            var lstrows = lstInnertable[k].rows;
+            for (var l = 0; l < lstrows.length; l++) {
+                rowdata = "";
+                if ($(lstrows[l].cells[3]).find('select.form-control').val() != "") {
+                    for (var m = 0; m < lstrows[l].cells.length; m++) {
+                        if (m !== 3) {
+                            if (lstrows[l].cells[m].innerHTML != "" && lstrows[l].cells[m].innerHTML != undefined && lstrows[l].cells[m].innerHTML != null)
+                                rowdata += lstrows[l].cells[m].innerHTML.trim() + "$$";
+                            else
+                                rowdata += lstrows[l].cells[m].innerHTML + "$$";
+                        } else {
+                            rowdata += $(lstrows[l].cells[m]).find('select.form-control').val() + "$$";
+                        }
+                    }
+                    mapData += rowdata + "##";
+                }
+            }
+        }
+
+        if (mapData.indexOf("Facility/Provider Name") >= 0) {
+            facilityMapped = true;
+        }
+
+        if ('@Model.HasMultiCatXML' == 'True' && mapData.indexOf("ProfileDefinition") >= 0) {
+            multicatxml = true;
+        }
+        else if ('@Model.HasMultiCatXML' != 'True') {
+            multicatxml = true;
+        }
+
+        var allowInsertNewRows = $("#chkAllowInsertNewRows").is(':checked');
+        var firstRowColumnHeader = $("#chkFirstRowColumnHeader").is(':checked');
+        var allowDeleteRows = $("#chkAllowDeleteRows").is(':checked');
+        var exportAllRows = $("#chkExportAllRows").is(':checked');
+
+        var mappedData = mapData.indexOf("<a ") != -1 ? mapData.split("<a ")[0] : mapData;
+        var fileFormatId = $("#FileFormatId").val();
+        var fileId = $("#FileId").val();
+        //debugger;
+        if (facilityMapped == true && multicatxml == true) {
+            let que240 = $("#ColumnForMapping_240").val() != null && $("#ColumnForMapping_240").val().length > 0 ? $("#ColumnForMapping_240").val() : '';
+            let que241 = $("#ColumnForMapping_241").val() != null && $("#ColumnForMapping_241").val().length > 0 ? $("#ColumnForMapping_241").val() : '';
+            let que242 = $("#ColumnForMapping_242").val() != null && $("#ColumnForMapping_242").val().length > 0 ? $("#ColumnForMapping_242").val() : '';
+            let que244 = $("#ColumnForMapping_244").val() != null && $("#ColumnForMapping_244").val().length > 0 ? $("#ColumnForMapping_244").val() : '';
+            let que245 = $("#ColumnForMapping_245").val() != null && $("#ColumnForMapping_245").val().length > 0 ? $("#ColumnForMapping_245").val() : '';
+            let que246 = $("#ColumnForMapping_246").val() != null && $("#ColumnForMapping_246").val().length > 0 ? $("#ColumnForMapping_246").val() : '';
+            let que247 = $("#ColumnForMapping_247").val() != null && $("#ColumnForMapping_247").val().length > 0 ? $("#ColumnForMapping_247").val() : '';
+            let que248 = $("#ColumnForMapping_248").val() != null && $("#ColumnForMapping_248").val().length > 0 ? $("#ColumnForMapping_248").val() : '';
+            let que249 = $("#ColumnForMapping_249").val() != null && $("#ColumnForMapping_249").val().length > 0 ? $("#ColumnForMapping_249").val() : '';
+            let que250 = $("#ColumnForMapping_250").val() != null && $("#ColumnForMapping_250").val().length > 0 ? $("#ColumnForMapping_250").val() : '';
+            let que251 = $("#ColumnForMapping_251").val() != null && $("#ColumnForMapping_251").val().length > 0 ? $("#ColumnForMapping_251").val() : '';
+            let multiCat = $('.multiSelect').length > 0 && $('.multiSelect').val() != null ? $('.multiSelect').val()  : '';
+            var postData = {
+                MappedData: mappedData,
+                FileFormatId: fileFormatId,
+                AllowInsertNewRows: allowInsertNewRows,
+                FirstRowColumnHeader: firstRowColumnHeader,
+                AllowDeleteRows: allowDeleteRows,
+                ExportAllRows: exportAllRows,
+                FileId: fileId,
+                MultiCat: multiCat,
+                Que240: que240,
+                Que241: que241,
+                Que242: que242,
+                Que244: que244,
+                Que245: que245,
+                Que246: que246,
+                Que247: que247,
+                Que248: que248,
+                Que249: que249,
+                Que250: que250,
+                Que251: que251
+            };
+            //debugger;
+            $.ajax({
+                type: 'Post',
+                datatype: 'json',
+                url: '@Url.Action("MapTableData")',
+                data: postData,
+                //data: { mappedData: mappedData, fileFormatId: fileFormatId, allowInsertNewRows: allowInsertNewRows, firstRowColumnHeader: firstRowColumnHeader, allowDeleteRows: allowDeleteRows, exportAllRows: exportAllRows, fileId: fileId, MultiCat: $('.multiSelect').val() != null ? $('.multiSelect').val().join(',') : '', que240: $("#ColumnForMapping_240").val().join(','), que241: $("#ColumnForMapping_241").val().join(','), que242: $("#ColumnForMapping_242").val().join(',') },
+                //data: { mappedData: mappedData, fileFormatId: fileFormatId, allowInsertNewRows: allowInsertNewRows, firstRowColumnHeader: firstRowColumnHeader, allowDeleteRows: allowDeleteRows, exportAllRows: exportAllRows, fileId: fileId, MultiCat: multiCat, que240: que240},
+                success: function (da) {
+                    if (da.isMapped) {
+                        ShowSuccess("Data mapped successfully. :)");
+                        setTimeout(function () {
+                            if (da.IsMultiCat) {
+                                window.location.href = "../CategoryMapping/Mapping?fileId=" + fileId;
+                            }
+                            else {
+                                window.location.href = "../MappedTempData/MappedTempData?fileId=" + fileId + "&fileFormatId=" + fileFormatId;
+                                //window.location.href = "../QuestionMapping/QuestionMapping?fileId=" + fileId;
+                            }
+
+                        }, 1000);
+
+                    } else {
+                        $('#btnMapData').removeAttr('disabled');
+                        ShowError('Some error occured. :(');
+                    }
+                },
+                error: function () {
+                    $('#btnMapData').removeAttr('disabled');
+                    ShowError('Some error occured. :(');
+                }
+            });
+        } else {
+            $('#btnMapData').removeAttr('disabled');
+            var str = "";
+
+            if (facilityMapped == false) {
+                str = "Facility/Provider Name ";
+                //ShowError('Facility/Provider Name not mapped. :(');
+            }
+            if (multicatxml == false) {
+                if (str.length == 0) {
+                    str = "ProfileDefinition ";
+                }
+                else {
+                    str += " and ProfileDefinition are ";
+                }
+                //ShowError('ProfileDefinition not mapped. :(');
+            }
+            str += "not mapped. :(";
+            ShowError(str);
+        }
+    }
+
+    $(document).ready(function () {
+        //called when key is pressed in textbox
+        $("#lineCountLimit").keypress(function (e) {
+            //if the letter is not digit then display error and don't type anything
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                return false;
+            }
+        });
+        $("#wrapWidth").keypress(function (e) {
+            //if the letter is not digit then display error and don't type anything
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                return false;
+            }
+        });
+    });
+
+    function SetMsFileOrNot(fid) {
+        $.confirm({
+            'title': 'Ms File Confirmation',
+            'message': 'Are you sure, you want to change the file type to MS?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            url: '@Url.Action("SetMsFileOrNot", "MapData")',
+                            datatype: 'json',
+                            data: { fileId: fid },
+                            success: function (i) {
+                                if (i._flag) {
+                                    ShowSuccess("MS File changed successfully.");
+                                } else {
+                                    ShowError("MS File changed successfully.");
+                                }
+
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    };
+</script>
+
+
+
+<script>
+    function fnopencustomcolumn() {
+        $('#popupCustomColumn').modal('show');
+        $('#customColumndiv').empty();
+        $.ajax({
+            url: '/MapData/GetFormatedColumns',
+            data: { FileFormatId: '@ViewBag.FileFormatId' },
+            datatype: 'json',
+            error: function () {
+                $("#ApiUrl").val("");
+                $("#LicenceType").val("");
+                ShowError('Some error occured. :(');
+                return false;
+            },
+            success: function (data) {
+                $('#defaultcolumnstr').val(data.Columnstring);
+                var str = '';
+                $.each(data.FormatList, function (index, val) {
+                    str += '<div class="row" id="_columnformtId_' + val.Id + '"><div class="col-lg-4">' + val.NewColumnName + '</div><div class="col-lg-4">' + val.TagFormat + '</div><div class="col-lg-4"><button class="btn btn-danger" type="button" onclick=fnRemoveFormat(\'' + val.Id + '\')><i class="fa fa-trash"></i></button></div></div>';
+                });
+                $('#formatedcolumnsdiv').html(str);
+            }
+        });
+    }
+
+    function fnAddColumn() {
+
+        var i = $("input[name^='_newcolumnname_']").length;
+        $('#customColumndiv').append('<div class="row"><div id="_defaultcolumntags_' + i + '" class="col-lg-offset-6 col-lg-6 "></div><div class="col-lg-6"><input type="text" name="_newcolumnname_' + i + '" placeholder="ColumnName"/></div><div id="_tagdata_' + i + '" class="col-lg-6"></div></div>');
+        var str = $('#defaultcolumnstr').val();
+        var str1 = '';
+        $.each(str.split(','), function (_i, v) {
+            str1 += '<span onclick="fnAddtag(\'' + i + '\',\'' + v + '\')">' + v + '</span>';
+        });
+        str1 += '<span onclick="fnAddtag(\'' + i + '\',\' \')">space</span><h6 style="float: left;margin: 10px 0 0 10px;">(click on tag to create custom column)</h6>';
+        $('#_defaultcolumntags_' + i).html(str1);
+
+    }
+
+    function fnRemoveFormat(HeaderFormatId) {
+        $.ajax({
+            url: '/MapData/DeleteFormatedColumn',
+            data: { HeaderFormatId: HeaderFormatId },
+            method: 'POST',
+            datatype: 'json',
+            error: function () {
+                ShowError('Some error occured. :(');
+                return false;
+            },
+            success: function (data) {
+                if (data._flag = true) {
+                    $('#_columnformtId_' + data.HeaderFormatId).remove();
+
+                }
+            }
+        });
+    }
+
+    function fnSaveCustomColumn() {
+
+        var _format = {};
+        _format["FileFormatId"] = '@ViewBag.FileFormatId';
+        _format["FileId"] = '@ViewBag.FileId';
+        var _newFormat = [];
+        //_newFormat.push({ NewColumnName: '', NewFormat: '' });
+        var _validflag = true;
+        $.each($("input[name^='_newcolumnname_']"), function (index, val) {
+            var strtemp = '';
+            $.each($('#_tagdata_' + index).find('span'), function (index1, val1) {
+                strtemp.length > 0 ? strtemp += ',' + $(val1).text() : strtemp += $(val1).text();
+            })
+            if ($("input[name^='_newcolumnname_" + index + "']").val() != '' && strtemp.length > 0) {
+                _newFormat.push({ NewColumnName: $("input[name^='_newcolumnname_" + index + "']").val(), NewFormat: strtemp });
+            }
+            else {
+                _validflag = false;
+            }
+
+        });
+
+        _format["_newFormat"] = _newFormat;
+        if (_validflag == true) {
+            $.ajax({
+                url: '/MapData/SaveFormatedColumn',
+                data: { _format: _format },
+                method: 'POST',
+                datatype: 'json',
+                error: function () {
+                    $("#ApiUrl").val("");
+                    $("#LicenceType").val("");
+                    ShowError('Some error occured. :(');
+                    return false;
+                },
+                success: function (data) {
+                    if (data = 'True') {
+                        $('#popupCustomColumn').modal('hide');
+
+
+                    }
+                }
+            });
+        }
+        else {
+            ShowError('Please provider valid column data');
+        }
+    }
+
+    function fnAddtag(i, name) {
+        $('#_tagdata_' + i).append('<span onclick="this.remove();">' + name + '</span>');
+    }
+
+
+    $("#popupCustomColumn").on("hidden.bs.modal", function () {
+        window.location.reload(true);
+    });
+</script>

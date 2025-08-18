@@ -1,0 +1,618 @@
+﻿@model Carelike.Models.AdminModel.DataFieldCompareModel
+<div class="blank-page widget-shadow scroll" id="style-2 div1">
+    <!--<a class="settings" href=""><i class="fa fa-cog" aria-hidden="true"></i></a>-->
+    <input type="hidden" id="LagacyProviderId" name="LagacyProviderId" value="@(Model.LagacyData != null ? Model.LagacyData.ProviderId : Model.ImporterData[0].ProviderId)" />
+    <input type="hidden" id="ImporterProviderId" name="ImporterProviderId" value="@Model.ImporterData[0].ProviderId" />
+    <div class="form-body">
+        <form class="form-horizontal">
+            <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                <div class="form-group">
+                    <h4><label for="">@Model.DBAName</label> </h4>
+                </div>
+            </div>
+            @if (Model.IsClaimed != null && Model.IsClaimed == true)
+            {
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <div class="pull-right">
+                            <img src="~/Content/carelike/images/allclaimed.png" style="width:70%;" />
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">Address : </label>
+                    <span>@Model.Address </span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">ID: @Model.ProviderId</label>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">Website : </label>
+                    <span><a href="@Model.WebSite">@Model.WebSite</a> </span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">Voice : </label>
+                    <span>@Model.PhoneNumber</span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">fax : </label>
+                    <span>@Model.Fax</span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">Email : </label>
+                    <span><a href="mailto:@Model.Email">@Model.Email</a></span>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="clearfix"><h4>Licenses</h4></div>
+    <table class="table table-bordered ">
+        <thead>
+            <tr>
+                <th>EmptId</th>
+                <th>Membership</th>
+                <th>Issuer</th>
+                <th>Member No.</th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th>EmptId</th>
+                <th>Membership</th>
+                <th>Issuer</th>
+                <th>Member No.</th>
+            </tr>
+        </tfoot>
+        <tbody>
+            @foreach (var item in Model.Licenses)
+            {
+                <tr>
+                    <td>
+                        @item.MembershipId
+                    </td>
+                    <td>
+                        @item.MemberShip
+                    </td>
+                    <td>
+                        @item.Issuer
+                    </td>
+                    <td>
+                        @item.MembershipNumber
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+    <div class="clearfix"><h4>Field Review items</h4></div>
+    <div class="fieldreview">
+        <table class="table table-bordered ">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Feed</th>
+                    <th>Production</th>
+                </tr>
+            </thead>
+            <tbody class="acceptedValue">
+                @if (Model.LagacyData != null)
+                {
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Name) && Model.LagacyData.Name.ToLower().Trim() != Model.ImporterData[0].Name.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Facility/Provider Name	</td>
+                            <td>
+                                @Model.ImporterData[0].Name
+                                <input type="hidden" value="DBAName" />
+                            </td>
+                            <td>@Model.LagacyData.Name</td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].FirstName) && Model.LagacyData.FirstName.ToLower().Trim() != Model.ImporterData[0].FirstName.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Administrator First Name		</td>
+                            <td>
+                                @Model.ImporterData[0].FirstName
+                                <input type="hidden" value="FKAName" />
+                            </td>
+
+                            <td>@Model.LagacyData.FirstName</td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].LastName) && Model.LagacyData.LastName.ToLower().Trim() != Model.ImporterData[0].LastName.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Administrator Last Name	</td>
+                            <td>
+                                @Model.ImporterData[0].LastName
+                                <input type="hidden" value="LAName" />
+                            </td>
+                            <td>@Model.LagacyData.LastName</td>
+                        </tr>
+                    }
+                    if ((Model.LagacyData.pAddress.ToLower().Trim() != Model.ImporterData[0].pAddress.ToLower().Trim()) || (Model.LagacyData.pCity.ToLower().Trim() != Model.ImporterData[0].pCity.ToLower().Trim())
+                        || (Model.LagacyData.pState.ToLower().Trim() != Model.ImporterData[0].pState.ToLower().Trim()) || (Model.LagacyData.pZip.ToLower().Trim() != Model.ImporterData[0].pZip.ToLower().Trim())
+                        || (Model.LagacyData.pCounty.ToLower().Trim() != Model.ImporterData[0].pCounty.ToLower().Trim()))
+                    {
+                        if ((!string.IsNullOrEmpty(Model.ImporterData[0].pAddress)) || (!string.IsNullOrEmpty(Model.ImporterData[0].pCity))
+                        || (!string.IsNullOrEmpty(Model.ImporterData[0].pState)) || (!string.IsNullOrEmpty(Model.ImporterData[0].pZip))
+                        || (!string.IsNullOrEmpty(Model.ImporterData[0].pCounty)))
+                        {
+                            <tr><td colspan="4"><b>Physical Address</b></td></tr>
+                        }
+
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pAddress) && Model.LagacyData.pAddress.ToLower().Trim() != Model.ImporterData[0].pAddress.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>Address	</td>
+                                <td>
+                                    @Model.ImporterData[0].pAddress
+                                    <input type="hidden" value="PAddress" />
+                                </td>
+
+                                <td>@Model.LagacyData.pAddress</td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pCity) && Model.LagacyData.pCity.ToLower().Trim() != Model.ImporterData[0].pCity.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>City	</td>
+                                <td>
+                                    @Model.ImporterData[0].pCity
+                                    <input type="hidden" value="PCity" />
+                                </td>
+                                <td>@Model.LagacyData.pCity</td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pState) && Model.LagacyData.pState.ToLower().Trim() != Model.ImporterData[0].pState.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>State	</td>
+                                <td>
+                                    @Model.ImporterData[0].pState
+                                    <input type="hidden" value="PState" />
+                                </td>
+                                <td>@Model.LagacyData.pState</td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pCounty) && Model.LagacyData.pCounty.ToLower().Trim() != Model.ImporterData[0].pCounty.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>County</td>
+                                <td>
+                                    @Model.ImporterData[0].pCounty
+                                    <input type="hidden" value="PCounty" />
+                                </td>
+                                <td>@Model.LagacyData.pCounty</td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pZip) && Model.LagacyData.pZip.ToLower().Trim() != Model.ImporterData[0].pZip.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>Zip	</td>
+                                <td>
+                                    @Model.ImporterData[0].pZip
+                                    <input type="hidden" value="PZip" />
+                                </td>
+                                <td>@Model.LagacyData.pZip</td>
+                            </tr>
+                        }
+                    }
+
+                    if ((Model.LagacyData.mAddress.ToLower().Trim() != Model.ImporterData[0].mAddress.ToLower().Trim()) || (Model.LagacyData.mCity.ToLower().Trim() != Model.ImporterData[0].mCity.ToLower().Trim())
+                        || (Model.LagacyData.mState.ToLower().Trim() != Model.ImporterData[0].mState.ToLower().Trim()) || (Model.LagacyData.mZip.ToLower().Trim() != Model.ImporterData[0].mZip.ToLower().Trim())
+                        || (Model.LagacyData.mCounty.ToLower().Trim() != Model.ImporterData[0].mCounty.ToLower().Trim()))
+                    {
+                        if ((!string.IsNullOrEmpty(Model.ImporterData[0].mAddress)) || (!string.IsNullOrEmpty(Model.ImporterData[0].mCity))
+                        || (!string.IsNullOrEmpty(Model.ImporterData[0].mState)) || (!string.IsNullOrEmpty(Model.ImporterData[0].mZip))
+                            || (!string.IsNullOrEmpty(Model.ImporterData[0].mCounty)))
+                        {
+                            <tr><td colspan="4"><b>Mailing Address</b></td></tr>
+                        }
+
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mAddress) && Model.LagacyData.mAddress.ToLower().Trim() != Model.ImporterData[0].mAddress.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>Address	</td>
+                                <td>
+                                    @Model.ImporterData[0].mAddress
+                                    <input type="hidden" value="MAddress" />
+                                </td>
+                                <td>@Model.LagacyData.mAddress</td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mCity) && Model.LagacyData.mCity.ToLower().Trim() != Model.ImporterData[0].mCity.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>City	</td>
+                                <td>
+                                    @Model.ImporterData[0].mCity
+                                    <input type="hidden" value="MCity" />
+                                </td>
+                                <td>@Model.LagacyData.mCity</td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mState) && Model.LagacyData.mState.ToLower().Trim() != Model.ImporterData[0].mState.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>State	</td>
+                                <td>
+                                    @Model.ImporterData[0].mState
+                                    <input type="hidden" value="MState" />
+                                </td>
+                                <td>@Model.LagacyData.mState</td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mCounty) && Model.LagacyData.mCounty.ToLower().Trim() != Model.ImporterData[0].mCounty.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>County	</td>
+                                <td>
+                                    @Model.ImporterData[0].mCounty
+                                    <input type="hidden" value="MCounty" />
+                                </td>
+                                <td>@Model.LagacyData.mCounty</td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mZip) && Model.LagacyData.mZip.ToLower().Trim() != Model.ImporterData[0].mZip.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>Zip	</td>
+                                <td>
+                                    @Model.ImporterData[0].mZip
+                                    <input type="hidden" value="MZip" />
+                                </td>
+                                <td>@Model.LagacyData.mZip</td>
+                            </tr>
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Email) && Model.LagacyData.Email.ToLower().Trim() != Model.ImporterData[0].Email.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Email	</td>
+                            <td>
+                                @Model.ImporterData[0].Email
+                                <input type="hidden" value="EmailAddress" />
+                            </td>
+                            <td>@Model.LagacyData.Email</td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Phone) && Model.LagacyData.Phone.ToLower().Trim() != Model.ImporterData[0].Phone.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Phone	</td>
+                            <td>
+                                @Model.ImporterData[0].Phone
+                                <input type="hidden" value="Phone" />
+                            </td>
+                            <td>@Model.LagacyData.Phone</td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Fax) && Model.LagacyData.Fax.ToLower().Trim() != Model.ImporterData[0].Fax.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Fax	</td>
+                            <td>
+                                @Model.ImporterData[0].Fax
+                                <input type="hidden" value="Fax" />
+                            </td>
+                            <td>@Model.LagacyData.Fax</td>
+                        </tr>
+                    }
+
+                    if (Model.ImporterData != null && Model.ImporterData.Count > 0 && Model.ImporterData[0].LicenseNumber != null)
+                    {
+                        if (Model.ImporterData[0].LicenseNumber != Model.EmptLicenseNumber)
+                        {
+                            <tr>
+                                <td>License Number	</td>
+                                <td>
+                                    @Model.ImporterData[0].LicenseNumber
+                                    @*HL-812 [CRND] Importer is not correctly adding data to the database (Showstopper) (Start)
+        For the LicenseNumber field, hidden value not be fax, which causing the issue for provider to be null, while commit process without fax update.*@
+                                    @*<input type="hidden" value="Fax" />*@
+                                    <input type="hidden" value="LicenseNumber" />
+                                    @*Stop*@
+                                </td>
+                                <td>@Model.EmptLicenseNumber</td>
+                            </tr>
+                        }
+                    }
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Name))
+                    {
+                        <tr>
+                            <td>Facility/Provider Name	</td>
+                            <td>
+                                @Model.ImporterData[0].Name
+                                <input type="hidden" value="DBAName" />
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].FirstName))
+                    {
+                        <tr>
+                            <td>Administrator First Name </td>
+                            <td>
+                                @Model.ImporterData[0].FirstName
+                                <input type="hidden" value="FKAName" />
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].LastName))
+                    {
+                        <tr>
+                            <td>Administrator Last Name	</td>
+                            <td>
+                                @Model.ImporterData[0].LastName
+                                <input type="hidden" value="LAName" />
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                    if ((!string.IsNullOrEmpty(Model.ImporterData[0].pAddress)) || (!string.IsNullOrEmpty(Model.ImporterData[0].pCity))
+                        || (!string.IsNullOrEmpty(Model.ImporterData[0].pState)) || (!string.IsNullOrEmpty(Model.ImporterData[0].pZip)))
+                    {
+                        <tr><td colspan="4">Physical Address</td></tr>
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pAddress))
+                        {
+                            <tr>
+                                <td>Address </td>
+                                <td>
+                                    @Model.ImporterData[0].pAddress
+                                    <input type="hidden" value="PAddress" />
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pCity))
+                        {
+                            <tr>
+                                <td>City </td>
+                                <td>
+                                    @Model.ImporterData[0].pCity
+                                    <input type="hidden" value="PCity" />
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pState))
+                        {
+                            <tr>
+                                <td>State </td>
+                                <td>
+                                    @Model.ImporterData[0].pState
+                                    <input type="hidden" value="PState" />
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pZip))
+                        {
+                            <tr>
+                                <td>Zip	</td>
+                                <td>
+                                    @Model.ImporterData[0].pZip
+                                    <input type="hidden" value="PZip" />
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                    }
+
+                    if ((!string.IsNullOrEmpty(Model.ImporterData[0].mAddress)) || (!string.IsNullOrEmpty(Model.ImporterData[0].mCity))
+                        || (!string.IsNullOrEmpty(Model.ImporterData[0].mState)) || (!string.IsNullOrEmpty(Model.ImporterData[0].mZip)))
+                    {
+                        <tr><td colspan="4"><b>Mailing Address</b></td></tr>
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mAddress))
+                        {
+                            <tr>
+                                <td>Address	</td>
+                                <td>
+                                    @Model.ImporterData[0].mAddress
+                                    <input type="hidden" value="MAddress" />
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mCity))
+                        {
+                            <tr>
+                                <td>City	</td>
+                                <td>
+                                    @Model.ImporterData[0].mCity
+                                    <input type="hidden" value="MCity" />
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mState))
+                        {
+                            <tr>
+                                <td>State	</td>
+                                <td>
+                                    @Model.ImporterData[0].mState
+                                    <input type="hidden" value="MState" />
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mZip))
+                        {
+                            <tr>
+                                <td>Zip	</td>
+                                <td>
+                                    @Model.ImporterData[0].mZip
+                                    <input type="hidden" value="MZip" />
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Email))
+                    {
+                        <tr>
+                            <td>Email	</td>
+                            <td>
+                                @Model.ImporterData[0].Email
+                                <input type="hidden" value="EmailAddress" />
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Phone))
+                    {
+                        <tr>
+                            <td>Phone	</td>
+                            <td>
+                                @Model.ImporterData[0].Phone
+                                <input type="hidden" value="Phone" />
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Fax))
+                    {
+                        <tr>
+                            <td>Fax	</td>
+                            <td>
+                                @Model.ImporterData[0].Fax
+                                <input type="hidden" value="Fax" />
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                    if (Model.ImporterData != null && Model.ImporterData.Count > 0 && Model.ImporterData[0].LicenseNumber != null)
+                    {
+                        if (Model.ImporterData[0].LicenseNumber != Model.EmptLicenseNumber)
+                        {
+                            <tr>
+                                <td>License Number	</td>
+                                <td>
+                                    @Model.ImporterData[0].LicenseNumber
+                                    @*HL-812 [CRND] Importer is not correctly adding data to the database (Showstopper) (Start)
+        For the LicenseNumber field, hidden value not be fax, which causing the issue for provider to be null, while commit process without fax update.*@
+                                    @*<input type="hidden" value="Fax" />*@
+                                    <input type="hidden" value="LicenseNumber" />
+                                    @*Stop*@
+                                </td>
+                                <td>@Model.EmptLicenseNumber</td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <form class="form-horizontal">
+        <div class="text-center clearfix">
+            <button id="btnPCommit" type="button" class="btn btn-primary btn-lg " onclick="fnSaveMembershipReview(@((int)Carelike.Enum.FeedAction.Commit), 'Commit','@Model.ProviderId')">Commit</button>
+            <button id="btnRevert" type="button" class="btn btn-primary btn-lg " onclick="fnSaveMembershipReview(@((int)Carelike.Enum.FeedAction.Revert), 'Revert','@Model.ProviderId')">Revert</button>
+            <button id="btnPCancel" type="button" class="btn btn-primary btn-lg " data-dismiss="modal">Cancel</button>
+        </div>
+    </form>
+
+    <div class="clearfix"></div>
+</div>
+
+<script>
+    function fnSaveMembershipReview(actionId, action, provider) {
+        
+        $("#btnPCommit").attr("disabled", "disabled");
+        $("#btnRevert").attr("disabled", "disabled");
+        $("#btnPCancel").attr("disabled", "disabled");
+
+        var feedData = new FormData();
+        feedData.append("FileId", $("#FileId").val());
+        feedData.append("LagacyProviderId", $('#LagacyProviderId').val());
+        feedData.append("ImporterProviderId", $("#ImporterProviderId").val());
+        feedData.append("ActionId", actionId);
+        feedData.append("Comment", $("#txtarea1").val());
+        var acceptstr = '';
+        $.each($('.acceptedValue input[type="hidden"]'), function () {
+            if (acceptstr.length > 0) {
+                acceptstr += ',' + $(this).val();
+            }
+            else {
+                acceptstr = $(this).val();
+            }
+        });
+
+        feedData.append("AcceptString", acceptstr);
+
+        var rejectstr = '';
+        feedData.append("RejectedString", rejectstr);
+
+        var deferstr = '';
+        feedData.append("DeferString", deferstr);
+
+        $.ajax({
+            url: "@Url.Action("SaveMembershipReview")",
+            type: 'POST',
+            cache: false,
+            data: feedData,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                if (data.isSuccess) {
+                    debugger;
+                    ShowSuccess(data.message == '' ? action + "ed successfully. :)" : data.message);
+                    $("#feedMatchModal").modal("hide");
+                    $('#' + provider).closest("tr").remove()
+                    pageshow();
+                   // window.GetSavedFilteredList();
+                } else {
+                    ShowError('Some error occured. :(');
+                    $("#feedMatchModal").modal("hide");
+                }
+
+                $('#btnPCommit').removeAttr('disabled');
+                $('#btnRevert').removeAttr('disabled');
+                $('#btnPCancel').removeAttr('disabled');
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $("#feedMatchModal").modal("hide");
+
+                $('#btnPCommit').removeAttr('disabled');
+                $('#btnRevert').removeAttr('disabled');
+                $('#btnPCancel').removeAttr('disabled');
+            }
+        });
+    }
+    function pageshow() {
+        try {
+            debugger;
+            var data = $('#datatable2_info').html().split(' ')
+            var count = data[data.length - 2].replace(",", "");
+            $('#datatable2_info').empty();
+            count = parseInt(count) - 1;
+            $('#datatable2_info').html('Showing ' + count +' entries');
+        } catch (e) {
+
+        }
+    }
+</script>

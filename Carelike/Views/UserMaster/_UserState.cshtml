@@ -1,0 +1,77 @@
+﻿@model Carelike.Models.AdminModel.UserModel
+@{
+    string Stateids = string.Empty;
+}
+<style type="text/css">
+    .txtLinces {
+        font-size: 15px;
+        /*padding-left:2%;*/
+        text-align: center;
+        width: 50%;
+        border: 1px solid rgba(12, 12, 12, 0.12);
+    }
+</style>
+<div id="allstates">
+    <div class="row">
+        <div class="col-sm-3">
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" id="select-all" name="select-all" value=""> <span>Select All</span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="row statescheckbox">
+        @if (Model.StateList != null)
+        {
+            foreach (var item in Model.StateList)
+            {
+                <div class="col-sm-3">
+                    <div id="UserAppChkSetting" class="form-group text-center">
+                        @if (item.StateSelected == "yes")
+                        {
+                            @*<input type="checkbox" id="chk_@item.StateCode" value="@item.StateCode" name="chkUserApp" onclick="AppendStateid()" checked="checked" />
+                            <label for="@item.StateCode" style="font-size: 20px;">@item.StateCode</label>*@
+
+                            <label for="@item.StateCode" class="draggablePanel" style=" padding-left: 21px;">
+                                <input type="checkbox" class="quechk" title="chk_@item.StateCode" id="chk_@item.StateCode" name="chkUserApp" value="@item.StateCode" onclick="AppendStateid()" checked="checked">
+                                @item.StateCode
+                            </label>
+                        }
+                        else
+                        {
+                            @*<input type="checkbox" id="chk_@item.StateCode" value="@item.StateCode" name="chkUserApp" onclick="AppendStateid()" />
+                            <label for="@item.StateCode" style="font-size: 20px;">@item.StateCode</label>*@
+
+                            <label for="@item.StateCode" class="draggablePanel" style=" padding-left: 21px;">
+                                <input type="checkbox" class="quechk" title="chk_@item.StateCode" id="chk_@item.StateCode" name="chkUserApp" value="@item.StateCode" onclick="AppendStateid()">
+                                @item.StateCode
+                            </label>
+                        }
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+@Html.Hidden("StateIds", Stateids)
+<script>
+    $('#allstates #select-all').click(function () {
+        if ($("#allstates #select-all").is(':checked')) {
+            debugger;
+            $("#allstates input[type=checkbox]").each(function () {
+                if (this.id != "select-all") {
+                    $(this).attr('checked', 'checked');
+                }
+            });
+        } else {
+            $("#allstates input[type=checkbox]").each(function () {
+                if (this.id != "select-all") {
+                    $(this).removeAttr('checked');
+                }
+            });
+        }
+    });
+</script>
+
+

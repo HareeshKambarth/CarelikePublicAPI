@@ -1,0 +1,148 @@
+﻿@using Carelike.Models.AdminModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .form-body {
+        padding: 1em 2em;
+    }
+
+    .modal .row {
+        margin: 0 0;
+    }
+
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+</style>
+<div class="forms CheckActive1" id="ReviewReport">
+    <div class="form-grids row">
+        <h3 class="title1">Items for Ratings review</h3>
+        <div class="blank-page widget-shadow scroll" id="divList">
+
+            <div class="form-body">
+                <form class="form-horizontal">
+                    @if (ViewBag.FileList != null)
+                    {
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                            <div class="form-group">
+                                <label for="FileId">File </label>
+                                @Html.DropDownList("FileId", (IEnumerable<SelectListItem>)ViewBag.FileList, new { @class = "form-control formcontrol", title = "Files", @onchange = "GetFilteredList(this);" })
+                            </div>
+                        </div>
+                    }
+                    <div class="clearfix"></div>
+                </form>
+
+                <div id="P_List">
+              
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="feedMatchModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="feedMatchModalLabel">Data Feed Match</h4>
+            </div>
+            <div class="" id="divCompare">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        GetFilteredList();
+    });
+
+    function GetFilteredList() {
+        var fileId = $("#FileId").val();
+
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetProviderRatingsData")',
+            datatype: 'Json',
+            data: { fileId: fileId },
+            success: function (_categoryList) {
+                var str = '<div class="table-responsive table-border"><table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">' +
+                   ' <thead><tr><th >Name</th><th >Category</th></tr></thead>' +
+                   '<tfoot><tr><th >Name</th><th >Category</th></tr></tfoot><tbody>';
+                $.each(_categoryList, function (index, val) {
+                    str += '<tr><td ><a href="#" onclick="fnGetProvidrData(\'' + val.Id + '\',\'' + val.ImporterProviderId + '\',\'' + val.LegacyProviderId + '\')">' + val.Name + '</a></td><td >' + val.MapFacilitytype + '</td></tr>';
+                });
+                str += '</tbody></table></div>';
+                $('#P_List').html(str);
+
+
+                
+                $("#datatable2").DataTable();
+            }
+        });
+    }
+
+
+    function fnGetProvidrData(CatId, IProviderID, LProviderID) {
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetProviderData")',
+            datatype: 'html',
+            data: { CatID: CatId, IProviderID: IProviderID, LProviderID: LProviderID },
+            success: function (i) {
+                $('#divCompare').html(i);
+                $('#feedMatchModal').modal('show');
+            }
+        });
+    }
+
+    
+</script>
+
+
+<script>
+    function fnSaveRatings(Action, CatId, IProviderId, LProviderId) {
+        var _ratings = {};
+        _ratings["Action"] = Action;
+        _ratings["CatId"] = CatId;
+        _ratings["IProviderID"] = IProviderId;
+        _ratings["LProviderID"] = LProviderId;
+        _ratings["OverallRating"] = $('#OverallRatingval').val();
+        _ratings["HealthInsapectionRating"] = $('#HealthInsapectionRatingval').val();
+        _ratings["QMRating"] = $('#QMRatingval').val();
+        _ratings["StaffingRating"] = $('#StaffingRatingval').val();
+        _ratings["RNStaffRating"] = $('#RNStaffRatingval').val();
+        _ratings["OverallRatingAction"] = $('input[Name="OverallRating"]:checked').val();
+        _ratings["HealthInsapectionRatingAction"] = $('input[Name="HealthInsapectionRating"]:checked').val();
+        _ratings["QMRatingAction"] = $('input[Name="QMRating"]:checked').val();
+        _ratings["StaffingRatingAction"] = $('input[Name="StaffingRating"]:checked').val();
+        _ratings["RNStaffRatingAction"] = $('input[Name="RNStaffRating"]:checked').val();
+
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("SaveRatingsData")',
+            datatype: 'json',
+            data: { _ratings: _ratings },
+            success: function (i) {
+                GetFilteredList();
+                ShowSuccess(Action + "ed successfully. :)");
+                $('#feedMatchModal').modal('hide');
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $('#feedMatchModal').modal('hide');
+            }
+        });
+    }
+</script>

@@ -1,0 +1,426 @@
+﻿@{
+    ViewBag.Title = "Membership";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+
+<div class="forms CheckActive1" id="ReviewReport">
+    <div class="form-grids row">
+        <h3 class="title1">Feeds Available for Membership Review</h3>
+        <div class="blank-page widget-shadow scroll" id="divList">
+            <a class="settingsicn pull-left" href="/ReviewReport/ReviewReport" style="cursor: pointer; font-size: 30px;" title="go back"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-center">
+                <b>FileName: </b>
+                <span>@ViewBag.FileName</span>
+            </div>
+            <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5 text-center">
+                <b>Category: </b>
+                <span>@ViewBag.Category</span>
+                <input type="hidden" value="@ViewBag.Category" id="hdnCategory" />
+                <input type="hidden" value="@ViewBag.State" id="hdnState" />
+                <input type="hidden" value="@ViewBag.FileId" id="hdnFileId" />
+            </div>
+            <div class="clearfix"></div>
+            <div class="form-body">
+                <div id="P_List">
+                    @Html.Partial("P_MemberShipList")
+                </div>
+            </div>
+            <form class="form-horizontal">
+                <div class="text-center clearfix">
+                    <button id="btnExtend" type="button" class="btn btn-primary btn-lg" onclick="ExtendSelected();">Do Not Remove</button>
+                    <button id="btnRemove" type="button" class="btn btn-primary btn-lg" onclick="RemoveSelected();">Remove Membership and Service Type</button>
+                    <button id="btnRemoveEmpt" type="button" class="btn btn-primary btn-lg" onclick="RemoveEmptSelected();">Remove License Only</button>
+                    <button id="btnExpire" type="button" class="btn btn-primary btn-lg" onclick="ExpireSelected();">Remove from ALL Membership Types & Expire&nbsp;&nbsp;&nbsp; <img src="../../Content/Images/CareLike-Nuke-Option2.png" alt="Remove from ALL Membership Types & Expire" style="width: 4%;" /></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="MembershipDetailModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document" style="width:100%; margin:10px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" style="color:#e74c3c;" id="feedMatchModalLabel">Membership Detail</h4>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-center">
+                <b>FileName: </b>
+                <span>@ViewBag.FileName</span>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-center">
+                <b>Category: </b>
+                <span>@ViewBag.Category</span>
+            </div>
+            <div class="clearfix"></div>
+            <div id="divMembershipDetail" style="max-height: 91vh; overflow-x: scroll">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('#tblMembership #checkAll').click(function () {
+        if ($("#tblMembership #checkAll").is(':checked')) {
+            $("#tblMembership input[type=checkbox]").each(function () {
+                if (this.id != "checkAll") {
+                    $(this).attr('checked', 'checked');
+                }
+            });
+
+        } else {
+            $("#tblMembership input[type=checkbox]").each(function () {
+                if (this.id != "checkAll") {
+                    $(this).removeAttr('checked');
+                }
+            });
+        }
+    });
+
+    function ExtendSelected() {
+        $("#btnExtend").attr("disabled", "disabled");
+        $("#btnRemove").attr("disabled", "disabled");
+        $("#btnRemoveEmpt").attr("disabled", "disabled");
+        $("#btnExpire").attr("disabled", "disabled");
+
+        var data = new FormData();
+        var i = 0;
+
+        $("input:checkbox").each(function () {
+            var $this = $(this);
+            if ($this.is(":checked")) {
+                data.append("ProvidersList[" + i + "].FileId", $("#hdnFileId").val());
+                data.append("ProvidersList[" + i + "].ProviderId", $this[0].id);
+                data.append("ProvidersList[" + i + "].EpmtIds", $this[0].title);
+                i++;
+            }
+        });
+        debugger;
+        if (i > 0) {
+            $.ajax({
+                url: '/ReviewReport/ExtendSelected',
+                type: "POST",
+                data: data,
+                processData: false,
+                contentType: false,
+                success: function (result) {
+                    if (result.isExtended) {
+                        ShowSuccess("Selected providers extended successfully. :)");
+                        //GetFilteredList();
+                        GetSavedMembershipReviewData();
+                    }
+                    else {
+                        ShowError('Some error occured. :(');
+                    }
+
+                    $('#btnExtend').removeAttr('disabled');
+                    $('#btnRemove').removeAttr('disabled');
+                    $('#btnRemoveEmpt').removeAttr('disabled');
+                    $('#btnExpire').removeAttr('disabled');
+                },
+                error: function (result) {
+                    ShowError('Some error occured. :(');
+
+                    $('#btnExtend').removeAttr('disabled');
+                    $('#btnRemove').removeAttr('disabled');
+                    $('#btnRemoveEmpt').removeAttr('disabled');
+                    $('#btnExpire').removeAttr('disabled');
+                }
+            });
+        } else {
+            $('#btnExtend').removeAttr('disabled');
+            $('#btnRemove').removeAttr('disabled');
+            $('#btnRemoveEmpt').removeAttr('disabled');
+            $('#btnExpire').removeAttr('disabled');
+        }
+    }
+
+    function RemoveSelected() {
+        $("#btnExtend").attr("disabled", "disabled");
+        $("#btnRemove").attr("disabled", "disabled");
+        $("#btnRemoveEmpt").attr("disabled", "disabled");
+        $("#btnExpire").attr("disabled", "disabled");
+
+        var data = new FormData();
+        var i = 0;
+
+        $("input:checkbox").each(function () {
+            var $this = $(this);
+            if ($this.is(":checked")) {
+                data.append("ProvidersList[" + i + "].FileId", $("#hdnFileId").val());
+                data.append("ProvidersList[" + i + "].ProviderId", $this[0].id);
+                data.append("ProvidersList[" + i + "].EpmtIds", $this[0].title);
+                i++;
+            }
+        });
+        if (i > 0) {
+            $.ajax({
+                url: '/ReviewReport/RemoveSelected',
+                type: "POST",
+                data: data,
+                processData: false,
+                contentType: false,
+                success: function (result) {
+                    if (result.isRemoved) {
+                        ShowSuccess("Selected providers extended successfully. :)");
+                        //GetFilteredList();
+                        GetSavedMembershipReviewData();
+                    }
+                    else {
+                        ShowError('Some error occured. :(');
+                    }
+
+                    $('#btnExtend').removeAttr('disabled');
+                    $('#btnRemove').removeAttr('disabled');
+                    $('#btnRemoveEmpt').removeAttr('disabled');
+                    $('#btnExpire').removeAttr('disabled');
+                },
+                error: function (result) {
+                    ShowError('Some error occured. :(');
+
+                    $('#btnExtend').removeAttr('disabled');
+                    $('#btnRemove').removeAttr('disabled');
+                    $('#btnRemoveEmpt').removeAttr('disabled');
+                    $('#btnExpire').removeAttr('disabled');
+                }
+            });
+        } else {
+            $('#btnExtend').removeAttr('disabled');
+            $('#btnRemove').removeAttr('disabled');
+            $('#btnRemoveEmpt').removeAttr('disabled');
+            $('#btnExpire').removeAttr('disabled');
+        }
+    }
+
+    function RemoveEmptSelected() {
+        $("#btnExtend").attr("disabled", "disabled");
+        $("#btnRemove").attr("disabled", "disabled");
+        $("#btnRemoveEmpt").attr("disabled", "disabled");
+        $("#btnExpire").attr("disabled", "disabled");
+
+        var data = new FormData();
+        var i = 0;
+
+        $("input:checkbox").each(function () {
+            var $this = $(this);
+            if ($this.is(":checked")) {
+                data.append("ProvidersList[" + i + "].FileId", $("#hdnFileId").val());
+                data.append("ProvidersList[" + i + "].ProviderId", $this[0].id);
+                data.append("ProvidersList[" + i + "].EpmtIds", $this[0].title);
+                i++;
+            }
+        });
+
+        if (i > 0) {
+            $.ajax({
+                url: '/ReviewReport/RemoveEmptSelected',
+                type: "POST",
+                data: data,
+                processData: false,
+                contentType: false,
+                success: function (result) {
+                    if (result.isRemovedEpmt) {
+                        ShowSuccess("Selected licenses removed successfully. :)");
+                        //GetFilteredList();
+                        GetSavedMembershipReviewData();
+                    }
+                    else {
+                        ShowError('Some error occured. :(');
+                    }
+
+                    $('#btnExtend').removeAttr('disabled');
+                    $('#btnRemove').removeAttr('disabled');
+                    $('#btnRemoveEmpt').removeAttr('disabled');
+                    $('#btnExpire').removeAttr('disabled');
+                },
+                error: function (result) {
+                    ShowError('Some error occured. :(');
+
+                    $('#btnExtend').removeAttr('disabled');
+                    $('#btnRemove').removeAttr('disabled');
+                    $('#btnRemoveEmpt').removeAttr('disabled');
+                    $('#btnExpire').removeAttr('disabled');
+                }
+            });
+        } else {
+            $('#btnExtend').removeAttr('disabled');
+            $('#btnRemove').removeAttr('disabled');
+            $('#btnRemoveEmpt').removeAttr('disabled');
+            $('#btnExpire').removeAttr('disabled');
+        }
+    }
+
+    function ExpireSelected() {
+        $("#btnExtend").attr("disabled", "disabled");
+        $("#btnRemove").attr("disabled", "disabled");
+        $("#btnRemoveEmpt").attr("disabled", "disabled");
+        $("#btnExpire").attr("disabled", "disabled");
+
+        var data = new FormData();
+        var i = 0;
+
+        $("input:checkbox").each(function () {
+            var $this = $(this);
+            if ($this.is(":checked")) {
+                data.append("ProvidersList[" + i + "].FileId", $("#hdnFileId").val());
+                data.append("ProvidersList[" + i + "].ProviderId", $this[0].id);
+                data.append("ProvidersList[" + i + "].EpmtIds", $this[0].title);
+                i++;
+            }
+        });
+
+        if (i > 0) {
+            $.ajax({
+                url: '/ReviewReport/ExpireSelected',
+                type: "POST",
+                data: data,
+                processData: false,
+                contentType: false,
+                success: function (result) {
+                    if (result.expire) {
+                        ShowSuccess("All selected membership types removed successfully. :)");
+                        //GetFilteredList();
+                        GetSavedMembershipReviewData();
+                    }
+                    else {
+                        ShowError('Some error occured. :(');
+                    }
+
+                    $('#btnExtend').removeAttr('disabled');
+                    $('#btnRemove').removeAttr('disabled');
+                    $('#btnRemoveEmpt').removeAttr('disabled');
+                    $('#btnExpire').removeAttr('disabled');
+                },
+                error: function (result) {
+                    ShowError('Some error occured. :(');
+
+                    $('#btnExtend').removeAttr('disabled');
+                    $('#btnRemove').removeAttr('disabled');
+                    $('#btnRemoveEmpt').removeAttr('disabled');
+                    $('#btnExpire').removeAttr('disabled');
+                }
+            });
+        } else {
+            $('#btnExtend').removeAttr('disabled');
+            $('#btnRemove').removeAttr('disabled');
+            $('#btnRemoveEmpt').removeAttr('disabled');
+            $('#btnExpire').removeAttr('disabled');
+        }
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        $("#tblMembership").DataTable({
+            aLengthMenu: [[10, 25, 50, 100, 200, 500], [10, 25, 50, 100, 200, 500]],
+            iDisplayLength: 10
+        });
+
+        $('#tblMembership #checkAll').click(function () {
+            if ($("#tblMembership #checkAll").is(':checked')) {
+                $("#tblMembership input[type=checkbox]").each(function () {
+                    if (this.id != "checkAll") {
+                        $(this).attr('checked', 'checked');
+                    }
+                });
+
+            } else {
+                $("#tblMembership input[type=checkbox]").each(function () {
+                    if (this.id != "checkAll") {
+                        $(this).removeAttr('checked');
+                    }
+                });
+            }
+        });
+    });
+
+    function GetFilteredList()
+    {
+        var fileId = $("#hdnFileId").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("ReviewMembershipFilterData")',
+            datatype: 'html',
+            data: { fileId: fileId },
+            success: function (i) {
+                $("#P_List").empty();
+                $("#P_List").html(i);
+                $("#tblMembership").DataTable({
+                    aLengthMenu: [[10, 25, 50, 100, 200, 500], [10, 25, 50, 100, 200, 500]],
+                    iDisplayLength: 10
+                });
+
+                $('#tblMembership #checkAll').click(function () {
+                    if ($("#tblMembership #checkAll").is(':checked')) {
+                        $("#tblMembership input[type=checkbox]").each(function () {
+                            if (this.id != "checkAll") {
+                                $(this).attr('checked', 'checked');
+                            }
+                        });
+
+                    } else {
+                        $("#tblMembership input[type=checkbox]").each(function () {
+                            if (this.id != "checkAll") {
+                                $(this).removeAttr('checked');
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    function GetSavedMembershipReviewData()
+    {
+        var fileId = $("#hdnFileId").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetSavedMembershipReviewData")',
+            datatype: 'html',
+            data: { fileId: fileId },
+            success: function (i) {
+                $("#P_List").empty();
+                $("#P_List").html(i);
+                $("#tblMembership").DataTable({
+                    aLengthMenu: [[10, 25, 50, 100, 200, 500], [10, 25, 50, 100, 200, 500]],
+                    iDisplayLength: 10
+                });
+
+                $('#tblMembership #checkAll').click(function () {
+                    if ($("#tblMembership #checkAll").is(':checked')) {
+                        $("#tblMembership input[type=checkbox]").each(function () {
+                            if (this.id != "checkAll") {
+                                $(this).attr('checked', 'checked');
+                            }
+                        });
+
+                    } else {
+                        $("#tblMembership input[type=checkbox]").each(function () {
+                            if (this.id != "checkAll") {
+                                $(this).removeAttr('checked');
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    function MembershipDetail(providerId) {
+        var fileId = $("#hdnFileId").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("MembershipDetail")',
+            datatype: 'html',
+            data: { providerId: providerId, fileId: fileId },
+            success: function (i) {
+                $("#divMembershipDetail").show();
+                $("#divMembershipDetail").empty();
+                $("#divMembershipDetail").html(i);
+            }
+        });
+    }
+</script>

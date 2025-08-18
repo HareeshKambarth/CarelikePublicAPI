@@ -1,0 +1,53 @@
+﻿
+<div id="map" style="height:50vh;"></div>
+<script>
+    var stagemap;
+    var legacymap;
+    var place = "";
+    var address = "";
+    var latitude = "";
+    var longitude = "";
+    var geocoder;
+    var lgeocoder;
+    lgeocoder = new google.maps.Geocoder();
+    stagemap = null;
+    stagemap = new google.maps.Map(document.getElementById('map'), {
+        center: { lat: 34.096334, lng: -84.262320 },
+        zoom: 17,
+        zoomControl: true,
+        mapTypeControl: false,
+        scaleControl: true,
+        streetViewControl: true,
+        rotateControl: true,
+        fullscreenControl: false,
+        scrollwheel: false,
+        navigationControl: false,
+        draggable: true
+    });
+    var Physicaladdress = '@ViewBag.PhysicalAddress';
+    var Mailingaddress = '@ViewBag.MailingAddress';
+
+    geocoder = new google.maps.Geocoder();
+
+    if (Physicaladdress != ',,,') {
+        codeAddress(Physicaladdress, stagemap);
+    }
+    if (Mailingaddress != ',,,') {
+        codeAddress(Mailingaddress, stagemap);
+    }
+    function codeAddress(address, map) {
+        //In this case it gets the address from an element on the page, but obviously you  could just pass it to the method instead
+        geocoder.geocode({ 'address': address }, function (results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                //In this case it creates a marker, but you can get the lat and lng from the location.LatLng
+                map.setCenter(results[0].geometry.location);
+                var marker = new google.maps.Marker({
+                    map: map,
+                    position: results[0].geometry.location
+                });
+            } else {
+                alert('Geocode was not successful for the following reason: ' + status);
+            }
+        });
+    }
+</script>

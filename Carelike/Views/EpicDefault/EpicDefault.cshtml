@@ -1,0 +1,245 @@
+﻿@{
+    ViewBag.Title = "EpicDefault";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divEdit">
+        <div class="form-title">
+            <h4>Epic Default Mapping</h4>
+            <span class="pull-right" onclick="showList();"><i class="fa fa-list" aria-hidden="true"></i></span>
+        </div>
+        <div class="form-body">
+            <div id="P_Main">
+                @Html.Partial("P_Main")
+            </div>
+        </div>
+    </div>
+    <div class=" form-grids row form-grids-right" id="divList">
+
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4>Epic Default Mapping Listing</h4>
+                @if (ViewBag.RightAdd == "True")
+                {
+                    <span class="pull-right" onclick="fnReset(); ClearSelection(); showEdit(); "><i class="fa fa-plus-circle" aria-hidden="true"></i></span>
+                }
+            </div>
+            <div class="form-body">
+                <div class="col-lg-1">
+                    <label>Select Year</label>
+                </div>
+                <div class="col-lg-3">
+                    <select class="form-control" id="Yearddl" onchange="datatablelist()">
+                        <option selected>2018</option>
+                        <option>2017</option>
+                    </select>
+                </div>
+                <br />
+                <br />
+                <div id="P_List">
+                    @Html.Partial("P_List")
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<script type="text/javascript">
+    //bind datatabe dynamically
+    function datatablelist() {
+        let version = $("#Yearddl").val();
+        $('#errormsg').empty();
+        $('#example').DataTable().destroy();
+        $('#example').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+               { 'bSortable': false, 'aTargets': [0, 3, 4, 5] }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                //aoData.push();
+                aoData.push({ "name": "version", "value": version });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#example").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+
+    $(document).ready(function () {
+        datatablelist();
+        OnComplete();        
+    });
+    
+    function OnComplete() {
+        fnReset();
+        showList();
+        datatablelist();
+    }
+
+    function showList() {
+        $("#divEdit").hide();
+        $("#divList").show();
+    }
+
+    function showEdit() {
+        $("#divEdit").show();
+        $("#divList").hide();
+    }
+
+    function Begin() {
+        //var states = $("#RegionDefinitionId").val();
+        //var categories = $("#ProfileDefinitionId").val();
+        //if (states != '' && categories != '') {
+        //    return true;
+        //}
+        //ShowError('Please select States and Categories. :(');
+        //return false;
+    }
+
+    //activates/deactivates record
+    function SetActiveDeactive(id, active) {
+        var msg = "activate";
+        if (active === 'Y') {
+            msg = "de-activate";
+        }
+        var cnf = "Activation";
+        if (active === 'Y') {
+            cnf = "De-activation";
+        }
+        $.confirm({
+            'title': '' + cnf + ' Confirmation',
+            'message': 'Are you sure, you want to ' + msg + ' this mapping?',
+            'buttons': {
+                'Yes': {
+                    'class': 'blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            url: '@Url.Action("SetActiveDeactive")',
+                            datatype: 'html',
+                            data: { customerId: id },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                ShowSuccess("Mapping " + msg + "d successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+    function ClearSelection() {
+        $('#RegionDefinitionId').val('');
+        $('#ProfileDefinitionId').val('');
+        $('#AddressTypeId').val('');
+    }
+
+    function Ondelete(cid) {
+        $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this Mapping?',
+            'buttons': {
+                'Yes': {
+                    'class': 'blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("Delete")',
+                            data: { mappingId: cid },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                fnReset();
+                                OnComplete();
+                                ShowSuccess("Mapping deleted successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+    function GetResponseList() {
+        let questionId = $("#CL_QuestionId").val();
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetResponseList")',
+            datatype: 'json',
+            data: { questionId: questionId },
+            success: function (data) {
+                $("#CL_RO_Id").html("");
+                $("#CL_RO_Id").append($('<option>Select</option>'));
+                $.each($.parseJSON(data), function (i, res) {
+                    $("#CL_RO_Id").append($('<option></option>').val(res.ResponseOptionId).html(res.ResponseOptionText))
+                });
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function GetQuestionList() {
+        let categoryId = $("#CL_Category").val();
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetQuestionList")',
+            datatype: 'json',
+            data: { categoryId: categoryId },
+            success: function (data) {
+                $("#CL_QuestionId").html("");
+                $("#CL_QuestionId").append($('<option>Select</option>'));
+                $.each($.parseJSON(data), function (i, res) {
+                    $("#CL_QuestionId").append($('<option></option>').val(res.QuestionId).html(res.QuestionText))
+                });
+                GetResponseList();
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+</script>
+

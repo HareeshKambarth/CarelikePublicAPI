@@ -1,0 +1,268 @@
+﻿@model Carelike.Models.AdminModel.MelisaModel
+@{
+    var stageData = Model.MelissaStageDataList != null ? Model.MelissaStageDataList.FirstOrDefault() : null;
+    var melissaData = Model.MelissaDataList != null ? Model.MelissaDataList.FirstOrDefault() : null;
+}
+
+<div class="widget-shadow scroll" id="style-2 div1">
+    <div class="clearfix">
+        @if (stageData != null)
+        {
+            <h3>@stageData.CompanyName</h3>
+            <input type="hidden" id="hdnMellisaProviderId" value="@stageData.PartyId" />
+            <input type="hidden" id="hdnMellisaFeedId" value="@stageData.FeedId" />
+        }
+        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+            @if (stageData != null)
+            {
+                <table id="feedData" class="table table-bordered" style="background:#f9f9f9;">
+                    <tbody>
+                        <tr>
+                            <td colspan="2" align="center"><strong>Incoming Data</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Physical Address</th>
+                            <td>
+                                <div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <span>Address:<input type="text" id="txtMelissaPAddress" value="@stageData.PAddress" class="form-control" maxlength="200" /></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                                        <span>City:<input type="text" id="txtMelissaPCity" value="@stageData.PCity" class="form-control" maxlength="50" /></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>State:<input type="text" id="txtMelissaPState" value="@stageData.PState" class="form-control" maxlength="2" /></span>
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                        <span>County:<input type="text" id="txtMelissaPCounty" value="@stageData.PCounty" class="form-control" maxlength="50" /></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>Zip:<input type="text" id="txtMelissaPZip" value="@stageData.PZip" class="form-control" maxlength="5" /></span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Mailing Address</th>
+                            <td>
+                                <div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <span>Address:<input type="text" id="txtMelissaMAddress" value="@stageData.MAddress" class="form-control" maxlength="200" /></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                                        <span>City:<input type="text" id="txtMelissaMCity" value="@stageData.MCity" class="form-control" maxlength="50" /></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>State:<input type="text" id="txtMelissaMState" value="@stageData.MState" class="form-control" maxlength="2" /></span>
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                        <span>County:<input type="text" id="txtMelissaMCounty" value="@stageData.MCounty" class="form-control" maxlength="50" /></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>Zip:<input type="text" id="txtMelissaMZip" value="@stageData.MZip" class="form-control" maxlength="5" /></span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            }
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+            @if (melissaData != null)
+            {
+                <table id="melissaData" class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <td colspan="2" align="center"><strong>Melissa Data</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Physical Address</th>
+                            <td>
+                                <div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <span>Address:<input type="text" id="txtMelissaComparePAddress" value="@melissaData.PAddress" class="form-control" maxlength="200" /></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                                        <span>City:<input type="text" id="txtMelissaComparePCity" value="@melissaData.PCity" class="form-control" maxlength="50" /></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>State:<input type="text" id="txtMelissaComparePState" value="@melissaData.PState" class="form-control" maxlength="2" /></span>
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                        <span>County:<input type="text" id="txtMelissaComparePCounty" value="@melissaData.PCounty" class="form-control" maxlength="50" /></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>Zip:<input type="text" id="txtMelissaComparePPostalCode" value="@melissaData.PPostalCode" class="form-control" maxlength="5" /></span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Mailing Address</th>
+                            <td>
+                                <div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <span>Address:<input type="text" id="txtMelissaCompareMAddress" value="@melissaData.MAddress" class="form-control" maxlength="200" /></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                                        <span>City:<input type="text" id="txtMelissaCompareMCity" value="@melissaData.MCity" class="form-control" maxlength="50" /></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>State:<input type="text" id="txtMelissaCompareMState" value="@melissaData.MState" class="form-control" maxlength="2" /></span>
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                        <span>County:<input type="text" id="txtMelissaCompareMCounty" value="@melissaData.MCounty" class="form-control" maxlength="50" /></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>Zip:<input type="text" id="txtMelissaCompareMPostalCode" value="@melissaData.MPostalCode" class="form-control" maxlength="5" /></span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <table id="melissaData" class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <td colspan="2" align="center"><strong>Melissa Data</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Physical Address</th>
+                            <td>
+                                <div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <span>Address:<input type="text" id="txtMelissaComparePAddress" value="" class="form-control" maxlength="200"></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                                        <span>City:<input type="text" id="txtMelissaComparePCity" value="" class="form-control" maxlength="50"></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>State:<input type="text" id="txtMelissaComparePState" value="" class="form-control" maxlength="2"></span>
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                        <span>County:<input type="text" id="txtMelissaComparePCounty" value="" class="form-control" maxlength="50"></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>Zip:<input type="text" id="txtMelissaComparePPostalCode" value="" class="form-control" maxlength="5"></span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Mailing Address</th>
+                            <td>
+                                <div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <span>Address:<input type="text" id="txtMelissaCompareMAddress" value="" class="form-control" maxlength="200"></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                                        <span>City:<input type="text" id="txtMelissaCompareMCity" value="" class="form-control" maxlength="50"></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>State:<input type="text" id="txtMelissaCompareMState" value="" class="form-control" maxlength="2"></span>
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                        <span>County:<input type="text" id="txtMelissaCompareMCounty" value="" class="form-control" maxlength="50"></span>
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                        <span>Zip:<input type="text" id="txtMelissaCompareMPostalCode" value="" class="form-control" maxlength="5"></span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    @if (stageData != null)
+    {
+        <div class="bottombuttons">
+            <form class="form-horizontal">
+                <div class="text-center clearfix form-body">
+                    <button type="button" class="btn btn-primary btn-lg" onclick="SaveMelissaAction();">Save Melissa Data</button>
+                    <button type="button" class="btn btn-primary btn-lg" onclick="CloseMelissaAction();">Close</button>
+                </div>
+            </form>
+        </div>
+    }
+</div>
+
+<script>
+    function SaveMelissaAction() {
+        var providerId = $("#hdnMellisaProviderId").val();
+        var feedId = $("#hdnMellisaFeedId").val();
+        var melissaData = new FormData();
+        melissaData.append("FileId", $("#FileId").val());
+        melissaData.append("ImporterProviderId", providerId);
+        melissaData.append("FeedId", feedId);
+
+        melissaData.append("SPhysicalAddress", $("#txtMelissaPAddress").val());
+        melissaData.append("SPhysicalCity", $("#txtMelissaPCity").val());
+        melissaData.append("SPhysicalState", $("#txtMelissaPState").val());
+        melissaData.append("SPhysicalZip", $("#txtMelissaPZip").val());
+        melissaData.append("SPhysicalCounty", $("#txtMelissaPCounty").val());
+
+        melissaData.append("SMailingAddress", $("#txtMelissaMAddress").val());
+        melissaData.append("SMailingCity", $("#txtMelissaMCity").val());
+        melissaData.append("SMailingState", $("#txtMelissaMState").val());
+        melissaData.append("SMailingZip", $("#txtMelissaMZip").val());
+        melissaData.append("SMailingCounty", $("#txtMelissaMCounty").val());
+
+        melissaData.append("EPhysicalAddress", $("#txtMelissaComparePAddress").val());
+        melissaData.append("EPhysicalCity", $("#txtMelissaComparePCity").val());
+        melissaData.append("EPhysicalState", $("#txtMelissaComparePState").val());
+        melissaData.append("EPhysicalZip", $("#txtMelissaComparePPostalCode").val());
+        melissaData.append("EPhysicalCounty", $("#txtMelissaComparePCounty").val());
+
+        melissaData.append("EMailingAddress", $("#txtMelissaCompareMAddress").val());
+        melissaData.append("EMailingCity", $("#txtMelissaCompareMCity").val());
+        melissaData.append("EMailingState", $("#txtMelissaCompareMState").val());
+        melissaData.append("EMailingZip", $("#txtMelissaCompareMPostalCode").val());
+        melissaData.append("EMailingCounty", $("#txtMelissaCompareMCounty").val());
+
+        $.ajax({
+            url: "@Url.Action("SaveMelissaData")",
+            type: 'POST',
+            cache: false,
+            data: melissaData,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                if (data.isSuccess) {
+                    ShowSuccess("Melissa data updated successfully. :)");
+                    $("#melissaCompareModal").modal("hide");
+                    window.datatablelist();
+                } else {
+                    ShowError('Some error occured. :(');
+                    $("#melissaCompareModal").modal("hide");
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $("#melissaCompareModal").modal("hide");
+            }
+        });
+    }
+
+    function CloseMelissaAction() {
+        $("#melissaCompareModal").modal("hide");
+    }
+</script>

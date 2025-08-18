@@ -1,0 +1,245 @@
+﻿@model Carelike.Controllers.DisplayProviderRating
+
+<style>
+    .filledstar {
+        color: darkgoldenrod;
+    }
+
+    .emptystar {
+        color: lightgray;
+    }
+</style>
+
+<div class="blank-page widget-shadow scroll" id="style-2 div1">
+    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+        <div class="form-group">
+            <label>Provider: </label>
+            <span>@Model.Name</span>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+        <div class="form-group">
+            <label>Category: </label>
+            <span>@Model.MapFacilitytype</span>
+        </div>
+    </div>
+    <div class="fieldreview">
+        <table class="table table-bordered ">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Feed</th>
+                    <th>Production</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Overall Rating	</td>
+                    <td>
+                        <input type="hidden" id="OverallRatingval" name="OverallRatingval" value="@Model.OverallRating" />
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i <= Model.OverallRating)
+                            {
+                                <i class="fa fa-star filledstar"></i>
+                            }
+                            else
+                            {
+                                <i class="fa fa-star emptystar"></i>
+                            }
+                        }
+
+
+                    </td>
+                    <td>
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i <= Model.LOverallRating)
+                            {
+                                <i class="fa fa-star filledstar"></i>
+                            }
+                            else
+                            {
+                                <i class="fa fa-star emptystar"></i>
+                            }
+                        }
+                    </td>
+                    <td>
+                        <label>
+                            <input type="radio" name="OverallRating" rotype="Accept" value="Accept" />
+                            Accept
+                        </label>
+                        <label>
+                            <input type="radio" name="OverallRating" rotype="Reject" value="Reject" />
+                            Reject
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Health Insapection Rating	</td>
+                    <td>
+                        <input type="hidden" id="HealthInsapectionRatingval" name="HealthInsapectionRatingval" value="@Model.HealthInsapectionRating" />
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i <= Model.HealthInsapectionRating)
+                            {
+                                <i class="fa fa-star filledstar"></i>
+                            }
+                            else
+                            {
+                                <i class="fa fa-star emptystar"></i>
+                            }
+                        }
+
+                    </td>
+                    <td>
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i <= Model.LHealthInsapectionRating)
+                            {
+                                <i class="fa fa-star filledstar"></i>
+                            }
+                            else
+                            {
+                                <i class="fa fa-star emptystar"></i>
+                            }
+                        }
+                    </td>
+                    <td>
+                        <label>
+                            <input type="radio" name="HealthInsapectionRating" rotype="Accept" value="Accept" />
+                            Accept
+                        </label>
+                        <label>
+                            <input type="radio" name="HealthInsapectionRating" rotype="Reject" value="Reject" />
+                            Reject
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>QM Rating	</td>
+                    <td>
+                        <input type="hidden" id="QMRatingval" name="QMRatingval" value="@Model.QMRating" />
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i <= Model.QMRating)
+                            {
+                                <i class="fa fa-star filledstar"></i>
+                            }
+                            else
+                            {
+                                <i class="fa fa-star emptystar"></i>
+                            }
+                        }
+                    </td>
+                    <td>
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i <= Model.LQMRating)
+                            {
+                                <i class="fa fa-star filledstar"></i>
+                            }
+                            else
+                            {
+                                <i class="fa fa-star emptystar"></i>
+                            }
+                        }
+                    </td>
+                    <td>
+                        <label>
+                            <input type="radio" name="QMRating" rotype="Accept" value="Accept" />
+                            Accept
+                        </label>
+                        <label>
+                            <input type="radio" name="QMRating" rotype="Reject" value="Reject" />
+                            Reject
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Staffing Rating	</td>
+                    <td>
+                        <input type="hidden" id="StaffingRatingval" name="StaffingRatingval" value="@Model.StaffingRating" />
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i <= Model.StaffingRating)
+                            {
+                                <i class="fa fa-star filledstar"></i>
+                            }
+                            else
+                            {
+                                <i class="fa fa-star emptystar"></i>
+                            }
+                        }
+                    </td>
+                    <td>
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i <= Model.LStaffingRating)
+                            {
+                                <i class="fa fa-star filledstar"></i>
+                            }
+                            else
+                            {
+                                <i class="fa fa-star emptystar"></i>
+                            }
+                        }
+
+                    </td>
+                    <td>
+                        <label>
+                            <input type="radio" name="StaffingRating" rotype="Accept" value="Accept" />
+                            Accept
+                        </label>
+                        <label>
+                            <input type="radio" name="StaffingRating" rotype="Reject" value="Reject" />
+                            Reject
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>RN Staff Rating	</td>
+                    <td><input type="hidden" id="RNStaffRatingval" name="RNStaffRatingval" value="@Model.RNStaffRating" />
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i <= Model.RNStaffRating)
+                            {
+                                <i class="fa fa-star filledstar"></i>
+                            }
+                            else
+                            {
+                                <i class="fa fa-star emptystar"></i>
+                            }
+                        }
+                    </td>
+                    <td>@for (var i = 0; i < 5; i++)
+                    {
+                        if (i <= Model.LRNStaffRating)
+                        {
+                            <i class="fa fa-star filledstar"></i>
+                        }
+                        else
+                        {
+                            <i class="fa fa-star emptystar"></i>
+                        }
+                    }</td>
+                    <td>
+                        <label>
+                            <input type="radio" name="RNStaffRating" rotype="Accept" value="Accept" />
+                            Accept
+                        </label>
+                        <label>
+                            <input type="radio" name="RNStaffRating" rotype="Reject" value="Reject" />
+                            Reject
+                        </label>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="text-center clearfix">
+        <button id="btnCommit" type="button" class="btn btn-primary btn-lg " onclick="fnSaveRatings('Commit', '@Model.Id', '@Model.ImporterProviderId', '@Model.LegacyProviderId')">Commit</button>
+        <button id="btnCancel" type="button" class="btn btn-primary btn-lg " data-dismiss="modal" onclick="fnSaveRatings('Cancel', '@Model.Id', '@Model.ImporterProviderId', '@Model.LegacyProviderId')">Cancel</button>
+    </div>
+</div>

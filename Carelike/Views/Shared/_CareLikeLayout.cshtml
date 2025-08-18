@@ -1,0 +1,232 @@
+﻿@{
+    string image = "..\\Content\\images\\avatar.jpg", applogo = "..\\Content\\carelike\\images\\logo.png";
+    try
+    {
+        image = !string.IsNullOrEmpty(Session["Image"].ToString()) ? Session["Image"].ToString() : "..\\Content\\images\\avatar.jpg";
+        applogo = !string.IsNullOrEmpty(Session["AppLogo"].ToString()) ? Session["AppLogo"].ToString() : "..\\Content\\carelike\\images\\logo.png";
+    }
+    catch { }
+}
+<!--
+Author: W3layouts
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareLike</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+    <!-- Bootstrap Core CSS -->
+    <link href="~/Content/carelike/css/bootstrap.css" rel='stylesheet' type='text/css' />
+    <!-- Custom CSS -->
+    <link href="~/Content/carelike/css/style.css" rel='stylesheet' type='text/css' />
+    <!-- font CSS -->
+    <!-- font-awesome icons -->
+    <link href="~/Content/carelike/css/font-awesome.css" rel="stylesheet">
+    <!-- //font-awesome icons -->
+    <!-- js-->
+    <script src="~/Content/carelike/js/jquery-1.11.1.min.js"></script>
+    <script src="~/Content/carelike/js/modernizr.custom.js"></script>
+    <!--webfonts-->
+    <link href='//fonts.googleapis.com/css?family=Roboto+Condensed:400,300,300italic,400italic,700,700italic' rel='stylesheet' type='text/css'>
+    <!--//webfonts-->
+    <!--animate-->
+    <link href="~/Content/carelike/css/animate.css" rel="stylesheet" type="text/css" media="all">
+    <!-- JQuery DataTable Css -->
+    <link href="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBPFKbiOYZAEMtR5YXXPLgPMcM2XDVCclc&libraries=places,geometry,drawing"></script>
+    <script src="~/Content/carelike/js/wow.min.js"></script>
+    <script>
+        new WOW().init();
+    </script>
+    <!--//end-animate-->
+    <!-- chart -->
+    <script src="~/Content/carelike/js/Chart.js"></script>
+    <!-- //chart -->
+    <!-- Metis Menu -->
+    <script src="~/Content/carelike/js/metisMenu.min.js"></script>
+    <script src="~/Content/carelike/js/custom.js"></script>
+    <link href="~/Content/carelike/css/custom.css" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="~/Content/toastr.css?1422823298" />
+    <link href="~/Content/jquery.confirm.css" rel="stylesheet" />
+    <style>
+        .prfil-img img {
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+        }
+    </style>
+    <!--//Metis Menu -->
+</head>
+<body class="cbp-spmenu-push">
+    <div class="main-content">
+        <!--left-fixed -navigation-->
+        <div class=" sidebar" role="navigation">
+            <div class="navbar-collapse">
+                <nav class="cbp-spmenu cbp-spmenu-vertical cbp-spmenu-left" id="cbp-spmenu-s1">
+                    @Html.Partial("P_Menu")
+                    <!-- //sidebar-collapse -->
+                    <div class="menubar-foot-panel footer">
+                        <small class="no-linebreak hidden-folded">
+                            <span class="opacity-75"><a data-toggle="modal" href="#privacyModal" style="color:white;">Privacy Policy</a></span>
+                        </small>
+                        <br />
+                        <small class="no-linebreak hidden-folded">
+                            <span class="opacity-75">&copy; @DateTime.Now.Year CareLike. All Rights Reserved</span>
+                        </small>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <!--left-fixed -navigation-->
+        <!-- header-starts -->
+        <div class="sticky-header header-section ">
+            <div class="col-sm-4">
+
+                <!--toggle button start-->
+                <button id="showLeftPush"><i class="fa fa-bars"></i></button>
+                <!--toggle button end-->
+                <!--logo -->
+                <div class="logo">
+                    <a href="#">
+                        @*<img alt="Home" src="~/Content/carelike/images/logo.png" />*@
+                        <img alt="Home" src="@applogo" />
+                    </a>
+                </div>
+                <!--//logo-->
+
+                <div class="clearfix"> </div>
+            </div>
+            <div class="text-center col-sm-4">
+                <h3 style="margin-top:15px;" class="title1" id="apigenerator">@ViewBag.ApiGenerator</h3>
+            </div>
+            <div class="col-sm-4">
+                <div class="profile_details_left">
+                    <!--notifications of menu start -->
+                    <ul class="nofitications-dropdown">
+                        <li class="dropdown head-dpdn" style="border:0;">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><span class=" ">@ViewBag.CampaignName</span></a>
+                        </li>
+                    </ul>
+                    <div class="clearfix"> </div>
+                </div>
+                <!--notification menu end -->
+                <div class="profile_details">
+                    <ul>
+                        <li class="dropdown profile_details_drop">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                                <div class="profile_img">
+                                    <span class="prfil-img"><img src="@image" alt=""> </span>
+                                    <div class="user-name">
+                                        @if (ViewBag.Name != null)
+                                        {
+                                            <p>
+                                                @ViewBag.Name
+                                            </p>
+                                        }
+                                        <span>@ViewBag.Role</span>
+                                    </div>
+                                    <i class="fa fa-angle-down lnr"></i>
+                                    <i class="fa fa-angle-up lnr"></i>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </a>
+                            <ul class="dropdown-menu drp-mnu">
+                                <li>
+                                    <a href="../Login/Logout"><i class="fa fa-sign-out"></i> Logout</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+            <div class="clearfix"> </div>
+        </div>
+        <!-- //header-ends -->
+        <!-- main content start-->
+        <div id="page-wrapper">
+            <div class="main-page">
+                @RenderBody()
+            </div>
+        </div>
+        <!-- main content end-->
+
+    </div>
+
+    <div id="dvLoading" style="display: none;">
+        <div style="width: 100%; height: 100%; z-index: 10000; position: fixed; top: 0; left: 0; float: left; background-color: #333333; opacity: 0.9;">
+            <div style="margin: 15% auto;width: 350px;white-space: nowrap;text-align: center;z-index: 1000;">
+                <span style="text-align: center;">
+                    <img src="/Content/images/loading.gif" style="width:50%;height:100%;background:#fff;" alt="">
+                </span>
+            </div>
+        </div>
+    </div>
+    <!-- Privacy Policy Modal -->
+    <div aria-hidden="true" aria-labelledby="privacyModalLabel" role="dialog" tabindex="-1" id="privacyModal" class="modal fade">
+        <div class="modal-dialog modal-lg" style="width:125vh;" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Privacy Policy</h4>
+                </div>
+                <div class="modal-body embed-responsive embed-responsive-16by9" style="height:75vh;">
+                    <iframe src="https://publicapi.carelike.com/CarelikePrivacyPolicty.html" class="embed-responsive-item" allowfullscreen></iframe>
+                </div>
+                <div class="modal-footer">
+                    <button data-dismiss="modal" class="btn btn-default ink-reaction" type="button">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Classie -->
+    <script src="~/Content/carelike/js/classie.js"></script>
+
+    <script>
+        $(document).ajaxStart(function () {
+            $("#dvLoading").css("display", "block");
+        });
+
+        $(document).ajaxComplete(function () {
+            $("#dvLoading").css("display", "none");
+        });
+
+        var menuLeft = document.getElementById('cbp-spmenu-s1'),
+            showLeftPush = document.getElementById('showLeftPush'),
+            body = document.body;
+
+        showLeftPush.onclick = function () {
+            classie.toggle(this, 'active');
+            classie.toggle(body, 'cbp-spmenu-push-toright');
+            classie.toggle(menuLeft, 'cbp-spmenu-open');
+            disableOther('showLeftPush');
+        };
+
+        function disableOther(button) {
+            if (button !== 'showLeftPush') {
+                classie.toggle(showLeftPush, 'disabled');
+            }
+        }
+    </script>
+
+    <script src="~/Scripts/jquery-migrate-1.2.1.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="~/Content/carelike/js/scripts.js"></script>
+    <script src="~/Scripts/toastr.js"></script>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="~/Content/carelike/js/bootstrap.js"></script>
+    <script src="~/Scripts/jquery.confirm.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/jquery.dataTables.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/js/dataTables.bootstrap.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/js/jquery-datatable.js"></script>
+    <script src="~/Scripts/DevScript.js"></script>
+    <script src="~/Scripts/63d0445130d69b2868a8d28c93309746.js"></script>
+    <script src="~/Scripts/9782537cea5b6dc42cb13bd7821cceca.js"></script>
+</body>
+</html>

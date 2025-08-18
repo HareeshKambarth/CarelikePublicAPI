@@ -1,0 +1,213 @@
+﻿@model Carelike.Models.AdminModel.LegacyProviderModel
+
+@if (Model != null)
+{
+    <div class="clearfix"></div>
+    <table id="legacyData" class="table table-bordered">
+        <tbody>
+            <tr>
+                <td colspan="2" align="center">
+                    <strong>Legacy Data</strong>
+                    @if (Model.IsClaimed)
+                    {
+                        <div class="pull-right">
+                            <img src="~/Content/carelike/images/allclaimed.png" style="width:70%;" />
+                        </div>
+                    }
+                </td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>
+                    <input type="text" id="ltxtProviderName" value="@Model.LName" class="form-control" readonly="readonly" />
+                    @if (Model.IsExpired)
+                    {
+                        <div class="pull-right">
+                            <span class="btn btn-danger">Expired</span>
+                        </div>
+                        <script>
+                            $("#btnCommit").attr("disabled");
+                        </script>
+                    }
+                    else
+                    {
+                        <script>
+                            $("#btnCommit").removeAttr("disabled");
+                        </script>
+                    }
+                    @if (Model.IsClaimed)
+                    {
+                        <div class="pull-left">
+                            <span class="btn btn-danger">Already Claimed</span>
+                        </div>
+                    }
+                </td>
+            </tr>
+            <tr>
+                <th>Physical Address</th>
+                <td>
+                    <div>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <span>Address:<input type="text" value="@Model.LpAddress" class="form-control" maxlength="200" readonly="readonly" id="ltxtPhysicalAddress" /></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                            <span>City:<input type="text" value="@Model.LpCity" class="form-control" maxlength="50" readonly="readonly" id="ltxtPhysicalCity" /></span>
+                        </div>
+                        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                            <span>State:<input type="text" value="@Model.LpState" class="form-control" maxlength="2" readonly="readonly" id="ltxtPhysicalState" /></span>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                            <span>County:<input type="text" value="@Model.LpCounty" class="form-control" maxlength="50" readonly="readonly" id="ltxtPhysicalCounty" /></span>
+                        </div>
+                        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                            <span>Zip:<input type="text" value="@Model.LpZip" class="form-control" maxlength="5" readonly="readonly" id="ltxtPhysicalZip" /></span>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>Phone</th>
+                <td>
+                    <input type="tel" maxlength="14" value="@Model.LPhone" id="ltxtProviderPhone" class="form-control" onkeypress="return formatPhone(this);" readonly="readonly" />
+                </td>
+            </tr>
+            <tr>
+                <th>Fax</th>
+                <td>
+                    <input type="text" value="@Model.LFax" class="form-control" id="ltxtProviderFax" maxlength="8" onkeypress="return formatFax(this);" readonly="readonly" />
+                </td>
+            </tr>
+            <tr>
+                <th>Category</th>
+                <td>
+                    <input type="text" id="ltxtProviderCategory" value="@Model.LCategory" class="form-control" readonly="readonly" />
+                </td>
+            </tr>
+            <tr class="display">
+                <th>Email</th>
+                <td>
+                    <input type="email" id="ltxtProviderEmail" value="@Model.LEmail" class="form-control" readonly="readonly" />
+                </td>
+            </tr>
+            <tr class="display">
+                <th>Provider Id</th>
+                <td>
+                    <span id="spnProviderId">@Model.LPartyId</span>
+                    <input type="hidden" id="hdnProviderId" value="@Model.LPartyId" />
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        if ($("#ltxtProviderPhone"))
+            formatPhone($("#ltxtProviderPhone"));
+        if ($("#ltxtProviderFax"))
+            formatFax($("#ltxtProviderFax"));
+    </script>
+}
+else
+{
+    <table id="legacyData" class="table table-bordered">
+        <tbody>
+            <tr>
+                <td colspan="2" align="center"><strong>Legacy Data</strong></td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>
+                    <input type="text" value="" class="form-control" readonly="readonly" />
+                </td>
+            </tr>
+            <tr>
+                <th>Physical Address</th>
+                <td>
+                    <div>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <span>Address:<input type="text" id="txtPhysicalAddress" value="" class="form-control" maxlength="200" readonly="readonly"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <span>City:<input type="text" id="txtPhysicalCity" value="" class="form-control" maxlength="50" readonly="readonly"></span>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                            <span>State:<input type="text" id="txtPhysicalState" value="" class="form-control" maxlength="2" readonly="readonly"></span>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                            <span>Zip:<input type="text" id="txtPhysicalZip" value="" class="form-control" maxlength="5" readonly="readonly"></span>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Phone</th>
+                <td>
+                    <input type="tel" maxlength="14" id="txtProviderPhone" value="" class="form-control" onkeypress="return formatPhone(this);" readonly="readonly" />
+                </td>
+            </tr>
+            <tr>
+                <th>Fax</th>
+                <td>
+                    <input type="text" id="txtProviderFax" value="" class="form-control" maxlength="8" onkeypress="return formatFax(this);" readonly="readonly" />
+                </td>
+            </tr>
+            <tr>
+                <th>Category</th>
+                <td><input type="text" id="txtProviderCategory" value="" readonly="readonly" class="form-control" /></td>
+            </tr>
+            <tr class="display">
+                <th>Email</th>
+                <td><input type="email" id="txtProviderEmail" value="" class="form-control" readonly="readonly" /></td>
+            </tr>
+            <tr class="display">
+                <th>Provider Id</th>
+                <td>
+                    <input type="hidden" id="hdnProviderId" value="" />
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        if ($("#txtProviderPhone"))
+            formatPhone($("#txtProviderPhone"));
+        if ($("#txtProviderFax"))
+            formatFax($("#txtProviderFax"));
+    </script>
+}
+
+<script>
+    function formatPhone(obj) {
+        if (obj.length > 0) {
+            if (obj.id == undefined && obj.val() == undefined) {
+                obj = obj[0];
+            }
+            var numbers = obj.val().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.val('');
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.val(value);
+            $("#" + obj.id).val(obj.val());
+        }
+    }
+
+    function formatFax(obj) {
+        if (obj.length > 0) {
+            if (obj.id == undefined && obj.val() == undefined) {
+                obj = obj[0];
+            }
+            var numbers = obj.val().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.val('');
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.val(value);
+            $("#" + obj.id).val(obj.val());
+        }
+    }
+</script>

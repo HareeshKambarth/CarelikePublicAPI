@@ -1,0 +1,82 @@
+﻿@model Carelike.Models.AdminModel.EpicDefaultMappingModel
+
+<style>
+    .mediumcheckbox {
+        margin: -24px 0 0 60px !important;
+        height: 25px !important;
+    }
+</style>
+@if (!string.IsNullOrEmpty(Session["UserId"].ToString()))
+{
+    using (Ajax.BeginForm("EpicDefault", "EpicDefault", FormMethod.Post, new AjaxOptions { OnComplete = "OnComplete();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data", id = "defaultForm" }))
+    {
+        <div class="card">
+            <div class="card-body">
+                @Html.HiddenFor(x => x.MappingID)
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="Version">Version </label>
+                            @if (ViewBag.Versions != null)
+                            {
+                                @Html.DropDownListFor(model => model.EpicVersion, (IEnumerable<SelectListItem>)ViewBag.Versions, new { @class = "form-control", name = "EpicVersion", title = "EpicVersion" })
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="EpicCode">Epic Category </label>
+                            @Html.DropDownListFor(model => model.EpicCode, (IEnumerable<SelectListItem>)ViewBag.EpicCategoryData, new { @class = "form-control", required = "required", name = "SpecialtyId", title = "Epic Category is required." })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="CL_Category">Category </label>
+                            @Html.DropDownListFor(model => model.CL_Category, (IEnumerable<SelectListItem>)ViewBag.CategoryData, "Select", new { @class = "form-control", required = "required", name = "CL_Category", title = "Category is required.", @onChange = "GetQuestionList();" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="CL_QuestionId">Question </label>
+                            @Html.DropDownListFor(model => model.CL_QuestionId, (IEnumerable<SelectListItem>)ViewBag.QuestionData, "Select", new { @class = "form-control", name = "CL_QuestionId", title = "Question is required.", @onChange = "GetResponseList();" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="CL_RO_Id">Response </label>
+                            @Html.DropDownListFor(model => model.CL_RO_Id, (IEnumerable<SelectListItem>)ViewBag.ResponseData, new { @class = "form-control", name = "CL_RO_Id", title = "Response is required." })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label for="Active">Use as Filter?</label>
+                            @Html.CheckBoxFor(model => model.IsFilter, new { @class = "form-control mediumcheckbox", name = "IsFilter" })
+                        </div>
+                    </div>
+                    <div class="col-sm-10">
+                    </div>
+                </div>
+            </div>
+            <br />
+            <br />
+            <div class="card-actionbar">
+                <div class="card-actionbar-row">
+                    <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                    <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset();ClearSelection();">Clear</button>
+                </div>
+            </div>
+        </div>
+    }
+}

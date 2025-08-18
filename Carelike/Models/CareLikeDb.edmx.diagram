@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="47178f762b474b9aa66c90f7d6126537" Name="Diagram1" ZoomLevel="50">
+        <EntityTypeShape EntityType="CareLikeDbModel.AnalyticalControl" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIAddressMapping" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APICategory" Width="1.5" PointX="11" PointY="7.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIColorCode" Width="1.5" PointX="4.75" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIDynamicColumn" Width="1.5" PointX="13.75" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIEmailMapping" Width="1.5" PointX="13.75" PointY="4.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIMembershipMapping" Width="1.5" PointX="13.75" PointY="7.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIPhoneMapping" Width="1.5" PointX="13.75" PointY="10.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIPlanMapping" Width="1.5" PointX="13.75" PointY="13.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIQuestionMapping" Width="1.5" PointX="11" PointY="4.375" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIState" Width="1.5" PointX="11" PointY="1.25" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Category" Width="1.5" PointX="0.75" PointY="18.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CategoryGroup" Width="1.5" PointX="2.25" PointY="6.625" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ClaimReview" Width="1.5" PointX="23" PointY="1" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CompanyAddressMapping" Width="1.5" PointX="8.75" PointY="19.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CompanyEmailMapping" Width="1.5" PointX="10.75" PointY="19.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CompanyMembershipMapping" Width="1.5" PointX="12.75" PointY="19.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CompanyPhoneMapping" Width="1.5" PointX="20.75" PointY="5.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CompanyPlanMapping" Width="1.5" PointX="20.75" PointY="8.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ContentTagMaster" Width="1.5" PointX="20.75" PointY="11.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CustomerCategoryMapping" Width="1.5" PointX="0.75" PointY="21.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CustomerStateMapping" Width="1.5" PointX="20.75" PointY="21.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.EmailType" Width="1.5" PointX="3.75" PointY="21.625" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportColorRule" Width="1.5" PointX="22.75" PointY="5.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterCompany" Width="1.5" PointX="22.75" PointY="8.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderCategoryMapping" Width="1.5" PointX="22.75" PointY="18.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderEmail" Width="1.5" PointX="18" PointY="31.625" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderMembership" Width="1.5" PointX="18" PointY="37.25" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderPhone" Width="1.5" PointX="18" PointY="25.875" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderQuestionMapping" Width="1.5" PointX="18" PointY="8.625" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterReview" Width="1.5" PointX="22.75" PointY="21.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterRuleGroup" Width="1.5" PointX="24.75" PointY="5.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterRuleMaster" Width="1.5" PointX="24.75" PointY="9.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterUser" Width="1.5" PointX="24.75" PointY="16.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportExceptionTypeMaster" Width="1.5" PointX="24.75" PointY="21.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportFileColorRule" Width="1.5" PointX="24.75" PointY="24.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportFileException" Width="1.5" PointX="25.75" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportFileResultRule" Width="1.5" PointX="26.75" PointY="8.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportFileTypeMaster" Width="1.5" PointX="26.75" PointY="11.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportFileUpload" Width="1.5" PointX="26.75" PointY="14.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportMultiFile" Width="1.5" PointX="26.75" PointY="24.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportQuestionMappingFormat" Width="1.5" PointX="27.75" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportRuleUserMapping" Width="1.5" PointX="28.75" PointY="8.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportUpdateMerge" Width="1.5" PointX="18" PointY="21.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportUserColorRule" Width="1.5" PointX="28.75" PointY="11.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportUserCompareRule" Width="1.5" PointX="28.75" PointY="15.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportUserResultRule" Width="1.5" PointX="28.75" PointY="20.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.LicenseMaster" Width="1.5" PointX="22.75" PointY="28.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Log_ProviderLicence" Width="1.5" PointX="28.75" PointY="24.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Membership" Width="1.5" PointX="0.75" PointY="37.5" />
+        <EntityTypeShape EntityType="CareLikeDbModel.MembershipType" Width="1.5" PointX="1.5" PointY="46.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.PhoneType" Width="1.5" PointX="0.75" PointY="24.625" />
+        <EntityTypeShape EntityType="CareLikeDbModel.PhotoType" Width="1.5" PointX="3.75" PointY="17.5" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderClaimCart" Width="1.5" PointX="3" PointY="34.5" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderEmail" Width="1.5" PointX="6" PointY="22.375" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderMembership" Width="1.5" PointX="3" PointY="37.875" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderPhone" Width="1.5" PointX="3" PointY="25" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderPhoto" Width="1.5" PointX="6" PointY="29.875" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderProfileProperty" Width="1.5" PointX="11.25" PointY="34.5" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderProfilePropertyRespOption" Width="1.5" PointX="13.5" PointY="35.625" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderRegion" Width="1.5" PointX="6" PointY="26.5" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderSocialMedia" Width="1.5" PointX="9" PointY="35.125" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderSubscription" Width="1.5" PointX="12" PointY="29.875" />
+        <EntityTypeShape EntityType="CareLikeDbModel.QuestionType" Width="1.5" PointX="6.75" PointY="52.125" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Reason" Width="1.5" PointX="20.75" PointY="1.5" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ResourceProvider" Width="1.5" PointX="28.75" PointY="28.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ResourceProviderCategoryMapping" Width="1.5" PointX="29.75" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ResourceProviderDtl" Width="1.5" PointX="30.75" PointY="4.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ResourceProviderFileLog" Width="1.5" PointX="30.75" PointY="9.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ResourceProviderTagMapping" Width="1.5" PointX="30.75" PointY="12.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ResponseColumnType" Width="1.5" PointX="4.5" PointY="52.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ResponseOption" Width="1.5" PointX="11.25" PointY="50" />
+        <EntityTypeShape EntityType="CareLikeDbModel.SocialMediaType" Width="1.5" PointX="6.75" PointY="56.5" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Tbl_ReviewReportList" Width="1.5" PointX="30.75" PointY="19.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.TblLicenceData" Width="1.5" PointX="30.75" PointY="25.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProfileDefinationShortForm" Width="1.5" PointX="31.75" PointY="0.75" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ClaimReview_dbo_Reason_ReasonId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderEmail_dbo_EmailType_EmailTypeId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_Membership_dbo_MembershipType_MembershipTypeId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderMembership_dbo_Membership_MembershipId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderPhone_dbo_PhoneType_PhoneTypeId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderPhoto_dbo_PhotoType_PhotoTypeId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderProfilePropertyRespOption_dbo_ProviderProfileProperty_ProviderProfilePropertyId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderSocialMedia_dbo_SocialMediaType_SocialMediaTypeId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_QuestionType_dbo_ResponseColumnType_ResponseColumnTypeId" />
+        <EntityTypeShape EntityType="CareLikeDbModel.AddressType" Width="1.5" PointX="9.375" PointY="11.875" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CareLikeReport" Width="1.5" PointX="0.75" PointY="9.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportFileFormat" Width="1.5" PointX="3.75" PointY="10.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportFileFormatMapDtl" Width="1.5" PointX="5.75" PointY="10.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Question" Width="1.5" PointX="14" PointY="38.875" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderProfileProperty_dbo_Question_QuestionId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_Question_dbo_QuestionType_QuestionTypeId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ResponseOption_dbo_Question_QuestionId" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProfileDefinition" Width="1.5" PointX="4.5" PointY="5.5" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProfileDefinition_dbo_CategoryGroup_CategoryGroupId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_Question_dbo_ProfileDefinition_ProfileDefinitionId" />
+        <EntityTypeShape EntityType="CareLikeDbModel.PlanType" Width="1.5" PointX="6.375" PointY="15" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderClaimCart_dbo_PlanType_PlanTypeId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderSubscription_dbo_PlanType_PlanTypeId" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterRuleFileMapping" Width="1.5" PointX="3.375" PointY="14.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterRuleUserMapping" Width="1.5" PointX="8.375" PointY="15.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterRatingsReview" Width="1.5" PointX="0.75" PointY="12.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportFileClmnFormat" Width="1.5" PointX="10.375" PointY="15.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ExcludedEpmt" Width="1.5" PointX="12.375" PointY="16.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Tbl_ProviderRemoval" Width="1.5" PointX="12.375" PointY="22.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Tbl_ImporterProviderAction" Width="1.5" PointX="16.375" PointY="14.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Tbl_ImporterProviderActionLog" Width="1.5" PointX="33.375" PointY="3.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Tbl_ImporterProviderMembershipLog" Width="1.5" PointX="27.375" PointY="4.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.NationwideServiceProvider" Width="1.5" PointX="33.375" PointY="17.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderProfile" Width="1.5" PointX="3" PointY="55.5" />
+        <EntityTypeShape EntityType="CareLikeDbModel.vw_MsProvider" Width="1.5" PointX="14.375" PointY="22.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderProfile" Width="1.5" PointX="14.75" PointY="27.5" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderProfile_dbo_ProfileDefinition_ProfileDefinitionId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderProfileProperty_dbo_ProviderProfile_ProviderProfileId" />
+        <EntityTypeShape EntityType="CareLikeDbModel.vw_ImporterProvider" Width="1.5" PointX="31.375" PointY="30.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.vw_LegacyData" Width="1.5" PointX="33.375" PointY="21.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.vw_NewImporterProvider" Width="1.5" PointX="25.375" PointY="33.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Tbl_MsFiles" Width="1.5" PointX="33.375" PointY="12.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderAddress" Width="1.5" PointX="3" PointY="50" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderAddress" Width="1.5" PointX="23.625" PointY="35.375" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderAddress_dbo_AddressType_AddressTypeId" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Tbl_EditedPartyDetails" Width="1.5" PointX="8.375" PointY="27.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Award" Width="1.5" PointX="20.375" PointY="34.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.RegisterProvider" Width="1.5" PointX="33.375" PointY="28.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderAwardsDetail" Width="1.5" PointX="33.375" PointY="34.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderAward" Width="1.5" PointX="25.375" PointY="28.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProfileMapping" Width="1.5" PointX="15.375" PointY="18.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.RegionType" Width="1.5" PointX="17.375" PointY="18.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.WebPortalContent" Width="1.5" PointX="5.375" PointY="34.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Map_SNAP_Party_Provider" Width="1.5" PointX="20.375" PointY="25.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.EpicMapping" Width="1.5" PointX="10.375" PointY="26.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.EpicSpecialty" Width="1.5" PointX="35.375" PointY="10.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Provider" Width="1.5" PointX="0.75" PointY="27.875" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderAddress_dbo_Provider_ProviderId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderClaimCart_dbo_Provider_ProviderId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderEmail_dbo_Provider_ProviderId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderMembership_dbo_Provider_ProviderId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderPhone_dbo_Provider_ProviderId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderPhoto_dbo_Provider_ProviderId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderProfile_dbo_Provider_ProviderId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderRegion_dbo_Provider_ProviderId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderSocialMedia_dbo_Provider_ProviderId" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderSubscription_dbo_Provider_ProviderId" />
+        <EntityTypeShape EntityType="CareLikeDbModel.EpicPortalMapping" Width="1.5" PointX="35.375" PointY="5.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ReferralCategory" Width="1.5" PointX="35.375" PointY="14.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderKeyField" Width="1.5" PointX="35.375" PointY="18.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterDataFieldReviewHistory" Width="1.5" PointX="35.375" PointY="26.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderContact" Width="1.5" PointX="35.375" PointY="30.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ReferralType" Width="1.5" PointX="36.375" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderContact" Width="1.5" PointX="3" PointY="61.75" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderContacts1_dbo_Provider_ProviderId" />
+        <EntityTypeShape EntityType="CareLikeDbModel.EpicUploadHistory" Width="1.5" PointX="7.375" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterRating" Width="1.5" PointX="7.375" PointY="4.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterRatingDetail" Width="1.5" PointX="14.375" PointY="32.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.RatingFile" Width="1.5" PointX="35.375" PointY="22.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.RatingQuestionMapping" Width="1.5" PointX="35.375" PointY="36.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.MembershipCustomerAPIMappingExcluded" Width="1.5" PointX="37.375" PointY="4.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIPDFMapping" Width="1.5" PointX="37.375" PointY="8.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIPDFQuestionMapping" Width="1.5" PointX="37.375" PointY="13.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportFileUploadDtl" Width="1.5" PointX="16.375" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProvider" Width="1.5" PointX="0.75" PointY="22" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ImporterProviderAddress_ImporterProvider" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ImporterProviderEmail_ImporterProvider" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ImporterProviderMembership_ImporterProvider" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ImporterProviderPhone_ImporterProvider" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ImporterProviderProfile_ImporterProvider" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ImporterProviderQuestionMapping_ImporterProvider" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ImportUpdateMerge_ImporterProvider" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Tbl_NewOnlyFile" Width="1.5" PointX="37.375" PointY="17.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImporterProviderQueRespMapping" Width="1.5" PointX="37.375" PointY="21.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ImportQueRespMappingFormat" Width="1.5" PointX="37.375" PointY="25.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.EpicDefaultMapping" Width="1.5" PointX="37.375" PointY="28.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIMenu" Width="1.5" PointX="37.375" PointY="32.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APISubMenu" Width="1.5" PointX="37.375" PointY="35.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Tbl_MelissaLog" Width="1.5" PointX="29.375" PointY="38.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIEmail" Width="1.5" PointX="3" PointY="29.25" />
+        <EntityTypeShape EntityType="CareLikeDbModel.FontFamily" Width="1.5" PointX="8.375" PointY="32.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIDistance" Width="1.5" PointX="8.375" PointY="22.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.CustomerAPI" Width="1.5" PointX="2.375" PointY="9.75" />
+        <AssociationConnector Association="CareLikeDbModel.FK_APICategory_API" />
+        <AssociationConnector Association="CareLikeDbModel.FK_APIEmail_API" />
+        <AssociationConnector Association="CareLikeDbModel.FK_APIQuestionMapping_CustomerAPI" />
+        <AssociationConnector Association="CareLikeDbModel.FK_APIState_API" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIRestrictedProvider" Width="1.5" PointX="27.375" PointY="33.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIFilterMapping" Width="1.5" PointX="20.25" PointY="40.375" />
+        <AssociationConnector Association="CareLikeDbModel.FK_APIFilterMapping_CustomerAPI" />
+        <AssociationConnector Association="CareLikeDbModel.FK_APIFilterMapping_Question" />
+        <EntityTypeShape EntityType="CareLikeDbModel.APIProviderLabel" Width="1.5" PointX="20.25" PointY="28.5" />
+        <AssociationConnector Association="CareLikeDbModel.FK_APIProviderLabels_CustomerAPI" />
+        <AssociationConnector Association="CareLikeDbModel.FK_APIProviderLabels_Question" />
+        <EntityTypeShape EntityType="CareLikeDbModel.Customer" Width="1.5" PointX="19.375" PointY="15.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.BannerAd" Width="1.5" PointX="31.375" PointY="38.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.BannerStateMapping" Width="1.5" PointX="21.375" PointY="15.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.StateCityInfo" Width="1.5" PointX="38.375" PointY="0.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.BannerClickCount" Width="1.5" PointX="37.375" PointY="38.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderUser" Width="1.5" PointX="3" PointY="42.75" />
+        <AssociationConnector Association="CareLikeDbModel.FK_dbo_ProviderUser_dbo_Provider_ProviderId" />
+        <EntityTypeShape EntityType="CareLikeDbModel.FeedType" Width="1.5" PointX="39.375" PointY="3.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.LoadTracker" Width="1.5" PointX="5.375" PointY="38.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.LoadTrackerLog" Width="1.5" PointX="7.375" PointY="38.75" />
+        <EntityTypeShape EntityType="CareLikeDbModel.ProviderProfileApprove" Width="1.5" PointX="23.375" PointY="13.75" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

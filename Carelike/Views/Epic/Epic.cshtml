@@ -1,0 +1,1171 @@
+﻿@model Carelike.Models.CustomerAPI
+@{ ViewBag.Title = "Epic";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml"; }
+
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+@*<link href="~/Content/carelike/css/apistats.css" rel="stylesheet" />*@
+<style>
+    .setRadioPosition {
+        margin: 25px 0 0 75px;
+    }
+
+    .countrytext {
+        margin-left: 5px;
+        display: initial;
+        width: 75%;
+    }
+</style>
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divEdit">
+        <div class="form-title">
+            <h4>EPIC</h4>
+        </div>
+        <div class="form-body">
+            <div id="P_Main">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-2" style="padding: 18px;font-size: 22px;font-weight: bolder;">
+                                <label>Epic Id: </label>
+                                @if (ViewBag.EpicId != null)
+                                {
+                                    <label>@ViewBag.EpicId</label>}
+                            </div>
+                            <div class="col-sm-4"></div>
+                            <div class="col-sm-2">
+                                <div class="form-group setRadioPosition">
+                                    @if (ViewBag.Epic2017 != null && ViewBag.Epic2017 == true)
+                                    {
+                                        <input type="checkbox" id="epic2017" name="epic2017" checked="checked" onclick="datatableMappingList()" />
+                                        <label>Epic 2017</label>}
+
+                                    @if (ViewBag.Epic2018 != null && ViewBag.Epic2018 == true)
+                                    {
+                                        <input type="checkbox" id="epic2018" name="epic2018" checked="checked" onclick="datatableMappingList()" />
+                                        <label>Epic 2018</label>}
+
+                                    @if (ViewBag.Epic2018Plus != null && ViewBag.Epic2018Plus == true)
+                                    {
+                                        <input type="checkbox" id="epic2018Plus" name="epic2018Plus" checked="checked" onclick="datatableMappingList()" />
+                                        <label>Epic 2018+</label> } @*<input type="radio" id="epic2017" name="epicversion" checked="checked" onclick="datatableMappingList()" />
+                                        <label>Epic 2017</label>
+
+                                        <input type="radio" id="epic2018" name="epicversion" onclick="datatableMappingList()" />
+                                        <label>Epic 2018</label>*@ @*<input type="radio" id="epic2017" name="epicversion" checked="checked" />
+                                            <label>Epic 2017</label>
+                                            <input type="radio" id="epic2018" name="epicversion" />
+                                            <label>Epic 2018</label>*@
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="form-group">
+                                    <label for="FromDate">Start Date </label>
+                                    @Html.TextBox("FromDate", "", new { @class = "form-control", @placeholder = "Start Date", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-2">
+                                <div class="form-group">
+                                    <label for="ToDate">End Date </label>
+                                    @Html.TextBox("ToDate", "", new { @class = "form-control", @placeholder = "End Date", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <button class="btn btn-md ink-reaction btn-raised btn-primary" type="button" onclick="AddNewCustomMapping();">Add New Epic Category</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div id="mappingList">
+                                    @Html.Partial("P_MappingList")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <label for="CustomFilter">Alphabet Filter: </label>
+                            </div>
+                            <div class="col-lg-12">
+                                <div id="filterList">
+                                    
+                                    <label><input type="checkbox" id="all" name="allalphafilter" value="All" checked="checked" onclick="SetAlphabetFilterAll('all')" /> All</label>
+                                    &nbsp;&nbsp;
+                                    <label><input type="checkbox" id="atoz" name="allalphafilter" value="a-z" onclick="SetAlphabetFilterAll('atoz')" /> A-Z</label>
+                                    &nbsp;&nbsp;
+                                    <label><input type="checkbox" id="atof" name="alphafilter" value="a-f" onclick="SetAlphabetFilter()" /> A-F</label>
+                                    &nbsp;&nbsp;
+                                    <label><input type="checkbox" id="gtoj" name="alphafilter" value="g-j" onclick="SetAlphabetFilter()" /> G-J</label>
+                                    &nbsp;&nbsp;
+                                    <label><input type="checkbox" id="ktoo" name="alphafilter" value="k-o" onclick="SetAlphabetFilter()" /> K-O</label>
+                                    &nbsp;&nbsp;
+                                    <label><input type="checkbox" id="ptos" name="alphafilter" value="p-s" onclick="SetAlphabetFilter()" /> P-S</label>
+                                    &nbsp;&nbsp;
+                                    <label><input type="checkbox" id="ttoz" name="alphafilter" value="t-z" onclick="SetAlphabetFilter()" /> T-Z</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-1">
+                                <div class="form-group">
+                                    @Html.CheckBoxFor(model => model.Without5005)
+                                    <label for="Without5005">Without 5005 </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-1">
+                                <div class="form-group">
+                                    @Html.CheckBoxFor(model => model.Without27)
+                                    <label for="Without27">Without 27 </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2">
+                                <div class="form-group">
+                                    <label for="Country">Country</label>
+                                    @Html.TextBoxFor(model => model.Country, new { @class = "form-control countrytext", @placeholder = "Country", @autocomplete = "off", maxlength = "20" })
+                                </div>
+                            </div>
+
+                            @*HL-699 Task (Start)*@
+                            <div class="col-lg-1">
+                                <div class="form-group">
+                                    @Html.CheckBoxFor(model => model.UsEqualsOne)
+                                    <label for="USequalsOne">US=1 </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-1">
+                                <div class="form-group">
+                                    @Html.CheckBoxFor(model => model.Hide77031)
+                                    <label for="Hide77031">Hide 77031 </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-1">
+                                <div class="form-group">
+                                    @Html.CheckBoxFor(model => model.HidePreferred)
+                                    <label for="HidePreferred">Hide Preferred </label>
+                                </div>
+                            </div>
+                            @*HL-699 Task (End)*@
+                            <div class="col-lg-3">
+                                @*<div class="form-group">
+                <label>Provider Id: </label>
+                @if (ViewBag.ProviderTypes != null)
+                {
+                    @Html.DropDownListFor(m => m.ProviderIdType, (IEnumerable<SelectListItem>)ViewBag.ProviderTypes, new { @class = "form-control countrytext", name = "ProviderIdType", title = "ProviderIdType" })
+                }
+            </div>*@
+                            </div>
+                        </div>
+
+                        <div class="row" id="_customCategorylistdiv">
+                            <div class="col-lg-12">
+                                <label for="CustomCategory">Category </label>
+                            </div>
+                            <div class="col-lg-12">
+                                <label for="CategorySelectAll" class="" style="padding-left: 21px;">
+                                    @*<input type="checkbox" class="quechk" title="Select All Category" id="CategorySelectAll" name="CategorySelectAll" value="" onclick="($('input[name=CustomCategoryList]').each(function () { this.checked = $('#CategorySelectAll').prop('checked') })); onchnage();">*@
+                                    <input type="checkbox" class="quechk" title="Select All Category" id="CategorySelectAll" name="CategorySelectAll" value="" onclick="($('input[name=CustomCategoryList]').each(function () { this.checked = $('#CategorySelectAll').prop('checked') }));">
+                                    Select All
+                                </label>
+                            </div>
+                            <div id="CustomCatDragable">
+                                @if (ViewBag.CustomCategoryList != null)
+                                {
+                                    foreach (var item in ViewBag.CustomCategoryList)
+                                    {
+                                        <div class="col-lg-3" draggable="true">
+                                            <label for="cg_@item.Value" class="draggablePanel" style=" padding-left: 21px;">
+                                                <input type="checkbox" class="quechk" title="cg_@item.Text" id="cg_@item.Value" name="CustomCategoryList" value="cg_@item.Value">
+                                                @item.Text
+                                            </label>
+                                        </div>}
+                                }
+                            </div>
+                        </div>
+
+                        <div class="row" id="_statelistdiv">
+                            <div class="col-lg-12">
+                                <label for="apiState">State </label>
+                            </div>
+                            <div class="col-lg-12">
+                                <label for="SelectAllState" class="" style="padding-left: 21px;">
+                                    <input type="checkbox" class="quechk" title="Select All States" id="SelectAllState" name="SelectAllState" value="" onclick="($('input[name=StateList]').each(function () { this.checked = $('#SelectAllState').prop('checked') }));">
+                                    Select All
+                                </label>
+                            </div>
+                            <div id="StateDragable">
+                                @if (ViewBag.StateList != null)
+                                {
+                                    foreach (var item in ViewBag.StateList)
+                                    {
+                                        <div class="col-lg-3" draggable="true">
+                                            <label for="st_@item.Value" class="draggablePanel" style=" padding-left: 21px;">
+                                                <input type="checkbox" class="quechk" title="st_@item.Text" id="st_@item.Value" name="StateList" value="st_@item.Value">
+                                                @item.Text
+                                            </label>
+                                        </div>}
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="card-actionbar">
+                        <div class="card-actionbar-row">
+                            <div class="col-lg-6">
+                                <button id="btnDownload" class="btn ink-reaction btn-raised btn-primary" type="button" onclick="DownloadEpicFile(false)">Download</button>
+                                <button id="btnDownloadexcel" class="btn ink-reaction btn-raised btn-primary" type="button" onclick="DownloadExcel(false)">Download Excel</button>
+                                <button id="btnDownloadexcel" class="btn ink-reaction btn-raised btn-primary" type="button" onclick="DownloadExcelColumns(false)">Excel Column</button>
+                                @*<button id="btnUpload" class="btn ink-reaction btn-raised btn-primary" type="button" onclick="UploadEpicFile()">Upload</button>*@
+                                <button class="btn ink-reaction btn-raised btn-danger" type="button">Clear</button>
+                                <button id="btnDownloadExpired" class="btn ink-reaction btn-raised btn-primary" type="button" onclick="DownloadEpicFile(true)">Download Expired</button>
+                                <button id="btnDownloadexceld" class="btn ink-reaction btn-raised btn-primary" type="button" onclick="DownloadExcel(true)">Download Expired Excel</button>
+
+                                @*<button id="btnUploadHistory" class="btn ink-reaction btn-raised btn-primary" type="button" onclick="ShowEpicUploadHistory()">Uploaded History</button>*@
+                            </div>
+                            <div class="col-lg-6 fileProgress" style="font-weight:bold;color:purple;font-size:15px;"></div>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Custom Category Group-->
+<div class="modal fade" id="customerMappingModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title">Add New Epic Mapping</h4>
+            </div>
+            <div id="divCustomerMapping" class="modal-body" style="position: relative; line-height: 25px; max-height: 91vh;">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="historyModal" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="historyModalLabel">
+    <div class="modal-dialog settings" role="document" style="width:75%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="historyModalLabel">
+                    Epic Upload History
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <div class="table-responsive">
+                            <table id="datatableHistory" class="table table-bordered table-striped table-hover" style="width: 100% !important;">
+                                <thead>
+                                    <tr>
+                                        <th>Epic#</th>
+                                        <th>Formats</th>
+                                        <th>Alphabet filters</th>
+                                        <th>Start</th>
+                                        <th>End</th>
+                                        <th>Without 5005</th>
+                                        <th>Records</th>
+                                        <th>Upload date</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#CategorySelectAll").click();
+        $("#SelectAllState").click();
+        $("#apigenerator").text("Epic");
+        $("#showLeftPush").click();
+        $("#showLeftPush").hide();
+        if ($("#P_Dashboard")) {
+            $("#P_Dashboard").hide();
+        }
+        if ($("#P_ClientApplication")) {
+            $("#P_ClientApplication").hide();
+        }
+        if ($("#P_ImporterCompany")) {
+            $("#P_ImporterCompany").hide();
+        }
+        if ($("#P_ResourceProvider")) {
+            $("#P_ResourceProvider").hide();
+        }
+        if ($("#P_AnalyticsAllbusiness")) {
+            $("#P_AnalyticsAllbusiness").hide();
+        }
+        if ($("#P_Customer")) {
+            $("#P_Customer").hide();
+        }
+        if ($("#P_39")) {
+            $("#P_39").hide();
+        }
+
+        datatableMappingList();
+    });
+
+    function DatePicker() {
+        var start = new Date();
+        $('#FromDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            //minDate: 0,
+            //startDate: start
+        }).on('changeDate', function () {
+            // set the "toDate" start to not be later than "fromDate" ends:
+            $('#ToDate').datepicker('setStartDate', new Date($(this).val()));
+        });
+        $('#ToDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            //startDate: start,
+            maxDate: start,
+        }).on('changeDate', function () {
+            $('#FromDate').datepicker('setEndDate', new Date($(this).val()));
+        });
+    }
+    DatePicker();
+
+    function DownloadEpicFile(isExpired) {
+        //$("#btnUpload").attr("disabled", "disabled");
+        let format2017 = false;
+        try {
+            if ($("#epic2017").prop('checked') == true) {
+                format2017 = true;
+            }
+        } catch (err){ }
+        let format2018 = false;
+        try {
+            if ($("#epic2018").prop('checked') == true) {
+                format2018 = true;
+            }
+        } catch(err){ }
+        let format2018Plus = false;
+        try {
+            if ($("#epic2018Plus").prop('checked') == true) {
+                format2018Plus = true;
+            }
+        } catch (err){ }
+
+        if (format2017 == false && format2018 == false && format2018Plus == false) {
+            ShowError("Please Select format.");
+            return false;
+        }
+        debugger;
+        let sDate = $("#FromDate").val();
+        let eDate = $("#ToDate").val();
+        if (sDate == '' || eDate == '') {
+            ShowError("Please select Dates.");
+            return false;
+        }
+
+        let selected = '';
+        $('#CustomCatDragable input:checked').each(function () {
+            selected += $(this).attr('id').replace('cg_', '') + ',';
+        });
+
+        let selectedStates = '';
+        $('#StateDragable input:checked').each(function () {
+            selectedStates += $(this).attr('id').replace('st_', '') + ',';
+        });
+
+        let alphabetFilters = ''
+        $('#filterList input:checked').each(function () {
+            alphabetFilters += $(this).attr('value') + ',';
+        });
+
+        let without5005 = false;
+        try {
+            if ($("#Without5005").prop('checked') == true) {
+                without5005 = true;
+            }
+        } catch (err) { }
+
+        let without27 = false;
+        try {
+            if ($("#Without27").prop('checked') == true) {
+                without27 = true;
+            }
+        } catch (err) { }
+
+        //HL-699 Related change [Start]
+        let UsEqualsOne = false;
+        try {
+            if ($("#UsEqualsOne").prop('checked') == true) {
+                UsEqualsOne = true;
+            }
+        } catch (err) { }
+
+        let Hide77031 = false;
+        try {
+            if ($("#Hide77031").prop('checked') == true) {
+                Hide77031 = true;
+            }
+        } catch (err) { }
+
+        let HidePreferred = false;
+        try {
+            if ($("#HidePreferred").prop('checked') == true) {
+                HidePreferred = true;
+            }
+        } catch (err) { }
+        //HL-699 Related change [End]
+
+        let country = $("#Country").val();
+
+        if (isExpired == '' || isExpired == undefined) {
+            isExpired = false;
+        }
+        //let providerIdType = $("#ProviderIdType").val();
+        //let apiId = getUrlParameter('apiid');
+        let apikey = getUrlParameter('apikey');
+
+        console.log("DownloadEpicFile -> alphabetFilters", alphabetFilters);
+        //if ((format2017 == true || format2018 == true || format2018Plus == true) && selected != '' && selectedStates != '') {
+        if ((format2017 == true || format2018 == true || format2018Plus == true) && selected != '') {
+            var epicDownloadmodel = {
+                Format2017: format2017,
+                Format2018: format2018,
+                StartDate: sDate,
+                EndDate: eDate,
+                SelectedCats: selected,
+                ApiKey: apikey,
+                Format2018Plus: format2018Plus,
+                AlphabetFilters: alphabetFilters,
+                Without5005: without5005,
+                Without27: without27,
+                Country: country,
+                SelectedStates: selectedStates,
+                Expired: isExpired,
+                StartDateStr: sDate,
+                EndDateStr: eDate,
+
+                //HL-699 Related change [Start]
+                UsEqualsOne: UsEqualsOne,
+                Hide77031: Hide77031,
+                HidePreferred: HidePreferred
+                //HL-699 Related change [End]
+            };
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("DownloadEpicFile")',
+                datatype: 'json',
+                //data: { format2017: format2017, format2018: format2018, sDate: sDate, eDate: eDate, selectedCats: selected, apikey: apikey, format2018Plus: format2018Plus, alphabetFilters: alphabetFilters, without5005: without5005, without27: without27, country: country },
+                data: epicDownloadmodel,
+                success: function (i) {
+                    download(i.downloadEpics);
+                    if (i.isSaved == true) {
+                        ShowSuccess("Download successfully.");
+                        $("#dvLoading").css("display", "none");
+                    }
+                },
+                error: function () {
+                    $("#dvLoading").css("display", "none");
+                }
+            });
+        } else {
+            ShowError("Please Select Categries.");
+        }
+    }
+    function DownloadExcel(isExpired) {
+        //$("#btnUpload").attr("disabled", "disabled");
+        let format2017 = false;
+        try {
+            if ($("#epic2017").prop('checked') == true) {
+                format2017 = true;
+            }
+        } catch (err){ }
+        let format2018 = false;
+        try {
+            if ($("#epic2018").prop('checked') == true) {
+                format2018 = true;
+            }
+        } catch(err){ }
+        let format2018Plus = false;
+        try {
+            if ($("#epic2018Plus").prop('checked') == true) {
+                format2018Plus = true;
+            }
+        } catch (err){ }
+
+        if (format2017 == false && format2018 == false && format2018Plus == false) {
+            ShowError("Please Select format.");
+            return false;
+        }
+        debugger;
+        let sDate = $("#FromDate").val();
+        let eDate = $("#ToDate").val();
+        if (sDate == '' || eDate == '') {
+            ShowError("Please select Dates.");
+            return false;
+        }
+
+        let selected = '';
+        $('#CustomCatDragable input:checked').each(function () {
+            selected += $(this).attr('id').replace('cg_', '') + ',';
+        });
+
+        let selectedStates = '';
+        $('#StateDragable input:checked').each(function () {
+            selectedStates += $(this).attr('id').replace('st_', '') + ',';
+        });
+
+        let alphabetFilters = ''
+        $('#filterList input:checked').each(function () {
+            alphabetFilters += $(this).attr('value') + ',';
+        });
+
+        let without5005 = false;
+        try {
+            if ($("#Without5005").prop('checked') == true) {
+                without5005 = true;
+            }
+        } catch (err) { }
+
+        let without27 = false;
+        try {
+            if ($("#Without27").prop('checked') == true) {
+                without27 = true;
+            }
+        } catch (err) { }
+
+        let country = $("#Country").val();
+
+        if (isExpired == '' || isExpired == undefined) {
+            isExpired = false;
+        }
+        //let providerIdType = $("#ProviderIdType").val();
+        //let apiId = getUrlParameter('apiid');
+        let apikey = getUrlParameter('apikey');
+
+        console.log("DownloadExcel -> alphabetFilters", alphabetFilters);
+
+        //if ((format2017 == true || format2018 == true || format2018Plus == true) && selected != '' && selectedStates != '') {
+        if ((format2017 == true || format2018 == true || format2018Plus == true) && selected != '') {
+            var epicDownloadmodel = {
+                Format2017: format2017,
+                Format2018: format2018,
+                StartDate: sDate,
+                EndDate: eDate,
+                SelectedCats: selected,
+                ApiKey: apikey,
+                Format2018Plus: format2018Plus,
+                AlphabetFilters: alphabetFilters,
+                Without5005: without5005,
+                Without27: without27,
+                Country: country,
+                SelectedStates: selectedStates,
+                Expired: isExpired,
+                StartDateStr: sDate,
+                EndDateStr: eDate
+            };
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("DownloadExcelEpicFile")',
+                datatype: 'json',
+                //data: { format2017: format2017, format2018: format2018, sDate: sDate, eDate: eDate, selectedCats: selected, apikey: apikey, format2018Plus: format2018Plus, alphabetFilters: alphabetFilters, without5005: without5005, without27: without27, country: country },
+                data: epicDownloadmodel,
+                success: function (i) {
+                    download(i.downloadEpics);
+                    if (i.isSaved == true) {
+                        ShowSuccess("Download successfully.");
+                        $("#dvLoading").css("display", "none");
+                    }
+                },
+                error: function () {
+                    $("#dvLoading").css("display", "none");
+                }
+            });
+        } else {
+            ShowError("Please Select Categries.");
+        }
+    }
+
+        function DownloadExcelColumns(isExpired) {
+        //$("#btnUpload").attr("disabled", "disabled");
+        let format2017 = false;
+        try {
+            if ($("#epic2017").prop('checked') == true) {
+                format2017 = true;
+            }
+        } catch (err){ }
+        let format2018 = false;
+        try {
+            if ($("#epic2018").prop('checked') == true) {
+                format2018 = true;
+            }
+        } catch(err){ }
+        let format2018Plus = false;
+        try {
+            if ($("#epic2018Plus").prop('checked') == true) {
+                format2018Plus = true;
+            }
+        } catch (err){ }
+
+        if (format2017 == false && format2018 == false && format2018Plus == false) {
+            ShowError("Please Select format.");
+            return false;
+        }
+        debugger;
+        let sDate = $("#FromDate").val();
+        let eDate = $("#ToDate").val();
+        if (sDate == '' || eDate == '') {
+            ShowError("Please select Dates.");
+            return false;
+        }
+
+        let selected = '';
+        $('#CustomCatDragable input:checked').each(function () {
+            selected += $(this).attr('id').replace('cg_', '') + ',';
+        });
+
+        let selectedStates = '';
+        $('#StateDragable input:checked').each(function () {
+            selectedStates += $(this).attr('id').replace('st_', '') + ',';
+        });
+
+        let alphabetFilters = ''
+        $('#filterList input:checked').each(function () {
+            alphabetFilters += $(this).attr('value') + ',';
+        });
+
+        let without5005 = false;
+        try {
+            if ($("#Without5005").prop('checked') == true) {
+                without5005 = true;
+            }
+        } catch (err) { }
+
+        let without27 = false;
+        try {
+            if ($("#Without27").prop('checked') == true) {
+                without27 = true;
+            }
+        } catch (err) { }
+
+        let country = $("#Country").val();
+
+        if (isExpired == '' || isExpired == undefined) {
+            isExpired = false;
+        }
+        //let providerIdType = $("#ProviderIdType").val();
+        //let apiId = getUrlParameter('apiid');
+        let apikey = getUrlParameter('apikey');
+        console.log("DownloadExcelColumns -> alphabetFilters", alphabetFilters);
+        //if ((format2017 == true || format2018 == true || format2018Plus == true) && selected != '' && selectedStates != '') {
+        if ((format2017 == true || format2018 == true || format2018Plus == true) && selected != '') {
+            var epicDownloadmodel = {
+                Format2017: format2017,
+                Format2018: format2018,
+                StartDate: sDate,
+                EndDate: eDate,
+                SelectedCats: selected,
+                ApiKey: apikey,
+                Format2018Plus: format2018Plus,
+                AlphabetFilters: alphabetFilters,
+                Without5005: without5005,
+                Without27: without27,
+                Country: country,
+                SelectedStates: selectedStates,
+                Expired: isExpired,
+                StartDateStr: sDate,
+                EndDateStr: eDate
+            };
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("DownloadExcelColumnEpicFile")',
+                datatype: 'json',
+                //data: { format2017: format2017, format2018: format2018, sDate: sDate, eDate: eDate, selectedCats: selected, apikey: apikey, format2018Plus: format2018Plus, alphabetFilters: alphabetFilters, without5005: without5005, without27: without27, country: country },
+                data: epicDownloadmodel,
+                success: function (i) {
+                    download(i.downloadEpics);
+                    if (i.isSaved == true) {
+                        ShowSuccess("Download successfully.");
+                        $("#dvLoading").css("display", "none");
+                    }
+                },
+                error: function () {
+                    $("#dvLoading").css("display", "none");
+                }
+            });
+        } else {
+            ShowError("Please Select Categries.");
+        }
+    }
+
+    function UploadEpicFile() {
+        //$("#btnUpload").attr("disabled", "disabled");
+        let format2017 = false;
+        try {
+            if ($("#epic2017").prop('checked') == true) {
+                format2017 = true;
+            }
+        } catch (err) { }
+
+        let format2018 = false;
+        try {
+            if ($("#epic2018").prop('checked') == true) {
+                format2018 = true;
+            }
+        } catch (err) { }
+
+        let format2018Plus = false;
+        try {
+            if ($("#epic2018Plus").prop('checked') == true) {
+                format2018Plus = true;
+            }
+        } catch (err) { }
+
+        if (format2017 == false && format2018 == false && format2018Plus == false) {
+            ShowError("Please Select format.");
+            return false;
+        }
+        let sDate = $("#FromDate").val();
+        let eDate = $("#ToDate").val();
+        if (sDate == '' || eDate == '') {
+            ShowError("Please select Dates.");
+            return false;
+        }
+
+        let selected = '';
+        $('#CustomCatDragable input:checked').each(function () {
+            selected += $(this).attr('id').replace('cg_', '') + ',';
+        });
+
+        let alphabetFilters = ''
+        $('#filterList input:checked').each(function () {
+            alphabetFilters += $(this).attr('value') + ',';
+        });
+
+        let without5005 = false;
+        try {
+            if ($("#Without5005").prop('checked') == true) {
+                without5005 = true;
+            }
+        } catch (err) { }
+
+        let without27 = false;
+        try {
+            if ($("#Without27").prop('checked') == true) {
+                without27 = true;
+            }
+        } catch (err) { }
+
+        let country = $("#Country").val();
+
+        console.log("UploadEpicFile -> alphabetFilters", alphabetFilters);
+        //let providerIdType = $("#ProviderIdType").val();
+        //let apiId = getUrlParameter('apiid');
+        let apikey = getUrlParameter('apikey');
+        $(".fileProgress").empty();
+        $(".fileProgress").html("<div class='col-lg-6'>Upload in Progress..<img src='/Content/Toolbox/images/GD.gif' height='60' width='80'/></div>");
+        if ((format2017 == true || format2018 == true || format2018Plus == true) && selected != '') {
+            $("#dvLoading").css("display", "none");
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("UploadEpicFile")',
+                datatype: 'json',
+                data: { format2017: format2017, format2018: format2018, sDate: sDate, eDate: eDate, selectedCats: selected, apikey: apikey, format2018Plus: format2018Plus, alphabetFilters: alphabetFilters, without5005: without5005, without27: without27, country: country },
+                success: function (i) {
+                    $("#dvLoading").css("display", "none");
+                    if (i.totalData > 0) {
+                        ShowSuccess(i.totalData + " of records will be transferred.");
+                    }
+                    $(".fileProgress").empty();
+                    $(".fileProgress").html("<div class='col-lg-6'>" + i.totalData + " records will be transferred.</div><div class='col-lg-1'><img src='/Content/Toolbox/images/tick.png'/></div>");
+                    //setTimeout(function () { $(".fileProgress").empty(); $("#btnUpload").removeAttr("disabled"); }, 8000);
+                },
+                error: function () {
+                    $("#dvLoading").css("display", "none");
+                    //$("#btnUpload").removeAttr("disabled");
+                }
+            });
+            $("#dvLoading").css("display", "none");
+        } else {
+            ShowError("Please Select Categries.");
+            //$("#btnUpload").removeAttr("disabled");
+        }
+        $("#dvLoading").css("display", "none");
+    }
+
+    function ClearAll() {
+        $('#CustomCatDragable input:checked').each(function () {
+            $(this).removeAttr("checked");
+        });
+        DatePicker();
+        $("#epic2017").removeAttr("checked");
+        $("#epic2018").removeAttr("checked");
+    }
+
+    function download(downloadEpics) {
+        for (let p = 0; p < downloadEpics.length; p++) {
+            let filename = downloadEpics[p].FileName;
+            let text = downloadEpics[p].DownloadUrl;
+            let element = document.createElement('a');
+            element.setAttribute('href', window.location.origin + text);
+            element.setAttribute('download', filename);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+        setTimeout(function () { window.close(); }, 10000);
+    }
+
+    var getUrlParameter = function getUrlParameter(sParam) {
+        try {
+            var sPageURL = decodeURIComponent(window.location.search.substring(1)),
+                sURLVariables = sPageURL.split('?'),
+                sParameterName,
+                i;
+
+            for (i = 0; i < sURLVariables.length; i++) {
+                sParameterName = sURLVariables[i].split('=');
+
+                if (sParameterName[0] === sParam) {
+                    return sParameterName[1] === undefined ? true : sParameterName[1];
+                }
+            }
+        }
+        catch (er) {
+        }
+    };
+
+    function OnMappingComplete() {
+        datatableMappingList();
+        $("#customerMappingModal").modal("hide");
+    }
+
+    function AddNewCustomMapping(){
+        let mappingId = null;
+        let apikey = getUrlParameter('apikey');
+        let format2017 = false;
+        let version = 0;
+        try {
+            if ($("#epic2017").prop('checked') == true) {
+                format2017 = true;
+                version = 2017;
+            }
+        } catch(err){ }
+        let format2018 = false;
+        try {
+            if ($("#epic2018").prop('checked') == true) {
+                format2018 = true;
+                version = 2018;
+            }
+        } catch (err){ }
+        let format2018Plus = false;
+        try {
+            if ($("#epic2018Plus").prop('checked') == true) {
+                format2018Plus = true;
+                version = 2018;
+            }
+        } catch (err){ }
+        if (format2017 == false && format2018 == false && format2018Plus == false) {
+            ShowError("Please Select format.");
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("EpicCustomerMapping")',
+            datatype: 'html',
+            data: { mappingId: mappingId, apikey: apikey, version: version },
+            success: function (i) {
+                $("#divCustomerMapping").empty();
+                $("#divCustomerMapping").html(i);
+                $("#customerMappingModal").modal("show");
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function GetResponseList() {
+        let questionId = $("#CL_QuestionId").val();
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetResponseList")',
+            datatype: 'json',
+            data: { questionId: questionId },
+            success: function (data) {
+                $("#CL_RO_Id").html("");
+                $.each($.parseJSON(data), function (i, res) {
+                    $("#CL_RO_Id").append($('<option></option>').val(res.ResponseOptionId).html(res.ResponseOptionText))
+                });
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function GetQuestionList() {
+        let categoryId = $("#CL_Category").val();
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetQuestionList")',
+            datatype: 'json',
+            data: { categoryId: categoryId },
+            success: function (data) {
+                $("#CL_QuestionId").html("");
+                $.each($.parseJSON(data), function (i, res) {
+                    $("#CL_QuestionId").append($('<option></option>').val(res.QuestionId).html(res.QuestionText))
+                });
+                GetResponseList();
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function datatableMappingList() {
+        let apikey = getUrlParameter('apikey');
+        let format2017 = false;
+        let version = 0;
+        try
+        {
+            if ($("#epic2017").prop('checked') == true) {
+                format2017 = true;
+                version = 2017;
+            }
+        } catch (err){ }
+        let format2018 = false;
+        try {
+            if ($("#epic2018").prop('checked') == true) {
+                format2018 = true;
+                version = 2018;
+            }
+        }
+        catch (err){ }
+        let format2018Plus = false;
+        try {
+            if ($("#epic2018Plus").prop('checked') == true) {
+                format2018Plus = true;
+                version = 2018;
+            }
+        }
+        catch (err){ }
+        if (format2017 == false && format2018 == false && format2018Plus == false) {
+            ShowError("Please Select format.");
+            return false;
+        }
+        //let groupId = $("#GroupId").val();
+        $('#errormsg').empty();
+        $("#mappingTable").dataTable().fnDestroy();
+        $('#mappingTable').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+               { 'bSortable': false, 'aTargets': [0, 1, 2, 3] }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "apikey", "value": apikey }, { "name": "version", "value": version });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("fnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#mappingTable").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    function EditEpicPortalMapping(mappingId) {
+        let apikey = getUrlParameter('apikey');
+        let format2017 = false;
+        let version = 0;
+        try {
+            if ($("#epic2017").prop('checked') == true) {
+                format2017 = true;
+                version = 2017;
+            }
+        } catch (err){ }
+        let format2018 = false;
+        try {
+            if ($("#epic2018").prop('checked') == true) {
+                format2018 = true;
+                version = 2018;
+            }
+        } catch (err){ }
+        let format2018Plus = false;
+        try {
+            if ($("#epic2018Plus").prop('checked') == true) {
+                format2018Plus = true;
+                version = 2018;
+            }
+        } catch (err){ }
+        if (format2017 == false && format2018 == false && format2018Plus == false) {
+            ShowError("Please Select format.");
+            return false;
+        }
+
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("EpicCustomerMapping")',
+            datatype: 'html',
+            data: { mappingId: mappingId, apikey: apikey, version: version },
+            success: function (i) {
+                $("#divCustomerMapping").empty();
+                $("#divCustomerMapping").html(i);
+                $("#customerMappingModal").modal("show");
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function Ondelete(mappingId) {
+        $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this mapping?',
+            'buttons': {
+                'Yes': {
+                    'class': 'blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("Delete", "Epic")',
+                            data: { mappingId: mappingId },
+                            success: function (i) {
+                                $('#mappingList').empty();
+                                $('#mappingList').append(i);
+                                datatableMappingList();
+                                ShowSuccess("Mapping deleted successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+</script>
+<script>
+    function SetAlphabetFilter() {
+        if ($('input[name=alphafilter]:checked').length > 0) {
+            $("#atoz").prop("checked", false);
+            $("#all").prop("checked", false);
+        }
+    }
+    function SetAlphabetFilterAll(id) {
+        //if ($("#atoz").is(":checked")) {
+        //    $('input[name=alphafilter]').attr('checked', false);
+        //    $("#atoz").prop("checked", true);
+        //}
+
+        $('input[name=alphafilter]').attr('checked', false);
+
+        if (id == "all") {
+            $("#atoz").prop("checked", false);
+            $("#all").prop("checked", true);
+        }
+        else if (id == "atoz") {
+            $("#atoz").prop("checked", true);
+            $("#all").prop("checked", false );
+        }
+    }
+</script>
+<script>
+    function ShowEpicUploadHistory() {
+        let apiKey = getUrlParameter('apikey');
+        $('#errormsg').empty();
+        $("#datatableHistory").dataTable().fnDestroy();
+        $('#datatableHistory').dataTable({
+            "bPaginate": true,
+            "bFilter": true,
+            "bInfo": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnPagingHistory")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "apiKey", "value": apiKey });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("fnPagingHistory")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#datatableHistory").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+        $("#historyModal").modal("show");
+    }
+</script>

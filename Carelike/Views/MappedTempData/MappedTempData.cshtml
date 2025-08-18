@@ -1,0 +1,93 @@
+﻿@{
+    ViewBag.Title = "MappedTempData";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row">
+        <h3 class="title1">File Data</h3>
+        <div class="blank-page widget-shadow scroll" id="divList" style="overflow-x:scroll;">
+            <a class="settingsicn pull-left" href="/Upload/Upload" style="cursor: pointer;" title="go back"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+            <div class="form-body">
+                <form class="form-horizontal">
+                    <input type="hidden" id="hdnFileId" value="@ViewBag.FileId" />
+                    <input type="hidden" id="hdnFileFormatId" value="@ViewBag.fileFormatId" />
+
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                        <div class="form-group">
+                            <b>Category Name: </b>
+                            <span>@ViewBag.CategoryName</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                        <div class="form-group">
+                            <b>File Name/ApiUrl: </b>
+                            <span>@ViewBag.FileName</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                        <div class="form-group">
+                            <b>Total Data: </b>
+                            <span>@ViewBag.TotalRecords</span>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                    <div id="P_List">
+                        @Html.Partial("P_List")
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        datatablelist();
+    });
+
+    //bind datatabe dynamically
+    function datatablelist() {
+        $('#errormsg').empty();
+        $('#example').DataTable().destroy();
+        $('#example').dataTable({
+            "filter": true,
+            "aoColumnDefs": [],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "FileId", "value": $("#hdnFileId").val() }, { "name": "fileFormatId", "value": $("#hdnFileFormatId").val() });//hdnFileFormatId
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#example").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>

@@ -1,0 +1,451 @@
+﻿@model Carelike.Models.AdminModel.APIModel
+
+@using (Ajax.BeginForm("API", "APIGenerator", FormMethod.Post, new AjaxOptions { OnSuccess = "FormSubmit();", OnComplete = "datatablelist();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data", @id = "validatefrm" }))
+{
+    <div class="card">
+        <div class="card-body">
+            @Html.HiddenFor(model => model.APIId)
+            @Html.HiddenFor(model => model.APIKey)
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(m => m.IsActive, new { })
+                        <label for="Name">Active </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.TextBoxFor(m => m.Name, new { required = "required", @class = "form-control ", name = "Name", maxlength = "200", title = "Name is required." })
+                        <label for="Name">API Name </label>
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.TextAreaFor(m => m.Description, new { required = "required", @class = "form-control", rows = "1", name = "Description", maxlength = "200", title = "Description is required." })
+                        <label for="Description" class="pull-left">API Description </label>
+                        <label id="textarea_desc" class="pull-right"></label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.TextBoxFor(m => m.FromDate, "{0:MM/dd/yyyy}", new { @class = "form-control ", required = "required", name = "FromDate" })
+                        <label for="Name">From Date </label>
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.TextBoxFor(m => m.ToDate, "{0:MM/dd/yyyy}", new { @class = "form-control ", required = "required", name = "ToDate" })
+                        <label for="Description">To Date </label>
+                    </div>
+
+                </div>
+                <div class="col-sm-12">
+                    <label><b>NOTE: </b>You can set From Date and To Date between  @ViewBag.FromDate and @ViewBag.ToDate</label>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control ", required = "required", name = "Email", maxlength = "200" })
+                        <label for="Name">Email on Expiry </label>
+                    </div>
+                </div>
+
+            </div>
+            <hr />
+            <div class="row" id="_categorylistdiv">
+                <div class="col-lg-12">
+                    <label for="ProfileDefinitionId">Category </label>
+                </div>
+                <div class="col-lg-12">
+                    <label for="CategorySelectAll" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="Select All Category" id="CategorySelectAll" name="CategorySelectAll" value="" onclick="($('input[name=APICategoryList]').each(function () { this.checked = $('#CategorySelectAll').prop('checked') })); onchnage();">Select All </label>
+                </div>
+                @foreach (var item in ViewBag.CategoryData)
+                {
+                    if (ViewBag.FormType == "Edit")
+                    {
+                        if (Model.APICategoryList.IndexOf(Convert.ToInt32(item.Value)) >= 0)
+                        {
+                            <div class="col-lg-4"><label for="@item.Value" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="@item.Text" id="@item.Value" name="APICategoryList" value="@item.Value" checked="checked" onclick="onchnage();">@item.Text</label></div>
+                        }
+                        else
+                        {
+                            <div class="col-lg-4"><label for="@item.Value" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="@item.Text" id="@item.Value" name="APICategoryList" value="@item.Value" onclick="onchnage();">@item.Text</label></div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-lg-4"><label for="@item.Value" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="@item.Text" id="@item.Value" name="APICategoryList" value="@item.Value" onclick="onchnage();">@item.Text</label></div>
+                    }
+                }
+            </div>
+            <hr />
+            <div class="row" id="_statelistdiv">
+                <div class="col-lg-12">
+                    <label for="ProfileDefinitionId">State </label>
+                </div>
+                <div class="col-lg-12">
+                    <label for="StateSelectAll" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="Select All State" id="StateSelectAll" name="StateSelectAll" value="" onclick="($('input[name=APIStateList]').each(function(){this.checked =$('#StateSelectAll').prop('checked') })); onchnage();">Select All </label>
+                </div>
+                @foreach (var item in ViewBag.StateData)
+                {
+                    if (ViewBag.FormType == "Edit")
+                    {
+                        if (Model.APIStateList.IndexOf(Convert.ToInt32(item.Value)) >= 0)
+                        {
+                            <div class="col-lg-4"><label for="@item.Value" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="@item.Text" id="@item.Value" name="APIStateList" value="@item.Value" checked="checked" onclick="onchnage();">@item.Text</label></div>
+                        }
+                        else
+                        {
+                            <div class="col-lg-4"><label for="@item.Value" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="@item.Text" id="@item.Value" name="APIStateList" value="@item.Value" onclick="onchnage();">@item.Text</label></div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-lg-4"><label for="@item.Value" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="@item.Text" id="@item.Value" name="APIStateList" value="@item.Value" onclick="onchnage();">@item.Text</label></div>
+                    }
+                }
+            </div>
+            <hr />
+            <div class="row">
+                <label for="ProfileDefinitionId">Questions </label>
+                <div class="col-lg-12"><label for="selectallquenm" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="Select All" id="selectallquenm" name="selectallquenm" onclick="selectallque(this);">Select All</label></div>
+
+                <div id="_questionlistdiv" class="col-lg-12 panel-group tool-tips" role="tablist" aria-multiselectable="false">
+                    @if (ViewBag.FormType == "Edit")
+                    {
+                        foreach (var item in Model.QuestionList)
+                        {
+                            string CategoryName = Model.CustomerCategoryList.Where(e => e.ID == item.CategoryId).Select(e => e.Name).FirstOrDefault();
+                            <div class="panel panel-default">
+                                <div class="panel-heading" role="tab" id="heading_@item.CategoryId">
+                                    <h4 class="panel-title">
+                                        <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse_@item.CategoryId" aria-expanded="true" aria-controls="collapse_@item.CategoryId">
+                                            @CategoryName
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse_@item.CategoryId" class="panel-collapse collapse " role="tabpanel" aria-labelledby="heading_@item.CategoryId">
+                                    <div class="panel-body">
+                                        <div class="col-lg-12"><label for="selectallquenm_@item.CategoryId" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="Select All" id="selectallquenm_@item.CategoryId" name="selectallquenm_@item.CategoryId" onclick="selectallque(this);">Select All</label></div>
+                                        <div class="col-lg-12 _catques" id="catdiv_@item.CategoryId">
+                                            @foreach (var item1 in item.Ques)
+                                            {
+                                                string QueID = item1.ID + "_" + item.CategoryId;
+                                                if (Model.APIQuestionList.IndexOf(item1.ID + "_" + item.CategoryId) >= 0)
+                                                {
+                                                    <div class="col-lg-12"><label for="@item1.ID" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="@item1.Name" id="@item1.ID" name="APIQuestionList" value="@QueID" checked="checked">@item1.Name</label></div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="col-lg-12"><label for="@item1.ID" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="@item1.Name" id="@item1.ID" name="APIQuestionList" value="@QueID">@item1.Name</label></div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <a data-target="#myModal" data-toggle="modal" id="DynamicColumns" class="btn btn-primary" style="line-height: 30px; cursor: pointer; " onclick="GetAPIFields();">Dynamic Columns</a>
+            </div>
+            <div class="clearfix row"></div>
+
+        </div>
+        <div class="modal  cust_info_modal iconmodal" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog ">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title modal_title" id="myModalLabel">
+                            API Field Mapping
+                        </h4>
+                    </div>
+                    <div class="modal-body" style="position: relative; padding: 20px; height: 60%; overflow: auto;">
+                        <div class="row">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    Active
+                                </div>
+                                <div class="col-lg-4">
+                                    DataBase Filed Name
+                                </div>
+                                <div class="col-lg-4">
+                                    Custom Filed Name
+                                </div>
+                            </div>
+                            <div id="APIfileds" class="row">
+                                <div class="row">
+                                    <div class="col-lg-4"><input type="checkbox" /></div>
+                                    <div class="col-lg-4">QuestionId</div>
+                                    <div class="col-lg-4"><input type="text" class="form-group" /></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-success" type="button" data-dismiss="modal" aria-label="Close">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card-actionbar">
+            <div class="card-actionbar-row">
+                @if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+                {
+                    if (ViewBag.FormType == "Edit")
+                    {
+                        <div id="apilink" style="width:100%"></div>
+                    }
+                    <button class="btn ink-reaction btn-raised btn-primary" type="submit" id="submitbtn" onclick="{ switchflag = false;}">Submit</button>
+                    <button class="btn ink-reaction btn-raised btn-primary" type="submit" id="submitbtn" onclick="{ switchflag = true;}">Submit & close</button>
+                }
+                <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnCancel();">Cancel</button>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+
+<script type="text/javascript">
+    var totalremain = 200 - parseInt($('#Description').val().length);
+
+    $('#textarea_desc').text('Characters left: ' + totalremain);
+    var entercount = 0;
+    $("#Description").on('keyup', function (e) {
+        var code = e.keyCode || e.which;
+        if ($(this).val().length === 0) {
+            entercount = 0;
+        }
+        if (code === 13) {
+            entercount++;
+        }
+        var left = parseInt($(this).attr('maxlength')) - ($(this).val().length + entercount);
+        if (left < 0) {
+            left = 0;
+        }
+        $('#textarea_desc').text('Characters left: ' + left);
+    });
+</script>
+
+<script src="~/Content/js/jquery.multiselect.js"></script>
+<script src="/Content/carelike/js/bootstrap-datepicker.js"></script>
+<script>
+    $('select[multiple]').multiselect({
+        columns: 4,
+        placeholder: 'Select options'
+    });
+</script>
+
+
+<script>
+    function onchnage() {
+        var Region = '';
+        $.each(document.querySelectorAll('input[name=APIStateList]:checked'), function (key, val) {
+            if (Region.length == 0) {
+                Region = val.id;
+            }
+            else {
+                Region += "," + val.id;
+            }
+        })
+
+        var Category = '';
+        $.each(document.querySelectorAll('input[name=APICategoryList]:checked'), function (key, val) {
+            if (Category.length == 0) {
+                Category = val.id;
+            }
+            else {
+                Category += "," + val.id;
+            }
+        })
+
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetQuestion")',
+            datatype: 'json',
+            data: { ProfileDefinationID: Category, RegionDefinations: Region },
+            success: function (que) {
+                $('#_questionlistdiv').empty();
+                $.each(que, function (key, val) {
+                    $('#_questionlistdiv').append('<div class="panel panel-default"><div class="panel-heading" role="tab" id="heading_' + val.CategoryId
+                        + '"><h4 class="panel-title"><a role="button" data-toggle="collapse" data-parent="#accordion"href="#collapse_' + val.CategoryId +
+                        '" aria-expanded="true" aria-controls="collapse_' + val.CategoryId + '">' + $('#' + val.CategoryId).parent().text() +
+                        '</a></h4></div>' +
+                        '<div id="collapse_' + val.CategoryId + '" class="panel-collapse collapse " role="tabpanel"aria-labelledby="heading_' + val.CategoryId + '"><div class="panel-body">' +
+                        '<div class="col-lg-12"><label for="selectallquenm_' + val.CategoryId + '" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="Select All" id="selectallquenm_' + val.CategoryId + '" name="selectallquenm_' + val.CategoryId + '" onclick="selectallque(this);">Select All</label></div>'
+                        + '<div class="col-lg-12 _catques"  id="catdiv_' + val.CategoryId + '" ></div></div></div></div>');
+                    $.each(val.Ques, function (k, v) {
+                        $('#catdiv_' + val.CategoryId).append('<div class="col-lg-12"><label for="' + v.ID + '" class="" style="padding-left: 21px;"><input type="checkbox" class="quechk" title="' + v.Name + '" id="' + v.ID + '" name="APIQuestionList" value="' + v.ID + '_' + val.CategoryId + '">' + v.Name + '</label></div>');
+                    });
+
+                });
+            }
+        });
+    }
+</script>
+
+<script>
+    function selectallque(e) {
+        var divid = e.name.split('_').length > 1 ? e.name.split('_')[1] : '0';
+        var identity = "";
+        if (divid > 0) {
+            identity = "#catdiv_" + divid;
+        }
+
+        if (e.checked) {
+            $(identity + " input[name=APIQuestionList]").prop('checked', true);
+            if (divid == 0) {
+                $('[name^="selectallquenm_"]').prop('checked', true);
+            }
+        }
+        else {
+            $(identity + " input[name=APIQuestionList]").prop('checked', false);
+            if (divid == 0) {
+                $('[name^="selectallquenm_"]').prop('checked', false);
+            }
+        }
+    }
+
+    $('#apilink').html("<b>Standard API</b><br/><b>JSON API:</b> <a href='" + window.location.origin + "/api/carelike/json?id=" + $('#APIKey').val() + "&pagesize=10&pageno=0&since=2017-01-01 10:10:10' target='_blank'>" + window.location.origin + "/api/carelike/json?id=" + $('#APIKey').val() +
+        "&pagesize=10&pageno=0&since=2017-01-01 10:10:10</a>  <br/><br/><b>XML API:</b> <a href='" + window.location.origin + "/api/carelike/xml?id=" + $('#APIKey').val() + "&pagesize=10&pageno=0&since=2017-01-01 10:10:10' target='_blank'>" + window.location.origin +
+        "/api/carelike/xml?id=" + $('#APIKey').val() + "&pagesize=10&pageno=0&since=2017-01-01 10:10:10</a> " +
+        "<br/><br/><b>Dynamic API</b><br/><b>JSON API:</b> <a href='" + window.location.origin + "/api/carelike/json?type=dynamic&id=" + $('#APIKey').val() + "&pagesize=10&pageno=0&since=2017-01-01 10:10:10' target='_blank'>" + window.location.origin + "/api/carelike/json?type=dynamic&id=" + $('#APIKey').val() +
+        "&pagesize=10&pageno=0&since=2017-01-01 10:10:10</a>  <br/><br/><b>XML API:</b> <a href='" + window.location.origin + "/api/carelike/xml?type=dynamic&id=" + $('#APIKey').val() + "&pagesize=10&pageno=0&since=2017-01-01 10:10:10' target='_blank'>" + window.location.origin +
+        "/api/carelike/xml?type=dynamic&id=" + $('#APIKey').val() + "&pagesize=10&pageno=0&since=2017-01-01 10:10:10</a> " +
+        "<br/><br/>"
+        + "<b>NOTE:</b> To change page (i.e 10), change value for <b>pageno</b> , to show less or more than 10 records, change value for <b>pagesize</b> and to retrive record from date (i.e 2017-01-01 10:10:10) change value for <b>since</b><br/>" +
+        " use date format yyyy-MM-dd HH:mm:ss</br></br>");
+</script>
+
+<script>
+    function DatePicker() {
+        var fromDatestart = new Date('@ViewBag.FromDate');
+        var toDateend = new Date('@ViewBag.ToDate');
+
+        var start = new Date();
+        $('#FromDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            minDate: 0,
+            startDate: fromDatestart
+        }).on('changeDate', function () {
+            // set the "toDate" start to not be later than "fromDate" ends:
+            $('#ToDate').datepicker('setStartDate', new Date($(this).val()));
+            var d = addDays(new Date($('#FromDate').val()), 3);
+
+            $('#ToDate').datepicker('setDate', d);
+        });
+        $('#ToDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            endDate: toDateend
+        }).on('changeDate', function () {
+            // set the "toDate" start to not be later than "fromDate" ends:
+            $('#FromDate').datepicker('setEndDate', new Date($(this).val()));
+        });
+    }
+
+    function addDays(theDate, y) {
+        return new Date(theDate.getTime() + y * 365 * 24 * 60 * 60 * 1000);
+    }
+    DatePicker();
+</script>
+
+<script>
+    $('#validatefrm').submit(function () {
+        var re = /^(([^<>()[\]\\.,;:\s@@\"]+(\.[^<>()[\]\\.,;:\s@@\"]+)*)|(\".+\"))@@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        var flag = true;
+        var error = "";
+        if (!re.test($('#Email').val())) {
+            flag = false;
+            error = "Please enter valid Email";
+
+        }
+        if ($('input[name=APIQuestionList]:checked').length == 0) {
+            flag = false;
+            if (error.length > 0) {
+                error += " and select Question";
+            }
+            else {
+                error = "Please select Question";
+            }
+        }
+        if (flag == true) {
+            return true;
+        }
+        else {
+            toastr.clear();
+            toastr.options.progressBar = true;
+            toastr.options.positionClass = 'toast-bottom-right';
+            toastr.error(error);
+            return false;
+        }
+    })
+
+</script>
+
+<script>
+    function GetAPIFields() {
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetColumns")',
+            datatype: 'json',
+            data: { apiId: $('#APIId').val() },
+            success: function (_result) {
+                $('#APIfileds').empty();
+                $.each(_result, function (key, val) {
+                    if (val.DBColumn.indexOf("(") >= 0) {
+                        $('#APIfileds').append('<div class="row">' +
+                                   ' <div class="col-lg-4"><input type="checkbox" style="display:none" name="apiactivechk" value="' + val.DBColumn + '" id="apiactivechk_' + val.DBColumn + '" ' + (val.IsActive == true ? "checked=\"checked\"" : "") + '>' +
+                                   '<input type="checkbox" disabled ' + (val.IsActive == true ? "checked=\"checked\"" : "") + '>'
+                                   + '</div>' +
+                                  '      <div class="col-lg-4"><input type="hidden" class="form-group" name="apidb" id="apidb_' + val.DBColumn + '" value="' + val.DBColumn + '" >' + val.DBColumn.split('(')[0] + '</div>' +
+                                 '   <div class="col-lg-4"><input type="text" class="form-group" name="apicustom" id="apicustom_' + val.DBColumn + '"  value="' + val.CustomColumn + '"></div>' +
+                                '</div>');
+                    }
+                    else {
+                        $('#APIfileds').append('<div class="row">' +
+                               ' <div class="col-lg-4"><input type="checkbox"  name="apiactivechk" value="' + val.DBColumn + '" id="apiactivechk_' + val.DBColumn + '" ' + (val.IsActive == true ? "checked=\"checked\"" : "") + '>' +
+
+                               '</div>' +
+                              '      <div class="col-lg-4"><input type="hidden" class="form-group" name="apidb" id="apidb_' + val.DBColumn + '" value="' + val.DBColumn + '" >' + val.DBColumn.split('(')[0] + '</div>' +
+                             '   <div class="col-lg-4"><input type="text" class="form-group" name="apicustom" id="apicustom_' + val.DBColumn + '"  value="' + val.CustomColumn + '"></div>' +
+                            '</div>');
+                    }
+
+                });
+            }
+        });
+    }
+    GetAPIFields();
+</script>

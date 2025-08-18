@@ -1,0 +1,24 @@
+﻿@model Carelike.Models.AdminModel.PartyEmailList
+@if (Model != null)
+{
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 Emails" id="divEmail_@Model.EmailId">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="form-group">
+                <label for="txtEmail_@Model.EmailId" class="col-sm-3 control-label">Email&nbsp;Address</label>
+                <div class="col-sm-9">
+                    <input type="hidden" id="hdnIsStageEmail_@Model.EmailId" value="true" />
+                    <input type="text" id="txtEmail_@Model.EmailId" class="form-control" value="@Model.EmailAddress">
+                </div>
+            </div>
+        </div>
+        @*<div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+            <div class="form-group">
+                <label for="IsPreferredEmail_@Model.EmailId" class="col-sm-3 control-label">Preferred</label>
+                <div class="col-sm-1">
+                    <input type="checkbox" checked="checked" id="IsPreferredEmail_@Model.EmailId">
+                </div>
+            </div>
+        </div>*@
+        <div class="clearfix"></div>
+    </div>
+}

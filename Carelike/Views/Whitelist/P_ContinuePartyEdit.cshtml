@@ -1,0 +1,549 @@
+﻿@using Carelike.Enum;
+@model Carelike.Models.AdminModel.ContinuePartyEditList
+@{ 
+    var roleId = 0;
+    if (HttpContext.Current.Session["RoleId"] != null)
+    {
+        roleId = Convert.ToInt32(HttpContext.Current.Session["RoleId"]);
+    }
+}
+<div class="form-body" style="padding:0;">
+    <form class="form-horizontal">
+        @if (Model.UserType == (int)WhitelistUserType.MsSociety)
+        {
+            <div class="col-lg-2 col-md-2 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                <div class="form-group">
+                    <label for="">Provider Id: @Model.PartyId</label>
+                    <input type="hidden" id="hdnContinuePartyId" value="@Model.PartyId" />
+                    <input type="hidden" id="hdnUserRoleId" value="@Model.RoleId" />
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                <div class="form-group">
+                    <label for="">Provider Name: @Model.PartyName</label>
+                    <input type="hidden" id="hdnPartyName" value="@Model.PartyName" />
+                    <input type="hidden" id="hdnPartyEmails" value="@Model.PartyEmails" />
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-2 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                <div class="form-group">
+                    <label for="">Healthlink ProviderId: @Model.MembershipNumber</label>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-2 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                <div class="form-group">
+                    <label for="">NPI#: @Model.NpiId</label>
+                </div>
+            </div>
+            if (Model.IsPartnerInCare == true)
+            {
+                <div class="col-lg-2 col-md-2 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                    <div class="form-group">
+                        <label for="">Care: Partner In Care</label>
+                    </div>
+                </div>
+            }
+            else if (Model.IsComprehensiveCare == true)
+            {
+                <div class="col-lg-2 col-md-2 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                    <div class="form-group">
+                        <label for="">Care: Comprehensive Care</label>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                <div class="form-group">
+                    <label for="">Provider Id: @Model.PartyId</label>
+                    <input type="hidden" id="hdnContinuePartyId" value="@Model.PartyId" />
+                    <input type="hidden" id="hdnUserRoleId" value="@Model.RoleId" />
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                <div class="form-group">
+                    <label for="">Provider Name: @Model.PartyName</label>
+                    <input type="hidden" id="hdnPartyName" value="@Model.PartyName" />
+                    <input type="hidden" id="hdnPartyEmails" value="@Model.PartyEmails" />
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                <div class="form-group">
+                    <label for="">Healthlink ProviderId: @Model.MembershipNumber</label>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12" style="margin-bottom: 1%; font-size: 20px; color: #e74c3c;">
+                <div class="form-group">
+                    <label for="">NPI#: @Model.NpiId</label>
+                </div>
+            </div>
+        }
+
+        <div class="fieldreview" style="overflow-y: scroll; width: 100%; max-height: 70vh;">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th style="width:30%;">Field</th>
+                        <th style="width:30%;">Production</th>
+                        <th style="width:30%;">New Value</th>
+                        <th style="width:10%;">Last Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.PartyEditData)
+                    {
+                        var hasComment = false;
+                        var fieldId = item.FieldId;
+                        if (item.PartyEditList.Count > 1)
+                        {
+                            <tr style="background-color: #EAEAEA; border-bottom: 1px solid #D6D5D5;">
+                                <td colspan="4">
+                                    <span style="color: #6F6F6F;">@item.PartyEditList[0].FieldName.Split(':')[0]</span>
+                                </td>
+                            </tr>
+                        }
+
+                        foreach (var pItem in item.PartyEditList)
+                        {
+                            if (pItem.FieldName == "Comment")
+                            {
+                                hasComment = true;
+                                <tr>
+                                    <td>@pItem.FieldName</td>
+                                    <td colspan="3">@pItem.NewValue</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td id="tdFieldName_@item.FieldId">@pItem.FieldName.Replace("PhysicalAddress:", "").Replace("MailingAddress:", "")</td>
+                                    <td id="tdOldValue_@item.FieldId">@pItem.OldValue</td>
+                                    <td id="tdNewValue_@item.FieldId">@pItem.NewValue</td>
+                                    <td id="tdAction_@item.FieldId">
+                                        @if (pItem.IsNew == true)
+                                        {
+                                            <span>Added</span>
+                                        }
+                                        else if (pItem.IsToDelete == true)
+                                        {
+                                            <span>Deleted</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Edited</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                        if (hasComment == false)
+                        {
+                            <tr>
+                                <td colspan="4" style="text-align:right; font-size:18px;padding-right:13%;">
+                                    <div class="radio-inline">
+                                        <label>
+                                            <input type="radio" checked="checked" name="@item.FieldId" rotype="Accept" value="@item.FieldId" style="height: 18px; width: 18px;" />
+                                            Accept
+                                        </label>
+                                    </div>
+                                    <div class="radio-inline">
+                                        <label>
+                                            <input type="radio" name="@item.FieldId" rotype="Reject" value="@item.FieldId" style="height: 18px; width: 18px;" />
+                                            Reject
+                                        </label>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center clearfix" style="margin-top: 1%;">
+            <button id="btnCommit" type="button" class="btn btn-primary btn-lg" onclick="fnSaveFeedEdit()">Commit</button>
+            <button id="btnCancel" type="button" class="btn btn-danger btn-lg" data-dismiss="modal">Cancel</button>
+            @*<button id="btnEsclate" type="button" class="btn btn-plane btn-lg" data-dismiss="modal" onclick="EscalateParty('@Model.PartyId')">Esclate</button>*@            
+            @if (roleId == (int)UserRole.MsSociety || roleId == (int)UserRole.Healthlink)
+            {
+                <button id="btnEsclate" type="button" class="btn btn-plane btn-lg" data-show="modalEscalateComment" onclick="EscalateParty()">Reject</button>
+            }
+            else
+            {
+                <button id="btnEsclate" type="button" class="btn btn-plane btn-lg" data-show="modalEscalateComment" onclick="EscalateParty()">Escalate</button>
+            }
+        </div>
+    </form>
+</div>
+
+<div class="modal fade" id="modalAddComment" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Add Comment For Commit</h4>
+            </div>
+            <div class="modal-body" id="divAddComment">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label for="txtSubject" class="col-sm-3 control-label">Subject</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control" id="txtSubject" required maxlength="100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label for="txtToEmail" class="col-sm-3 control-label">To</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control" id="txtToEmail" required maxlength="200">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label for="txtComment" class="col-sm-3 control-label">Comment</label>
+                            @*<div class="col-sm-9">
+                                    <textarea class="form-control" id="txtComment" maxlength="500" rows="6"></textarea>
+                                </div>*@
+                            <div class="col-sm-9">
+                                <span id="txtComment">
+
+                                </span>
+                                <textarea class="form-control" id="txtAdditionalComment" maxlength="500" rows="6"></textarea>
+                                <span id="hdnTxtComment" style="display:none;">
+
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="bottombuttons">
+                    <form class="form-horizontal">
+                        <div class="text-center clearfix form-body">
+                            <button class="btn btn-primary btn-md" type="button" style="margin-top:10px;" onclick="return fnSaveFeedEditWithComment();">Send</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalEscalateComment" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Add Comment For Escalate</h4>
+            </div>
+            <div class="modal-body" id="divEscalateComment">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label for="txtToEmail" class="col-sm-3 control-label">To</label>
+                            <div class="col-sm-9">
+                                <span class="form-control">shollenbaugh@carelike.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label for="txtNote" class="col-sm-3 control-label">Note</label>
+                            <div class="col-sm-9">
+                                <textarea class="form-control" id="txtNote" maxlength="500" rows="6"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="bottombuttons">
+                    <form class="form-horizontal">
+                        <div class="text-center clearfix form-body">
+                            <button type="button" class="btn btn-primary btn-md" onclick="return fnEscalatePartyWithNote();">Send</button>
+                            <button type="button" class="btn btn-danger btn-md" data-dismiss="modal">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function fnSaveFeedEditWithComment() {
+        debugger;
+        var subject = $('#txtSubject').val();
+        var toEmail = $('#txtToEmail').val();
+        //var comment = $('#txtComment').text();
+        //var comment = $('#txtComment').html();
+        var hdnComment = $('#hdnTxtComment').text();
+        var additionalComment = $('#txtAdditionalComment').val();
+        if (subject == "") {
+            ShowError('Please enter subject. :(');
+            return false;
+        }
+        if (toEmail == "") {
+            ShowError('Please enter to. :(');
+            return false;
+        }
+
+        if (hdnComment == "" && additionalComment == "") {
+            ShowError('Please enter comments. :(');
+            return false;
+        }
+
+        var partyId = $("#hdnContinuePartyId").val();
+        var acceptstr = '';
+        $.each($('input[rotype="Accept"]:checked'), function (key, value) {
+            if (acceptstr.length > 0) {
+                acceptstr += ',' + $(value).val();
+            }
+            else {
+                acceptstr = $(value).val();
+            }
+        });
+
+        var rejectstr = '';
+        $.each($('input[rotype="Reject"]:checked'), function (key, value) {
+            if (rejectstr.length > 0) {
+                rejectstr += ',' + $(value).val();
+            }
+            else {
+                rejectstr = $(value).val();
+            }
+        });
+        debugger;
+        $.ajax({
+            url: "@Url.Action("SaveFeedEditWithComment")",
+            type: 'Post',
+            data: { partyId: partyId, acceptstr: acceptstr, rejectstr: rejectstr },
+            datatype: 'html',
+            success: function (data) {
+                if (data.saved) {
+                    ShowSuccess("Party details saved successfully. :)");
+                    //Send Email
+                    debugger;
+                    console.log('sending email...');
+                    //comment = comment.replace("\"", "'").replace(";\"", "'").replace("=\"", "'").replace(";\"", "'")
+                    try {
+                        $.ajax({
+                            url: "@Url.Action("SendAcceptRejectEmail")",
+                            type: 'Post',
+                            data: { subject: subject, toEmail: toEmail, comment: hdnComment, additionalComment: additionalComment },
+                            dataType: 'html',
+                            success: function (emdata) {
+                                if (emdata.sent) {
+                                    ShowSuccess("Email successfully sent :)");
+                                } else {
+                                    debugger;
+                                    //ShowError('Some error occured while sending email :(');
+                                }
+                            },
+                            error: function (er) {
+                                debugger;
+                                //ShowError('Some error occured while sending email :(');
+                            }
+                        });
+                    }
+                    catch (err) {
+                        debugger;
+                        //ShowError('Some error occured while sending email :(');
+                    }
+                    //
+                    $("#modalContinuePartyEdit").modal("hide");
+                    $("#modalAddComment").modal("hide");
+                    window.datatablelist();
+                    return true;
+                } else {
+                    ShowError('Some error occured. :(');
+                    $("#modalContinuePartyEdit").modal("hide");
+                    return false;
+                }
+                $('#btnCommit').removeAttr('disabled');
+                $('#btnReject').removeAttr('disabled');
+                $('#btnCancel').removeAttr('disabled');
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $("#modalContinuePartyEdit").modal("hide");
+                $("#modalAddComment").modal("hide");
+
+                $('#btnCommit').removeAttr('disabled');
+                $('#btnReject').removeAttr('disabled');
+                $('#btnCancel').removeAttr('disabled');
+
+                return false;
+            }
+        });
+    }
+
+    function fnSaveFeedEdit(action) {
+        debugger;
+        $("#btnCommit").attr("disabled", "disabled");
+        $("#btnReject").attr("disabled", "disabled");
+        $("#btnCancel").attr("disabled", "disabled");
+
+        var commentStr = '', htnCommentStr = '';
+        var count = 1;
+
+        var rejectstr = '';
+        $.each($('input[rotype="Reject"]:checked'), function (key, value) {
+            var fieldname = $("#tdFieldName_" + value.name)[0].innerText;
+            var oldValue = $("#tdOldValue_" + value.name)[0].innerText;
+            var newValue = $("#tdNewValue_" + value.name)[0].innerText;
+            var actionName = "Rejected";
+            commentStr += count + ". Field: <b>" + fieldname + "</b> - You requested:" + newValue + " - <b>Action:</b> <span style='color:red;'>" + actionName + "</span> <br/>";
+            htnCommentStr += count + ". Field: -b-" + fieldname + "-be- - You requested:" + newValue + " - -b-Action:-be- -spanr-" + actionName + "-spanre- -br-";
+            //htnCommentStr += count + ". Field: " + fieldname + " - You requested: " + newValue + " - Action: " + actionName + ", ";
+            count = count + 1;
+            if (rejectstr.length > 0) {
+                rejectstr += ',' + $(value).val();
+            }
+            else {
+                rejectstr = $(value).val();
+            }
+        });
+
+        var acceptstr = '';
+        $.each($('input[rotype="Accept"]:checked'), function (key, value) {
+            var fieldname = $("#tdFieldName_" + value.name)[0].innerText;
+            var oldValue = $("#tdOldValue_" + value.name)[0].innerText;
+            var newValue = $("#tdNewValue_" + value.name)[0].innerText;
+            var actionName = "Accepted";
+            commentStr += count + ". Field: <b>" + fieldname + "</b> - You requested:" + newValue + " - <b>Action:</b> <span style='color:green;'>" + actionName + "</span> <br/>";
+            htnCommentStr += count + ". Field: -b-" + fieldname + "-be- - You requested:" + newValue + " - -b-Action:-be- -spang-" + actionName + "-spange- -br-";
+            //htnCommentStr += count + ". Field: " + fieldname + " - You requested: " + newValue + " - Action:" + actionName + ", ";
+            count = count + 1;
+            if (acceptstr.length > 0) {
+                acceptstr += ',' + $(value).val();
+            }
+            else {
+                acceptstr = $(value).val();
+            }
+        });
+
+        $('#txtComment').html(commentStr);
+        $('#hdnTxtComment').html(htnCommentStr);
+        $('#txtSubject').val("Your request has been considered");
+        $('#txtToEmail').val($("#hdnPartyEmails").val());
+        $('#modalAddComment').modal('show');
+    }
+
+    @*function EscalateParty(partyId) {
+        $.confirm({
+            'title': 'Escalation Confirmation',
+            'message': 'Are you sure, you want to escalate provider ?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("EscalatePartyRequest")',
+                            data: { partyId: partyId },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                ShowSuccess("Provider escalated successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }*@
+
+    function EscalateParty() {
+        $("#btnCommit").attr("disabled", "disabled");
+        $("#btnReject").attr("disabled", "disabled");
+        $("#btnCancel").attr("disabled", "disabled");
+        $('#modalEscalateComment').modal('show');
+    }
+
+    function fnEscalatePartyWithNote() {
+        debugger;
+        var partyId = $("#hdnContinuePartyId").val();
+        var note = $('#txtNote').val();
+        $.ajax({
+            url: "@Url.Action("EscalatePartyRequest")",
+            type: 'Post',
+            data: { partyId: partyId },
+            datatype: 'html',
+            success: function (data) {
+                debugger;
+                if (data.saved) {
+                    ShowSuccess("Party escalated successfully. :)");
+                    //Send Email
+                    debugger;
+                    console.log('Sending escalate email...');
+                    //comment = comment.replace("\"", "'").replace(";\"", "'").replace("=\"", "'").replace(";\"", "'")
+                    try {
+                        $.ajax({
+                            url: "@Url.Action("SendEscalateEmail")",
+                            type: 'Post',
+                            data: { note: note },
+                            dataType: 'html',
+                            success: function (emdata) {
+                                if (emdata.sent) {
+                                    ShowSuccess("Email successfully sent :)");
+                                } else {
+                                    debugger;
+                                    //ShowError('Some error occured while sending email :(');
+                                }
+                            },
+                            error: function (er) {
+                                debugger;
+                                //ShowError('Some error occured while sending email :(');
+                            }
+                        });
+                    }
+                    catch (err) {
+                        debugger;
+                        //ShowError('Some error occured while sending email :(');
+                    }
+                    //
+                    $("#modalContinuePartyEdit").modal("hide");
+                    $("#modalEscalateComment").modal("hide");
+                    window.datatablelist();
+                    return true;
+                } else {
+                    ShowError('Some error occured. :(');
+                    $("#modalContinuePartyEdit").modal("hide");
+                    return false;
+                }
+                $('#btnCommit').removeAttr('disabled');
+                $('#btnReject').removeAttr('disabled');
+                $('#btnCancel').removeAttr('disabled');
+            },
+            error: function () {
+                debugger;
+                ShowError('Some error occured. :(');
+                $("#modalContinuePartyEdit").modal("hide");
+                $("#modalEscalateComment").modal("hide");
+                $('#btnCommit').removeAttr('disabled');
+                $('#btnReject').removeAttr('disabled');
+                $('#btnCancel').removeAttr('disabled');
+                return false;
+            }
+        });
+    }
+
+</script>

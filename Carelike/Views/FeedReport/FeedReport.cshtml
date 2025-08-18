@@ -1,0 +1,288 @@
+﻿@{
+    ViewBag.Title = "FeedReport";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .attrTable {
+        width: 250px;
+    }
+
+    .attrName, .attrValue {
+        border: 1px solid #ccc;
+        padding: 5px 10px 5px 10px;
+        background: beige;
+    }
+    #FeedTable thead tr th,
+    #FeedTable tbody tr td {
+        max-width: 50vw;
+        overflow: auto;
+    }
+</style>
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row form-grids-right">
+        <h3 class="title1">Feed File Report</h3>
+        <div class="widget-shadow" id="style-2 div1">
+            <div id="P_Main" style="padding: 0; padding-top: 1px;background: #fff;">
+                @Html.Partial("P_Main")
+            </div>
+            <div id="P_List" style="padding: 0;background: #fff;">
+                @Html.Partial("P_List")
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="gridFileData" tabindex="-1" role="dialog" aria-labelledby="gridErrorCountLabel">
+    <div class="modal-dialog settings" role="document" style="width: 80vw">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="gridErrorCountLabel">
+                    File Data
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table id="tblFileData" class="table table-bordered table-striped table-hover dataTable" style="width: 100% !important;">
+                        <thead>
+                            <tr>
+                                <th>Facilty Name</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Facility Id</th>
+                                <th>County</th>
+                                <th>State Licensed Beds</th>
+                                <th>Profile Definition</th>
+                                <th>Medicare Licensed Beds</th>
+                                <th>License Number</th>
+                                <th>Physical Address</th>
+                                <th>Physical City</th>
+                                <th>Physical State</th>
+                                <th>Physical Zip</th>
+                                <th>Mailing  Address</th>
+                                <th>Mailing City</th>
+                                <th>Mailing State</th>
+                                <th>Mailing Zip</th>
+                                <th>Phone</th>
+                                <th>Fax</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="gridWorkFlowData" tabindex="-1" role="dialog" aria-labelledby="gridErrorCountLabel">
+    <div class="modal-dialog settings" role="document" style="width: 80vw">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="gridErrorCountLabel">
+                    Provider Work Flow Summary
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table id="tblWorkFlowData" class="table table-bordered table-striped table-hover dataTable" style="width: 100% !important;">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Counts</th>
+                            </tr>
+                            <tr>
+                                <td>Added</td>
+                                <td><span id="spnAdded">0</span></td>
+                            </tr>
+                            <tr>
+                                <td>Edited</td>
+                                <td><span id="spnEdited">0</span></td>
+                            </tr>
+                            <tr>
+                                <td>No Change</td>
+                                <td><span id="spnNoChange">0</span></td>
+                            </tr>
+                            <tr>
+                                <td>Rejected</td>
+                                <td><span id="spnRejected">0</span></td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        datatablelist();
+        window.DatePicker();
+    });
+
+    function ViewWorkFlow(fileId) {
+        $.ajax({
+            url: "@Url.Action("WorkFlowSummary")",
+            datatype: 'html',
+            type: 'Get',
+            data: { fileId: fileId },
+            success: function (data) {
+                if (data != undefined) {
+                    $("#spnAdded").text(data.added);
+                    $("#spnEdited").text(data.edited);
+                    $("#spnNoChange").text(data.noChange);
+                    $("#spnRejected").text(data.rejected);
+                }
+                $('#gridWorkFlowData').modal('show');
+            },
+            error: function () {
+                ShowError("Some error occured.");
+            }
+        });
+    }
+</script>
+
+<!-- Paging , Document ready  OnComplete  -->
+<script type="text/javascript">
+    function datatablelist() {
+        $('#errormsg').empty();
+        $("#FeedTable").dataTable().fnDestroy();
+        $('#FeedTable').dataTable({
+            "aLengthMenu": [[25, 50, 100, 200, -1], [25, 50, 100, 200, "All"]],
+            "iDisplayLength": -1,
+            "filter": false,
+            "aoColumnDefs": [
+            { 'bSortable': false, 'aTargets': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] },
+            { 'className': "dt-body-center", "targets": [1, 2, 3] },
+            { 'className': "dt-head-center", "targets": [1, 2, 3] }],
+            "bPaginate": false,
+            "bFilter": false,
+            "bInfo": false,
+            "bLengthChange": false,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "Date", "value": $("#FeedDate").val() });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("fnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#FeedTable").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>
+
+<script>
+    function ViewFileData(fileId, type) {
+        $('#errormsg').empty();
+        $('#tblFileData').DataTable().destroy();
+        $('#tblFileData').dataTable({
+            "filter": true,
+            "aoColumnDefs": [],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnFileDataPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "FileId", "value": fileId }, { "name": "Type", "value": type });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnFileDataPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#tblFileData").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                        $('#gridFileData').modal('show');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>
+
+<script>
+    function ViewProviderData(fileId, providerName) {
+        $('#errormsg').empty();
+        $('#tblFileData').DataTable().destroy();
+        $('#tblFileData').dataTable({
+            "filter": true,
+            "aoColumnDefs": [],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnProviderDataPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "FileId", "value": fileId }, { "name": "ProviderName", "value": providerName });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnProviderDataPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#tblFileData").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                        $('#gridFileData').modal('show');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>

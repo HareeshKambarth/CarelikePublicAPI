@@ -1,0 +1,120 @@
+﻿<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+@{
+    int pUserId = 0;
+    try
+    {
+        pUserId = !string.IsNullOrEmpty(Convert.ToString(Session["ParentUserId"])) ? Convert.ToInt32(Convert.ToString(Session["ParentUserId"])) : 0;
+    }
+    catch { }
+}
+
+<div class="table-responsive">
+    <table id="filterDatatable" class="table order-column hover table-striped" style="width: 100% !important;">
+        <thead>
+            <tr>
+                @*<th><input type="checkbox" id="checkAll" /> Select All</th>*@
+
+                @if (pUserId == 21)
+                {
+                    <th class="chkNewOnlyShowHide">
+                        <div class="checkbox">
+                            <label>
+                                <input type="checkbox" id="select-all" name="select-all" value=""> <span>Select All</span>
+                            </label>
+                        </div>
+                    </th>
+                }
+                else
+                {
+                    <th class="chkShowHide">
+                        <div class="checkbox">
+                            <label>
+                                <input type="checkbox" id="select-all" name="select-all" value=""> <span>Select All</span>
+                            </label>
+                        </div>
+                    </th>
+                }
+                <th>PartyId</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>State</th>
+                <th>ZIP</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.FilteredStagingData != null)
+            {
+                foreach (var item in ViewBag.FilteredStagingData)
+                {
+                    <tr id="@item.PartyId">
+                        @if (pUserId == 21)
+                        {
+                            <td class="chkNewOnlyShowHide">
+                                <input type="checkbox" class="checkBox" id="chk_@item.PartyId">
+                            </td>
+                        }
+                        else
+                        {
+                            <td class="chkShowHide">
+                                <input type="checkbox" class="checkBox" id="chk_@item.PartyId">
+                            </td>
+                        }
+
+                        <td>@item.PartyId</td>
+                        <td>
+                            @if (item.Reviews > 0)
+                            {
+                                @item.Name;
+                            }
+                            else
+                            {
+                                <a id="nextPartyId_@item.PartyId" href='#' data-toggle='modal' data-target='#feedMatchModal' style='display: block;' onclick="CompareWithLegacyData(@item.PartyId, @item.NextPartyId)">@item.Name</a>
+                            }
+                        </td>
+                        <td>@item.SpAddress</td>
+                        <td>@item.SpCity</td>
+                        <td>@item.SpState</td>
+                        <td>@item.SpZip</td>
+                        <td>@item.Phone</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $('#filterDatatable #select-all').click(function () {
+        if ($("#filterDatatable #select-all").is(':checked')) {
+            debugger;
+            $("#filterDatatable input[type=checkbox]").each(function () {
+                if (this.id != "select-all") {
+                    $(this).attr('checked', 'checked');
+                }
+            });
+        } else {
+            $("#filterDatatable input[type=checkbox]").each(function () {
+                if (this.id != "select-all") {
+                    $(this).removeAttr('checked');
+                }
+            });
+        }
+    });
+    if ($("#onlyOrOneToOne").text() == "1 to 1 Match") {
+        $(".chkShowHide").css("display", "block");
+    } else {
+        $(".chkShowHide").css("display", "none");
+    }
+
+    if ($("#appliedRules").text().indexOf("New Only") != -1) {
+        $(".chkNewOnlyShowHide").css("display", "block");
+    } else if (@pUserId == 21) {
+        $(".chkNewOnlyShowHide").css("display", "block");
+        $(".dvBtnCommitAllNew").css("display", "none");
+    }else {
+        $(".chkNewOnlyShowHide").css("display", "none");
+    }
+</script>

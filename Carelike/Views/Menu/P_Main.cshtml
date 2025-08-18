@@ -1,0 +1,111 @@
+﻿@model Carelike.Models.AdminModel.MenuModel
+
+@using (Ajax.BeginForm("Menu", "Menu", FormMethod.Post, new AjaxOptions { OnBegin = "ValidateImage();", OnSuccess = "Onsuccess();fnReset();OnComplete();", OnComplete = "datatablelist();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form  form-validate", enctype = "multipart/form-data" }))
+{
+    <div class="card">
+        <div class="card-body">
+            @Html.HiddenFor(model => model.MenuId)
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="MenusName">Menu Name </label>
+                        @Html.TextBoxFor(m => m.MenusName, new { required = "required", @class = "form-control ", name = "Menu Name", maxlength = "200", title = "Menu name is required." })
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="ControllerName">Controller Name </label>
+                        @Html.TextBoxFor(m => m.ControllerName, new { @class = "form-control ", name = "Controller Name", maxlength = "200" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="ActionName">Action Name </label>
+                        @Html.TextBoxFor(m => m.ActionName, new { @class = "form-control ", name = "Action Name", maxlength = "200" })
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="ParentMenuId">Parent Menu </label>
+                        @Html.DropDownListFor(m => m.ParentMenuId, (IEnumerable<SelectListItem>)ViewBag.ParentMenuList, "ROOT", new { @class = "form-control formcontrol", title = "Parent Menu" })                        
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="OrderBy">Order By</label>
+                        @Html.TextBoxFor(m => m.OrderBy, new { required = "required", @class = "form-control formcontrol numeric", id = "OrderBy", title = "Order by is required.", maxlength = "2" })
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <a data-target="#myModal" data-toggle="modal" id="GetMenuicons" style="line-height: 30px; cursor: pointer; color:blueviolet;">Select Menu Icon</a>
+                        @{
+                            var iconName = ViewBag.Iconname;
+                        }
+                        <label for="GetMenuicons">Menu Icon</label>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <br />
+                        <label id="selectedicons" style="font-size: 25px;"><i id="selectedi" class="@iconName"></i></label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-actionbar">
+            <div class="card-actionbar-row">
+                @if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+                {
+                    <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                }
+                <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset();clearTextArea();scrolltop();">Clear</button>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="modal cust_info_modal iconmodal" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title modal_title" id="myModalLabel">
+                    Menu Icon
+                </h4>
+            </div>
+            <div class="modal-body" style="position: relative; padding: 20px; height: 60%; overflow: auto;">
+                <div id="menuicons">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#GetMenuicons').click(function () {
+            $.ajax({
+                url: '/Menu/MenuIconList',
+                data: {},
+                error: function () {
+                    $('#info').html('<p>An error has occurred</p>');
+                },
+                success: function (data) {
+                    $('#menuicons').html(data);
+                }
+            });
+        });
+
+        if (document.getElementById('MenusName')) { document.getElementById('MenusName').focus(); }
+    });
+</script>

@@ -1,0 +1,120 @@
+﻿@model Carelike.Models.AdminModel.SearchFeed
+<div class="form-body">
+    @using (Ajax.BeginForm("SearchFeedData", "ClaimProvider", FormMethod.Post, new AjaxOptions { OnBegin = "ValidateSearch", OnComplete = "CloseFeedSearch", InsertionMode = InsertionMode.Replace, UpdateTargetId = "divSearchedData" }, new { @class = "form form-validate", enctype = "multipart/form-data", id = "searchFeedForm" }))
+    {
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class=" col-sm-6">
+                        <div class="form-group">
+                            <label for="ProviderName">Provider Name</label>
+                            @Html.TextBoxFor(model => model.SearchProviderName, new { @class = "form-control", name = "ProviderName", maxlength = "200", title = "Provider Name is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="ProviderId">ID</label>
+                            @Html.TextBoxFor(model => model.SearchProviderId, new { @class = "form-control", name = "ProviderId", maxlength = "50", title = "Provider Id is required." })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Address">Address</label>
+                            @Html.TextBoxFor(model => model.SearchAddress, new { @class = "form-control", name = "Address", maxlength = "200", title = "Address is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="City">City</label>
+                            @Html.TextBoxFor(model => model.SearchCity, new { @class = "form-control", name = "City", maxlength = "50", title = "City is required." })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="State">County</label>
+                            @Html.TextBoxFor(model => model.SearchCounty, new { @class = "form-control", name = "County", maxlength = "100", title = "County is required." })
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="State">State</label>
+                            @Html.TextBoxFor(model => model.SearchState, new { @class = "form-control", name = "State", maxlength = "2", title = "State is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Zip">Zip</label>
+                            @Html.TextBoxFor(model => model.SearchZip, new { @class = "form-control", name = "Zip", maxlength = "10", title = "Zip is required." })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Phone">Phone</label>
+                            @Html.TextBoxFor(model => model.SearchPhone, new { @class = "form-control", maxlength = "50", title = "Phone is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Fax">Fax</label>
+                            @Html.TextBoxFor(model => model.SearchFax, new { @class = "form-control", maxlength = "50", title = "Fax is required." })
+                        </div>
+                    </div>
+                </div>
+                @*<div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Email">Email</label>
+                            @Html.TextBoxFor(model => model.SearchEmail, new { @class = "form-control", maxlength = "50", type = "email", title = "Email is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Website">Website</label>
+                            @Html.TextBoxFor(model => model.SearchWebsite, new { @class = "form-control", maxlength = "50", type = "url", title = "Website is required." })
+                        </div>
+                    </div>
+                </div>*@
+            </div>
+        </div>
+        <br />
+
+        <div class="bottombuttons">
+            <form class="form-horizontal">
+                <div class="text-center clearfix form-body">
+                    <button class="btn btn-primary btn-lg" type="submit">Search</button>
+                </div>
+            </form>
+        </div>
+    }
+</div>
+
+<script>
+    function ValidateSearch() {
+        var providerName = $("#SearchProviderName").val();
+        var providerId = $("#SearchProviderId").val();
+        var address = $("#SearchAddress").val();
+        var city = $("#SearchCity").val();
+        var state = $("#SearchState").val();
+        var zip = $("#SearchZip").val();
+        var county = $("#SearchCounty").val();
+
+        var phone = $("#SearchPhone").val();
+        var fax = $("#SearchFax").val();
+        var email = $("#SearchEmail").val();
+        var webSite = $("#SearchWebsite").val();
+        if (providerName == "" && providerId == "" && address == "" && city == "" && state == "" && zip == "" && phone == "" && fax == "" && email == "" && webSite == "" && county == "") {
+            ShowError("Please enter any text in any field for search. :(");
+            return false;
+        }
+        return true;
+    }
+</script>

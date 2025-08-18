@@ -1,0 +1,212 @@
+﻿@{
+    ViewBag.Title = "View1";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<style>
+    #datatableProviderDetails thead th {
+        color: #fff;
+        background-color: #337ab7;
+        border: 1px solid #2e6da4;
+    }
+    #datatableProviderDetails tbody td {
+        color: #333;
+        background-color: #e5eef9;
+        border: 1px solid #ccc;
+    }
+</style>
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row form-grids-right">
+        <h3 class="title1">Manage Licence</h3>
+        <div class="widget-shadow" id="style-2 div1">
+            <div id="P_List" style="padding: 0;background: #fff;">
+                @Html.Partial("P_List")
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="ProviderDetailModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document" style="width:100%; margin:10px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" style="color:#e74c3c;" id="feedMatchModalLabel">Provider Detail</h4>
+            </div>
+            <div id="divProviderDetail" style="max-height: 91vh; overflow-x: scroll">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        datatablelist();
+    });
+
+    //bind datatabe dynamically
+    function datatablelist() {
+        $("#dvLoading").css("display", "block");
+        $('#errormsg').empty();
+        $('#datatable2').DataTable().destroy();
+        $('#datatable2').dataTable({
+            "filter": true,
+            "aoColumnDefs": [],
+            "aoColumns": [
+                { "sWidth": "30%" },
+                { "sWidth": "5%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "5%" },
+                { "sWidth": "5%" },
+                { "sWidth": "35%" }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [[0, "asc"]],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({});
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                        $("#dvLoading").css("display", "none");
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                        $("#dvLoading").css("display", "none");
+                    }
+                });
+            }
+        });
+    }
+
+    function ProviderDetail(providerId, membershipNumber) {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("ProviderDetail")',
+            datatype: 'html',
+            data: { providerId: providerId, membershipNumber: membershipNumber },
+            success: function (i) {
+                $("#divProviderDetail").show();
+                $("#divProviderDetail").empty();
+                $("#divProviderDetail").html(i);
+            }
+        });
+    }
+
+    function Extend(providerId) {
+        var comment = $("#txtareaComment").val();
+        $.ajax({
+            url: "@Url.Action("Extend")",
+            datatype: 'json',
+            type: 'Get',
+            data: { providerId: providerId, comment: comment },
+            success: function (data) {
+                if (data.isExtended) {
+                    ShowSuccess("Extended successfully. :)");
+                    datatablelist();
+                } else {
+                    ShowError('Some error occured. :(');
+                }
+                $("#txtareaComment").val("");
+                if ($('#ProviderDetailModal').hasClass('in')) {
+                    $('#ProviderDetailModal').modal("hide");
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function Remove(providerId) {
+        var comment = $("#txtareaComment").val();
+        $.ajax({
+            url: "@Url.Action("Remove")",
+            datatype: 'json',
+            type: 'Get',
+            data: { providerId: providerId, comment: comment },
+            success: function (data) {
+                if (data.isRemoved) {
+                    ShowSuccess("Removed successfully. :)");
+                    datatablelist();
+                } else {
+                    ShowError('Some error occured. :(');
+                }
+                $("#txtareaComment").val("");
+                if ($('#ProviderDetailModal').hasClass('in')) {
+                    $('#ProviderDetailModal').modal("hide");
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function RemoveEmpt(providerId) {
+        var comment = $("#txtareaComment").val();
+        $.ajax({
+            url: "@Url.Action("RemoveEmpt")",
+            datatype: 'json',
+            type: 'Get',
+            data: { providerId: providerId, comment: comment },
+            success: function (data) {
+                if (data.isRemoveEmpt) {
+                    ShowSuccess("Removed from EMPT successfully. :)");
+                    datatablelist();
+                } else {
+                    ShowError('Some error occured. :(');
+                }
+                $("#txtareaComment").val("");
+                if ($('#ProviderDetailModal').hasClass('in')) {
+                    $('#ProviderDetailModal').modal("hide");
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function Expire(providerId) {
+        var comment = $("#txtareaComment").val();
+        $.ajax({
+            url: "@Url.Action("Expire")",
+            datatype: 'json',
+            type: 'Get',
+            data: { providerId: providerId, comment: comment },
+            success: function (data) {
+                if (data.isExpired) {
+                    ShowSuccess("Expired successfully. :)");
+                    datatablelist();
+                } else {
+                    ShowError('Some error occured. :(');
+                }
+                $("#txtareaComment").val("");
+                if ($('#ProviderDetailModal').hasClass('in')) {
+                    $('#ProviderDetailModal').modal("hide");
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+</script>

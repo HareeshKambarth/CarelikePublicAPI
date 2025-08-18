@@ -1,0 +1,110 @@
+﻿@model Carelike.Models.AdminModel.SearchPartyModel
+
+<div class="input-group search-bar">
+    <div class="col-md-2">
+        <div class="row">
+            <select class="form-control btnDrop" id="ddlSearchType" onchange="fnChangeStateDdl(this);">
+                <option value="2">Provider Name</option>
+                <option value="3">Address</option>
+                <option value="4">Phone Number</option>
+            </select>
+        </div>
+    </div>
+    <div>
+        <!-- /btn-group -->
+        <div class="col-md-5">
+            <div class="row">
+                <div class="">
+                    <input type="text" class="form-control txtDrop" placeholder="Search for..." id="txtSearchFor">
+                </div><!-- /input-group -->
+            </div>
+        </div>
+        <span class="saprator">State</span>
+        <div class="col-md-3">
+            <div class="row">
+                @Html.DropDownListFor(m => m.SearchState, (IEnumerable<SelectListItem>)ViewBag.StateList, "Select State", new { @name = "SearchState", @id = "SearchState", @class = "form-control btnDrop" })
+            </div>
+        </div>
+
+        <div class="col-md-1">
+            <div class="row">
+                <span class="input-group-btn">
+                    <a class="btn btn-default search-btn" href="javascript:void(0);" onclick="return SearchParty();" title="Search Provider">Go!</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function fnChangeStateDdl(me) {
+        var selectedVal = me.value;
+        if (selectedVal == "4") {
+            $("#SearchState").attr('disabled', 'disabled');
+        } else {
+            $("#SearchState").removeAttr('disabled');
+        }
+    }
+    function SearchParty() {
+        var searchType = $("#ddlSearchType").val();
+        var searchText = $("#txtSearchFor").val();
+        var searchState = $("#SearchState").val();
+        if (searchType == '4') {
+            searchState = "";
+        }
+
+        if (searchText == '' || searchText.length < 2) {
+            ShowError("Please input search text with min. 2 characters. :(");
+            return false;
+        } else {
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("Search")',
+                datatype: 'html',
+                data: { searchType: searchType, searchText: searchText, searchState: searchState },
+                success: function (i) {
+                    debugger;
+                    $('#P_List').empty();
+                    $('#P_List').append(i);
+                    if (i.length > 2) {
+                        $("#divList").show();
+                        goToByScroll("P_List");
+                        $('.formatPhone').each(function () {
+                            var phoneno = $(this);
+                            formatLabelPhone(phoneno);
+                        });
+                    }                    
+                    else {
+                        ShowError("No records found :(");
+                    }
+                },
+                error: function () {
+                    $("#divList").show();
+                }
+            });
+            return true;
+        }
+    }
+
+    function goToByScroll(id) {
+        id = id.replace("link", "");
+        $('html,body').animate({
+            scrollTop: $("#" + id).offset().top
+        }, 'slow');
+    }
+    function formatLabelPhone(obj) {
+        if (obj.length > 0) {
+            if (obj.id == undefined && obj.text() == undefined) {
+                obj = obj[0];
+            }
+            var numbers = obj.text().replace(/\D/g, ''), char = { 3: '-', 6: '-' };
+            obj.text('');
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.text(value);
+            $("#" + obj.id).text(obj.text());
+        }
+    }
+</script>

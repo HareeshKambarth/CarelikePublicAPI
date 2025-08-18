@@ -1,0 +1,280 @@
+@charset "utf-8";
+/* CSS Document */
+
+/*!
+ * IE10 viewport hack for Surface/desktop Windows 8 bug
+ * Copyright 2014-2015 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ */
+
+/*
+ * See the Getting Started docs for more information:
+ * http://getbootstrap.com/getting-started/#support-ie10-width
+ */
+@-ms-viewport {
+width: device-width;
+}
+@-o-viewport {
+width: device-width;
+}
+@viewport {
+width: device-width;
+}
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	-webkit-transition: all 300ms ease-out 0.1s;
+	-moz-transition: all 300ms ease-out 0.1s;
+	-o-transition: all 300ms ease-out 0.1s;
+	transition: all 300ms ease-out 0.1s;
+}
+html {
+	position: relative;
+	min-height: 100%;
+	margin: 0 !important;
+}
+body {
+	/* Margin bottom by footer height */
+
+	font-family: 'Lato', sans-serif;
+	font-size: 18px;
+	color: #666666;
+	overflow-x: hidden;
+	min-height: 100vh;
+}
+.carebtn {
+	width: 50%;
+	background: #8e44ad;
+	color: #ffffff;
+}
+.carebtn:hover, .carebtn:active, .carebtn:focus {
+	color: #ffffff;
+}
+.header {
+	background: #ffffff;
+	box-shadow: 5px 5px 5px #e7e7e7;
+	min-height: 70px;
+}
+.menu>.nav>li>a {
+	padding: 15px 35px;
+	color: #e74c3c;
+	font-weight: bold;
+}
+.menu ul li ul.dropdown-menu{width:100%;}
+.menu ul li ul.dropdown-menu li a{padding:15px; font-weight:bold;}
+
+.profilePic{    border-radius: 100%;
+    max-width: 50px !important;
+    margin-right: 15px;}
+.navbar-brand {
+	padding: 15px 35px;
+}
+.footer {
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+	/* Set the fixed height of the footer here */
+	height: 60px;
+	background-color: #1d1d1d;
+	text-align: center;
+	color: #ffffff;
+}
+.footer .container {
+	margin-top: 18px;
+}
+.form-signin {
+	padding: 35px;
+	border: 1px solid #1e2f4c;
+	background: #ffffff;
+	border-radius: 7px;
+	min-width: 430px;
+	text-align: center;
+}
+.form-signin .form-signin-heading {
+	margin-bottom: 30px;
+	text-align: center;
+	text-transform: uppercase;
+	color: #8e44ad;
+	font-weight: bold;
+	font-size: 22px;
+	margin-top: 0;
+}
+.form-signin .form-control {
+	position: relative;
+	height: auto;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	padding: 10px;
+	font-size: 16px;
+}
+.form-signin .form-control:focus {
+	z-index: 2;
+}
+.form-signin input[type="email"] {
+	margin-bottom: -1px;
+	border-bottom-right-radius: 0;
+	border-bottom-left-radius: 0;
+	margin-bottom: 15px;
+}
+.logo {
+	text-align: center;
+	margin-bottom: 18px;
+}
+.login {
+	background: url(../img/bgLogin.png);
+	background-size:cover;
+	min-height:100vh;
+	
+}
+.vertical-center-row {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	left: 50%;
+	top: 50%;
+}
+.input-group {
+	position: relative;
+	padding-top: 20px;
+	margin-top: 20px;
+	width: 100%;
+}
+.input-group:after {
+	content: "";
+	display: table;
+	clear: both;
+}
+.input-group input {
+	border: none;
+	border-bottom: solid 1px #ccc;
+	width: 100%;
+	padding: 10px 0;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-group input:focus {
+	outline: none;
+	border-color: #20cfb8;
+	box-shadow: 0 1px 0 0 #20cfb8;
+}
+.input-group label {
+	position: absolute;
+	top: 30px;
+	left: 0;
+	color: #aaa;
+	font-weight: 300;
+	transition: transform 0.2s ease, color 0.2s ease;
+}
+.input-group label:hover {
+	cursor: text;
+}
+.input-group input:focus + label {
+	color: #20cfb8;
+}
+
+
+.input-group input:focus + label,
+.input-group input.active + label {
+		transform: translateY(-30px);
+}
+.editTab{background:#fff; border-radius:15px;  margin:150px 3% 0 3%;}
+.editTab .tab-content{padding: 50px;margin-bottom:100px;background:#fff;border-radius:0px 0px 15px 15px;box-shadow: 0px 0px 10px rgba(0,0,0,0.5);}
+.editTab .nav-tabs{background:#1e2f4c;}
+.editTab .nav-tabs > li{border-right: 2px solid #eee;}
+.editTab .nav-tabs > li a{padding: 10px 25px; color:#fff;}
+.nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover, .nav-tabs > li > a:hover{background:none;  border:0px; color:#2ecc71;position:relative;}
+{ background:url(../img/tabactive.png) bottom center no-repeat;}
+
+.nav-tabs > li.active > a:after, .nav-tabs > li.active > a:focus:after, .nav-tabs > li.active > a:hover:after{
+content: "";
+width: 20%;
+height: 30px;
+background: url(../img/tabactive.png) no-repeat center center;
+bottom: -21px;
+right: 40%;
+position: absolute;
+display: inline-block;
+}
+.input-group input:focus + label, .input-group input.active + label {
+	transform: translateY(-30px);
+}
+/*search*/
+.search {
+	background: url(../img/search.png);
+}
+.form-edit{text-align:left;}
+.form-edit .form-group{margin-bottom:30px;float:left; width:100%;}
+.form-edit .form-group label{margin-bottom:5px;}
+.form-edit .form-group input[type=text], .form-edit .form-group input[type=password], .form-edit .form-group input[type=email], .form-edit .form-group input[type=tel], .form-edit .form-group select{border:2px solid #1e2f4c; border-radius:5px; padding:10px 15px;height:50px;}
+.form-edit .form-group .button{background:#8e44ad; color:#fff; padding:15px 20px; border-radius:5px; border:none; text-decoration:none; margin-top:10px; display:inline-block}
+.form-edit .form-group .secondbtn{background:#2EBE62; color:#fff; padding:10px 15px; border-radius:5px; border:none; text-decoration:none; margin-top:10px; display:inline-block}
+.editTab h3{text-align:left;padding-bottom:10px; margin-bottom:20px; color:#29a366; font-weight:bold;}
+
+/*search*/
+.search-bar {
+	margin-top: 0;
+	padding-top: 0;
+}
+.title {
+	font-weight: bold;
+	color: #5c024c;
+	font-size: 18px;
+	text-transform: uppercase;
+}
+.search {
+	background: url(../img/search.png);
+min-height:100vh;
+	padding-top: 150px;
+}
+.btnDrop {
+	padding: 16px 22px;
+	background: #1e2f4c;
+	color: #ffffff;
+	border: 1px solid #1e2f4c;
+	height:50px;
+}
+.txtDrop {
+	padding: 0 22px !important;
+	border: 1px solid #1e2f4c !important;
+	height: 50px
+}
+.card {margin-bottom:100px;
+	background: #fff;
+	margin-top: 25px;
+	padding-top: 12px;
+	border-radius: 7px;
+	box-shadow: 5px 5px 5px #e7e7e7;
+}
+.card .title {
+	padding-bottom: 12px;
+	
+}
+.record{ padding-top: 18px; border-top: 1px solid #e74c3c}
+.record .data{margin-bottom:18px;}
+.navbar-toggle{ background:#1e2f4c; margin-top: 18px;}
+.navbar-toggle .icon-bar{background:#fff;}
+
+.panel-group .panel+.panel{margin-top:0;}
+.panel-default>.panel-heading {
+    color: #fff;
+    background-color: #1e2f4c;}
+	.panel-title>.small, .panel-title>.small>a, .panel-title>a, .panel-title>small, .panel-title>small>a{display:block; width:100%;}
+
+.galleryList img{max-width:100%;}
+.galleryList .imageThumb{margin-bottom:30px;}
+.btn-edit{color: #fff;
+background-color: #E74C3C;
+border-color: #E74C3C;}
+.search-btn, .search-btn:focus, .search-btn:hover{padding: 16px 22px;background: #1e2f4c;color: #ffffff;border: 1px solid #1e2f4c;height: 50px; width:100%}
+.popup-data{font-weight:bold; color:#e64b3f;}
+
+
+@media(max-width:320px){
+	.form-signin{min-width: 320px;}
+	}
+	
+	@media(max-width:480px){	.form-signin{min-width: 320px;}
+	.editTab .tab-content{    padding: 25px 10px;}
+.editTab{ margin-top:90px;}
+.search{padding-top:90px;}
+	}

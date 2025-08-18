@@ -1,0 +1,815 @@
+﻿@using Carelike.Enum
+@model Carelike.Models.AdminModel.CompareProviderModel
+@{
+    var stageData = Model.StageDataList != null ? Model.StageDataList.FirstOrDefault() : null;
+    var legacyCount = Model.LegacyDataList != null ? Model.LegacyDataList.Count : 0;
+    var legacyData = Model.LegacyDataList != null ? Model.LegacyDataList.FirstOrDefault() : null;
+    var legacyDataList = Model.LegacyDataList != null ? Model.LegacyDataList.ToList() : null;
+    var importerProviderId = "";
+    var isExpired = false;
+    var isClaimed = false;
+    var roleId = 0;
+    if (HttpContext.Current.Session["RoleId"] != null)
+    {
+        roleId = Convert.ToInt32(HttpContext.Current.Session["RoleId"]);
+    }
+    var claimDate = DateTime.Now;
+    if (stageData != null)
+    {
+        importerProviderId = stageData.PartyId;
+    }
+    if (legacyData != null && legacyCount == 1)
+    {
+        isClaimed = legacyData.IsClaimed;
+        claimDate = legacyData.ClaimDate;
+        isExpired = legacyData.IsExpired;
+    }
+}
+<style>
+    #divLegacyDataList table td {
+        border: 1px solid #ddd !important;
+    }
+
+    #feedData input {
+        width: 95%;
+        display: inline-block;
+    }
+
+    .p0 {
+        padding: 0;
+    }
+
+    .t1 {
+        width: 90% !important;
+    }
+
+    .t2 {
+        width: 82% !important;
+    }
+
+    /*#divLegacyData {
+        max-height: 76vh;
+        overflow-y: scroll;
+    }*/
+    .scroll {
+        overflow-x: hidden;
+    }
+</style>
+<div class="widget-shadow scroll" id="style-2 div1">
+    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12 pull-right">
+        <div class="pull-right" style="padding-top: 10px;">
+            <a class="settingsicn" href="#" onclick="GetSearchModel();" style="font-size: 22px; display: block; padding-left: 50px; color: #1e2f4c;"><i class="fa fa-search" aria-hidden="true" title="Search"></i></a>
+        </div>        
+    </div>
+    <div class="clearfix">
+        <input type="hidden" id="hdnLegacyDataCount" value="@legacyCount" />
+        <div class="comparedata col-lg-12">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" id="divSearchedData">
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                @if (stageData != null)
+                {
+                    <input type="hidden" id="hdnProviderName" value="@stageData.Name" />
+                    <input type="hidden" id="hdnPartyId" value="@stageData.PartyId" />
+                    <input type="hidden" id="hdnPhysicalAddress" value="@stageData.SpAddress" />
+                    <input type="hidden" id="hdnPhysicalCity" value="@stageData.SpCity" />
+                    <input type="hidden" id="hdnPhysicalState" value="@stageData.SpState" />
+                    <input type="hidden" id="hdnPhysicalZip" value="@stageData.SpZip" />
+                    <input type="hidden" id="hdnPhysicalCounty" value="@stageData.SpCounty" />
+                    <input type="hidden" id="hdnProviderPhone" value="@stageData.Phone" />
+                    <input type="hidden" id="hdnProviderFax" value="@stageData.Fax" />
+                    <input type="hidden" id="hdnProviderEmail" value="@stageData.Email" />
+                    <input type="hidden" id="hdnProviderCategory" value="@stageData.Category" />
+
+                    //HL-704 [CRND] Add Website to New Listing Creation Screen for all Claims Portals [Add Website's hidden field here]
+                    <input type="hidden" id="hdnProviderWebsite" value="@stageData.Website" />
+
+                    <table id="feedData" class="table table-bordered" style="background:#f9f9f9;">
+                        <tbody>
+                            <tr>
+                                <td colspan="2" align="center">
+                                    <strong>Registered Data</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th style="width:12%;">Name</th>
+                                <td>
+                                    <input type="text" id="txtProviderName" value="@stageData.Name" class="form-control" />
+                                    @if (!string.IsNullOrEmpty(stageData.Name))
+                                    {
+                                        <a class="settingsicn" href="#" onclick="GetSearchByName('@stageData.Name');" style="font-size: 22px; display: inline-block; color: #1e2f4c;"><i class="fa fa-search" aria-hidden="true" title="Search"></i></a>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Physical Address</th>
+                                <td>
+                                    <div>
+                                        <span>
+                                            Address:
+                                            @if (stageData.IsMelissaVerified)
+                                            {
+                                                <span style="float: right;"><img src="../content/carelike/images/melissa-small.png" style="width: 60%;margin-bottom: 7px;" /> <i class="fa fa-check fa" style="color: greenyellow;" aria-hidden="true"></i></span>
+                                            }
+                                            else if (!string.IsNullOrEmpty(stageData.SpAddress))
+                                            {
+                                                <span style="float: right;"><img src="../content/carelike/images/melissa-small.png" style="width: 60%;margin-bottom: 7px;" /> <i class="fa fa-times fa" style="color: red;" aria-hidden="true"></i></span>
+                                            }
+                                            <input type="text" id="txtPhysicalAddress" value="@stageData.SpAddress" class="form-control" maxlength="200" />
+                                            @if (!string.IsNullOrEmpty(stageData.SpAddress))
+                                            {
+                                                <a class="settingsicn" href="#" onclick="GetSearchByPAdd('@stageData.SpAddress');" style="font-size: 22px; display: inline-block; color: #1e2f4c;"><i class="fa fa-search" aria-hidden="true" title="Search"></i></a>
+                                            }
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 p0">
+                                            <span>City:<input type="text" id="txtPhysicalCity" value="@stageData.SpCity" class="form-control" maxlength="50" /></span>
+                                        </div>
+                                        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12 p0">
+                                            <span>State:<input type="text" id="txtPhysicalState" value="@stageData.SpState" class="form-control" maxlength="2" /></span>
+                                        </div>
+                                        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12 p0">
+                                            <span>County:<input type="text" id="txtPhysicalCounty" value="@stageData.SpCounty" class="form-control" maxlength="100" /></span>
+                                        </div>
+                                        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12 p0">
+                                            <span>Zip:<input type="text" id="txtPhysicalZip" value="@stageData.SpZip" class="form-control" maxlength="5" /></span>
+                                        </div>
+                                        <div class="col-lg-1 col-md-1 col-sm-6 col-xs-12 p0">
+                                            @*@if (!string.IsNullOrEmpty(stageData.SpZip))
+                        {
+                            <a class="settingsicn" href="#" onclick="GetSearchByPZip('@stageData.SpZip');" style="font-size: 22px; display: inline-block; color: #1e2f4c; margin-top:35%;"><i class="fa fa-search" aria-hidden="true" title="Search"></i></a>
+                        }*@
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Phone</th>
+                                <td>
+                                    <input type="tel" maxlength="14" id="txtProviderPhone" value="@stageData.Phone" class="form-control" onkeypress="return formatPhone(this);" />
+                                    @if (!string.IsNullOrEmpty(stageData.Phone))
+                                    {
+                                        <a class="settingsicn" href="#" onclick="GetSearchByPhone('@stageData.Phone');" style="font-size: 22px; display: inline-block; color: #1e2f4c;"><i class="fa fa-search" aria-hidden="true" title="Search"></i></a>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Fax</th>
+                                <td>
+                                    <input type="text" maxlength="14" id="txtProviderFax" value="@stageData.Fax" class="form-control" onkeypress="return formatPhone(this);" />
+                                    @*@if (!string.IsNullOrEmpty(stageData.Fax))
+                {
+                    <a class="settingsicn" href="#" onclick="GetSearchByFax('@stageData.Fax');" style="font-size: 22px; display: inline-block; color: #1e2f4c;"><i class="fa fa-search" aria-hidden="true" title="Search"></i></a>
+                }*@
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Category</th>
+                                <td>
+                                    <input type="text" id="txtProviderCategory" value="@stageData.Category" readonly="readonly" class="form-control" />
+                                </td>
+                            </tr>
+                            <tr class="display">
+                                <th>Email</th>
+                                <td>
+                                    <input type="email" id="txtProviderEmail" value="@stageData.Email" class="form-control" />
+                                </td>
+                            </tr>
+
+                            @*//HL-704 [CRND] Add Website to New Listing Creation Screen for all Claims Portals [Added Website's text control in the stage area] 25072023*@
+                            <tr>
+                                <th>Website</th>
+                                <td>
+                                    <input type="text" id="txtWebsite" value="@stageData.Website" class="form-control" readonly="readonly"/>
+                                </td>
+                            </tr>
+
+                            <tr class="display">
+                                <th>Provider Id</th>
+                                <td>
+                                    @stageData.PartyId
+                                    @*<input type="hidden" id="hdnProviderId" value="@stageData.PartyId" />*@
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                }
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="divLegacyData">
+                @if (legacyData != null && legacyCount == 1)
+                {
+                    <table id="legacyData" class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <td colspan="2" align="center">
+                                    <strong>Legacy Data</strong>
+                                    @if (isClaimed)
+                                    {
+                                        <div class="pull-right">
+                                            <img src="~/Content/carelike/images/allclaimed.png" style="width:70%;" />
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Name</th>
+                                <td>
+                                    <input type="text" id="ltxtProviderName" value="@legacyData.LName" class="form-control" readonly="readonly" />
+                                    @if (isExpired)
+                                    {
+                                        <div class="pull-left">
+                                            <span class="btn btn-danger">Expired</span>
+                                        </div>
+                                    }
+                                    @if (isClaimed)
+                                    {
+                                        <div class="pull-left">
+                                            <span class="btn btn-danger">Already Claimed</span>
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Physical Address</th>
+                                <td>
+                                    <div>
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <span>Address:<input type="text" id="ltxtPhysicalAddress" value="@legacyData.LpAddress" class="form-control" maxlength="200" readonly="readonly" /></span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                                            <span>City:<input type="text" id="ltxtPhysicalCity" value="@legacyData.LpCity" class="form-control" maxlength="50" readonly="readonly" /></span>
+                                        </div>
+                                        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                            <span>State:<input type="text" id="ltxtPhysicalState" value="@legacyData.LpState" class="form-control" maxlength="2" readonly="readonly" /></span>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12 p0">
+                                            <span>County:<input type="text" id="ltxtPhysicalCounty" value="@legacyData.LpCounty" class="form-control" maxlength="100" readonly="readonly" /></span>
+                                        </div>
+                                        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                            <span>Zip:<input type="text" id="ltxtPhysicalZip" value="@legacyData.LpZip" class="form-control" maxlength="15" readonly="readonly" /></span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Phone</th>
+                                <td>
+                                    <input type="tel" maxlength="14" id="ltxtProviderPhone" value="@legacyData.LPhone" class="form-control" onkeypress="return formatPhone(this);" readonly="readonly" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Fax</th>
+                                <td>
+                                    <input type="text" value="@legacyData.LFax" id="ltxtProviderFax" class="form-control" maxlength="14" onkeypress="return formatFax(this);" readonly="readonly" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Category</th>
+                                <td>
+                                    <input type="text" id="ltxtProviderCategory" value="@legacyData.LCategory" class="form-control" readonly="readonly" />
+                                </td>
+                            </tr>
+                            <tr class="display">
+                                <th>Email</th>
+                                <td>
+                                    <input type="email" id="ltxtProviderEmail" value="@legacyData.LEmail" class="form-control" />
+                                </td>
+                            </tr>
+                            @*//HL-704 [CRND] Add Website to New Listing Creation Screen for all Claims Portals [Added Website's text control in the legacy area] 25072023*@
+                            <tr>
+                                <th>Website</th>
+                                <td>
+                                    <input type="text" value="@legacyData.LWebsite" id="ltxtProviderWebsite" class="form-control" readonly="readonly" />
+                                </td>
+                            </tr>
+
+                            <tr class="display">
+                                <th>Provider Id</th>
+                                <td>
+                                    @legacyData.LPartyId
+                                    <input type="hidden" id="hdnProviderId" value="@legacyData.LPartyId" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <table id="legacyData" class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <td colspan="2" align="center"><strong>Legacy Data</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Name</th>
+                                <td>
+                                    <input type="text" id="ltxtProviderName" value="" class="form-control" disabled="disabled" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Physical Address</th>
+                                <td>
+                                    <div>
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <span>Address:<input type="text" id="ltxtPhysicalAddress" value="" class="form-control" maxlength="200" readonly="readonly" /></span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                                            <span>City:<input type="text" id="ltxtPhysicalCity" value="" class="form-control" maxlength="50" readonly="readonly" /></span>
+                                        </div>
+                                        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                            <span>State:<input type="text" id="ltxtPhysicalState" value="" class="form-control" maxlength="2" readonly="readonly" /></span>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                            <span>County:<input type="text" id="ltxtPhysicalCounty" value="" class="form-control" maxlength="2" readonly="readonly" /></span>
+                                        </div>
+                                        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                                            <span>Zip:<input type="text" id="ltxtPhysicalZip" value="" class="form-control" maxlength="15" readonly="readonly" /></span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Phone</th>
+                                <td>
+                                    <input type="tel" maxlength="14" id="ltxtProviderPhone" value="" class="form-control" onkeypress="return formatPhone(this);" readonly="readonly" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Fax</th>
+                                <td>
+                                    <input type="text" id="ltxtProviderFax" value="" class="form-control" maxlength="14" onkeypress="return formatFax(this);" readonly="readonly" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Category</th>
+                                <td><input type="text" id="ltxtProviderCategory" value="" readonly="readonly" class="form-control" /></td>
+                            </tr>
+                            <tr class="display">
+                                <th>Email</th>
+                                <td><input type="email" id="ltxtProviderEmail" value="" class="form-control" readonly="readonly" /></td>
+                            </tr>
+                            @*//HL-704 [CRND] Add Website to New Listing Creation Screen for all Claims Portals [Added Website's text control in the legacy area] 25072023*@
+                            <tr>
+                                <th>Website</th>
+                                <td><input type="text" id="ltxtProviderWebsite" value="" readonly="readonly" class="form-control" /></td>
+                            </tr>
+                            <tr class="display">
+                                <th>Provider Id</th>
+                                <td>
+                                    <input type="hidden" id="hdnProviderId" value="" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+        <div class="bottombuttons">
+            <form class="form-horizontal">
+                <div class="form-group form-body">
+                    <div class="row">
+                        <div class="col-lg-1 col-md-1 col-sm-1">
+                            <label for="txtareaComment" class="control-label">Comment</label>
+                        </div>
+                        <div class="col-lg-10 col-md-10 col-sm-10">
+                            <textarea name="txtareaComment" id="txtareaComment" cols="50" rows="4" class="form-control1"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center clearfix form-body" style="padding: 1em 2em !important;">
+                    <button id="btnReject" type="button" class="btn btn-primary btn-lg" onclick="SaveAction('@importerProviderId', 'Incoming data reject', @((int) FeedAction.Reject));">Reject Incoming</button>
+                    <button id="btnNewParty" type="button" class="btn btn-primary btn-lg" onclick="SaveAction('@importerProviderId', 'New party add', @((int) FeedAction.New)); ">This is a New Party</button>
+                    @if (legacyData != null && legacyCount != 0)
+                    {
+                        <button id="btnCommit" type="button" class="btn btn-primary btn-lg" onclick="SaveAction('@importerProviderId', 'Commit', @((int) FeedAction.Commit));">Commit Match</button>
+                    }
+                    else
+                    {
+                        <button id="btnCommit" type="button" class="btn btn-primary btn-lg" disabled="disabled" onclick="SaveAction('@importerProviderId', 'Commit', @((int) FeedAction.Commit));">Commit Match</button>
+                    }
+
+                    @*HL-1165 Modification -- Please remove the escalate button from the Autism Speaks Admin screen [Start]*@
+                    @*@if(roleId != (int)UserRole.MsSociety)*@
+                    @*HL-1165 End*@
+                    @if (roleId != (int)UserRole.MsSociety && roleId != (int)UserRole.AutismSpeaks)
+                    {
+                         <button id="btnEscalate" type="button" class="btn btn-primary btn-lg" onclick="SaveAction('@importerProviderId', 'Incoming data escalate', @((int) FeedAction.Escalate)); ">Escalate</button>
+                    }
+                         <button id="btnCancel" type="button" class="btn btn-primary btn-lg" data-dismiss="modal">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="legacyFeedMatchModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog settings" role="document" style="width: 50%; margin-top: 5.3%; float: right;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div id="divLegacyDataList" style="max-height: 91vh; overflow-x: scroll">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td align="center">
+                                    <strong>Legacy Data</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    @if (legacyCount > 1)
+                                    {
+                                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            @if (legacyDataList.Any())
+                                            {
+                                                var itemCount = 1;
+                                                <script>
+                                                    $("#btnReject").prop("disabled", true);
+                                                    $("#btnNewParty").prop("disabled", true);
+                                                    $("#btnCommit").prop("disabled", true);
+                                                </script>
+                                                <style>
+                                                    #divLegacyData {
+                                                        max-height: 76vh;
+                                                        overflow-y: scroll;
+                                                    }
+
+                                                    .scroll {
+                                                        overflow-y: scroll;
+                                                    }
+                                                </style>
+                                                foreach (var item in legacyDataList)
+                                                {
+                                                    <table id="legacyData_@item.LPartyId" class="table table-bordered" style="background-color: #f9f9f9;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td rowspan="13" style="vertical-align: top !important;">
+                                                                    <span class="dataCount"> #@itemCount</span>
+                                                                </td>
+                                                                <td rowspan="13" style="vertical-align:middle !important;">
+                                                                    <input type="radio" id="row_@item.LPartyId" onclick="CompareWithPatryId('@item.LPartyId')" style="width: 20px;height: 20px;" />
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th style="border: 1px solid #ddd;">Party Id</th>
+                                                                <td style="border: 1px solid #ddd;">
+                                                                    @item.LPartyId
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th>Name</th>
+                                                                <td>
+                                                                    @item.LName
+                                                                    @if (item.IsExpired)
+                                                                    {
+                                                                        <div class="pull-right">
+                                                                            <span class="btn btn-danger">Expired</span>
+                                                                        </div>
+                                                                    }
+                                                                    @if (isClaimed)
+                                                                    {
+                                                                        <div class="pull-left">
+                                                                            <span class="btn btn-danger">Already Claimed</span>
+                                                                        </div>
+                                                                    }
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th>Physical Address</th>
+                                                                <td>
+                                                                    @if (item.LpAddress != "")
+                                                                    {
+                                                                        <span>@item.LpAddress, </span>
+                                                                        <span>@item.LpCity, </span>
+                                                                        <span>@item.LpState </span>
+                                                                        <span>@item.LpCounty </span>
+                                                                        <span>- @item.LpZip</span>
+                                                                    }
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th>Phone</th>
+                                                                <td>
+                                                                    <span class="formatPhone">@item.LPhone</span>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th>Fax</th>
+                                                                <td>
+                                                                    <span class="formatFax">@item.LFax</span>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th>Email</th>
+                                                                <td>@item.LEmail</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th>Category</th>
+                                                                <td>
+                                                                    @item.LCategory
+                                                                </td>
+                                                            </tr>
+                                                            @*//HL-704 [CRND] Add Website to New Listing Creation Screen for all Claims Portals [Start]*@
+                    <tr>
+                        <th>Website</th>
+                        <td>
+                            @item.LWebsite
+                        </td>
+                    </tr>
+                    @*End*@
+                    </tbody>
+                    </table>
+                    itemCount = itemCount + 1;
+                    <hr />
+                    }
+                    }
+                </div>
+                            }
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        CompareStagingAndLegacyData();
+    });
+
+    function CompareStagingAndLegacyData() {
+        $('#feedData input').each(function () {
+            var row = $(this);
+            var rid = "l" + row.attr('id');
+            if ($('#' + rid).length > 0) {
+                if ((row.val() != "" || $('#' + rid).val() != "")) {
+                    if (window.ruleArr != undefined) {
+                        for (var i = 0; i < window.ruleArr.length; i++) {
+                            switch (window.ruleArr[i]) {
+                                case '1':
+                                    //2	Exact Name rule
+                                    if (row.attr('id') == "txtProviderName" || row.attr('id') == "ltxtProviderName") {
+                                        if (row.val().toLowerCase().trim() == $('#' + rid).val().toLowerCase().trim())// Match record
+                                        {
+                                            row.addClass('colorRule');
+                                            $('#' + rid).addClass('colorRule');
+                                        }
+                                    }
+                                    break;
+                                case '2':
+                                    //2 PhysicalAddress
+                                    if (row.attr('id') == "txtPhysicalAddress" || row.attr('id') == "ltxtPhysicalAddress") {
+                                        if (row.val().replace('.', '').toLowerCase().trim() == $('#' + rid).val().replace('.', '').toLowerCase().trim())// Match record
+                                        {
+                                            row.addClass('colorRule');
+                                            $('#' + rid).addClass('colorRule');
+                                        }
+                                    }
+                                    break;
+                                case '3':
+                                    //3 PhysicalZip
+                                    if (row.attr('id') == "txtPhysicalZip" || row.attr('id') == "ltxtPhysicalZip") {
+                                        if (row.val().toLowerCase().trim() == $('#' + rid).val().toLowerCase().trim())// Match record
+                                        {
+                                            row.addClass('colorRule');
+                                            $('#' + rid).addClass('colorRule');
+                                        }
+                                    }
+                                    break;
+                                case '6':
+                                    //6 Phone
+                                    if (row.attr('id') == "txtProviderPhone" || row.attr('id') == "ltxtProviderPhone") {
+                                        var lphone7 = row.val().replace('-', '').replace('(', '').replace(')', '').replace(' ', '').trim();
+                                        var rphone7 = $('#' + rid).val().replace('-', '').replace('(', '').replace(')', '').replace(' ', '').trim();
+                                        if (lphone7 == rphone7)// Match record
+                                        {
+                                            row.addClass('colorRule');
+                                            $('#' + rid).addClass('colorRule');
+                                        }
+                                    }
+                                    break;
+                                case '7':
+                                    //7 Fax
+                                    if (row.attr('id') == "txtProviderFax" || row.attr('id') == "ltxtProviderFax") {
+                                        var lfax = row.val().replace('-', '').replace('(', '').replace(')', '').replace(' ', '').trim();
+                                        var rfax = $('#' + rid).val().replace('-', '').replace('(', '').replace(')', '').replace(' ', '').trim();
+                                        if (lfax == rfax)// Match record
+                                        {
+                                            row.addClass('colorRule');
+                                            $('#' + rid).addClass('colorRule');
+                                        }
+                                    }
+                                    break;
+                                case '8':
+                                    //8 Email
+                                    break;
+                            }
+                        }
+                    }
+                    //Matched field
+                    if (!row.hasClass("colorRule")) {
+                        if (row.attr('id') == "txtProviderPhone" || row.attr('id') == "txtProviderFax") {
+                            var mlphone = row.val().replace('-', '').replace('(', '').replace(')', '').replace(' ', '').trim();
+                            var mrphone = $('#' + rid).val().replace('-', '').replace('(', '').replace(')', '').replace(' ', '').trim();
+                            if (mlphone == mrphone)// Match record
+                            {
+                                row.addClass('matchedFields');
+                                $('#' + rid).addClass('matchedFields');
+                            }
+                        }
+                        else {
+                            if (row.val().toLowerCase().trim() == $('#' + rid).val().toLowerCase().trim())// Match record
+                            {
+                                row.addClass('matchedFields');
+                                $('#' + rid).addClass('matchedFields');
+                            }
+                        }
+                    }
+                    //
+                }
+            }
+        });
+    }
+
+    function SaveAction(importerProviderId, action, actionId) {
+        debugger;
+        $("#btnReject").attr("disabled", "disabled");
+        $("#btnNewParty").attr("disabled", "disabled");
+        $("#btnCommit").attr("disabled", "disabled");
+
+        var feedData = new FormData();
+        feedData.append("ImporterProviderId", importerProviderId);
+        feedData.append("FeedId", $("#hdnPartyId").val());
+        feedData.append("ActionId", actionId);
+        feedData.append("Comment", $("#txtareaComment").val());
+
+        feedData.append("SName", $("#hdnProviderName").val());
+        feedData.append("EName", $("#txtProviderName").val());
+        feedData.append("LName", $("#ltxtProviderName").val());
+
+        feedData.append("SPhysicalAddress", $("#hdnPhysicalAddress").val());
+        feedData.append("EPhysicalAddress", $("#txtPhysicalAddress").val());
+        feedData.append("LPhysicalAddress", $("#ltxtPhysicalAddress").val());
+
+        feedData.append("SPhysicalCity", $("#hdnPhysicalCity").val());
+        feedData.append("EPhysicalCity", $("#txtPhysicalCity").val());
+        feedData.append("LPhysicalCity", $("#ltxtPhysicalCity").val());
+
+        feedData.append("SPhysicalState", $("#hdnPhysicalState").val());
+        feedData.append("EPhysicalState", $("#txtPhysicalState").val());
+        feedData.append("LPhysicalState", $("#ltxtPhysicalState").val());
+
+        feedData.append("SPhysicalZip", $("#hdnPhysicalZip").val());
+        feedData.append("EPhysicalZip", $("#txtPhysicalZip").val());
+        feedData.append("LPhysicalZip", $("#ltxtPhysicalZip").val());
+
+        feedData.append("SPhysicalCounty", $("#hdnPhysicalCounty").val());
+        feedData.append("EPhysicalCounty", $("#txtPhysicalCounty").val());
+        feedData.append("LPhysicalCounty", $("#ltxtPhysicalCounty").val());
+
+        feedData.append("SPhone", $("#hdnProviderPhone").val());
+        feedData.append("EPhone", $("#txtProviderPhone").val());
+        feedData.append("LPhone", $("#ltxtProviderPhone").val());
+
+        feedData.append("SFax", $("#hdnProviderFax").val());
+        feedData.append("EFax", $("#txtProviderFax").val());
+        feedData.append("LFax", $("#ltxtProviderFax").val());
+
+        feedData.append("SEmail", $("#hdnProviderEmail").val());
+        feedData.append("EEmail", $("#txtProviderEmail").val());
+        feedData.append("LEmail", $("#ltxtProviderEmail").val());
+
+        //HL-704 [CRND] Add Website to New Listing Creation Screen for all Claims Portals [Saving Prodier WebsiteURL details to the ProviderSocialMedia table]
+        feedData.append("SWebsite", $("#hdnProviderWebsite").val());
+        feedData.append("EWebsite", $("#txtWebsite").val());
+        feedData.append("LWebsite", $("#ltxtProviderWebsite").val());
+
+        feedData.append("SCategory", $("#hdnProviderCategory").val());
+        feedData.append("ECategory", $("#txtProviderCategory").val());        
+        if ($("#hdnProviderId").val() == importerProviderId) {
+            feedData.append("LegacyProviderId", $("#spnProviderId").text());
+        } else {
+            feedData.append("LegacyProviderId", $("#hdnProviderId").val());
+        }
+
+        $.ajax({
+            url: "@Url.Action("SaveFeedAction")",
+            type: 'POST',
+            cache: false,
+            data: feedData,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                if (data.isSuccess) {
+                    ShowSuccess(action + "ed successfully. :)");
+                    $("#feedMatchModal").modal("hide");
+                    window.datatablelist();
+                    //window.GetFilteredSavedData(nextPartyId);
+                } else {
+                    ShowError('Some error occured. :(');
+                    $("#feedMatchModal").modal("hide");
+                }
+
+                $('#btnReject').removeAttr('disabled');
+                $('#btnNewParty').removeAttr('disabled');
+                $('#btnCommit').removeAttr('disabled');
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $("#feedMatchModal").modal("hide");
+                $('#btnReject').removeAttr('disabled');
+                $('#btnNewParty').removeAttr('disabled');
+                $('#btnCommit').removeAttr('disabled');
+            }
+        });
+    }
+
+    function formatPhone(obj) {
+        if (obj.length > 0) {
+            if (obj.id == undefined && obj.val() == undefined) {
+                obj = obj[0];
+            }
+            var numbers = obj.val().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.val('');
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.val(value);
+            $("#" + obj.id).val(obj.val());
+        }
+    }
+
+    function formatFax(obj) {
+        if (obj.length > 0) {
+            if (obj.id == undefined && obj.val() == undefined) {
+                obj = obj[0];
+            }
+            var numbers = obj.val().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.val('');
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.val(value);
+            $("#" + obj.id).val(obj.val());
+        }
+    }
+
+    function formatLabelPhone(obj) {
+        if (obj.length > 0) {
+            if (obj.id == undefined && obj.text() == undefined) {
+                obj = obj[0];
+            }
+            var numbers = obj.text().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.text('');
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.text(value);
+            $("#" + obj.id).text(obj.text());
+        }
+    }
+
+    function formatLabelFax(obj) {
+        if (obj.length > 0) {
+            if (obj.id == undefined && obj.text() == undefined) {
+                obj = obj[0];
+            }
+            var numbers = obj.text().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.text('');
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.text(value);
+            $("#" + obj.id).text(obj.text());
+        }
+    }
+
+    if ($("#ltxtProviderPhone"))
+        formatPhone($("#ltxtProviderPhone"));
+    if ($("#ltxtProviderFax"))
+        formatFax($("#ltxtProviderFax"));
+    if ($("#txtProviderPhone"))
+        formatPhone($("#txtProviderPhone"));
+    if ($("#txtProviderFax"))
+        formatFax($("#txtProviderFax"));
+
+    $('.formatFax').each(function () {
+        var faxno = $(this);
+        formatLabelFax(faxno);
+    });
+    $('.formatPhone').each(function () {
+        var phoneno = $(this);
+        formatLabelPhone(phoneno);
+    });
+</script>

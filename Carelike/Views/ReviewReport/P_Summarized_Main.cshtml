@@ -1,0 +1,37 @@
+﻿<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="FeedDate">Uploaded Date</label>
+                    @Html.TextBox("UploadedDate", "", new { @class = "form-control", @placeholder = "Uploaded Date" })
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label style=" display: block;">&nbsp;</label>
+                    <input type="button" class="btn ink-reaction btn-raised btn-primary" value="Search" onclick="ChangeFilter()" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<script src="/Content/carelike/js/bootstrap-datepicker.js"></script>
+<script>
+    function DatePicker() {
+        var date = new Date();
+        var today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        $('#UploadedDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true
+        });
+        //$('#UploadedDate').datepicker('setDate', today);
+    }
+</script>

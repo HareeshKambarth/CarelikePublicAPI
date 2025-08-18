@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Carelike.Models.AdminModel.MembershipModel>
+
+<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+<div class="table-responsive">
+    <table id="datatable2" class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr>
+                <th>
+                    <div class="checkbox checkbox-inline checkbox-styled">
+                        <label>
+                            <input type="checkbox" id="select-all" name="select-all" value=""> <span>All</span>
+                        </label>
+                    </div>
+                </th>
+                <th>MembershipType</th>
+                <th>Issuer</th>
+                <th>FullName</th>
+                <th>Abbreviation</th>
+                <th>LogoPath</th>
+                <th>MoreInfoURL</th>
+                <th>Description</th>
+                <th>IsActive</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+@*<div class="form-group">
+        <div class="col-lg-6">
+            @if (ViewBag.RightDelete == "True")
+            {
+                <button class="btn btn-primary ink-reaction" type="submit" onclick="DeleteAll();">Delete All</button>
+            }
+            else
+            {
+                <button class="btn btn-primary ink-reaction disabled" type="submit" onclick="DeleteAll();">Delete All</button>
+            }
+            <button class="btn btn-default ink-reaction" type="button" onclick="fnReset();OnComplete();scrolltop();">Cancel</button>
+        </div>
+    </div>*@
+
+

@@ -1,0 +1,219 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>CareLike</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    @*
+    <script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>*@
+    <!-- Bootstrap Core CSS -->
+
+    <link href="~/Content/Toolbox/css/bootstrap.css" rel='stylesheet' type='text/css' />
+    <!-- Custom CSS -->
+    <link href="~/Content/Toolbox/css/style.css" rel='stylesheet' type='text/css' />
+    <!-- font CSS -->
+    <!-- font-awesome icons -->
+    <link href="~/Content/Toolbox/css/font-awesome.css" rel="stylesheet">
+    <!-- //font-awesome icons -->
+    <!-- js-->
+    <script src="~/Content/Toolbox/js/jquery-1.11.1.min.js"></script>
+    <script src="~/Content/Toolbox/js/modernizr.custom.js"></script>
+    <!--webfonts-->
+    <link href='//fonts.googleapis.com/css?family=Roboto+Condensed:400,300,300italic,400italic,700,700italic' rel='stylesheet' type='text/css'>
+    <!--//webfonts-->
+    <link href="~/Content/Toolbox/css/dataTables.bootstrap.css" rel="stylesheet">
+    <!--animate-->
+    <link href="~/Content/Toolbox/css/animate.css" rel="stylesheet" type="text/css" media="all">
+    @*
+    <script src="~/Content/Toolbox/js/wow.min.js"></script>
+    <script>
+        new WOW().init();
+    </script>*@
+    <!--//end-animate-->
+    <!-- Metis Menu -->
+    <script src="~/Content/Toolbox/js/metisMenu.min.js"></script>
+    <script src="~/Content/Toolbox/js/custom.js"></script>
+    <link href="~/Content/Toolbox/css/custom.css" rel="stylesheet">
+    <!--//Metis Menu -->
+</head>
+<body class="cbp-spmenu-push cbp-spmenu-push-toright">
+
+    <div id="page-wrapper">
+        <div class="main-page matchdata">
+            <div class="blank-page widget-shadow scroll" id="style-2 div1">
+                <div class="main-content">
+                    <!-- header-starts -->
+                    <div class="sticky-header header-section ">
+                        <div class="header-left">
+                            <!--toggle button start-->
+                            <!--<button id="showLeftPush" class="active"><i class="fa fa-bars"></i></button>-->
+                            <!--toggle button end-->
+                            <!--logo -->
+                            <div class="logo">
+                                <a href="#">
+                                    <img alt="Home" src="~/Content/Toolbox/images/logo.png" />
+                                </a>
+                            </div>
+                            <!--//logo-->
+                            <div class="clearfix"> </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="P_Main">
+                    @Html.Partial("P_Main")
+                </div>
+
+                <div id="P_List">
+                    @Html.Partial("P_List")
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--footer-->
+    <div class="footer">
+        <p>&copy; 2017 Carelike. All Rights Reserved</p>
+    </div>
+    <!--//footer-->
+    <!-- Classie -->
+    <script src="~/Content/Toolbox/js/classie.js"></script>
+
+    <script src="~/Content/Toolbox/js/scripts.js"></script>
+    <!--//scrolling js-->
+    <!-- Bootstrap Core JavaScript -->
+    <script src="~/Content/Toolbox/js/bootstrap.js"> </script>
+    <script src="~/Content/Toolbox/js/jquery.dataTables.js"></script>
+    <script src="~/Content/Toolbox/js/dataTables.bootstrap.js"></script>
+    <script src="~/Content/Toolbox/js/jquery-datatable.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var inputString = '@ViewBag.companyName';
+            if (inputString != '') {
+                $('#txtContent').val(inputString);
+                datatablelist();
+            } else {
+                $('#example').dataTable();
+            }
+
+        });
+
+        function showModal(filename) {
+            var text = $('#ModelOne').html();
+            $('#ModelOne').html(text.replace('{filename}', filename));
+            $('#ModelOne').modal('show');
+        }
+
+        function displayLinkClipboard(obj) {
+            //if ($('#linkClipboard:visible').length == 0) {
+            $('#linkClipboard').show();
+            var FileName = $(obj).attr('doclink').split('fileName=').length == 2 ? $(obj).attr('doclink').split('fileName=')[1] : '';
+
+
+
+            if (FileName.split('.').pop() == 'ppt' || FileName.split('.').pop() == 'pptx') {
+                $('#lblLink').attr('href', '/ResourceProviderDetailDisplay/ViewPresentation?FileName=' + FileName);
+                $('#lblLink').text(window.location.origin + '/ResourceProviderDetailDisplay/ViewPresentation?FileName=' + FileName);
+            }
+            else {
+                $('#lblLink').attr('href', '/Upload/ResourceProvider/' + FileName);
+                $('#lblLink').text(window.location.origin + '/Upload/ResourceProvider/' + FileName);
+            }
+
+
+
+            // document.getElementById('lblLink').style.background = "none";
+
+            // $('#lblLink').css("background", "");
+            //} else {
+            //    $('#linkClipboard').hide();
+            //}
+
+
+        }
+
+        //function copyText(obj) {
+        //    $(obj).parents("div").children("label").select();
+        //    document.execCommand("copy");
+        //}
+
+
+        function copyText(containerid) {
+            if (document.selection) {
+                var range = document.body.createTextRange();
+                range.moveToElementText(document.getElementById(containerid));
+                range.select().createTextRange();
+                document.execCommand("copy");
+
+            } else if (window.getSelection) {
+                var range = document.createRange();
+                range.selectNode(document.getElementById(containerid));
+                window.getSelection().addRange(range);
+                document.execCommand("copy");
+            }
+            //$(containerid).animate({ left: '10px' });
+            //$(containerid).animate({ right: '10px' });
+            // document.getElementById(containerid).style.background = "#3390Ff";
+        }
+
+
+        function datatablelist() {
+            $('#errormsg').empty();
+            $('#example').DataTable().destroy();
+            $('#example').dataTable({
+                "filter": true,
+                "aoColumnDefs": [
+                    { 'bSortable': false, 'aTargets': [3] }
+                ],
+                "aoColumns": [
+                    { "sWidth": "30%" },
+                    { "sWidth": "20%" },
+                    { "sWidth": "10%" },
+                    { "sWidth": "15%" }
+                ],
+                "bPaginate": true,
+                "bLengthChange": true,
+                "pagingType": "full_numbers",
+                "orderClasses": false,
+                "order": [],
+                "bProcessing": true,
+                "bServerSide": true,
+                "sAjaxSource": "@Url.Action("FnPaging")",
+                "fnServerData": function (sSource, aoData, fnCallback) {
+                    aoData.push({
+                        "name": "txtContent", "value": $('#txtContent').val()
+                    });
+                    $.ajax({
+                        "dataType": 'json',
+                        "contentType": "application/json; charset=utf-8",
+                        "type": "GET",
+                        "url": "@Url.Action("FnPaging")",
+                        "data": aoData,
+                        "success": function (sb) {
+                            var oldfeeds = sb.recordsTotal;
+                            fnCallback(sb);
+                            $("#example").show();
+                            $('#_manualcount').empty();
+                            $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+
+                        },
+                        error: function (xhr, textStatus, error) {
+                            if (typeof console == "object") {
+                                console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+
+    </script>
+
+
+</body>
+</html>

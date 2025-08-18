@@ -1,0 +1,277 @@
+﻿@model Carelike.Models.AdminModel.ImporterProviderDetail
+@if (Model != null)
+{
+    <style>
+        #datatableProviderDetails thead th {
+            color: #fff;
+            background-color: #337ab7;
+            border: 1px solid #2e6da4;
+        }
+
+        #datatableProviderDetails tbody td {
+            color: #333;
+            background-color: #e5eef9;
+            border: 1px solid #ccc;
+        }
+    </style>
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <table id="legacyData" class="table table-bordered">
+                <thead>
+                    <tr>
+                        <td style="background: #B5D5FF; color: #fff; width: 20%;">Field</td>
+                        <td style="background: #B5D5FF; color: #fff; width: 80%;">Production</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Carelike Id</td>
+                        <td>
+                            @Model.ProviderId
+                            @if (Model.IsClaimed)
+                            {
+                                <div class="pull-left">
+                                    <span class="btn btn-danger">Already Claimed</span>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Party Name</td>
+                        <td>@Model.Provider</td>
+                    </tr>
+                    <tr>
+                        <td>Physical Attention</td>
+                        <td>@Model.Attention</td>
+                    </tr>
+                    <tr>
+                        <td>Physical Address</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(Model.Address))
+                            {
+                                <span>@Model.Address, </span>
+                                <span>@Model.City, </span>
+                                <span>@Model.State </span>
+                                <span>- @Model.PostalCode</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Mailing Address</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(Model.MAddress))
+                            {
+                                <span>@Model.MAddress, </span>
+                                <span>@Model.MCity, </span>
+                                <span>@Model.MState </span>
+                                <span>- @Model.MPostalCode</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Phone</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(Model.PhoneNumber))
+                            {
+                                <span class="formatPhone">@Model.PhoneNumber</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Fax</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(Model.Fax))
+                            {
+                                <span class="formatPhone">@Model.Fax</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td>@Model.EmailId</td>
+                    </tr>
+
+                    <!-- Added by Saurabh -->
+                    <tr>
+                        <td>Profiles</td>
+                        <td>
+                            <input type="hidden" id="hdnCategoryIds" value="@Model.AllCategoryIds" />
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <td><b>Profile Definition Name</b></td>
+                                        <td><b>Created Date</b></td>
+                                        <td><b>Modified Date</b></td>
+                                        <td><b>Until Date</b></td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.PartyProfileList != null && Model.PartyProfileList.Any())
+                                    {
+                                        foreach (var item in Model.PartyProfileList)
+                                        {
+                                            <tr>
+                                                <td>@item.ProfileDefinitionName</td>
+                                                <td>@item.CreatedDate</td>
+                                                <td>@item.ModifiedDate</td>
+                                                <td>@item.UntilDate</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Memberships</td>
+                        <td>
+                            <input type="hidden" id="hdnEpmtIds" value="@Model.AllEmptIds" />
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <td><b>Membership Id</b></td>
+                                        <td><b>Issuer</b></td>
+                                        <td><b>Full Name</b></td>
+                                        <td><b>Abbreviation</b></td>
+                                        <td><b>Membership Number</b></td>
+                                        <td><b>Until Date</b></td>
+                                        <td><b>Created Date</b></td>
+                                        <td><b>Modified Date</b></td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.PartyMembershipList != null && Model.PartyMembershipList.Any())
+                                    {
+                                        foreach (var item in Model.PartyMembershipList)
+                                        {
+                                            <tr>
+                                                <td>@item.MembershipId</td>
+                                                <td>@item.Issuer</td>
+                                                <td>@item.FullName</td>
+                                                <td>@item.Abbreviation</td>
+                                                <td>@item.MembershipNumber</td>
+                                                <td>@item.ExpiryDate</td>
+                                                <td>@item.CreatedDate</td>
+                                                <td>@item.ModifiedDate</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- End -->
+                    @*<tr>
+                        <td>Category</td>
+                        <td>
+                            @Model.Category
+                            <input type="hidden" id="hdnCategoryIds" value="@Model.CategoryId" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>EpmtId</td>
+                        <td>
+                            @Model.EmptId
+                            <input type="hidden" id="hdnEpmtIds" value="@Model.EmptId" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Licence No.</td>
+                        <td>@Model.LicenceNo</td>
+                    </tr>
+                    <tr>
+                        <td>Issuer</td>
+                        <td>@Model.Issuer</td>
+                    </tr>
+                    <tr>
+                        <td>Abbreviation</td>
+                        <td>@Model.Abbreviation</td>
+                    </tr>
+                    <tr>
+                        <td>Licence Expiry Date</td>
+                        <td>
+                            @Model.ExpiryDate
+                        </td>
+                    </tr>*@
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td style="background: #B5D5FF; color: #fff; width: 30%;">Field</td>
+                        <td style="background: #B5D5FF; color: #fff; width: 70%;">Production</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="clearfix"></div>
+
+            <form class="form-horizontal">
+                <div class="text-center clearfix form-body">
+                    <button id="btnCommit" type="button" class="btn btn-primary btn-lg" onclick="Commit('@Model.ProviderId',@Model.ActionId);">Commit</button>
+                    <button id="btnCancel" type="button" class="btn btn-primary btn-lg " data-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('.formatPhone').each(function () {
+                var phoneno = $(this);
+                formatLabelPhone(phoneno);
+            });
+        });
+
+        function formatLabelPhone(obj) {
+            if (obj.length > 0) {
+                if (obj.id == undefined && obj.text() == undefined) {
+                    obj = obj[0];
+                }
+                var numbers = obj.text().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+                obj.text('');
+                var value = "";
+                for (var i = 0; i < numbers.length; i++) {
+                    value += (char[i] || '') + numbers[i];
+                }
+                obj.text(value);
+                $("#" + obj.id).text(obj.text());
+            }
+        }
+
+        function Commit(providerId, actionId) {
+            $("#btnCommit").attr("disabled", "disabled");
+            $("#btnCancel").attr("disabled", "disabled");
+
+            var fileId = $("#hdnFileId").val();
+            var categoryIds = $("#hdnCategoryIds").val();
+            var epmtIds = $("#hdnEpmtIds").val();
+            $.ajax({
+                url: '/ReviewReport/CommitMembership',
+                datatype: 'json',
+                type: 'Get',
+                data: { providerId: providerId, actionId: actionId, categoryIds: categoryIds, epmtIds: epmtIds, fileId: fileId },
+                success: function (data) {
+                    if (data.isCommited) {
+                        ShowSuccess("Committed successfully. :)");
+                        window.GetSavedMembershipCommitData();
+                    } else {
+                        ShowError('Some error occured. :(');
+                    }
+                    if ($('#MembershipDetailModal').hasClass('in')) {
+                        $('#MembershipDetailModal').modal("hide");
+                    }
+
+                    $('#btnCommit').removeAttr('disabled');
+                    $('#btnCancel').removeAttr('disabled');
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+
+                    $('#btnCommit').removeAttr('disabled');
+                    $('#btnCancel').removeAttr('disabled');
+                }
+            });
+            return true;
+        }
+    </script>
+}

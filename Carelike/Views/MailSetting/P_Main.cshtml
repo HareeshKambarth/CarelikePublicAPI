@@ -1,0 +1,79 @@
+﻿@model Carelike.Models.AdminModel.MailSettingModel
+
+<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMsg" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMsg" />
+
+@using (Ajax.BeginForm("UpdateMailSettings", "MailSetting", FormMethod.Post, new AjaxOptions { InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_Main", OnSuccess = "Onsuccess();SetMailSettingsData('1');" }, new { @class = "form form-validate", enctype = "multipart/form-data" }))
+{
+    <div class="card">
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label for="FromName">From</label>
+                        @Html.TextBoxFor(model => model.FromName, new { required = "required", @class = "form-control", name = "FromName", maxlength = "200", title = "From is required." })
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="UserName">Username</label>
+                        @Html.TextBoxFor(model => model.UserName, new { required = "required", @class = "form-control", name = "UserName", maxlength = "200", title = "User name is required." })
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Password">Password</label>
+                        @Html.PasswordFor(model => model.Password, new { required = "required", @class = "form-control", name = "Password", maxlength = "100", title = "Password is required." })
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="ServerHost">Outgoing Server</label>
+                        @Html.TextBoxFor(model => model.ServerHost, new { required = "required", @class = "form-control", name = "ServerHost", maxlength = "200", title = "Server host is required." })
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="ServerPort">Server Port</label>
+                        @Html.TextBoxFor(model => model.ServerPort, new { required = "required", @class = "form-control numeric", name = "ServerPort", maxlength = "200", title = "Server port is required." })
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <div class="">
+                            <label>
+                                @Html.CheckBoxFor(model => model.Ssl) <span>Requires a secure connection (ssl)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <div class="">
+                            <label>
+                                @Html.CheckBoxFor(model => model.Sra) <span>My outgoing server requires authentication</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-actionbar">
+            <div class="card-actionbar-row">
+                <button class="btn ink-reaction btn-raised btn-primary" type="submit" onclick="scrolltop();">Save</button>
+            </div>
+        </div>
+    </div>
+}

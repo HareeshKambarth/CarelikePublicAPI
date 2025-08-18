@@ -1,0 +1,109 @@
+﻿@{
+    var image = !string.IsNullOrEmpty(Session["WhitelistImage"].ToString()) ? Session["WhitelistImage"].ToString() : "..\\Content\\images\\avatar.jpg";
+}
+<!--
+Author: W3layouts
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareLike</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carelike</title>
+
+    <!-- Bootstrap -->
+    <link href="~/Content/whitelist/css/bootstrap.min.css" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=Lato:400,100,100italic,300,300italic,400italic,700,700italic,900,900italic' rel='stylesheet' type='text/css'>
+    <link href="~/Content/whitelist/css/style.css" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="~/Content/toastr.css?1422823298" />
+    <!-- font-awesome icons -->
+    <link href="~/Content/carelike/css/font-awesome.css" rel="stylesheet">
+    <script src="~/Content/carelike/js/jquery-1.11.1.min.js"></script>
+    <link href="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+          <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+          <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+        <![endif]-->
+
+</head>
+<body>
+    <!-- Fixed navbar -->
+    <nav class="navbar header navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+                <a class="navbar-brand" href="/SearchParty/SearchParty"><img src="~/Content/whitelist/img/headerlogo.png" /></a>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse menu">
+                <ul class="nav navbar-nav navbar-right">
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                            <img class="profilePic" src="@image">
+                            @if (ViewBag.Name != null)
+                            {
+                                <span>@ViewBag.Name</span>
+                            }
+                            <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../SearchLogin/Logout">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="showNotification" id="divNot">
+                </div>
+            </div>
+            <!--/.nav-collapse -->
+        </div>
+    </nav>
+    @RenderBody()
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; @DateTime.Now.Year HealthLink Dimensions, LLC. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="dvLoading" style="display: none;">
+        <div style="width: 100%; height: 100%; z-index: 10000; position: fixed; top: 0; left: 0; float: left; background-color: #333333; opacity: 0.9;">
+            <div style="margin: 15% auto;width: 350px;white-space: nowrap;text-align: center;z-index: 1000;">
+                <span style="text-align: center;">
+                    <img src="/Content/images/loading.gif" style="width:50%;height:100%;background:#fff;" alt="">
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ajaxStart(function () {
+            $("#dvLoading").css("display", "block");
+        });
+
+        $(document).ajaxComplete(function () {
+            $("#dvLoading").css("display", "none");
+        });
+    </script>
+    <script src="~/Scripts/jquery-migrate-1.2.1.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="~/Scripts/toastr.js"></script>
+
+    <script src="~/Content/carelike/plugins/jquery-datatable/jquery.dataTables.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/js/dataTables.bootstrap.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/js/jquery-datatable.js"></script>
+
+    <script src="~/Scripts/DevScript.js"></script>
+
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+    <script src="~/Content/whitelist/js/bootstrap.min.js"></script>
+    <script src="~/Content/whitelist/js/main.js"></script>
+</body>
+</html>

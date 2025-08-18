@@ -1,0 +1,1894 @@
+﻿@{
+    ViewBag.Title = "Management Team Analytics";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/Toolbox/css/style.css" rel='stylesheet' type='text/css' />
+
+<link href="~/Content/Toolbox/css/custom.css" rel="stylesheet">
+<style>
+    div.card-header .row {
+        margin: 0;
+    }
+
+    div#accordion .form-group {
+        margin-bottom: 0;
+    }
+
+    #questionfrm .form-group {
+        margin-bottom: 15px;
+    }
+
+    .profile_img span.prfil-img {
+        float: left;
+        display: block;
+    }
+
+    .fa-arrow-down {
+        color: #ed7d31;
+    }
+
+    .fa-arrow-up {
+        color: #4472c4;
+    }
+
+
+    .lblimg {
+        max-width: 30px;
+        max-height: 30px;
+    }
+
+    .specializecount {
+        padding: 15px;
+    }
+
+        .specializecount .row {
+            border-bottom: 1px solid #ececec;
+            padding: 9px;
+            background: #f5f5f5;
+            margin: 0 0 1px 0;
+        }
+</style>
+
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+
+    <h3 class="title1">Management Team Analytics</h3>
+    <div class="blank-page widget-shadow scroll" id="style-2 div1">
+        <div style="text-align: center;" class="text-center clearfix">Overall Fill Percentage of requested Categories & Questions:&nbsp;<strong>0</strong>%</div><br />
+        <p><b>Individual Breakups By Category</b></p>
+        <div class="clearfix">
+            <form class="form-horizontal" id="questionfrm">
+                @foreach (var item in ViewBag.CateogryList)
+                {
+                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                        <div class="form-group">
+                            <label for="@item.Value">
+                                <input data-val="true" id="@item.Value" name="ProfileDefinitoinIdstr" type="checkbox" onclick="fnChangeData();">
+                                @item.Text &nbsp;<span id="catrate_@item.Value">0</span><span>%</span>
+                            </label>
+                        </div>
+                    </div>
+                }
+            </form>
+        </div>
+        <div id="accordion" class="accordion">
+            <div class="card m-b-0" id="accordianparent">
+
+            </div>
+        </div>
+
+        <div class="clearfix"><br /></div>
+
+        <div id="_trendDiv" style="display:none;">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 col-lg-offset-6 col-md-offset-6 col-sm-offset-6"><label for="selector1" class="col-sm-8 control-label"> <b>Trend from previous Month</b></label></div>
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12"><label for="selector1" class="col-sm-6 control-label"><b>Trend YTD</b></label></div>
+            </div>
+            <div class="accordion">
+                <div class="card m-b-0" id="accordianparent1">
+                    <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_Provider">
+                        @*<a class="card-title">*@
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-6 control-label">Company total of Active provider records</label>
+                                    <label for="selector1" class="col-sm-3 control-label" id="_totalCount">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-8 control-label">Trend from previous Month</label>*@
+                                    <label for="selector1" class="col-sm-2 control-label" id="_providerTrendMonth">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-6 control-label">Trend YTD</label>*@
+                                    <label for="selector1" class="col-sm-6 control-label" id="_providerTrendYear">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*</a>*@
+
+                    </div>
+                    <div id="collapse_Provider" class="card-block collapse">
+
+                    </div>
+
+
+                    <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_Phone">
+                        @*<a class="card-title">*@
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-6 control-label">Total Phone records</label>
+                                    <label for="selector1" class="col-sm-3 control-label" id="_phoneCount"><img src="~/Content/Toolbox/images/loading.gif" class="lblimg" /></label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-8 control-label">Trend from previous Month</label>*@
+                                    <label for="selector1" class="col-sm-2 control-label" id="_phoneTrendMonth">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-6 control-label">Trend YTD</label>*@
+                                    <label for="selector1" class="col-sm-6 control-label" id="_phoneTrendYear">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*</a>*@
+
+                    </div>
+                    <div id="collapse_Phone" class="card-block collapse">
+                        <table class="table table-bordered table-striped table-hover js-basic-example dataTable trenddatatbl">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </tfoot>
+                            <tbody id="_phonetbl"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_Email">
+                        @*<a class="card-title">*@
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-6 control-label">Total Email records</label>
+                                    <label for="selector1" class="col-sm-3 control-label" id="_emailCount"><img src="~/Content/Toolbox/images/loading.gif" class="lblimg" /></label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-8 control-label">Trend from previous Month</label>*@
+                                    <label for="selector1" class="col-sm-2 control-label" id="_emailTrendMonth">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-6 control-label">Trend YTD</label>*@
+                                    <label for="selector1" class="col-sm-6 control-label" id="_emailTrendYear">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*</a>*@
+
+                    </div>
+                    <div id="collapse_Email" class="card-block collapse">
+                        <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </tfoot>
+                            <tbody id="_emailtbl"></tbody>
+                        </table>
+                    </div>
+
+
+                    <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_SecureFax">
+                        @*<a class="card-title">*@
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-6 control-label">Total # of Secured Fax #'s</label>
+                                    <label for="selector1" class="col-sm-3 control-label" id="_securefaxCount"><img src="~/Content/Toolbox/images/loading.gif" class="lblimg" /></label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-8 control-label">Trend from previous Month</label>*@
+                                    <label for="selector1" class="col-sm-2 control-label" id="_securefaxTrendMonth">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+
+
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-6 control-label">Trend YTD</label>*@
+                                    <label for="selector1" class="col-sm-6 control-label" id="_securefaxTrendYear">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*</a>*@
+
+                    </div>
+                    <div id="collapse_SecureFax" class="card-block collapse">
+                        <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </tfoot>
+                            <tbody id="_securefaxtbl"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_PhysicalAdd">
+                        @*<a class="card-title">*@
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-6 control-label">Total Physical Address records</label>
+                                    <label for="selector1" class="col-sm-3 control-label" id="_physicaladdCount"><img src="~/Content/Toolbox/images/loading.gif" class="lblimg" /></label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-8 control-label">Trend from previous Month</label>*@
+                                    <label for="selector1" class="col-sm-2 control-label" id="_physicaladdTrendMonth">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-6 control-label">Trend YTD</label>*@
+                                    <label for="selector1" class="col-sm-6 control-label" id="_physicaladdTrendYear">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*</a>*@
+
+                    </div>
+                    <div id="collapse_PhysicalAdd" class="card-block collapse">
+                        <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </tfoot>
+                            <tbody id="_physicaladdtbl"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_MailingAdd">
+                        @*<a class="card-title">*@
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-6 control-label">Total Mailing Address records</label>
+                                    <label for="selector1" class="col-sm-3 control-label" id="_mailingaddCount"><img src="~/Content/Toolbox/images/loading.gif" class="lblimg" /></label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-8 control-label">Trend from previous Month</label>*@
+                                    <label for="selector1" class="col-sm-2 control-label" id="_mailingaddTrendMonth">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-6 control-label">Trend YTD</label>*@
+                                    <label for="selector1" class="col-sm-6 control-label" id="_mailingaddTrendYear">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*</a>*@
+
+                    </div>
+                    <div id="collapse_MailingAdd" class="card-block collapse">
+                        <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </tfoot>
+                            <tbody id="_mailingaddtbl"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_Fax">
+                        @*<a class="card-title">*@
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-6 control-label">Total Fax records</label>
+                                    <label for="selector1" class="col-sm-3 control-label" id="_faxCount"><img src="~/Content/Toolbox/images/loading.gif" class="lblimg" /></label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-8 control-label">Trend from previous Month</label>*@
+                                    <label for="selector1" class="col-sm-2 control-label" id="_faxTrendMonth">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-6 control-label">Trend YTD</label>*@
+                                    <label for="selector1" class="col-sm-6 control-label" id="_faxTrendYear">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*</a>*@
+
+                    </div>
+                    <div id="collapse_Fax" class="card-block collapse">
+                        <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </tfoot>
+                            <tbody id="_faxtbl"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_Website">
+                        @*<a class="card-title">*@
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-6 control-label">Total Website records</label>
+                                    <label for="selector1" class="col-sm-3 control-label" id="_websiteCount"><img src="~/Content/Toolbox/images/loading.gif" class="lblimg" /></label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-8 control-label">Trend from previous Month</label>*@
+                                    <label for="selector1" class="col-sm-2 control-label" id="_websiteTrendMonth">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-6 control-label">Trend YTD</label>*@
+                                    <label for="selector1" class="col-sm-6 control-label" id="_websiteTrendYear">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*</a>*@
+
+                    </div>
+                    <div id="collapse_Website" class="card-block collapse">
+                        <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </tfoot>
+                            <tbody id="_websitetbl"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_Photo">
+                        @*<a class="card-title">*@
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label for="selector1" class="col-sm-6 control-label">Total Photo records</label>
+                                    <label for="selector1" class="col-sm-3 control-label" id="_photoCount"><img src="~/Content/Toolbox/images/loading.gif" class="lblimg" /></label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-8 control-label">Trend from previous Month</label>*@
+                                    <label for="selector1" class="col-sm-2 control-label" id="_photoTrendMonth">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <div class="form-group">
+                                    @*<label for="selector1" class="col-sm-6 control-label">Trend YTD</label>*@
+                                    <label for="selector1" class="col-sm-6 control-label" id="_photoTrendYear">
+                                        <img src="~/Content/Toolbox/images/loading.gif" class="lblimg" />
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*</a>*@
+
+                    </div>
+                    <div id="collapse_Photo" class="card-block collapse">
+                        <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Count</th>
+                                </tr>
+                            </tfoot>
+                            <tbody id="_phototbl"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-body addlicense">
+            @*<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" id="_trendDiv" style="display:none;">
+
+                    <form class="form-horizontal teamAnalytics">
+
+
+
+
+
+
+
+                    </form>
+                </div>*@
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" id="_trendloadDiv" style="display:block;text-align:center;">
+                <img src="~/Content/Toolbox/images/GD.gif" style="max-width:100px;max-height:100px;" />
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="fileStartingInfoDiv" tabindex="-1" role="dialog" aria-labelledby="fileStartingInfoModalLabel">
+        <div class="modal-dialog settings" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="fileStartingInfoModalLabel">
+                        Providers Data
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12" id="_providerDatatable">
+
+                            <div class="clearfix"> </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancle</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        $("#showLeftPush").hide();
+        window.history.pushState({}, document.title, "/" + "ManagementTeamAnalytics/Index");
+        //fnGetAnalyticsData();
+        //fnGetAnalyticsDataCount();
+        //fnGetAnalyticsDataList();
+        //fnGetAnalyticsDataTrend();
+        fnGetProviderAnalyticsData();
+
+    })
+
+    $(document).ajaxStart(function () {
+        $("#dvLoading").css("display", "block");
+    });
+
+    $(document).ajaxComplete(function () {
+        $("#dvLoading").css("display", "none");
+    });
+
+    var _catList = {};
+    var _ProviderCountList = {};
+    var _PhoneCountList = {};
+    var _EmailCountList = {};
+    var _SecuredFaxCountList = {};
+    var _PhysicalAddressCountList = {};
+    var _MailingAddressCountList = {};
+    var _FaxCountList = {};
+    var _WebsiteCountList = {};
+    var _PhotoCountList = {};
+
+
+    function fnChangeData() {
+        var ProfileDefinitoinIdstr = '';
+        $.each($('input[name="ProfileDefinitoinIdstr"]:checked'), function (index, val) {
+            if (ProfileDefinitoinIdstr.length > 0) {
+                ProfileDefinitoinIdstr += ',' + val.id;
+            }
+            else {
+                ProfileDefinitoinIdstr = val.id;
+            }
+        });
+
+        if (_catList.Categories == undefined) {
+
+            $.ajax({
+                type: "Get",
+                url: '/ManagementTeamAnalytics/GetCategoryData',
+                data: { ProfileDefinitoinIdstr: ProfileDefinitoinIdstr },
+                dataType: 'json',
+                success: function (_data) {
+                    debugger;
+                    _catList = _data;
+                    var _category = fngetFilteredArray();
+                    fnFilterCategory(_catList, _category);
+                }
+            });
+        }
+        else {
+            var _category = fngetFilteredArray();
+            fnFilterCategory(_catList, _category);
+        }
+    }
+
+
+
+    function fngetFilteredArray() {
+        var ProfileDefinitoinarray = [];
+        $.each($('input[name="ProfileDefinitoinIdstr"]:checked'), function (index, val) {
+            $.each(_catList.Categories, function (i, v) {
+                if (val.id == v.CategoryId) {
+                    ProfileDefinitoinarray.push(v);
+                }
+            });
+        });
+        return ProfileDefinitoinarray;
+    }
+
+
+    function fnFilterCategory(_data, _category) {
+        var _result = _category;
+        var _totalPercentage = _data.TotalFilRate;
+        var _catPercentage = _data.AvgFillRates;
+
+        var str = '';
+        var CatId = 0;
+        var TotalPercentage = 0;
+        $.each(_result, function (index, val) {
+            if (CatId != val.CategoryId) {
+                if (str.length > 0) {
+                    str += '</tbody></table></div>';
+                }
+                str += '<div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_' + val.CategoryId + '"> ' +
+                    ' <a class="card-title"> ' +
+                        val.Category +
+                    '     </a> <span class="pull-right">' + val.TotalCount + '</span>' +
+                ' </div>';
+                str += '<div id="collapse_' + val.CategoryId + '" class="card-block collapse"> ' +
+
+                    '<div class="specializecount" >' +
+                    '<div class="row"><div class="col-lg-6">Active provider</div><div class="col-lg-6">' + _where(_ProviderCountList, val.Category, 'Active provider') + '</div></div>' +
+                    '<div class="row"><div class="col-lg-6">Phone</div><div class="col-lg-6">' + _where(_PhoneCountList, val.Category, 'Phone') + '</div></div>' +
+                    '<div class="row"><div class="col-lg-6">Email</div><div class="col-lg-6">' + _where(_EmailCountList, val.Category, 'Email') + '</div></div>' +
+                    '<div class="row"><div class="col-lg-6">Secured Fax #</div><div class="col-lg-6">' + _where(_SecuredFaxCountList, val.Category, 'Secured Fax') + '</div></div>' +
+                    '<div class="row"><div class="col-lg-6">Physical Address</div><div class="col-lg-6">' + _where(_PhysicalAddressCountList, val.Category, 'Physical Address') + '</div></div>' +
+                    '<div class="row"><div class="col-lg-6">Mailing Address</div><div class="col-lg-6">' + _where(_MailingAddressCountList, val.Category, 'Mailing Address') + '</div></div>' +
+                    '<div class="row"><div class="col-lg-6">Fax</div><div class="col-lg-6">' + _where(_FaxCountList, val.Category, 'Fax') + '</div></div>' +
+                    '<div class="row"><div class="col-lg-6">Website</div><div class="col-lg-6">' + _where(_WebsiteCountList, val.Category, 'Website') + '</div></div>' +
+                    '<div class="row"><div class="col-lg-6">Photo</div><div class="col-lg-6">' + _where(_PhotoCountList, val.Category, 'Photo') + '</div></div>' +
+                    '</div>' +
+
+                    ' <table class="table table-bordered table-striped table-hover js-basic-example dataTable catdatatbl" > ' +
+                ' <thead> ' +
+                ' <tr> ' +
+                //' <th>Category</th> '+
+                //' <th>QuestionId</th> '+
+                ' <th>QuestionText</th> ' +
+                ' <th>ResponseCount</th> ' +
+                '<th> Remaining Eligible Providers </th>'+
+                ' <th>Queions Fill Rate</th> ' +
+                ' </tr> ' +
+                ' </thead> ' +
+                ' <tfoot> ' +
+                ' <tr> ' +
+                //' <th>Category</th> '+
+                //'                 <th>QuestionId</th> '+
+                ' <th>QuestionText</th> ' +
+                ' <th>ResponseCount</th> ' +
+                '<th> Remaining Eligible Providers </th>' +
+                ' <th>Questions Fill Rate</th> ' +
+                ' </tr> ' +
+                                '                                     </tfoot> ' +
+                        ' <tbody>';
+            }
+            CatId = val.CategoryId;
+            str += '<tr><td>' + val.QuestionText + '</td><td>' + val.ResponseCount + '</td><td onclick="fnGetProviderData(\'' + val.CategoryId + '\',\'' + val.QuestionId + '\')"><a href="#">' + parseInt(val.TotalCount - val.ResponseCount) + '</a></td><td>' + val.FillRate.toFixed(2) + '%</td></tr>';
+            TotalPercentage += parseFloat(val.FillRate.toFixed(2));
+        });
+        if (str.length > 0) {
+            str += '</tbody></table></div>';
+        }
+        $('#accordianparent').empty();
+        $('#accordianparent').append(str);
+        $('.catdatatbl').DataTable();
+
+        $.each(_catPercentage, function (index, val) {
+            $('#catrate_' + val.CategoryId).text(val.FillRate.toFixed(2));
+        });
+
+        //if (TotalPercentage > 0) {
+        //    $('#page-wrapper strong').text((TotalPercentage / _result.length).toFixed(2));
+        //}
+        //else {
+        if (_totalPercentage > 0) {
+            $('#page-wrapper strong').text(_totalPercentage.toFixed(2));
+        }
+        else {
+            $('#page-wrapper strong').text(0);
+        }
+    }
+
+
+    function _where(_array, _constraint, _type) {
+        var _result = 0;
+        $.each(_array, function (index, val) {
+            if (val.Category == _constraint) {
+                console.log(val.Category + ',' + _constraint + ',' + _type);
+                _result = val.Count;
+            }
+           // _result >0 ? break;:continue;
+        });
+        console.log( ',' + _constraint + ',' + _type);
+        return _result;
+    }
+
+
+    //  $('.collapse').collapse();
+</script>
+
+
+<script>
+    function fnGetAnalyticsDataCount() {
+
+
+
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetAnalyticsDataCount',
+            data: {},
+            dataType: 'json',
+            success: function (_data) {
+
+                $('#_totalCount').html(_data.TotalCount);
+                $('#_phoneCount').html(_data.PhoneCount);
+                $('#_securefaxCount').html(_data.SecureFaxCount);
+                $('#_emailCount').html(_data.EmailCount);
+                $('#_physicaladdCount').html(_data.PhysicalAddressCount);
+                $('#_mailingaddCount').html(_data.MailingAddressCount);
+                $('#_faxCount').html(_data.FaxCount);
+                $('#_websiteCount').html(_data.WebSiteCount);
+                $('#_photoCount').html(_data.PhotoCount);
+
+                $("#_trendDiv").css('display', 'block');
+                $("#_trendloadDiv").css('display', 'none');
+
+            }
+        });
+    }
+
+    function fnGetAnalyticsDataList() {
+
+
+
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetAnalyticsDataList',
+            data: {},
+            dataType: 'json',
+            success: function (_data) {
+
+                var _tblstr = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+
+
+                var strProvider = _tblstr;
+                $.each(_data.Providers, function (index, val) {
+                    strProvider += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strProvider += '</tbody></table>';
+                $('#collapse_Provider').empty();
+                $('#collapse_Provider').append(strProvider);
+
+                var strPhone = _tblstr;
+                $.each(_data.Phones, function (index, val) {
+                    strPhone += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strPhone += '</tbody></table>';
+                $('#collapse_Phone').empty();
+                $('#collapse_Phone').append(strPhone);
+
+                var strEmail = _tblstr;
+                $.each(_data.Emails, function (index, val) {
+                    strEmail += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strEmail += '</tbody></table>';
+                $('#collapse_Email').empty();
+                $('#collapse_Email').append(strEmail);
+
+                var strSecureFax = _tblstr;
+                $.each(_data.SecureFaxs, function (index, val) {
+                    strSecureFax += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strSecureFax += '</tbody></table>';
+                $('#collapse_SecureFax').empty();
+                $('#collapse_SecureFax').append(strSecureFax);
+
+                var strPhysicalAddresses = _tblstr;
+                $.each(_data.PhysicalAddresses, function (index, val) {
+                    strPhysicalAddresses += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strPhysicalAddresses += '</tbody></table>';
+                $('#collapse_PhysicalAdd').empty();
+                $('#collapse_PhysicalAdd').append(strPhysicalAddresses);
+
+                var strMailingAddresses = _tblstr;
+                $.each(_data.MailingAddresses, function (index, val) {
+                    strMailingAddresses += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strMailingAddresses += '</tbody></table>';
+                $('#collapse_MailingAdd').empty();
+                $('#collapse_MailingAdd').append(strMailingAddresses);
+
+                var strFaxs = _tblstr;
+                $.each(_data.Faxs, function (index, val) {
+                    strFaxs += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strFaxs += '</tbody></table>';
+                $('#collapse_Fax').empty();
+                $('#collapse_Fax').append(strFaxs);
+
+                var strWebsites = _tblstr;
+                $.each(_data.Websites, function (index, val) {
+                    strWebsites += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strWebsites += '</tbody></table>';
+                $('#collapse_Website').empty();
+                $('#collapse_Website').append(strWebsites);
+
+                var strPhoto = _tblstr;
+                $.each(_data.Photos, function (index, val) {
+                    strPhoto += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strPhoto += '</tbody></table>';
+                $('#collapse_Photo').empty();
+                $('#collapse_Photo').append(strPhoto);
+
+
+
+                $('.trenddatatbl').DataTable();
+
+            }
+        });
+    }
+
+    function fnGetAnalyticsDataTrend() {
+
+
+
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetAnalyticsDataTrend',
+            data: {},
+            dataType: 'json',
+            success: function (_data) {
+
+                if (_data.ProvidersTrend.Month > 0) {
+                    $('#_providerTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.ProvidersTrend.Month + '%');
+                }
+                else {
+                    $('#_providerTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.ProvidersTrend.Month * -1) + '%');
+                }
+
+                if (_data.ProvidersTrend.Year > 0) {
+                    $('#_providerTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.ProvidersTrend.Year + '%');
+                }
+                else {
+                    $('#_providerTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.ProvidersTrend.Year * -1) + '%');
+                }
+
+                if (_data.PhonesTrend.Month > 0) {
+                    $('#_phoneTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhonesTrend.Month + '%');
+                }
+                else {
+                    $('#_phoneTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhonesTrend.Month * -1) + '%');
+                }
+
+                if (_data.PhonesTrend.Year > 0) {
+                    $('#_phoneTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhonesTrend.Year + '%');
+                }
+                else {
+                    $('#_phoneTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhonesTrend.Year * -1) + '%');
+                }
+
+                if (_data.EmailsTrend.Month > 0) {
+                    $('#_emailTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.EmailsTrend.Month + '%');
+                }
+                else {
+                    $('#_emailTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.EmailsTrend.Month * -1) + '%');
+                }
+
+                if (_data.EmailsTrend.Year > 0) {
+                    $('#_emailTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.EmailsTrend.Year + '%');
+                }
+                else {
+                    $('#_emailTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.EmailsTrend.Year * -1) + '%');
+                }
+
+                if (_data.SecureFaxTrend.Month > 0) {
+                    $('#_securefaxTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.SecureFaxTrend.Month + '%');
+                }
+                else {
+                    $('#_securefaxTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.SecureFaxTrend.Month * -1) + '%');
+                }
+
+                if (_data.SecureFaxTrend.Year > 0) {
+                    $('#_securefaxTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.SecureFaxTrend.Year + '%');
+                }
+                else {
+                    $('#_securefaxTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.SecureFaxTrend.Year * -1) + '%');
+                }
+
+                if (_data.PhysicalAddressTrend.Month > 0) {
+                    $('#_physicaladdTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhysicalAddressTrend.Month + '%');
+                }
+                else {
+                    $('#_physicaladdTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhysicalAddressTrend.Month * -1) + '%');
+                }
+
+                if (_data.PhysicalAddressTrend.Year > 0) {
+                    $('#_physicaladdTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhysicalAddressTrend.Year + '%');
+                }
+                else {
+                    $('#_physicaladdTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhysicalAddressTrend.Year * -1) + '%');
+                }
+
+                if (_data.MailingAddressTrend.Month > 0) {
+                    $('#_mailingaddTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.MailingAddressTrend.Month + '%');
+                }
+                else {
+                    $('#_mailingaddTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.MailingAddressTrend.Month * -1) + '%');
+                }
+
+                if (_data.MailingAddressTrend.Year > 0) {
+                    $('#_mailingaddTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.MailingAddressTrend.Year + '%');
+                }
+                else {
+                    $('#_mailingaddTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.MailingAddressTrend.Year * -1) + '%');
+                }
+
+                if (_data.FaxTrend.Month > 0) {
+                    $('#_faxTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.FaxTrend.Month + '%');
+                }
+                else {
+                    $('#_faxTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.FaxTrend.Month * -1) + '%');
+                }
+
+                if (_data.FaxTrend.Year > 0) {
+                    $('#_faxTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.FaxTrend.Year + '%');
+                }
+                else {
+                    $('#_faxTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.FaxTrend.Year * -1) + '%');
+                }
+
+                if (_data.WebsiteTrend.Month > 0) {
+                    $('#_websiteTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.WebsiteTrend.Month + '%');
+                }
+                else {
+                    $('#_websiteTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.WebsiteTrend.Month * -1) + '%');
+                }
+
+                if (_data.WebsiteTrend.Year > 0) {
+                    $('#_websiteTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.WebsiteTrend.Year + '%');
+                }
+                else {
+                    $('#_websiteTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.WebsiteTrend.Year * -1) + '%');
+                }
+
+                if (_data.PhotosTrend.Month > 0) {
+                    $('#_photoTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhotosTrend.Month + '%');
+                }
+                else {
+                    $('#_photoTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhotosTrend.Month * -1) + '%');
+                }
+
+                if (_data.PhotosTrend.Year > 0) {
+                    $('#_photoTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhotosTrend.Year + '%');
+                }
+                else {
+                    $('#_photoTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhotosTrend.Year * -1) + '%');
+                }
+
+
+
+            }
+        });
+    }
+</script>
+<script>
+    function fnGetProviderAnalyticsData() {
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetProviderAnalyticsData',
+            data: {},
+            dataType: 'json',
+            success: function (_data) {
+
+                $('#_totalCount').html(_data.TotalCount);
+
+
+
+                if (isNaN(_data.ProvidersTrend.Month)) {
+                    $('#_providerTrendMonth').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.ProvidersTrend.Month) > 0) {
+                        $('#_providerTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.ProvidersTrend.Month + '%');
+                    }
+                    else {
+                        $('#_providerTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.ProvidersTrend.Month * -1) + '%');
+                    }
+                }
+
+                if (isNaN(_data.ProvidersTrend.Year)) {
+                    $('#_providerTrendYear').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.ProvidersTrend.Year) > 0) {
+                        $('#_providerTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.ProvidersTrend.Year + '%');
+                    }
+                    else {
+                        $('#_providerTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.ProvidersTrend.Year * -1) + '%');
+                    }
+                }
+
+
+                var _tblstr = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_providertbl"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+
+
+                var strProvider = _tblstr;
+                _ProviderCountList = _data.Providers;
+                $.each(_data.Providers, function (index, val) {
+                    strProvider += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strProvider += '</tbody></table>';
+                $('#collapse_Provider').empty();
+                $('#collapse_Provider').append(strProvider);
+
+
+                $("#_trendDiv").css('display', 'block');
+                $("#_trendloadDiv").css('display', 'none');
+
+                $('#_providertbl').DataTable();
+                fnGetPhoneAnalyticsData();
+            }
+        });
+    }
+
+    function fnGetPhoneAnalyticsData() {
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetPhoneAnalyticsData',
+            data: {},
+            dataType: 'json',
+            success: function (_data) {
+
+
+                $('#_phoneCount').html(_data.PhoneCount);
+                $('#_securefaxCount').html(_data.SecureFaxCount);
+                $('#_faxCount').html(_data.FaxCount);
+
+                if (isNaN(_data.PhonesTrend.Month)) {
+                    $('#_phoneTrendMonth').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.PhonesTrend.Month) > 0) {
+                        $('#_phoneTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhonesTrend.Month + '%');
+                    }
+                    else {
+                        $('#_phoneTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhonesTrend.Month * -1) + '%');
+                    }
+                }
+
+                if (isNaN(_data.PhonesTrend.Year)) {
+                    $('#_phoneTrendYear').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.PhonesTrend.Year) > 0) {
+                        $('#_phoneTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhonesTrend.Year + '%');
+                    }
+                    else {
+                        $('#_phoneTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhonesTrend.Year * -1) + '%');
+                    }
+                }
+
+
+                if (isNaN(_data.SecureFaxTrend.Month)) {
+                    $('#_securefaxTrendMonth').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.SecureFaxTrend.Month) > 0) {
+                        $('#_securefaxTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.SecureFaxTrend.Month + '%');
+                    }
+                    else {
+                        $('#_securefaxTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.SecureFaxTrend.Month * -1) + '%');
+                    }
+                }
+
+                if (isNaN(_data.SecureFaxTrend.Year)) {
+                    $('#_securefaxTrendYear').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.SecureFaxTrend.Year) > 0) {
+                        $('#_securefaxTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.SecureFaxTrend.Year + '%');
+                    }
+                    else {
+                        $('#_securefaxTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.SecureFaxTrend.Year * -1) + '%');
+                    }
+                }
+
+                if (isNaN(_data.FaxTrend.Month)) {
+                    $('#_faxTrendMonth').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.FaxTrend.Month) > 0) {
+                        $('#_faxTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.FaxTrend.Month + '%');
+                    }
+                    else {
+                        $('#_faxTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.FaxTrend.Month * -1) + '%');
+                    }
+                }
+
+                if (isNaN(_data.FaxTrend.Year)) {
+                    $('#_faxTrendYear').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.FaxTrend.Year) > 0) {
+                        $('#_faxTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.FaxTrend.Year + '%');
+                    }
+                    else {
+                        $('#_faxTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.FaxTrend.Year * -1) + '%');
+                    }
+                }
+
+                var _tblstr = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_phonetbl"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+
+
+
+
+                var strPhone = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_phonetbl"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+                _PhoneCountList = _data.Phones;
+                $.each(_data.Phones, function (index, val) {
+                    strPhone += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strPhone += '</tbody></table>';
+                $('#collapse_Phone').empty();
+                $('#collapse_Phone').append(strPhone);
+
+                $('#_phonetbl').DataTable();
+
+
+                var strSecureFax = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_securetbl"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+                _SecuredFaxCountList = _data.SecureFaxs;
+                $.each(_data.SecureFaxs, function (index, val) {
+                    strSecureFax += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strSecureFax += '</tbody></table>';
+                $('#collapse_SecureFax').empty();
+                $('#collapse_SecureFax').append(strSecureFax);
+
+                $('#_securetbl').DataTable();
+
+
+                var strFaxs = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_faxtbl"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+                _FaxCountList = _data.Faxs;
+                $.each(_data.Faxs, function (index, val) {
+                    strFaxs += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strFaxs += '</tbody></table>';
+                $('#collapse_Fax').empty();
+                $('#collapse_Fax').append(strFaxs);
+
+                fnGetEmailAnalyticsData();
+
+
+
+                $('#_faxtbl').DataTable();
+
+            }
+        });
+    }
+
+    function fnGetEmailAnalyticsData() {
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetEmailAnalyticsData',
+            data: {},
+            dataType: 'json',
+            success: function (_data) {
+
+                $('#_emailCount').html(_data.EmailCount);
+
+                if (isNaN(_data.EmailsTrend.Month)) {
+                    $('#_emailTrendMonth').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.EmailsTrend.Month) > 0) {
+                        $('#_emailTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.EmailsTrend.Month + '%');
+                    }
+                    else {
+                        $('#_emailTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.EmailsTrend.Month * -1) + '%');
+                    }
+                }
+
+                if (isNaN(_data.EmailsTrend.Year)) {
+                    $('#_emailTrendYear').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.EmailsTrend.Year) > 0) {
+                        $('#_emailTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.EmailsTrend.Year + '%');
+                    }
+                    else {
+                        $('#_emailTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.EmailsTrend.Year * -1) + '%');
+                    }
+                }
+
+                var _tblstr = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_emailtbl"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+
+
+
+
+                var strEmail = _tblstr;
+                _EmailCountList = _data.Emails;
+                $.each(_data.Emails, function (index, val) {
+                    strEmail += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strEmail += '</tbody></table>';
+                $('#collapse_Email').empty();
+                $('#collapse_Email').append(strEmail);
+
+                fnGetAddressAnalyticsData();
+
+                $('#_emailtbl').DataTable();
+
+            }
+        });
+    }
+    function fnGetAddressAnalyticsData() {
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetAddressAnalyticsData',
+            data: {},
+            dataType: 'json',
+            success: function (_data) {
+
+
+                $('#_physicaladdCount').html(_data.PhysicalAddressCount);
+                $('#_mailingaddCount').html(_data.MailingAddressCount);
+
+                if (isNaN(_data.PhysicalAddressTrend.Month)) {
+                    $('#_physicaladdTrendMonth').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.PhysicalAddressTrend.Month) > 0) {
+                        $('#_physicaladdTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhysicalAddressTrend.Month + '%');
+                    }
+                    else {
+                        $('#_physicaladdTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhysicalAddressTrend.Month * -1) + '%');
+                    }
+                }
+
+                if (isNaN(_data.PhysicalAddressTrend.Year)) {
+                    $('#_physicaladdTrendYear').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.PhysicalAddressTrend.Year) > 0) {
+                        $('#_physicaladdTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhysicalAddressTrend.Year + '%');
+                    }
+                    else {
+                        $('#_physicaladdTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhysicalAddressTrend.Year * -1) + '%');
+                    }
+                }
+
+
+                if (isNaN(_data.MailingAddressTrend.Month)) {
+                    $('#_mailingaddTrendMonth').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.MailingAddressTrend.Month) > 0) {
+                        $('#_mailingaddTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.MailingAddressTrend.Month + '%');
+                    }
+                    else {
+                        $('#_mailingaddTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.MailingAddressTrend.Month * -1) + '%');
+                    }
+                }
+
+                if (isNaN(_data.MailingAddressTrend.Year)) {
+                    $('#_mailingaddTrendYear').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.MailingAddressTrend.Year) > 0) {
+                        $('#_mailingaddTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.MailingAddressTrend.Year + '%');
+                    }
+                    else {
+                        $('#_mailingaddTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.MailingAddressTrend.Year * -1) + '%');
+                    }
+                }
+
+
+                var strPhysicalAddresses = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_physicaladd"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+                _PhysicalAddressCountList = _data.PhysicalAddresses;
+                $.each(_data.PhysicalAddresses, function (index, val) {
+                    strPhysicalAddresses += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strPhysicalAddresses += '</tbody></table>';
+                $('#collapse_PhysicalAdd').empty();
+                $('#collapse_PhysicalAdd').append(strPhysicalAddresses);
+
+                $('#_physicaladd').DataTable();
+
+                var strMailingAddresses = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_mailingadd"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+
+                _MailingAddressCountList = _data.MailingAddresses;
+                $.each(_data.MailingAddresses, function (index, val) {
+                    strMailingAddresses += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strMailingAddresses += '</tbody></table>';
+                $('#collapse_MailingAdd').empty();
+                $('#collapse_MailingAdd').append(strMailingAddresses);
+
+                fnGetWebSiteAnalyticsData();
+
+                $('#_mailingadd').DataTable();
+
+            }
+        });
+    }
+    function fnGetWebSiteAnalyticsData() {
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetWebsiteAnalyticsData',
+            data: {},
+            dataType: 'json',
+            success: function (_data) {
+
+
+                $('#_websiteCount').html(_data.WebSiteCount);
+
+                if (isNaN(_data.WebsiteTrend.Month)) {
+                    $('#_websiteTrendMonth').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.WebsiteTrend.Month) > 0) {
+                        $('#_websiteTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.WebsiteTrend.Month + '%');
+                    }
+                    else {
+                        $('#_websiteTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.WebsiteTrend.Month * -1) + '%');
+                    }
+                }
+                if (isNaN(_data.WebsiteTrend.Year)) {
+                    $('#_websiteTrendYear').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.WebsiteTrend.Year) > 0) {
+                        $('#_websiteTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.WebsiteTrend.Year + '%');
+                    }
+                    else {
+                        $('#_websiteTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.WebsiteTrend.Year * -1) + '%');
+                    }
+                }
+
+
+
+
+                var _tblstr = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_websitetbl"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+
+
+
+                var strWebsites = _tblstr;
+                _WebsiteCountList = _data.Websites;
+                $.each(_data.Websites, function (index, val) {
+                    strWebsites += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strWebsites += '</tbody></table>';
+                $('#collapse_Website').empty();
+                $('#collapse_Website').append(strWebsites);
+                fnGetPhotoAnalyticsData();
+
+
+                $('#_websitetbl').DataTable();
+
+            }
+        });
+    }
+    function fnGetPhotoAnalyticsData() {
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetPhotoAnalyticsData',
+            data: {},
+            dataType: 'json',
+            success: function (_data) {
+
+
+                $('#_photoCount').html(_data.PhotoCount);
+
+
+                if (isNaN(_data.PhotosTrend.Month)) {
+                    $('#_photoTrendMonth').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.PhotosTrend.Month) > 0) {
+                        $('#_photoTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhotosTrend.Month + '%');
+                    }
+                    else {
+                        $('#_photoTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhotosTrend.Month * -1) + '%');
+                    }
+                }
+                if (isNaN(_data.PhotosTrend.Year)) {
+                    $('#_photoTrendYear').html('<i class="fa fa-minus" aria-hidden="true"></i>');
+                }
+                else {
+                    if (parseInt(_data.PhotosTrend.Year) > 0) {
+                        $('#_photoTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhotosTrend.Year + '%');
+                    }
+                    else {
+                        $('#_photoTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhotosTrend.Year * -1) + '%');
+                    }
+                }
+
+
+                var _tblstr = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl" id="_phototbl"> ' +
+                        '<thead> ' +
+                           ' <tr> ' +
+                                '<th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                            '</tr> ' +
+                       ' </thead> ' +
+                        '<tfoot> ' +
+                           ' <tr> ' +
+                              '  <th>Category</th> ' +
+                               ' <th>Count</th> ' +
+                           ' </tr> ' +
+                       ' </tfoot><tbody >';
+
+
+
+
+                var strPhoto = _tblstr;
+                _PhotoCountList = _data.Photos;
+                $.each(_data.Photos, function (index, val) {
+                    strPhoto += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+                });
+                strPhoto += '</tbody></table>';
+                $('#collapse_Photo').empty();
+                $('#collapse_Photo').append(strPhoto);
+
+                if ($('input[name="ProfileDefinitoinIdstr"]').length > 0) { $($('input[name="ProfileDefinitoinIdstr"]')[0]).trigger('click'); }
+
+                $('#_phototbl').DataTable();
+
+            }
+        });
+    }
+</script>
+<script>
+    function fnGetAnalyticsData() {
+
+
+
+        //$.ajax({
+        //    type: "Get",
+        //    url: '/ManagementTeamAnalytics/GetAnalyticsData',
+        //    data: {},
+        //    dataType: 'json',
+        //    success: function (_data) {
+
+        //        $('#_totalCount').html(_data.TotalCount);
+        //        $('#_phoneCount').html(_data.PhoneCount);
+        //        $('#_securefaxCount').html(_data.SecureFaxCount);
+        //        $('#_emailCount').html(_data.EmailCount);
+        //        $('#_physicaladdCount').html(_data.PhysicalAddressCount);
+        //        $('#_mailingaddCount').html(_data.MailingAddressCount);
+        //        $('#_faxCount').html(_data.FaxCount);
+        //        $('#_websiteCount').html(_data.WebSiteCount);
+        //        $('#_photoCount').html(_data.PhotoCount);
+
+
+
+
+        //        if (_data.ProvidersTrend.Month > 0) {
+        //            $('#_providerTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.ProvidersTrend.Month + '%');
+        //        }
+        //        else {
+        //            $('#_providerTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.ProvidersTrend.Month * -1) + '%');
+        //        }
+
+        //        if (_data.ProvidersTrend.Year > 0) {
+        //            $('#_providerTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.ProvidersTrend.Year + '%');
+        //        }
+        //        else {
+        //            $('#_providerTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.ProvidersTrend.Year * -1) + '%');
+        //        }
+
+        //        if (_data.PhonesTrend.Month > 0) {
+        //            $('#_phoneTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhonesTrend.Month + '%');
+        //        }
+        //        else {
+        //            $('#_phoneTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhonesTrend.Month * -1) + '%');
+        //        }
+
+        //        if (_data.PhonesTrend.Year > 0) {
+        //            $('#_phoneTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhonesTrend.Year + '%');
+        //        }
+        //        else {
+        //            $('#_phoneTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhonesTrend.Year * -1) + '%');
+        //        }
+
+        //        if (_data.EmailsTrend.Month > 0) {
+        //            $('#_emailTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.EmailsTrend.Month + '%');
+        //        }
+        //        else {
+        //            $('#_emailTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.EmailsTrend.Month * -1) + '%');
+        //        }
+
+        //        if (_data.EmailsTrend.Year > 0) {
+        //            $('#_emailTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.EmailsTrend.Year + '%');
+        //        }
+        //        else {
+        //            $('#_emailTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.EmailsTrend.Year * -1) + '%');
+        //        }
+
+        //        if (_data.SecureFaxTrend.Month > 0) {
+        //            $('#_securefaxTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.SecureFaxTrend.Month + '%');
+        //        }
+        //        else {
+        //            $('#_securefaxTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.SecureFaxTrend.Month * -1) + '%');
+        //        }
+
+        //        if (_data.SecureFaxTrend.Year > 0) {
+        //            $('#_securefaxTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.SecureFaxTrend.Year + '%');
+        //        }
+        //        else {
+        //            $('#_securefaxTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.SecureFaxTrend.Year * -1) + '%');
+        //        }
+
+        //        if (_data.PhysicalAddressTrend.Month > 0) {
+        //            $('#_physicaladdTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhysicalAddressTrend.Month + '%');
+        //        }
+        //        else {
+        //            $('#_physicaladdTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhysicalAddressTrend.Month * -1) + '%');
+        //        }
+
+        //        if (_data.PhysicalAddressTrend.Year > 0) {
+        //            $('#_physicaladdTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhysicalAddressTrend.Year + '%');
+        //        }
+        //        else {
+        //            $('#_physicaladdTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhysicalAddressTrend.Year * -1) + '%');
+        //        }
+
+        //        if (_data.MailingAddressTrend.Month > 0) {
+        //            $('#_mailingaddTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.MailingAddressTrend.Month + '%');
+        //        }
+        //        else {
+        //            $('#_mailingaddTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.MailingAddressTrend.Month * -1) + '%');
+        //        }
+
+        //        if (_data.MailingAddressTrend.Year > 0) {
+        //            $('#_mailingaddTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.MailingAddressTrend.Year + '%');
+        //        }
+        //        else {
+        //            $('#_mailingaddTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.MailingAddressTrend.Year * -1) + '%');
+        //        }
+
+        //        if (_data.FaxTrend.Month > 0) {
+        //            $('#_faxTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.FaxTrend.Month + '%');
+        //        }
+        //        else {
+        //            $('#_faxTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.FaxTrend.Month * -1) + '%');
+        //        }
+
+        //        if (_data.FaxTrend.Year > 0) {
+        //            $('#_faxTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.FaxTrend.Year + '%');
+        //        }
+        //        else {
+        //            $('#_faxTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.FaxTrend.Year * -1) + '%');
+        //        }
+
+        //        if (_data.WebsiteTrend.Month > 0) {
+        //            $('#_websiteTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.WebsiteTrend.Month + '%');
+        //        }
+        //        else {
+        //            $('#_websiteTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.WebsiteTrend.Month * -1) + '%');
+        //        }
+
+        //        if (_data.WebsiteTrend.Year > 0) {
+        //            $('#_websiteTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.WebsiteTrend.Year + '%');
+        //        }
+        //        else {
+        //            $('#_websiteTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.WebsiteTrend.Year * -1) + '%');
+        //        }
+
+        //        if (_data.PhotosTrend.Month > 0) {
+        //            $('#_photoTrendMonth').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhotosTrend.Month + '%');
+        //        }
+        //        else {
+        //            $('#_photoTrendMonth').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhotosTrend.Month * -1) + '%');
+        //        }
+
+        //        if (_data.PhotosTrend.Year > 0) {
+        //            $('#_photoTrendYear').html('<i class="fa fa-arrow-up" aria-hidden="true"></i>' + _data.PhotosTrend.Year + '%');
+        //        }
+        //        else {
+        //            $('#_photoTrendYear').html('<i class="fa fa-arrow-down" aria-hidden="true"></i>' + (_data.PhotosTrend.Year * -1) + '%');
+        //        }
+
+
+
+
+
+
+
+
+        //        var _tblstr = '<table class="table table-bordered table-striped table-hover js-basic-example trenddatatbl"> ' +
+        //                '<thead> ' +
+        //                   ' <tr> ' +
+        //                        '<th>Category</th> ' +
+        //                       ' <th>Count</th> ' +
+        //                    '</tr> ' +
+        //               ' </thead> ' +
+        //                '<tfoot> ' +
+        //                   ' <tr> ' +
+        //                      '  <th>Category</th> ' +
+        //                       ' <th>Count</th> ' +
+        //                   ' </tr> ' +
+        //               ' </tfoot><tbody >';
+
+
+        //        var strProvider = _tblstr;
+        //        $.each(_data.Providers, function (index, val) {
+        //            strProvider += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+        //        });
+        //        strProvider += '</tbody></table>';
+        //        $('#collapse_Provider').empty();
+        //        $('#collapse_Provider').append(strProvider);
+
+        //        var strPhone = _tblstr;
+        //        $.each(_data.Phones, function (index, val) {
+        //            strPhone += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+        //        });
+        //        strPhone += '</tbody></table>';
+        //        $('#collapse_Phone').empty();
+        //        $('#collapse_Phone').append(strPhone);
+
+        //        var strEmail = _tblstr;
+        //        $.each(_data.Emails, function (index, val) {
+        //            strEmail += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+        //        });
+        //        strEmail += '</tbody></table>';
+        //        $('#collapse_Email').empty();
+        //        $('#collapse_Email').append(strEmail);
+
+        //        var strSecureFax = _tblstr;
+        //        $.each(_data.SecureFaxs, function (index, val) {
+        //            strSecureFax += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+        //        });
+        //        strSecureFax += '</tbody></table>';
+        //        $('#collapse_SecureFax').empty();
+        //        $('#collapse_SecureFax').append(strSecureFax);
+
+        //        var strPhysicalAddresses = _tblstr;
+        //        $.each(_data.PhysicalAddresses, function (index, val) {
+        //            strPhysicalAddresses += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+        //        });
+        //        strPhysicalAddresses += '</tbody></table>';
+        //        $('#collapse_PhysicalAdd').empty();
+        //        $('#collapse_PhysicalAdd').append(strPhysicalAddresses);
+
+        //        var strMailingAddresses = _tblstr;
+        //        $.each(_data.MailingAddresses, function (index, val) {
+        //            strMailingAddresses += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+        //        });
+        //        strMailingAddresses += '</tbody></table>';
+        //        $('#collapse_MailingAdd').empty();
+        //        $('#collapse_MailingAdd').append(strMailingAddresses);
+
+        //        var strFaxs = _tblstr;
+        //        $.each(_data.Faxs, function (index, val) {
+        //            strFaxs += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+        //        });
+        //        strFaxs += '</tbody></table>';
+        //        $('#collapse_Fax').empty();
+        //        $('#collapse_Fax').append(strFaxs);
+
+        //        var strWebsites = _tblstr;
+        //        $.each(_data.Websites, function (index, val) {
+        //            strWebsites += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+        //        });
+        //        strWebsites += '</tbody></table>';
+        //        $('#collapse_Website').empty();
+        //        $('#collapse_Website').append(strWebsites);
+
+        //        var strPhoto = _tblstr;
+        //        $.each(_data.Photos, function (index, val) {
+        //            strPhoto += '<tr><td>' + val.Category + '</td><td>' + val.Count + '</td></tr>';
+        //        });
+        //        strPhoto += '</tbody></table>';
+        //        $('#collapse_Photo').empty();
+        //        $('#collapse_Photo').append(strPhoto);
+
+
+
+        //        $("#_trendDiv").css('display', 'block');
+        //        $("#_trendloadDiv").css('display', 'none');
+
+        //        $('.trenddatatbl').DataTable();
+
+        //    }
+        //});
+    }
+</script>
+
+<script>
+    function fnGetProviderData(ProfileDefinitionID, QuestionID) {
+        $.ajax({
+            type: "Get",
+            url: '/ManagementTeamAnalytics/GetProviderDetail',
+            data: { ProfileDefinitionID: ProfileDefinitionID, QuestionID: QuestionID },
+            dataType: 'json',
+            success: function (Data) {
+                debugger;
+                var strProvider = '<table class="table table-bordered table-striped table-hover js-basic-example providerDataTable"> ' +
+                                ' <thead> ' +
+                ' <tr> ' +
+                ' <th>Name</th> ' +
+                ' <th>Address</th> ' +
+                ' <th>Phone</th> ' +
+                ' </tr> ' +
+                ' </thead> ' +
+                ' <tfoot> ' +
+                ' <tr> ' +
+                ' <th>Name</th> ' +
+                ' <th>Address</th> ' +
+                ' <th>Phone</th> ' +
+                ' </tr> ' +
+                ' </tfoot> ' +
+                                ' <tbody>';
+                $.each(Data, function (index, val) {
+                    strProvider += '<tr><td>' + val.Name + '</td><td>' + val.Address + '</td><td>' + val.Phone + '</td></tr>';
+                });
+                strProvider += '</tbody> ' +
+                            ' </table>';
+                $('#_providerDatatable').html(strProvider);
+                $('.providerDataTable').DataTable();
+                $('#fileStartingInfoDiv').modal('show');
+
+            }
+        });
+    }
+</script>
+
+
+

@@ -1,0 +1,446 @@
+﻿@using System.Globalization
+@model IEnumerable<Carelike.Models.AdminModel.MultipleFiles>
+@{
+    Carelike.Models.AdminModel.Duplicatefiledata _duplicateData = ViewBag.DuplicateData;
+    if (_duplicateData == null)
+    {
+        _duplicateData = new Carelike.Models.AdminModel.Duplicatefiledata();
+    }
+}
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped table-hover dataTable" id="tableMultipleFiles">
+        <thead>
+            <tr>
+                <th width="25%">FileName/ApiUrl</th>
+                <th width="5%">Type</th>
+                <th width="15%">Upload Date</th>
+                <th width="10%">MultiCat</th>
+                <th width="20%">Map Facility Type</th>
+                <th width="15%">EPMT(Membership)</th>
+                <th width="5%">State</th>
+                <th width="10%">Action</th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th width="25%">FileName/ApiUrl</th>
+                <th width="5%">Type</th>
+                <th width="15%">Upload Date</th>
+                <th width="10%">MultiCat</th>
+                <th width="15%">Map Facility Type</th>
+                <th width="15%">EPMT(Membership)</th>
+                <th width="5%">State</th>
+                <th width="10%">Action</th>
+            </tr>
+        </tfoot>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr id="tr_@item.FileId">
+                        <td>@item.FileOriginalName</td>
+                        <td>@item.Extension</td>
+                        <td>@(item.UploadDate.ToString(CultureInfo.InvariantCulture).Contains("0001") ? DateTime.Now.ToString(CultureInfo.InvariantCulture) : item.UploadDate.ToString(CultureInfo.InvariantCulture))</td>
+                        <td>
+                            <select class="form-control" id="CategoryOption_@item.FileId" onchange="fnchangemulticatddl(this);">
+                                @*<option value="">Select</option>*@
+                                <option value="single" selected>Single Category</option>
+                                <option value="multirowxml">XML Multi </option>
+                                <option value="multirow">Row wise multicategory</option>
+                                <option value="multicolumn">Column wise multicategory</option>
+                            </select>
+                        </td>
+                        <td>@Html.DropDownListFor(m => item.Category, item.CategoryList, new { @class = "form-control CatmultiSelect multiSelect", @id = "FileForMappingCategory_" + @item.FileId, @multiple = "multiple" })</td>
+
+                        <td>
+                            @*@if (item.IsMultiCategory)
+                                {*@
+                            @*@Html.DropDownListFor(m => item.LicenceType, item.LicenceList, "Select", new { @class = "form-control LicmultiSelect multiSelect", @id = "FileForMappingLicenceType_" + @item.FileId, @disabled = "disabled" })*@
+                            @Html.DropDownListFor(m => item.LicenceType, item.LicenceList, "Select", new { @class = "form-control LicmultiSelect multiSelect", @id = "FileForMappingLicenceType_" + @item.FileId })
+                            @*}
+                                else
+                                {
+                                    @Html.DropDownListFor(m => item.LicenceType, item.LicenceList, "Select", new { @class = "form-control", @id = "FileForMappingLicenceType_" + @item.FileId })
+                                }*@
+                        </td>
+
+
+                        <td>@Html.DropDownListFor(m => item.State, item.StateList, new { @class = "form-control StamultiSelect multiSelect", @id = "FileForMappingState_" + @item.FileId, @multiple = "multiple" })</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.FileImportId.ToString(CultureInfo.InvariantCulture)))
+                            {
+                                <button class="btn ink-reaction btn-raised btn-primary" type="button" onclick="ContinueMapping('@item.Name', '@item.FileImportId', '@item.FileId', '@item.Extension', '@item.FileOriginalName', '@item.IsMultiCategory.ToString()', '@item.IsRowWiseCategory.ToString()','@item.HasMaskingAbility.ToString()', '@item.CustomerId', '@item.CustomerApiKey')" id="btnContinue_@item.FileId">Save Details</button>
+                            }
+                            else
+                            {
+                                <button class="btn ink-reaction btn-raised btn-primary" type="button" onclick="ContinueMapping('@item.Name', '@ViewBag.FileImportId', '@item.FileId', '@item.Extension', '@item.FileOriginalName', '@item.IsMultiCategory.ToString()', '@item.IsRowWiseCategory.ToString()','@item.HasMaskingAbility.ToString()', '@item.CustomerId', '@item.CustomerApiKey')" id="btnContinue_@item.FileId">Save Details</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+}
+
+<script>
+    //$('.multiSelect').fSelect();
+    if ($.fn.dataTable != undefined) {
+        if ($.fn.dataTable.isDataTable('#tableMultipleFiles')) {
+            //table = $('#tableFiles').DataTable({
+            //    "lengthMenu": [5, 10, 25, 50, 75, 100],
+            //    "order": [[3, "desc"]]
+            //});
+        }
+        else {
+            table = $('#tableMultipleFiles').DataTable({
+                "lengthMenu": [5, 10, 25, 50, 75, 100],
+                "order": [[2, "desc"]],
+                "fnDrawCallback": function (oSettings) {
+                    $('.StamultiSelect').multiselect({
+                        columns: 1,
+                        placeholder: 'Select',
+                        selectAll: true,
+                        maxPlaceholderOpts: 3,
+                        onLoad: function (element) {
+                            $('.ms-selectall').click(function () {
+                                debugger;
+                                var Parent = $(this).parent().parent().parent()[0];
+                                var currenttd = $(Parent);
+                                var prevtd;
+                                if ($($(this).parent().parent().parent()).find('select')[0].id.startsWith("FileForMappingState_")) {
+
+
+                                    var btn = $($(this).parent().parent().parent()).find('select')[0].id.replace('FileForMappingState_', '');
+                                    if ($(this).text().toLowerCase().indexOf('unselect') < 0) {
+                                        if ($('#CategoryOption_' + btn).val() == "single") {
+                                            //prevtd = $($(Parent).prev()[0]);
+                                            if ($('#FileForMappingLicenceType_' + btn).val() != "") {
+                                                //$('#' + btn).removeAttr('disabled');
+
+                                                $('#btnContinue_' + btn).removeAttr('disabled');
+
+                                            } else {
+                                                $('#btnContinue_' + btn).attr('disabled', 'disabled');
+                                            }
+                                        } else {
+                                            var id = btn;
+                                            prevtd = $($($($(Parent).prev()[0])).prev()[0]);
+                                            $($(currenttd[0]).children()[1]).attr('id', 'FileForMappingState_' + id);
+                                            $($(prevtd[0]).children()[1]).attr('id', 'FileForMappingLicenceType_' + id);
+
+                                            CheckValue($(currenttd[0]).find('#FileForMappingState_' + id), $(prevtd[0]).find('#FileForMappingLicenceType_' + id), 'btnContinue_' + id, 'selectall');
+                                        }
+                                    }
+                                    else {
+                                        $('#btnContinue_' + btn).attr('disabled', 'disabled');
+                                    }
+                                }
+                            });
+                        },
+                        onOptionClick: function (element, option) {
+                            debugger;
+                            var Parent = option.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode;
+                            var currenttd = $(Parent);
+                            var prevtd;
+                            var btn = $($(currenttd.next()[0]).find('button')[0]).attr('id');
+                            var IsChecked = false;
+                            if ($('#CategoryOption_' + btn.replace('btnContinue_', '')).val() == "single") {
+                                //prevtd = $($(Parent).prev()[0]);
+                                if ($('#FileForMappingLicenceType_' + btn.replace('btnContinue_', '')).val() != "") {
+                                    //$('#' + btn).removeAttr('disabled');
+                                    var lstchk = $(option.parentNode.parentNode.parentNode.parentNode.parentNode).attr('id');
+                                    $('#' + lstchk + " input[type=checkbox]").each(function () {
+                                        if ($(this).prop('checked') == true) {
+                                            IsChecked = true;
+                                        }
+                                    });
+                                    if (IsChecked) {
+                                        $('#' + btn).removeAttr('disabled');
+                                    }
+                                    else {
+                                        $('#' + btn).attr('disabled', 'disabled');
+                                    }
+                                } else {
+                                    $('#' + btn).attr('disabled', 'disabled');
+                                }
+                            } else {
+                                var id = btn.replace('btnContinue_', '');
+                                prevtd = $($($($(Parent).prev()[0])).prev()[0]);
+                                $($(currenttd[0]).children()[1]).attr('id', 'FileForMappingState_' + id);
+                                $($(prevtd[0]).children()[1]).attr('id', 'FileForMappingLicenceType_' + id);
+
+                                CheckValue($(currenttd[0]).find('#FileForMappingState_' + id), $(prevtd[0]).find('#FileForMappingLicenceType_' + id), btn);
+                            }
+                        },
+                        onSelectAll: function () {
+                            debugger;
+                            var Parent = option.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode;
+                            var currenttd = $(Parent);
+                            var prevtd;
+                            var btn = $($(currenttd.next()[0]).find('button')[0]).attr('id');
+                            var IsChecked = false;
+                            if ($('#CategoryOption_' + btn.replace('btnContinue_', '')).val() == "single") {
+                                //prevtd = $($(Parent).prev()[0]);
+                                if ($('#FileForMappingLicenceType_' + btn.replace('btnContinue_', '')).val() != "") {
+                                    //$('#' + btn).removeAttr('disabled');
+                                    var lstchk = $(option.parentNode.parentNode.parentNode.parentNode.parentNode).attr('id');
+                                    $('#' + lstchk + " input[type=checkbox]").each(function () {
+                                        if ($(this).prop('checked') == true) {
+                                            IsChecked = true;
+                                        }
+                                    });
+                                    if (IsChecked) {
+                                        $('#' + btn).removeAttr('disabled');
+                                    }
+                                    else {
+                                        $('#' + btn).attr('disabled', 'disabled');
+                                    }
+                                } else {
+                                    $('#' + btn).attr('disabled', 'disabled');
+                                }
+                            } else {
+                                var id = btn.replace('btnContinue_', '');
+                                prevtd = $($($($(Parent).prev()[0])).prev()[0]);
+                                $($(currenttd[0]).children()[1]).attr('id', 'FileForMappingState_' + id);
+                                $($(prevtd[0]).children()[1]).attr('id', 'FileForMappingLicenceType_' + id);
+
+                                CheckValue($(currenttd[0]).find('#FileForMappingState_' + id), $(prevtd[0]).find('#FileForMappingLicenceType_' + id), btn);
+                            }
+                        }
+                    });
+
+
+
+
+                    $('.CatmultiSelect').multiselect({
+                        columns: 1,
+                        placeholder: 'Select',
+                        selectAll: true,
+                        maxPlaceholderOpts: 3,
+                        onOptionClick: function (element, option) {
+                            debugger;
+                            var Parent = option.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode;
+                            var currenttd = $(Parent);
+                            var tdState = $(currenttd.next()[0]).next()[0];
+                            var btn = $($($(tdState).next()[0]).find('button')[0]).attr('id');
+                            var id = btn.replace('btnContinue_', '');
+
+                            $($(currenttd[0]).children()[1]).attr('id', 'FileForMappingCategory_' + id);
+                            $($($(tdState)[0]).children()[1]).attr('id', 'FileForMappingState_' + id);
+
+                            CheckValue($(currenttd[0]).find('#FileForMappingCategory_' + id), $($(tdState)[0]).find('#FileForMappingState_' + id), btn);
+
+                        }
+                    });
+
+                }
+            });
+        }
+    }
+    
+
+    $('.LicmultiSelect').on('change', function () {
+        debugger;
+        var SelectedValue = this.value;
+        var ischecked = false;
+        var drpid = $($($(this.parentNode).next()[0]).find('.StamultiSelect')[0]).attr('id');
+        var statedrp = $($($(this.parentNode).next()[0]).find('.ms-options-wrap')[0]);
+        $(statedrp).attr('id', drpid);
+        var chkboxlist = drpid + " input[type=checkbox]";
+        var btn = "btnContinue_" + drpid.replace('FileForMappingState_', '');
+        if (SelectedValue != "") {
+            $('#' + chkboxlist).each(function () {
+                if ($(this).attr('title') != "Select") {
+                    if ($(this).prop('checked') == true) {
+                        ischecked = true;
+                    }
+                }
+            });
+            if (ischecked) {
+                $('#' + btn).removeAttr('disabled');
+            } else {
+                $('#' + btn).attr('disabled', 'disabled');
+            }
+        } else {
+            $('#' + btn).attr('disabled', 'disabled');
+        }
+    });
+
+    var chkmem = 0;
+    var chkfacilitype = 0;
+    var chkstate = 0;
+    ////EPMT Memebership
+    //$('.LicmultiSelect').multiselect({
+    //    columns: 1,
+    //    placeholder: 'Select',
+    //    selectAll: true,
+    //    maxPlaceholderOpts: 1,
+    //    maxSelect:true,
+    //    onOptionClick: function (element, option) {
+    //        debugger;
+    //        var Parent = option.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode;
+    //        var currenttd = $(Parent);
+    //        var nexttd = $($(Parent).next()[0]);
+    //        var btn = $($(nexttd.next()[0]).find('button')[0]).attr('id');
+    //        var id = btn.replace('btnContinue_', '');
+
+    //        $($(currenttd[0]).children()[1]).attr('id', 'FileForMappingLicenceType_' + id);
+    //        $($(nexttd[0]).children()[1]).attr('id', 'FileForMappingState_' + id);
+
+    //        CheckValue($(currenttd[0]).find('#FileForMappingLicenceType_' + id), $(nexttd[0]).find('#FileForMappingState_' + id), btn);
+    //    },
+    //});
+
+    //State
+    //$('.StamultiSelect').multiselect({
+    //    columns: 1,
+    //    placeholder: 'Select',
+    //    selectAll: true,
+    //    maxPlaceholderOpts: 3,
+    //    onOptionClick: function (element, option) {
+    //        debugger;
+    //        var Parent = option.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode;
+    //        var currenttd = $(Parent);
+    //        var prevtd;
+    //        var btn = $($(currenttd.next()[0]).find('button')[0]).attr('id');
+    //        var IsChecked = false;
+    //        if ($('#CategoryOption_' + btn.replace('btnContinue_', '')).val() == "single") {
+    //            //prevtd = $($(Parent).prev()[0]);
+    //            if ($('#FileForMappingLicenceType_' + btn.replace('btnContinue_', '')).val() != "") {
+    //                //$('#' + btn).removeAttr('disabled');
+    //                var lstchk = $(option.parentNode.parentNode.parentNode.parentNode.parentNode).attr('id');
+    //                $('#' + lstchk + " input[type=checkbox]").each(function () {
+    //                    if ($(this).prop('checked') == true) {
+    //                        IsChecked = true;
+    //                    }
+    //                });
+    //                if (IsChecked) {
+    //                    $('#' + btn).removeAttr('disabled');
+    //                }
+    //                else {
+    //                    $('#' + btn).attr('disabled', 'disabled');
+    //                }
+    //            } else {
+    //                $('#' + btn).attr('disabled', 'disabled');
+    //            }
+    //        } else {
+    //            var id = btn.replace('btnContinue_', '');
+    //            prevtd = $($($($(Parent).prev()[0])).prev()[0]);
+    //            $($(currenttd[0]).children()[1]).attr('id', 'FileForMappingState_' + id);
+    //            $($(prevtd[0]).children()[1]).attr('id', 'FileForMappingLicenceType_' + id);
+
+    //            CheckValue($(currenttd[0]).find('#FileForMappingState_' + id), $(prevtd[0]).find('#FileForMappingLicenceType_' + id), btn);
+    //        }
+    //    },
+    //});
+
+    //Map Facility Type
+    //$('.CatmultiSelect').multiselect({
+    //    columns: 1,
+    //    placeholder: 'Select',
+    //    selectAll: true,
+    //    maxPlaceholderOpts: 3,
+    //    onOptionClick: function (element, option) {
+    //        debugger;
+    //        var Parent = option.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode;
+    //        var currenttd = $(Parent);
+    //        var tdState = $(currenttd.next()[0]).next()[0];
+    //        var btn = $($($(tdState).next()[0]).find('button')[0]).attr('id');
+    //        var id = btn.replace('btnContinue_', '');
+
+    //        $($(currenttd[0]).children()[1]).attr('id', 'FileForMappingCategory_' + id);
+    //        $($($(tdState)[0]).children()[1]).attr('id', 'FileForMappingState_' + id);
+
+    //        CheckValue($(currenttd[0]).find('#FileForMappingCategory_' + id), $($(tdState)[0]).find('#FileForMappingState_' + id), btn);
+
+    //    },
+    //});
+
+
+
+    function CheckValue(Current, Next, btn, statetype) {
+        debugger;
+        var chkVal = 0;
+        var xyz = 0;
+        var currenttdchk = $(Current).attr('id') + " input[type=checkbox]";
+        var nexttdchk = $(Next).attr('id') + " input[type=checkbox]";
+        //EPMT Membership
+        if (statetype == 'selectall') {
+            chkVal = 1;
+            xyz = 1;
+        }
+        else {
+            $('#' + currenttdchk).each(function () {
+                if ($(this).attr('title') != "Select") {
+                    if (xyz == 0) {
+                        if ($(this).prop('checked') == true) {
+                            chkVal = 1;
+                            xyz = 1;
+                        }
+                    }
+                }
+            });
+        }
+
+        var _chkVal = 0;
+        var _xyz = 0;
+        $('#' + nexttdchk).each(function () {
+            if ($(this).attr('title') != "Select") {
+                if (_xyz == 0) {
+                    if ($(this).prop('checked') == true) {
+                        _chkVal = 1;
+                        _xyz = 1;
+                    }
+                }
+            }
+
+        });
+
+
+        if ($('#CategoryOption_' + btn.replace('btnContinue_', '')).val() == 'single') {
+            if (xyz == 1 && _xyz == 1) {
+                //alert(1);
+                $('#' + btn).removeAttr('disabled');
+            } else {
+                //alert(0);
+                $('#' + btn).attr('disabled', 'disabled');
+            }
+
+
+        }
+        else if ($('#CategoryOption_' + btn.replace('btnContinue_', '')).val() != 'single' && $('#CategoryOption_' + btn.replace('btnContinue_', '')).val() != '') {
+            if (xyz == 1) {
+                //alert(1);
+                $('#' + btn).removeAttr('disabled');
+            }
+            else {
+                //alert(0);
+                $('#' + btn).attr('disabled', 'disabled');
+            }
+        }
+        //else {
+        //    $('#' + btn).attr('disabled', 'disabled');
+        //}
+
+
+    }
+
+
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        if ("@ViewBag.IsDuplicateFile" == "True") {
+            if ('@_duplicateData' != 'NULL') {
+                AutoImport('@_duplicateData.fileName', '@_duplicateData.importId', '@_duplicateData.extention', '@_duplicateData.fileOriginalName', '@_duplicateData.category', '@_duplicateData.state', '@_duplicateData.licenceType', '@_duplicateData.IsMultiCat.ToString()', '@_duplicateData.Cattype.ToString()');
+            }
+        }
+    })
+</script>
+
+@*fileName,  importId,  extention,  fileOriginalName,  category,  state,  licenceType,  IsMultiCat,  CatType)*@

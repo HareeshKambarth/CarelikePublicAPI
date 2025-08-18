@@ -1,0 +1,117 @@
+﻿@{
+    ViewBag.Title = "NoFax";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<link href="~/Content/Css/jquery.multiselect.css" rel="stylesheet" type="text/css">
+<script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+<script src="~/Content/js/jquery.multiselect.js"></script>
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row form-grids-right">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4 class="title">No Fax Data</h4>
+            </div>
+            <div class="form-body">
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="col-lg-2">
+                            <div class="form-group">
+                                <label>Select State: </label>
+                                @if (ViewBag.StateList != null)
+                                {
+                                    @Html.DropDownList("State", (IEnumerable<SelectListItem>)ViewBag.StateList, "--Select--", new { @class = "form-control countrytext", name = "State", title = "State", @onchange = "GetNoFaxData();" })
+                                }
+                            </div>
+                        </div>
+                        <div class="col-lg-2">
+                            <div class="form-group">
+                                <label>Select Categories: </label>
+                                @if (ViewBag.Category != null)
+                                {
+                                    @Html.DropDownList("Categories", (IEnumerable<SelectListItem>)ViewBag.Category, "--Select--", new { @class = "form-control countrytext", name = "Categories", title = "Categories", @onchange = "GetNoFaxData();", multiple = "multiple" })
+                               }
+                            </div>
+                        </div>
+                        <div class="col-lg-8"></div>
+                        <div class="col-lg-2">
+                            @Html.ActionLink(" Report", "ExportToExcel", "NoFax", new { state = ViewBag.State }, new { @id = "btnExport", @class = "btn ink-reaction btn-lg btn-success bg-green fa fa-download", @style = "float:right;top:10px;right:10px;display:none;" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div id="P_List">
+                            @Html.Partial("P_List")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*<div class="row CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+        <div class="row">
+            <div class="charts">
+                <div class="col-md-12 col-sm-12">
+                    <h4 class="title">No Fax Data</h4>
+                    <div class="col-lg-2">
+                        <div class="form-group">
+                            <label>Select State: </label>
+                            @if (ViewBag.StateList != null)
+                            {
+                                @Html.DropDownList("State", (IEnumerable<SelectListItem>)ViewBag.StateList, "--Select--", new { @class = "form-control countrytext", name = "State", title = "State", @onchange = "GetNoFaxData();" })
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="P_List">
+                    @Html.Partial("P_List")
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>*@
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        $('#Categories').multiselect({
+            columns: 1,
+            //placeholder: 'Select options',
+            selectAll: true
+        });
+        $("#showLeftPush").hide();
+        $("#tblNoFax").dataTable();
+    });
+    function GetNoFaxData() {
+        $("#dvLoading").css("display", "none");
+        let state = $("#State").val()
+         $.ajax({
+             type: 'Get',
+             url: '@Url.Action("GetNoFaxData")',
+             datatype: 'html',
+             data: { state: state, categories: ($('#Categories').val()).filter(e => e != '').length > 0 ? "'" + ($('#Categories').val()).filter(e => e != '').join(',') + "'" : '' },
+             success: function (i) {
+                 $('#P_List').empty();
+                 $('#P_List').append(i);
+                 $("#tblNoFax").dataTable();
+                 ShowReportButton();
+                 $("#dvLoading").css("display", "none");
+            }
+         });
+    }
+
+    function ShowReportButton() {
+        let state = $("#State").val();
+        if (state != '') {
+            $("#btnExport").removeAttr("href");
+            $("#btnExport").attr("href", "/NoFax/ExportToExcel?state=" + state + '&categories=' + (($('#Categories').val()).filter(e => e != '').length > 0 ? "'" + ($('#Categories').val()).filter(e => e != '').join(',') + "'" : ''));
+            $("#btnExport").show();
+        } else {
+            $("#btnExport").hide();
+        }
+    }
+</script>
+<script>
+
+</script>

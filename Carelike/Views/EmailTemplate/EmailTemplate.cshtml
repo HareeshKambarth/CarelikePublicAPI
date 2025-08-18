@@ -1,0 +1,191 @@
+﻿@{
+    ViewBag.Title = "EmailTemplate";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divEdit">
+        <div class="form-title">
+            <h4>Email Template Details</h4>
+            <span class="pull-right" onclick="showList();"><i class="fa fa-list" aria-hidden="true"></i></span>
+        </div>
+        <div class="form-body">
+            <div id="P_Main">
+                @Html.Partial("P_Main")
+            </div>
+        </div>
+    </div>
+    
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4>Email Template Listing</h4>
+                @*@if (ViewBag.RightAdd == "True")
+                {
+                    <span class="pull-right" onclick="showEdit();"><i class="fa fa-plus-circle" aria-hidden="true"></i></span>
+                }*@
+            </div>
+            <div class="form-body">
+                <div id="P_List">
+                    @Html.Partial("P_List")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="~/Scripts/ckeditor/ckeditor.js"></script>
+<script type="text/javascript" src="~/Scripts/ckeditor/adapters/jquery.js"></script>
+<script type="text/javascript" src="~/Scripts/ckfinder/ckfinder.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        datatablelist();
+        tagList();
+        showList();
+    });
+
+    function showList() {
+        $("#divEdit").hide();
+        $("#divList").show();
+    }
+
+    function showEdit() {
+        $("#divEdit").show();
+        $("#divList").hide();
+        
+        for (name in CKEDITOR.instances) {
+            CKEDITOR.instances[name].destroy(true);
+        }
+        debugger;
+        window.CKEDITOR.replace('TemplateDescription');
+        var id = $('input[name=EmailType]:checked').val();
+        tagList(id);
+    }
+
+    function OnChecked(id) {
+        tagList(id);
+        $.ajax({
+            type: 'Post',
+            datatype: 'json',
+            url: '@Url.Action("CheckEmailType", "EmailTemplate")',
+            data: { emailType: id },
+            success: function (i) {
+                if (i === true) {
+                    ShowError("Email type already exists. :(");
+                    resetRadio();
+                    tagList();
+                }
+            }
+        });
+    }
+
+    function resetRadio() {
+        $("input:radio").each(function () {
+            $(this).prop('checked', false);
+            $(this).removeAttr('readonly', "");
+            $(this).removeAttr('disabled', "");
+        });
+        tagList();
+    }
+
+    function addTag(id) {
+        if (id !== "{loginButton}") {
+            window.CKEDITOR.instances.TemplateDescription.insertText(id);
+        } else {
+            var activatelink = '<a href="http://108.179.197.185:56/Charity" style="text-decoration: none; display: inline-block; font-size: 14px; font-weight: normal; line-height: 1.428571429; text-align: center; white-space: nowrap; vertical-align: middle; cursor: pointer;border: 1px solid transparent; border-radius: 4px; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; -o-user-select: none; user-select: none;padding: 6px 12px; background-color: #0aa89e; border-color: #0aa89e; color: #fff; border-radius: 3px; margin-top: 15px;" target="_blank">Login Now</a>';
+            window.CKEDITOR.instances.TemplateDescription.insertHtml(activatelink);
+        }
+    }
+
+    function tagList(id) {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetTags", "EmailTemplate")',
+            datatype: 'json',
+            data: { id: id },
+            success: function (list) {
+                var first = list.tag;
+                var content = "<table><tr>";
+                var flag = 0;
+                $.each(first, function (key, val) {
+                    if (flag === 7) {
+                        flag = 0;
+                        content += "<td class ='btn btn-small btn-info' style='margin: 5px; text-transform: none;' onclick=\"addTag('" + val + "')\" >" + val + "</td>";
+                    } else {
+                        content += "<td class ='btn btn-small btn-info' style='margin: 5px; text-transform: none;' onclick=\"addTag('" + val + "')\" >" + val + "</td>";
+                        flag = flag + 1;
+                    }
+                });
+                content += "</tr></table>";
+                document.getElementById('formtaglist').innerHTML = content;
+            }
+        });
+    }
+
+    function validateForm() {
+        var radios = $("input:radio");
+        var formValid = false;
+
+        var i = 0;
+        while (!formValid && i < radios.length) {
+            if (radios[i].checked) formValid = true;
+            i++;
+        }
+
+        if (!formValid) {
+            ShowError("Select email type! :(");
+        }
+        return formValid;
+    }
+</script>
+
+<!-- Paging , Document ready  OnComplete  -->
+<script type="text/javascript">
+    function datatablelist() {
+        $('#errormsg').empty();
+        $("#emailTemplateTable").dataTable().fnDestroy();
+        $('#emailTemplateTable').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+               { 'bSortable': false, 'aTargets': [2] }
+            ],
+            "aoColumns": [
+                { "sWidth": "40%" },
+                { "sWidth": "40%" },
+                { "sWidth": "20%" }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push();
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#emailTemplateTable").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>
+

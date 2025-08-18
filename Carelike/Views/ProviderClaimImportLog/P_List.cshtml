@@ -1,0 +1,43 @@
+﻿
+@using Carelike.Models.AdminModel
+
+<div class="table-responsive table-border">
+    <table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">
+        <thead>
+            <tr>
+                <th>ProviderId</th>
+                <th>Name</th>
+                <th>File Name</th>
+                <th>FacilityType</th>
+                <th>State</th>
+                <th>Upload Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.ProviderClaimImportLog != null)
+            {
+                foreach (var item in ViewBag.ProviderClaimImportLog)
+                {
+                    
+                        <tr>
+                            <td>@item.ProviderId</td>
+                            <td>@item.Name</td>
+                            <td>@item.FileName</td>
+                            <td>@item.FacilityType</td>
+                            <td>@item.State</td>
+                            <td class="text-center">@item.UploadDate</td>
+                        </tr>
+                     
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6">
+                        No data found. Please <a href="/Upload/Upload">Click here</a> to upload files.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,63 @@
+﻿@using Carelike.Models.AdminModel
+
+<div class="table-responsive table-border">
+    <table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">
+        <thead>
+
+            <tr>
+                <th rowspan="2">Source</th>
+                <th rowspan="2">Staging Records</th>
+                <th colspan="6" class="text-center">Review</th>
+                <th rowspan="2">Uploaded Date</th>
+            </tr>
+            <tr>
+                <th>Ready State</th>
+                <th>Note</th>
+                <th>Edit</th>
+                <th>New</th>
+                <th>No Change</th>
+                <th>Reject</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.SummarizedReviewList != null)
+            {
+                foreach (var item in ViewBag.SummarizedReviewList)
+                {
+                    if (!string.IsNullOrEmpty(item.Source))
+                    {
+                        <tr>
+                            <td>@item.Source</td>
+                            <td class="text-center">
+                                @item.RecordCount
+                            </td>
+                            <td class="text-center">
+                                <a href='@Url.Action("SummarizeDetailReviewReport", "ReviewReport", new { type = Convert.ToInt32(Carelike.Enum.FeedAction.Waiting), FileName = item.Source, uploadedDateTime = item.UploadedDateTime, FileId = item.FileId, CategoryName = item.CategoryName, StateName = item.StateName })' >@item.WaitingCount</a>
+                            </td>
+                            <td class="text-center">
+                                <a href='@Url.Action("SummarizeDetailReviewReport", "ReviewReport", new { type = Convert.ToInt32(Carelike.Enum.FeedAction.Note), FileName = item.Source, uploadedDateTime = item.UploadedDateTime, FileId = item.FileId, CategoryName = item.CategoryName, StateName = item.StateName })' >@item.NoteCount</a>
+                            </td>
+                            <td class="text-center">
+                                <a href='@Url.Action("SummarizeDetailReviewReport", "ReviewReport", new { type = Convert.ToInt32(Carelike.Enum.FeedAction.Update), FileName = item.Source, uploadedDateTime = item.UploadedDateTime, FileId = item.FileId, CategoryName = item.CategoryName, StateName = item.StateName })' >@item.UpdateCount</a>
+                            </td>
+                            <td class="text-center">
+                                <a href='@Url.Action("SummarizeDetailReviewReport", "ReviewReport", new { type = Convert.ToInt32(Carelike.Enum.FeedAction.New), FileName = item.Source, uploadedDateTime = item.UploadedDateTime, FileId = item.FileId, CategoryName = item.CategoryName, StateName = item.StateName })' >@item.NewCount</a>
+                            </td>
+                            <td class="text-center"><a href='@Url.Action("SummarizeDetailReviewReport", "ReviewReport", new { type = Convert.ToInt32(Carelike.Enum.FeedAction.Nochange), FileName = item.Source, uploadedDateTime = item.UploadedDateTime, FileId = item.FileId, CategoryName = item.CategoryName, StateName = item.StateName })' >@item.NochangeCount</a></td>
+                            <td class="text-center"><a href='@Url.Action("SummarizeDetailReviewReport", "ReviewReport", new { type = Convert.ToInt32(Carelike.Enum.FeedAction.Reject), FileName = item.Source, uploadedDateTime = item.UploadedDateTime, FileId = item.FileId, CategoryName = item.CategoryName, StateName = item.StateName })' >@item.RejectCount</a></td>
+                            <td class="text-center">@item.UploadedDateTime</td>
+                        </tr>
+                    }
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7">
+                        No data found. Please <a href="/Upload/Upload">Click here</a> to upload files.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

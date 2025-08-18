@@ -1,0 +1,80 @@
+﻿@model List<Carelike.Models.AdminModel.SearchedLegacyDataModel>
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pull-right">
+            <button data-toggle="collapse" data-target="#divTblSearchedData" class="btn btn-icon-toggle btn-lg pull-right" id="btnSearchToggle">Show/Hide</button>
+        </div>
+    </div>
+    <div class="table-responsive collapse in" id="divTblSearchedData" style="max-height: 200px; overflow: auto;">
+        <table id="tblSearchedData" class="table order-column hover table-striped" style="width: 100% !important;">
+            <thead>
+                <tr>
+                    <th>PartyId</th>
+                    <th>Provider&nbsp;Name</th>
+                    <th>Category</th>
+                    <th>Phy.&nbsp;Address</th>
+                    <th>Phone</th>
+                    <th>Fax</th>
+                    <th>Email</th>
+                    <th>Licence&nbsp;Id</th>
+                    <th>Licence&nbsp;Number</th>
+                    <th>Issuer</th>
+                    <th>Website&nbsp;Url</th>
+                    <th>Mailing&nbsp;Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><a onclick="CompareWithPatryIdAndLicence('@item.PartyId','@item.LicenceId','@item.LicenceNumber')" href="#">@item.PartyId</a></td>
+                            <td>
+                                @item.Name
+                                @if (item.IsExpired)
+                                {
+                                    <div class="pull-right">
+                                        <span class="btn btn-danger">Expired</span>
+                                    </div>
+                                }
+                            </td>
+                            <td>@item.Category</td>
+                            <td>
+                                @if (item.PAddress != "")
+                                {
+                                    <span>@item.PAddress, </span>
+                                    <span>@item.PCity, </span>
+                                    <span>@item.PState </span>
+                                    <span>@item.PCounty </span>
+                                    <span>- @item.PZip</span>
+                                }
+                            </td>
+                            <td>@item.Phone</td>
+                            <td>@item.Fax</td>
+                            <td>@item.Email</td>
+                            <td>@item.LicenceId</td>
+                            <td>@item.LicenceNumber</td>
+                            <td>@item.Issuer</td>
+                            <td>@item.WebsiteUrl</td>
+                            <td>
+                                @if (item.MAddress != "")
+                                {
+                                    <span>@item.MAddress, </span>
+                                    <span>@item.MCity, </span>
+                                    <span>@item.MState </span>
+                                    <span>@item.MCounty </span>
+                                    <span>- @item.MZip</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="15" style="color: red;">No data found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>

@@ -1,0 +1,164 @@
+﻿@{
+    ViewBag.Title = "Continue";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<div class="forms CheckActive1" id="Continue">
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4>Provider Listing</h4>
+                <input type="hidden" id="hdnPartyId" value="@ViewBag.PartyId" />
+            </div>
+            <div class="form-body">
+                <div id="P_List">
+                    @Html.Partial("P_ForEditPartyList")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalContinuePartyEdit" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document" style="width:100%; margin:0px;">
+        <div class="modal-content" style="height:100vh;">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" style="color:#e74c3c;">Commit Party Changes</h4>
+            </div>
+            <div class="modal-body" id="divContinuePartyEdit">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalContinuePartyRemove" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" style="color:#e74c3c;">Party Validation Request</h4>
+            </div>
+            <div class="modal-body" id="divContinuePartyRemove">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#apigenerator").text("Whitelist Parties");
+        $("#showLeftPush").click();
+        $("#P_Continue a").addClass("active");
+        datatablelist();
+        var partyId = $("#hdnPartyId").val();
+        if (partyId != "") {
+            ContinuePartyEdit(partyId, '');
+        }
+    });
+
+    function ContinuePartyEdit(partyId, emailId) {
+        $.ajax({
+            url: "@Url.Action("ContinuePartyEdit")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId, editedByEmail: emailId },
+            success: function (data) {
+                $('#modalContinuePartyEdit').modal('show');
+                $("#divContinuePartyEdit").empty().append(data);
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $('#modalContinuePartyEdit').modal('hide');
+            }
+        });
+    }
+
+    function getUrlVars() {
+        var vars = [], hash;
+        var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+        for (var i = 0; i < hashes.length; i++) {
+            hash = hashes[i].split('=');
+            vars.push(hash[0]);
+            vars[hash[0]] = hash[1];
+        }
+        return vars;
+    }
+
+    function datatablelist() {
+        $('#errormsg').empty();
+        $('#tblPartyList').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+               { 'bSortable': false, 'aTargets': [2,3,4] }
+            ],
+            "aoColumns": [{ "sWidth": "15%" }, { "sWidth": "20%" }, { "sWidth": "20%" }, { "sWidth": "10%" }, { "sWidth": "15%" }, { "sWidth": "20%" }],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bDestroy": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push();
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#tblPartyList").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                        try {
+                            if (oldfeeds != "" && $("#P_Whitelist").length && sb.roleId == "11") {
+                                var menutext = $("#P_Whitelist a").html();
+                                if (menutext.includes('(')) {
+                                    var i = menutext.indexOf('(');
+                                    menutext = menutext.substring(0, i).trim();
+                                }
+                                if (oldfeeds != "0") {
+                                    var newmenutext = menutext.replace(menutext, menutext + " (" + oldfeeds + ")");
+                                    $("#P_Whitelist a").html(newmenutext);
+                                }
+                                else {
+                                    $("#P_Whitelist a").html(menutext);
+                                }
+                            }
+                        } catch (err) { console.log(err); }
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    function ShowPartyReview(providerId) {
+        $.ajax({
+            url: "@Url.Action("PartyReview")",
+            datatype: 'html',
+            type: 'Get',
+            data: { providerId: providerId },
+            success: function (data) {
+                $('#modalContinuePartyRemove').modal('show');
+                $("#divContinuePartyRemove").empty().append(data);
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $('#modalContinuePartyRemove').modal('hide');
+            }
+        });
+    }
+</script>

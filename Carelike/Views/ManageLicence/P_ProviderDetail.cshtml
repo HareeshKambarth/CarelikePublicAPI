@@ -1,0 +1,134 @@
+﻿@model Carelike.Models.AdminModel.ProviderDetail
+@if (Model != null)
+{
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <table id="legacyData" class="table table-bordered">
+                <thead>
+                    <tr>
+                        <td style="background: #B5D5FF; color: #fff; width: 30%;">Field</td>
+                        <td style="background: #B5D5FF; color: #fff; width: 70%;">Snap</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td >Party Name</td>
+                        <td>@Model.Provider</td>
+                    </tr>
+                    <tr>
+                        <td >Physical Attention</td>
+                        <td>@Model.Attention</td>
+                    </tr>
+                    <tr>
+                        <td >Physical Address</td>
+                        <td>@Model.Address</td>
+                    </tr>
+                    <tr>
+                        <td >Physical ApartmentOrSuite</td>
+                        <td>@Model.AptOrSuite</td>
+                    </tr>
+                    <tr>
+                        <td >Physical City</td>
+                        <td>@Model.City</td>
+                    </tr>
+                    <tr>
+                        <td >Physical PostalCode</td>
+                        <td>@Model.PostalCode</td>
+                    </tr>
+                    <tr>
+                        <td >Physical State</td>
+                        <td>@Model.State</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td style="background: #B5D5FF; color: #fff; width: 30%;">Field</td>
+                        <td style="background: #B5D5FF; color: #fff; width: 70%;">Snap</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="clearfix"></div>
+
+            <div class="table-responsive">
+                <h4 style="color: #e74c3c;">Licences</h4>
+                <table id="datatableProviderDetails" class="table order-column hover table-striped" style="width: 100% !important;">
+                    <thead>
+                        <tr>
+                            <th>EMPTId</th>
+                            <th>Membership</th>
+                            <th>Issuer</th>
+                            <th>Member No.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.LicenceDataList != null && Model.LicenceDataList.Any())
+                        {
+                            foreach (var item in Model.LicenceDataList)
+                            {
+                                <tr>
+                                    <td>@item.EpmtId</td>
+                                    <td>@item.Membsership</td>
+                                    <td>@item.Issuer</td>
+                                    <td>@item.MembsershipNumber</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (Model.UserActionsList != null && Model.UserActionsList.Any())
+            {
+                <div class="clearfix"></div>
+                <div class="table-responsive">
+                    <h4 style="color: #e74c3c;">Previous Actions</h4>
+                    <table id="datatableProviderUserActionDetails" class="table order-column hover table-striped" style="width: 100% !important;">
+                        <thead>
+                            <tr>
+                                <th>Action BY</th>
+                                <th>Comment</th>
+                                <th>Action</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.UserActionsList != null && Model.UserActionsList.Any())
+                            {
+                                foreach (var item in Model.UserActionsList)
+                                {
+                                    <tr>
+                                        <th>@item.ActionBy</th>
+                                        <th>@item.Comment</th>
+                                        <th>@item.Action</th>
+                                        <th>@item.ActionDate</th>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            <div class="clearfix"></div>
+
+            <form class="form-horizontal">
+                <div class="form-group form-body">
+                    <div class="row">
+                        <div class="col-lg-1 col-md-1 col-sm-1">
+                            <label for="txtareaComment" class="control-label">Comment</label>
+                        </div>
+                        <div class="col-lg-11 col-md-11 col-sm-11">
+                            <textarea name="txtareaComment" id="txtareaComment" cols="50" rows="4" class="form-control"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center clearfix form-body">
+                    <button type="button" class="btn btn-primary btn-lg" onclick="Extend('@Model.ProviderId');">Do Not Remove</button>
+                    <button type="button" class="btn btn-primary btn-lg" onclick="Remove('@Model.ProviderId');">Remove Membership and Service Type</button>
+                    <button type="button" class="btn btn-primary btn-lg" onclick="RemoveEmpt('@Model.ProviderId');">Remove License Only</button>
+                    <button type="button" class="btn btn-primary btn-lg" onclick="Expire('@Model.ProviderId');">Remove from ALL Membership Types</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

@@ -1,0 +1,27 @@
+﻿<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover" id="tblPMenu">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Display Order</th>
+                <th style="text-align: center !important;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.ApiPortalMenuList != null)
+            {
+                foreach (var cgData in ViewBag.ApiPortalMenuList)
+                {
+                    <tr id="pmId_@cgData.MenuID">
+                        <td>@cgData.MenuName</td>
+                        <td>@cgData.DisplayOrder</td>
+                        <td style="text-align: center !important;">
+                            <a href="javascript:void(0);" onclick="EditPortalMenu('@cgData.MenuID');"><i class="fa fa-edit green" aria-hidden="true" title="Edit"></i></a>
+                            <a href="javascript:void(0);" onclick="DeletePortalMenu('@cgData.MenuID');" style="margin-left:7px;"><i class="fa fa-trash-o red" aria-hidden="true" title="Delete"></i></a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

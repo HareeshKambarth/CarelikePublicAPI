@@ -1,0 +1,47 @@
+﻿@{
+    ViewBag.Title = "ClientApplication";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divList">
+        <div class="form-title">
+            <h4>Application Listing</h4>
+        </div>
+        <div class=" form-grids row form-grids-right" id="divList">
+            <div class="widget-shadow ">
+                <div class="form-body">
+                    <div id="P_List">
+                        @Html.Partial("P_List")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        if ($("#P_Customer")) {
+            $("#P_Customer").hide();
+        }
+        if ($("#P_ImporterCompany")) {
+            $("#P_ImporterCompany").hide();
+        }
+        if ($("#apigenerator")) {
+            $("#apigenerator").hide();
+        }
+        if ($("#P_ResourceProvider")) {
+            $("#P_ResourceProvider").hide();
+        }
+        if ($("#P_AnalyticsAllbusiness")) {
+            $("#P_AnalyticsAllbusiness").hide();
+        }
+        if ($("#P_41")) {
+            $("#P_41").hide();
+        }
+        if ($("#P_39")) {
+            $("#P_39").hide();
+        }
+    });
+</script>

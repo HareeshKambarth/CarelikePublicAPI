@@ -1,0 +1,138 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+
+    #datatable2 thead tr th:first-child,
+    #datatable2 tbody tr td:first-child {
+        max-width: 50vw;
+        overflow: auto !important;
+    }
+</style>
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h3 class="title1">Categories Available for Review</h3>
+            </div>
+            <div class="form-body">
+                <div id="P_List" class="clearfix margin-top">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="fileStartingInfoDiv" tabindex="-1" role="dialog" aria-labelledby="fileStartingInfoModalLabel">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="fileStartingInfoModalLabel">
+                    Providers Data
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12" id="_providerDatatable">
+
+                        <div class="clearfix"> </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Cancle</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+       
+        $("#showLeftPush").click();
+        fnGetCategories();
+    });
+
+
+    function fnGetCategories() {
+        $.ajax({
+            url: "@Url.Action("GetCategoryData")",
+            datatype: 'json',
+            type: 'Get',
+            data: {},
+            success: function (_categoryList) {
+                var str = '<div class="table-responsive table-border"><table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">' +
+                    ' <thead><tr><th >Category</th></tr></thead>' +
+                    '<tfoot><tr><th >Category</th></tr></tfoot><tbody>';
+                $.each(_categoryList, function (index, val) {
+                    str += '<tr><td ><a href="#" onclick="fnGetProvidrData(' + val.Id + ')">' + val.Name + '</a></td></tr>';
+                });
+                str += '</tbody></table></div>';
+                $('#P_List').html(str);
+                $('#datatable2').dataTable();
+            },
+            error: function () {
+            }
+        });
+    }
+
+    function fnGetProvidrData(Id) {
+        $.ajax({
+            url: "@Url.Action("GetProviderRatingsData")",
+            datatype: 'json',
+        type: 'Get',
+        data: {CategoryId:Id},
+        success: function (Data) {
+            var strProvider = '<table class="table table-bordered table-striped table-hover js-basic-example providerDataTable"> ' +
+                               ' <thead> ' +
+               ' <tr> ' +
+               ' <th>Name</th> ' +
+               ' <th>Overall Rating</th> ' +
+               ' <th>Health Inspection Rating</th> ' +
+               ' <th>QM Rating</th> ' +
+               ' <th>Staffing Rating</th> ' +
+               ' <th>RN Staff Rating</th> ' +
+               ' </tr> ' +
+               ' </thead> ' +
+               ' <tfoot> ' +
+               ' <tr> ' +
+               ' <th>Name</th> ' +
+               ' <th>Overall Rating</th> ' +
+               ' <th>Health Inspection Rating</th> ' +
+               ' <th>QM Rating</th> ' +
+               ' <th>Staffing Rating</th> ' +
+               ' <th>RN Staff Rating</th> ' +
+
+               ' </tr> ' +
+               ' </tfoot> ' +
+                               ' <tbody>';
+            $.each(Data, function (index, val) {
+                strProvider += '<tr><td>' + val.Name + '</td><td>' + val.OverallRating + '</td><td>' + val.HealthInsapectionRating + '</td>' +
+                    '<td>' + val.QMRating + '</td><td>' + val.StaffingRating + '</td><td>' + val.RNStaffRating + '</td>' +
+                    '</tr>';
+            });
+            strProvider += '</tbody> ' +
+                        ' </table>';
+            $('#_providerDatatable').html(strProvider);
+            $('.providerDataTable').DataTable();
+            $('#fileStartingInfoDiv').modal('show');
+        },
+        error: function () {
+        }
+    });
+    }
+</script>

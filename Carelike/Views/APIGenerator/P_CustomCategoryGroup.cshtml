@@ -1,0 +1,170 @@
+﻿<div class="row">
+    <div class="col-md-12">
+        <div role="tabpanel" class="tab-pane fade active in" id="Rules" aria-labelledby="Rules-tab">
+            <fieldset class="scheduler-border">
+                <legend>Mange Parent Category Group</legend>
+                <div class="row groupmaster">
+                    <div class="col-lg-2">
+                        <label>Group Name: </label>
+                        <input type="text" id="txtGroupName" maxlength="200" required="required" />
+                    </div>
+                    <div class="col-lg-4">
+                        <label>Group Description: </label>
+                        <input type="text" id="txtGroupDescription" style="width:95%;" />
+                    </div>
+                    <div class="col-lg-2">
+                        <label>Display Order: </label>
+                        <input type="number" id="txtDisplayOrder" maxlength="3" />
+                    </div>
+                    <div class="col-lg-2">
+                        <label>Column Number: </label>
+                        <input type="number" id="txtColumnNumber" maxlength="3" />
+                    </div>
+                    <div class="col-lg-2" style="margin-top:20px;">
+                        <input type="hidden" id="hdnReferralCategoryId" />
+                        <button type="button" onclick="AddNewPCat();" id="btnAddPcat" class="btn ink-reaction btn-raised btn-primary">Save</button>
+                        <button type="button" onclick="ClearPCat();" id="btnClearPCat" class="btn ink-reaction btn-raised btn-danger">Clear</button>
+                    </div>
+                </div>
+            </fieldset>
+            <br />
+            <table class="rwd-table" id="tblPCat">
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Display Order</th>
+                    <th>Column No.</th>
+                    <th style="text-align: center !important;">Action</th>
+                </tr>
+                @if (ViewBag.ApiCustomCategoryGroupList != null)
+                {
+                    foreach (var cgData in ViewBag.ApiCustomCategoryGroupList)
+                    {
+                        <tr id="rcId_@cgData.ReferralCategoryId">
+                            <td>@cgData.ReferralCategoryName</td>
+                            <td>@cgData.ReferralCategoryDescription</td>
+                            <td>@cgData.DisplayOrder</td>
+                            <td>@cgData.ColumnNumber</td>
+                            <td style="text-align: center !important;">
+                                <a href="javascript:void(0);" onclick="EditCategoryGroup('@cgData.ReferralCategoryId');"><i class="fa fa-edit green" aria-hidden="true" title="Edit"></i></a>
+                                <a href="javascript:void(0);" onclick="DeleteCategoryGroup('@cgData.ReferralCategoryId');" style="margin-left:7px;"><i class="fa fa-trash-o red" aria-hidden="true" title="Delete"></i></a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </table>
+        </div>
+    </div>
+</div>
+<script>
+    function AddNewPCat() {
+        let groupName = $("#txtGroupName").val();
+        let groupDescription = $("#txtGroupDescription").val();
+        let columnNo = $("#txtColumnNumber").val();
+        let displayOrder = $("#txtDisplayOrder").val();
+        let apiId = $("#APIId").val();
+        let referralCategoryId = $("#hdnReferralCategoryId").val();
+        if (referralCategoryId == "") {
+            referralCategoryId = 0;
+        }
+        debugger;
+        if (groupName != "" && apiId != "" && columnNo != "") {
+            $.ajax({
+                url: "@Url.Action("SaveCategoryGroup")",
+                datatype: 'html',
+                type: 'Get',
+                data: { groupName: groupName, groupDescription: groupDescription, displayOrder: displayOrder, referralCategoryId: referralCategoryId, apiId: apiId, columnNo: columnNo },
+                success: function (i) {
+                    if (i.saved == true) {
+                        debugger;
+                        let trow = "<tr id='rcId_" + referralCategoryId + "'><td>" + groupName + "</td><td>" + groupDescription + "</td><td>" + displayOrder + "</td><td>" + columnNo + "</td><td style='text-align: center !important; '><a href='javascript: void(0);' onclick=EditCategoryGroup('" + referralCategoryId + "')><i class='fa fa-edit green' aria-hidden='true' title='Edit'></i></a><a href='javascript: void(0);' onclick=DeleteCategoryGroup('" + referralCategoryId + "') style='margin-left: 7px;'><i class='fa fa-trash - o red' aria-hidden='true' title='Delete'></i></a></td></tr>";
+                        if (referralCategoryId != 0) {
+                            $("#tblPCat tr#rcId_" + referralCategoryId).replaceWith(trow);
+                        }
+                        else {
+                            $("#tblPCat").append(trow);
+                        }
+                        $("#txtGroupName").val('');
+                        $("#txtGroupDescription").val('');
+                        $("#txtDisplayOrder").val('');
+                        $("#txtColumnNumber").val('');
+                        $("#hdnReferralCategoryId").val('');
+                    }
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                }
+            });
+        } else {
+            if (groupName == "") {
+                ShowError('Please enter Group Name. :(');
+            }
+            if (columnNo == "") {
+                ShowError('Please enter Column Number. :(');
+            }
+        }
+    }
+
+    function ClearCat() {
+        $("#txtGroupName").val('');
+        $("#txtGroupDescription").val('');
+        $("#txtDisplayOrder").val('');
+        $("#txtColumnNumber").val('');
+        $("#hdnReferralCategoryId").val('');
+    }
+
+    function DeleteCategoryGroup(refcatId) {
+        if (refcatId != '') {
+            $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this Category Group?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            url: '@Url.Action("DeleteReferralCategory")',
+                            datatype: 'json',
+                            data: { refcatId: refcatId},
+                            success: function (i) {
+                                if (i.isDeleted == true || i.isDeleted == 'true') {
+                                    $("#tblPCat tr#rcId_" + refcatId).remove();
+                                    ShowSuccess("Category Group deleted successfully.");
+                                }
+                            },
+                            error: function () {
+                                $("#dvLoading").css("display", "none");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+            });
+        }
+    }
+
+    function EditCategoryGroup(refCatId) {        
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetCategoryGroupById")',
+            datatype: 'json',
+            data: { refCatId: refCatId},
+            success: function (i) {
+                debugger;
+                $("#txtGroupName").val(i.catGroupData.ReferralCategoryName);
+                $("#txtGroupDescription").val(i.catGroupData.ReferralCategoryDescription);
+                $("#txtDisplayOrder").val(i.catGroupData.DisplayOrder);
+                $("#txtColumnNumber").val(i.catGroupData.ColumnNumber);
+                $("#hdnReferralCategoryId").val(refCatId);
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+</script>

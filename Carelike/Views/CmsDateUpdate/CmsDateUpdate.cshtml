@@ -1,0 +1,94 @@
+﻿
+@{
+    ViewBag.Title = "CmsDateUpdate";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    @*<div class="row">
+            <div class="form-group col-lg-12">
+                <label class="col-lg-2 control-label">From Date </label>
+                <div class="col-lg-3">
+                    @Html.TextBox("Startdate", "", new { @class = "form-control", @placeholder = "Start Date" })
+                </div>
+                <label class="col-lg-1 control-label">To Date</label>
+                <div class="col-lg-3">
+                    @Html.TextBox("Enddate", "", new { @class = "form-control", @placeholder = "End Date" })
+                </div>
+                <div class="col-lg-3">
+                    <button class="btn btn-primary btn-lg" onclick="GetCharts();">Go</button>
+                </div>
+            </div>
+        </div>*@
+
+    <div class="form-grids row form-grids-right">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4 class="title">Modify date of CMS</h4>
+            </div>
+            <div class="form-body">
+                <div class="row form-group">
+                    <label class="col-lg-2 control-label">Update Date before this date</label>
+                    <div class="col-lg-3">
+                        @Html.TextBox("BeforeDate", "", new { @class = "form-control", @placeholder = "Update Date before this date" })
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-lg-2 control-label">Date to Update</label>
+                    <div class="col-lg-3">
+                        @Html.TextBox("DateToUpdate", "", new { @class = "form-control", @placeholder = "Date to Update" })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3">
+                        <button class="btn btn-primary btn-lg" onclick="UpdateDate();">Update Date</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        $("#showLeftPush").hide();
+    });
+
+    $('#BeforeDate').datepicker({
+        todayBtn: "linked",
+        keyboardNavigation: false,
+        forceParse: false,
+        calendarWeeks: true,
+        autoclose: true,
+        format: "mm/dd/yyyy",
+        todayHighlight: true
+    });
+    $('#DateToUpdate').datepicker({
+        todayBtn: "linked",
+        keyboardNavigation: false,
+        forceParse: false,
+        calendarWeeks: true,
+        autoclose: true,
+        format: "mm/dd/yyyy",
+        todayHighlight: true
+    });
+
+    function UpdateDate() {
+        $("#dvLoading").css("display", "none");
+        var beforedate = $("#BeforeDate").val();
+        var datetoupdate = $("#DateToUpdate").val();
+         $.ajax({
+             type: 'Get',
+             url: '@Url.Action("UpdateDate")',
+             datatype: 'json',
+             data: { beforedate: beforedate, datetoupdate: datetoupdate },
+             success: function (i) {
+                 debugger;
+                 console.log(i);
+                 $("#dvLoading").css("display", "none");
+                 ShowSuccess(i + " records updated");
+            }
+         });
+    }
+</script>

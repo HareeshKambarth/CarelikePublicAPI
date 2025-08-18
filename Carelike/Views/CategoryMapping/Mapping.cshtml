@@ -1,0 +1,127 @@
+﻿@model Carelike.Models.AdminModel.FileCategoryMappingModel
+@{
+    ViewBag.Title = "Mapping";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row">
+        <h3 class="title1">Category Mapping</h3>
+        <div class="blank-page widget-shadow scroll" id="divList" style="overflow-x:scroll;">
+            <a class="settingsicn pull-left" href="/Upload/Upload" style="cursor: pointer;" title="go back"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+            <div class="form-body">
+                <form class="form-horizontal" id="categorymappingfrm" method="post" action="">
+                    <input type="hidden" id="hdnFileId" value="@ViewBag.FileId" name="hdnFileId" />
+                    @*   <input type="hidden" id="hdnFileFormatId" value="@ViewBag.fileFormatId" />*@
+
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                        <div class="form-group">
+                            <b>Category Name: </b>
+                            <span>@ViewBag.CategoryName</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                        <div class="form-group">
+                            <b>File Name/ApiUrl: </b>
+                            <span>@ViewBag.FileName</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                        <div class="form-group">
+                            <b>Total Data: </b>
+                            @*<span>@ViewBag.TotalRecords</span>*@
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                    <div id="P_List">
+                        <table class="table table-bordered table-striped table-hover dataTable" id="tblMapData">
+                            <thead>
+                                <tr>
+                                    <th>SubType</th>
+                                    <th>EPMT</th>
+                                    <th>Category</th>
+                                   
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>SubType</th>
+                                    <th>EPMT</th>
+                                    <th>Category</th>
+                                    
+                                </tr>
+                            </tfoot>
+                            <tbody>
+                                @if (Model != null && Model.MappingData.Any())
+                                {
+                                    var count = 0;
+                                    foreach (var item in Model.MappingData)
+                                    {
+                                        List<SelectListItem> CategoryList = Model.CategoryList.Select(s => new SelectListItem { Text = s.Text, Value = s.Value, Selected = s.Value == item.Category }).ToList();
+                                        List<SelectListItem> MembershipList = Model.MemberShipList.Select(s => new SelectListItem { Text = s.Text, Value = s.Value, Selected = s.Value == item.MemberShip }).ToList();
+                                <tr>
+                                    <td>@item.ProfileDefinition <input name="SubCategory" value="@item.ProfileDefinition" type="hidden" /></td>
+                                    <td>
+                                        @Html.DropDownList("MembershipID", MembershipList, new { @class = "form-control ", @required = "required" })
+                                    </td>
+                                    <td>
+                                        @Html.DropDownList("CategoryID", CategoryList, new { @class = "form-control ", @required = "required" })
+
+
+                                    </td>
+                                    
+                                </tr>
+                                        count++;
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                    <div class="card-actionbar">
+                        <div class="card-actionbar-row">
+                            <button class="btn ink-reaction btn-raised btn-primary pull-right" type="button" onclick="SaveCategoryMapping()" id="mappingbtn">Next</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        // uncomment these two lines for removing selected options
+
+    });
+    function SaveCategoryMapping() {
+       // event.preventDefault();
+
+        $.ajax({
+            type: 'POST',
+            url: "@Url.Action("SaveCategoryMapping")",
+            data: $('#categorymappingfrm').serialize(),
+            success: function (response) {
+                if (response) {
+                    ShowSuccess("Categorymapping saved successfully :)");
+                    window.location.href = "../QuestionMapping/QuestionMapping?fileId=" + $('#hdnFileId').val();
+                }
+                else {
+                    ShowError('Some error occured. :(');
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                //$("#commentList").append($("#name").val() + "<br/>" + $("#body").val());
+                //alert("There was an error submitting comment");
+            }
+        });
+    }
+</script>

@@ -1,0 +1,163 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carelike-Reset Password</title>
+
+    <link href='https://fonts.googleapis.com/css?family=Roboto:300italic,400italic,300,400,500,700,900' rel='stylesheet' type='text/css' />
+    <link type="text/css" rel="stylesheet" href="~/Content/bootstrap.css" />
+    <link type="text/css" rel="stylesheet" href="~/Content/materialadmin.css">
+    <link type="text/css" rel="stylesheet" href="~/Content/font-awesome.min.css">
+    <link type="text/css" rel="stylesheet" href="~/Content/material-design-iconic-font.min.css">
+    <link type="text/css" rel="stylesheet" href="~/Content/toastr.css?1422823298" />
+    <link href="~/Content/jquery.confirm.css" rel="stylesheet" />
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script type="text/javascript" src="http://www.codecovers.eu/assets/js/modules/materialadmin/libs/utils/html5shiv.js?1422823601"></script>
+    <script type="text/javascript" src="http://www.codecovers.eu/assets/js/modules/materialadmin/libs/utils/respond.min.js?1422823601"></script>
+    <![endif]-->
+
+    <style>
+        .has-error .input-group-addon {
+            background-color: #fff;
+            border-color: #fff;
+        }
+    </style>
+</head>
+<body class="header-fixed" style="overflow: hidden;">
+
+    <!-- BEGIN LOGIN SECTION -->
+    <section class="section-account">
+        <div class="headerTopImage"></div>
+        <div class="card contain-sm style-transparent">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-3">
+                    </div>
+                    <div class=" col-sm-6">
+                        <br />
+                        <div class="card-head style-primary">
+                            <header>Reset Password</header>
+                        </div>
+                        <div class="card">
+                            <div class="form">
+                                <div class="card-body" id="divResetBody">
+                                    <div class="form-group floating-label">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><span class="fa fa-key fa-lg"></span></span>
+                                            <div class="input-group-content">
+                                                <input type="password" class="form-control" id="password" name="password" required autocomplete="off" title="Password is required.">
+                                                <label for="password">Password</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group floating-label">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><span class="fa fa-key fa-lg"></span></span>
+                                            <div class="input-group-content">
+                                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required autocomplete="off" title="Confirm Password is required.">
+                                                <label for="password">Confirm Password</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <br />
+                                    <div class="row">
+                                        <div class="col-xs-6 text-left">
+                                        </div>
+                                        <div class="col-xs-6 text-right">
+                                            <input type="hidden" id="userId" name="userId" value="@ViewBag.UserId" />
+                                            <button class="btn btn-primary btn-raised ink-reaction" type="button" onclick="ResetPassword();">Reset</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="resetError" style="text-align: center; font-size: 22px; color: red; margin-top: 20px; margin-bottom: 20px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+    <input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+    <script src="~/Scripts/jquery-1.11.2.min.js"></script>
+    <script src="~/Scripts/jquery-migrate-1.2.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/jquery.confirm.js"></script>
+    <script src="~/Scripts/spin.min.js"></script>
+    <script src="~/Scripts/jquery.autosize.min.js"></script>
+    <script src="~/Scripts/jquery.nanoscroller.min.js"></script>
+    <script src="~/Scripts/toastr.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/additional-methods.min.js"></script>
+    <script src="~/Scripts/63d0445130d69b2868a8d28c93309746.js"></script>
+    <script src="~/Scripts/Demo.js"></script>
+    <script src="~/Scripts/DevScript.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var errmsg = document.getElementById('ErrorMessage').value;
+            if (errmsg !== "" && errmsg != null) {
+                $("#divResetBody").hide();
+                $("#resetError").html(errmsg);
+            }
+        });
+
+        function ResetPassword() {
+            var userId = $("#userId").val();
+            var password = $("#password").val();
+            var confirmPassword = $("#confirmPassword").val();
+            if (password == "") {
+                ShowError("Please enter password :(");
+                return false;
+            }
+            if (confirmPassword == "") {
+                ShowError("Please enter confirm password :(");
+                return false;
+            }
+            if (password != confirmPassword) {
+                ShowError("Both passwords do not match. :(");
+                return false;
+            }
+            $.ajax({
+                type: 'Get',
+                url: '@Url.Action("ResetPassword")',
+                datatype: 'html',
+                data: { userId: userId, password: password },
+                success: function (i) {
+                    var message = i.message;
+                    if (message == "Your password has been reset successfully.") {
+                        $.confirm({
+                            'title': 'Reset Password',
+                            'message': message,
+                            'buttons': {
+                                'Login Now': {
+                                    'class': 'blue ink-reaction',
+                                    'action': function () {
+                                        document.location.href = "/Login/Login";
+                                    }
+                                }
+                            }
+                        });
+                    } else {
+                        $("#emailId").val("");
+                        $("#password").val("");
+                        $("#confirmPassword").val("");
+                        ShowError(message);
+                    }
+                    return true;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

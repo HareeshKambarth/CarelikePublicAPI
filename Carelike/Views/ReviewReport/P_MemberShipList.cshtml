@@ -1,0 +1,52 @@
+﻿<div class="table-responsive">
+    <table id="tblMembership" class="table order-column hover table-striped" style="width: 100% !important;">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="checkAll" /> Select All</th>
+                <th>Party&nbsp;Name</th>
+                <th>Physical&nbsp;Address</th>
+                <th>EpmtId</th>
+                <th>Membership&nbsp;Number</th>
+                <th>Other EpmtIds</th>
+                <th>Other Membership Numbers</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.MembershipData != null)
+            {
+                foreach (var item in ViewBag.MembershipData)
+                {
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="checkBox" id="@item.ProviderId" title="@item.MembershipId">
+                        </td>
+                        <td>
+                            <a href="javascript:void(0);" data-toggle="modal" data-target="#MembershipDetailModal" style="display: block;" onclick="MembershipDetail('@item.ProviderId')">@item.DBAName</a>
+                        </td>
+                        <td>
+                            @if (item.MAddress != "")
+                            {
+                                <span>@item.MAddress, </span>
+                                <span>@item.MCity, </span>
+                                <span>@item.MState </span>
+                                <span>- @item.MZip</span>
+                            }
+                        </td>
+                        <td>
+                            @item.MembershipId
+                        </td>
+                        <td>
+                            @item.MembershipNumber
+                        </td>
+                        <td>
+                            @item.MembershipIds
+                        </td>
+                        <td>
+                            @item.MembershipNumbers
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

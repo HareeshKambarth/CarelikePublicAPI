@@ -1,0 +1,155 @@
+﻿@{
+    ViewBag.Title = "DataFieldCompare";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .form-body {
+        padding: 1em 2em;
+    }
+
+    .modal .row {
+        margin: 0 0;
+    }
+
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+</style>
+<div class="forms CheckActive1" id="ReviewReport">
+    <div class="form-grids row">
+        <h3 class="title1">Items for data review</h3>
+        <div class="blank-page widget-shadow scroll" id="divList">
+            <a class="settingsicn pull-left" href="/ReviewReport/ReviewReport" style="cursor: pointer;" title="go back"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+            <div class="col-lg-11 col-md-11 col-sm-11 col-xs-12 text-center">
+                <b>Category: </b>
+                <span>@ViewBag.CategoryName</span>
+            </div>
+
+            <div class="form-body">
+                <form class="form-horizontal">
+                    @if (ViewBag.UserFileList != null)
+                    {
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                            <div class="form-group">
+                                <label for="FileId">File </label>
+                                @Html.DropDownList("FileId", (IEnumerable<SelectListItem>)ViewBag.UserFileList, new { @class = "form-control formcontrol", title = "Files", @onchange = "GetFileData(this);" })
+                            </div>
+                        </div>
+                    }
+                    <div class="clearfix"></div>
+                </form>
+
+                <div id="P_List">
+                    @Html.Partial("P_DataFieldList")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="feedMatchModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="feedMatchModalLabel">Data Feed Match</h4>
+            </div>
+            <div class="" id="divCompare">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();        
+        $('#datatable2').DataTable();
+        $("#P_ReviewReport a").addClass("active");
+    });
+
+    function GetFilteredList() {
+        var fileId = $("#FileId").val();
+
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetDataFieldData")',
+            datatype: 'html',
+            data: { fileId: fileId },
+            success: function (i) {
+                $("#P_List").empty();
+                $("#P_List").html(i);
+                $('#datatable2').DataTable();
+            }
+        });
+    }
+
+    function GetSavedFilteredList(nextPartyId) {
+        $("#dvLoading").css("display", "block");
+        var fileId = $("#FileId").val();
+
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetSavedDataFieldData")',
+            datatype: 'html',
+            data: { fileId: fileId },
+            success: function (i) {
+                $("#P_List").empty();
+                $("#P_List").html(i);
+                $('#datatable2').DataTable();
+                if (nextPartyId != 0)
+                    $("#nextPartyId_" + nextPartyId).click();
+
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function GetFileData() {
+        GetFilteredList();
+    }
+
+    function CompareWithLegacyData(partyId, nextPartyId) {
+        ////Get next Id
+        //var nextPartyId = 0
+        //try {
+        //    var nextRow = $("#" + partyId).closest('tr').next('tr')[0];
+        //    nextPartyId = nextRow.id;
+        //}
+        //catch (err) {
+        //    console.log("Error while not getting Next Id: " + err);
+        //    try {
+        //        var nextRow = $("#" + partyId).closest('tr').prev('tr')[0];
+        //        nextPartyId = nextRow.id;
+        //        console.log("Previous Id: " + nextPartyId);
+        //    }
+        //    catch (err1) {
+        //        console.log("Error while not getting Previous Id: " + err1);
+        //    }
+        //}
+        //console.log("Next PartyId: " + nextPartyId);
+        ////
+
+        var fileId = $("#FileId").val();
+        $('#divCompare').empty();
+        $.ajax({
+            url: "@Url.Action("DataFieldCompareData")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId, categoryName: "", statename: "", fileId: fileId, nextPartyId: nextPartyId },
+            success: function (i) {
+                $('#divCompare').empty();
+                $('#divCompare').append(i);
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $('#divCompare').empty();
+            }
+        });
+    }
+</script>

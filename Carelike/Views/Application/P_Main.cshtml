@@ -1,0 +1,164 @@
+﻿@model Carelike.Models.AdminModel.ApplicationModel
+@{
+    <style type="text/css">
+        .label1 {
+            display: block;
+            max-width: 100%;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+
+        .thumbnail > img, .thumbnail a > img {
+            display: block;
+            max-width: 142px;
+            max-height: 142px;
+        }
+    </style>
+}
+
+@if (!string.IsNullOrEmpty(Session["UserId"].ToString()))
+{
+    using (Ajax.BeginForm("Application", "Application", FormMethod.Post, new AjaxOptions { OnSuccess = "Onsuccess();fnReset();OnComplete();", OnComplete = "datatablelist();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data" }))
+    {
+        if (Model.AppId > 0)
+        {
+            @Html.HiddenFor(x => x.AppId)
+            @Html.HiddenFor(x => x.IsDeleted)
+            @Html.HiddenFor(x => x.IsActive)
+        }
+        <div class="card">
+            <div class="card-body">
+                @Html.HiddenFor(model => model.AppId)
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="AppName">AppName</label>
+                            @Html.TextBoxFor(m => m.AppName, new { required = "required", @class = "form-control ", name = "AppName", maxlength = "200", title = "AppName is required." })                            
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Description">Description</label>
+                            @Html.TextBoxFor(m => m.Description, new { required = "required", @class = "form-control ", name = "Description", maxlength = "200", title = "Description is required." })                            
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Url">Url</label>
+                            @Html.TextBoxFor(m => m.Url, new { required = "required", @class = "form-control ", name = "Url", maxlength = "200", title = "Url is required." })                            
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="DirectLoginUrl">DirectLoginUrl</label>
+                            @Html.TextBoxFor(m => m.DirectLoginUrl, new { required = "required", @class = "form-control ", name = "DirectLoginUrl", maxlength = "200", title = "DirectLoginUrl is required." })                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @if (ViewBag.Edit != null && ViewBag.Edit == "Edit" && !string.IsNullOrWhiteSpace(ViewBag.Logo))
+                            {
+                                <input type="file" class="default" id="userFile" accept="image/png" title="Logo is required." />
+                                <label for="userFile">Logo</label>
+                                <div class="fileupload-preview fileupload-exists thumbnail" style="max-width: 200px; max-height: 150px; line-height: 20px; margin-top: 15px; overflow: hidden;">
+                                    <img src="@ViewBag.Logo" alt="" id="Image" />
+                                </div>
+                            }
+                            else
+                            {
+                                <input type="file" class="default" id="userFile" accept="image/png" required title="Logo is required." />
+                                <label for="userFile">Logo</label>
+                                <div class="fileupload-preview fileupload-exists thumbnail" style="max-width: 200px; max-height: 150px; line-height: 20px; margin-top: 15px; overflow: hidden;">
+                                    <img src="../../Content/images/notavailable.png" alt="no image" id="Image" />
+                                </div>
+                            }
+                            <div style="display: none;" id="divchange">
+                                <span class="btn ink-reaction btn-info btn-raised btn-file">
+                                    <span class="fileupload-exists" onclick=" $('#userFile').click(); "><i class="fa fa-undo"></i> Change</span>
+                                </span>&nbsp;
+                                <a href="javascript:void(0);" class="btn ink-reaction btn-raised btn-danger fileupload-exists" onclick="RemoveImage(); "><i class="fa fa-trash-o"></i> Remove</a>
+                            </div>
+                            <div>
+                                <span>Please Upload 400 X 400 Dimensions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-actionbar">
+                <div class="card-actionbar-row">
+                    @if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+                    {
+                        <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                    }
+                    <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset();clearTextarea();scrolltop();">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            $(document).ready(function () {
+                $("#userFile").change(function () {
+                    readURL(this);
+                });
+            });
+
+            function readURL(input) {
+                var width, height;
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        var img = new Image();
+                        img.onload = function () {
+                            width = this.width;
+                            height = this.height;
+                        }
+                        img.src = e.target.result;
+                        var path = e.target.result;
+                        setTimeout(function () {
+                            uploadImage(width, height, path);
+                        }, 500);
+                    }
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+
+            function uploadImage(width, height, path) {
+                if (width === 400 && height === 400) {
+                    $('#Image').attr('src', path);
+                    $('#divchange').css('display', 'block');
+                    var data = new FormData();
+                    data.append('file', $('#userFile')[0].files[0]);
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("Upload")',
+                        data: data,
+                        dataType: 'json',
+                        contentType: false,
+                        processData: false,
+                        success: function () {
+                        }
+                    });
+                }
+                else {
+                    ShowError("Required logo size is 400 X 400. :(");
+                    RemoveImage();
+                    //RemoveImage();
+                }
+            }
+
+            function RemoveImage() {
+                $('#Image').attr('src', '../Content/images/notavailable.png');
+                $("#userFile").val("");
+                $('#divchange').css('display', 'none');
+            }
+        </script>
+
+    }
+}

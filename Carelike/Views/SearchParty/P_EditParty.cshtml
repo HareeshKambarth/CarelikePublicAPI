@@ -1,0 +1,1307 @@
+﻿@using Carelike.Enum;
+@model Carelike.Models.AdminModel.SearchedPartyData
+@{
+    int[] numbers = { 2, 3, 4, 5 };
+    List<int> list = new List<int>(numbers);
+}
+<div class="container-fluid login">
+    <div class="center-block container-table">
+        <div class="editTab">
+            <ul id="tabs" class="nav nav-tabs" role="tablist">
+                <li id="libasicinfo" role="presentation" class="active"><a href="#basicinfo" aria-controls="home" role="tab" data-toggle="tab" onclick="SaveLastCange(1);">Basic Info</a></li>
+                <li id="liaddress" role="presentation"><a href="#address" aria-controls="profile" role="tab" data-toggle="tab" onclick="SaveLastCange(2);">Address</a></li>
+                <li id="liphoneEmail" role="presentation"><a href="#phoneEmail" aria-controls="messages" role="tab" data-toggle="tab" onclick="SaveLastCange(3);">Phone & Email</a></li>
+                <li id="liprofiles" role="presentation"><a href="#profiles" aria-controls="settings" role="tab" data-toggle="tab" onclick="SaveLastCange(4);">Services</a></li>
+            </ul>
+            <div class="tab-content col-md-12 col-xs-12">
+                <div role="tabpanel" class="tab-pane active" id="basicinfo">
+                    <div class="title">Edit</div>
+                    <form class="form-edit">
+                        <input type="hidden" id="hdnPartyId" value="@Model.ProviderId" />
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="ProviderName" class="col-sm-12 col-xs-12">Provider Name</label>
+                                @Html.TextBoxFor(model => model.ProviderName, new { @class = "col-sm-12 col-xs-12", name = "ProviderName", maxlength = "200", title = "Provider Name" })
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="form-group text-center">
+                                <a class="button btnNext" href="javascript:void(0);">Save & Next</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="address">
+                    <div class="title">Edit - Physical Address</div>
+                    <form class="form-edit">
+                        <input type="hidden" id="PAddressId" value="@Model.PAddressId" />
+                        <div class="col-sm-6" style="display:none;">
+                            <div class="form-group">
+                                <div class="col-sm-1" style="display:none;">
+                                    @if (Model.PIsStageData == true)
+                                    {
+                                        <input type="checkbox" checked="checked" id="PIsStageData">
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" id="PIsStageData">
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="PAddress" class="col-sm-12 col-xs-12">Address</label>
+                                @Html.TextBoxFor(model => model.PAddress, new { @class = "col-sm-12 col-xs-12", name = "Address", maxlength = "200", title = "Physical Address" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="PSuite" class="col-sm-12 col-xs-12">Apt or Suite</label>
+                                @Html.TextBoxFor(model => model.PSuite, new { @class = "col-sm-12 col-xs-12", name = "Apt or Suite", maxlength = "200", title = "Apt or Suite" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="PCity" class="col-sm-12 col-xs-12">City</label>
+                                @Html.TextBoxFor(model => model.PCity, new { @class = "col-sm-12 col-xs-12", name = "City", maxlength = "50", title = "City" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="PState" class="col-sm-12 col-xs-12">State</label>
+                                @Html.TextBoxFor(model => model.PState, new { @class = "col-sm-12 col-xs-12", name = "State", maxlength = "2", title = "State" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="PCounty" class="col-sm-12 col-xs-12">County</label>
+                                @Html.TextBoxFor(model => model.PCounty, new { @class = "col-sm-12 col-xs-12", name = "County", maxlength = "100", title = "County" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="PZip" class="col-sm-12 col-xs-12">Zip</label>
+                                @Html.TextBoxFor(model => model.PZip, new { @class = "col-sm-12 col-xs-12", name = "Zip", maxlength = "15", title = "Zip" })
+                            </div>
+                        </div>
+                    </form>
+                    <div class="title">Mailing Address</div>
+                    <form class="form-edit">
+                        <div class="col-sm-6" style="display:none;">
+                            <div class="form-group">
+                                <input type="hidden" id="MAddressId" value="@Model.MAddressId" />
+                                <div class="col-sm-1" style="display:none;">
+                                    @if (Model.MIsStageData == true)
+                                    {
+                                        <input type="checkbox" checked="checked" id="MIsStageData">
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" id="MIsStageData">
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="MAddress" class="col-sm-12 col-xs-12">Address</label>
+                                @Html.TextBoxFor(model => model.MAddress, new { @class = "col-sm-12 col-xs-12", name = "Address", maxlength = "200", title = "Mailing Address" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="MSuite" class="col-sm-12 col-xs-12">Apt or Suite</label>
+                                @Html.TextBoxFor(model => model.MSuite, new { @class = "col-sm-12 col-xs-12", name = "Apt or Suite", maxlength = "200", title = "Apt or Suite" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="MCity" class="col-sm-12 col-xs-12">City</label>
+                                @Html.TextBoxFor(model => model.MCity, new { @class = "col-sm-12 col-xs-12", name = "City", maxlength = "50", title = "City" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="MState" class="col-sm-12 col-xs-12">State</label>
+                                @Html.TextBoxFor(model => model.MState, new { @class = "col-sm-12 col-xs-12", name = "State", maxlength = "2", title = "State" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="MCounty" class="col-sm-12 col-xs-12">County</label>
+                                @Html.TextBoxFor(model => model.MCounty, new { @class = "col-sm-12 col-xs-12", name = "County", maxlength = "100", title = "County" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="MZip" class="col-sm-12 col-xs-12">Zip</label>
+                                @Html.TextBoxFor(model => model.MZip, new { @class = "col-sm-12 col-xs-12", name = "Zip", maxlength = "15", title = "Zip" })
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="form-group text-center">
+                                <a class="button btnPrevious" href="javascript:void(0);">Previous</a>
+                                <a class="button btnNext" href="javascript:void(0);">Save & Next</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="phoneEmail">
+                    <div class="title">Phone Numbers</div>
+                    <hr>
+                    <form class="form-edit">
+                        @if (Model.PhoneList != null && Model.PhoneList.Any())
+                        {
+                            foreach (var item in Model.PhoneList)
+                            {
+                                if (item.PhoneTypeId != 1)
+                                {
+                                    <div class="col-lg-12 col-md-12 col-sm-12  col-xs-12 Phones" id="divPhone_@item.PhoneId">
+                                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                            <div class="form-group">
+                                                <label for="phoneType_@item.PhoneId" class="col-sm-4 control-label display-none">Purpose</label>
+                                                <div class="col-sm-3" style="padding-right:0;">
+                                                    <span id="phoneTypeId_@item.PhoneId" style="display:none;">@item.PhoneTypeId</span>
+                                                    <span id="phoneType_@item.PhoneId">
+                                                        @if (item.PhoneTypeId == 2)
+                                                        {
+                                                            <b>Phone</b>
+                                                        }
+                                                        else if (item.PhoneTypeId == 3)
+                                                        {
+                                                            <b>Mobile</b>
+                                                        }
+                                                        else if (item.PhoneTypeId == 4)
+                                                        {
+                                                            <b>Fax</b>
+                                                        }
+                                                        else if (item.PhoneTypeId == 5)
+                                                        {
+                                                            <b>Intake Fax</b>
+                                                        }
+                                                    </span>
+                                                </div>
+                                                <label for="txtPhone_@item.PhoneId" class="col-sm-4 control-label display-none">Phone Number</label>
+                                                <div class="col-sm-6">
+                                                    <input type="hidden" id="hdnIsStagePhone_@item.PhoneId" value="true" />
+                                                    <input type="text" id="txtPhone_@item.PhoneId" class="form-control formatphone" value="@item.PhoneNumber" onkeypress="return formatPhone(this);" maxlength="14">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+                                            <div class="form-group">
+                                                <label for="txtExtension_@item.PhoneId" class="col-sm-4 control-label">Extension</label>
+                                                <div class="col-sm-8">
+                                                    <input type="text" class="form-control" id="txtExtension_@item.PhoneId" value="@item.Extension" maxlength="4">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                }
+
+                                list.Remove(item.PhoneTypeId);
+                            }
+                        }
+
+                        <div id="divNewPhone">
+                            @foreach (var item in list)
+                            {
+                                if (item != 1)
+                                {
+                                    var phoneGuid = Guid.NewGuid().ToString();
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 Phones" id="divPhone_@phoneGuid">
+                                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                                            <div class="form-group">
+                                                <label for="phoneType_@phoneGuid" class="col-sm-4 control-label display-none">Purpose</label>
+                                                <div class="col-sm-3" style="padding-right:0;">
+                                                    <span id="phoneTypeId_@phoneGuid" style="display:none;">@item</span>
+                                                    <span id="phoneType_@phoneGuid">
+                                                        @if (item == 2)
+                                                        {
+                                                            <b>Phone</b>
+                                                        }
+                                                        else if (item == 3)
+                                                        {
+                                                            <b>Mobile</b>
+                                                        }
+                                                        else if (item == 4)
+                                                        {
+                                                            <b>Fax</b>
+                                                        }
+                                                        else if (item == 5)
+                                                        {
+                                                            <b>Intake Fax</b>
+                                                        }
+                                                    </span>
+                                                </div>
+                                                <label for="txtPhone_@phoneGuid" class="col-sm-4 control-label display-none">Phone Number</label>
+                                                <div class="col-sm-6">
+                                                    <input type="hidden" id="hdnIsStagePhone_@phoneGuid" value="true" />
+                                                    <input type="text" id="txtPhone_@phoneGuid" class="form-control formatPhone" onkeypress="return formatPhone(this);" maxlength="14">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+                                            <div class="form-group">
+                                                <label for="txtExtension_@phoneGuid" class="col-sm-4 control-label">Extension</label>
+                                                <div class="col-sm-8">
+                                                    <input type="text" class="form-control" id="txtExtension_@phoneGuid" maxlength="4">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        @*<div class="form-group text-center"><a class="secondbtn" href="javascript:void(0);" onclick="AddPhoneNumber();">Add Phone Number</a></div>*@
+                    </form>
+                    <div class="title">Email Addresses</div>
+                    <hr>
+                    <form class="form-edit">
+                        @if (Model.EmailList != null && Model.EmailList.Any())
+                        {
+                            foreach (var item in Model.EmailList)
+                            {
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 Emails" id="divEmail_@item.EmailId">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="form-group">
+                                            <label for="txtEmail_@item.EmailId" class="col-sm-3 control-label">Email&nbsp;Address</label>
+                                            <div class="col-sm-9">
+                                                <input type="hidden" id="hdnIsStageEmail_@item.EmailId" value="true" />
+                                                <input type="text" id="txtEmail_@item.EmailId" class="form-control" value="@item.EmailAddress">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*<div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                            <div class="form-group">
+                                                <label for="IsPreferredEmail_@item.EmailId" class="col-sm-3 control-label">Preferred</label>
+                                                <div class="col-sm-1">
+                                                    <input type="checkbox" checked="checked" id="IsPreferredEmail_@item.EmailId">
+                                                </div>
+                                            </div>
+                                        </div>*@
+                                    <div class="clearfix"></div>
+                                </div>
+                            }
+                        }
+                        <div id="divNewEmail"></div>
+                        <div class="form-group text-center"><a class="secondbtn" href="javascript:void(0);" onclick="AddEmail();">Add Email Address</a></div>
+                    </form>
+                    <div class="title">Websites</div>
+                    <hr>
+                    <form class="form-edit">
+                        @if (Model.WebsiteList != null && Model.WebsiteList.Any())
+                        {
+                            foreach (var item in Model.WebsiteList)
+                            {
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 Websites" id="divWebsite_@item.WebsiteId">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="form-group">
+                                            <label for="txtWebsite_@item.WebsiteId" class="col-sm-3 control-label">Website&nbsp;Url</label>
+                                            <div class="col-sm-9">
+                                                <input type="hidden" id="hdnIsStageWebsite_@item.WebsiteId" value="true" />
+                                                <input type="text" id="txtWebsite_@item.WebsiteId" class="form-control" value="@item.WebsiteAddress">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+
+                            var siteGuid = Guid.NewGuid().ToString();
+                            <div id="divNewWebsite">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 Websites" id="divWebsite_@siteGuid">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <div class="form-group">
+                                            <label for="txtWebsite_@siteGuid" class="col-sm-3 control-label">Website&nbsp;Url</label>
+                                            <div class="col-sm-9">
+                                                <input type="hidden" id="hdnIsStageWebsite_@siteGuid" value="true" />
+                                                <input type="url" id="txtWebsite_@siteGuid" class="form-control">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                        }
+
+                        @*<div class="form-group text-center"><a class="secondbtn" href="javascript:void(0);" onclick="AddWebsite();">Add Websites</a></div>*@
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="form-group text-center">
+                                <a class="button btnPrevious" href="javascript:void(0);">Previous</a>
+                                <a class="button btnNext" href="javascript:void(0);">Save & Next</a>
+                            </div>
+                        </div>
+                    </form>
+                    <hr>
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="profiles">
+                    <form class="form-edit">
+                        <div class="row">
+                            @{ var showMemoryCare = false;}
+                            @if (Model != null && Model.Profiles != null && Model.Profiles.Any())
+                            {
+                                foreach (var item in Model.Profiles)
+                                {
+                                    if (item.ProfileDefinitionName == "Adult Day Care" || item.ProfileDefinitionName == "Hospice" || item.ProfileDefinitionName == "Home Health Care" || item.ProfileDefinitionName == "Assisted Living"
+                                        || item.ProfileDefinitionName == "Skilled Nursing" || item.ProfileDefinitionName == "Home Care" || item.ProfileDefinitionName == "Independent Living" || item.ProfileDefinitionName == "Elder Law"
+                                        || item.ProfileDefinitionName == "Elder Law")
+                                    {
+                                        showMemoryCare = true;
+                                    }
+                                    <div class="col-sm-3 col-xs-12">
+                                        <div class="form-check Profiles">
+                                            <span style="display:none" class="ProvProf" id="chkProvProfile_@item.ProviderProfileId"></span>
+                                            <input type="checkbox" class="form-check-input ProfDef" id="chkProfDef_@item.ProfileDefinitionId" value="@item.ProfileDefinitionName" style="display:none;">
+                                            <label class="form-check-label" for="chkProfDef_@item.ProfileDefinitionId">@item.ProfileDefinitionName</label>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <span>No profile found.</span>
+                            }
+                        </div>
+                    </form>
+                    <br /><br /><br />
+                    @if (showMemoryCare == true)
+                    {
+                        <div class="title">Memory Care</div>
+                        <hr>
+                        <form class="form-edit">
+                            <div class="row">
+                                <div class="col-sm-3 col-xs-12">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="chkProvidesMemoryCare">
+                                        <label class="form-check-label" for="chkProvidesMemoryCare">Provides Memory Care</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    }
+                    <hr />
+                    <br />
+                    @if (Model.UserType == (int)WhitelistUserType.MsSociety)
+                    {
+                        <div class="title">Partner Care</div>
+                        <form class="form-edit">
+                            <div class="row" id="divpartnercare">
+                                <div class="col-sm-3 col-xs-12">
+                                    <div class="form-check">
+                                        @if (Model.IsComprehensiveCare == true)
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="pcare[1][]" id="chkComprehensiveCare" checked="checked">
+                                        }
+                                        else
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="pcare[1][]" id="chkComprehensiveCare">
+                                        }
+                                        <label class="form-check-label" for="chkComprehensiveCare">Comprehensive Care</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-xs-12">
+                                    <div class="form-check">
+                                        @if (Model.IsPartnerInCare == true)
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="pcare[1][]" id="chkPartnerInCare" checked="checked">
+                                        }
+                                        else
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="pcare[1][]" id="chkPartnerInCare">
+                                        }
+                                        <label class="form-check-label" for="chkPartnerInCare">Partner In Care</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <hr />
+                        <br />
+
+                        <div class="title">Display on MS Portal</div>
+                        <form class="form-edit">
+                            <div class="row" id="divmsdisplay">
+                                <div class="col-sm-3 col-xs-12">
+                                    <div class="form-check">
+                                        @if (Model.DisplayOnMs == true)
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="msrecord" id="chkMsRecord" checked="checked">
+                                        }
+                                        else
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="msrecord" id="chkMsRecord">
+                                        }
+                                        <label class="form-check-label" for="msrecord">Display on MS Portal</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <hr />
+                        <br />
+                    }
+                    @if (Model.UserType == (int)WhitelistUserType.UiHealth || Model.UserType == (int)WhitelistUserType.Trinity || Model.UserType == (int)WhitelistUserType.Bsw)
+                    {
+                        <div class="title">Display on Epic</div>
+                        <form class="form-edit">
+                            <div class="row" id="divepicdisplay">
+                                <div class="col-sm-3 col-xs-12">
+                                    <div class="form-check">
+                                        @if (Model.ShowInPortal == true)
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="epicportal" id="chkEpicPortal" checked="checked">
+                                        }
+                                        else
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="epicportal" id="chkEpicPortal">
+                                        }
+                                        <label class="form-check-label" for="epicportal">Display on Portal</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-xs-12">
+                                    <div class="form-check">
+                                        @if (Model.ShowInDownload == true)
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="epicdownload" id="chkEpicDownload" checked="checked">
+                                        }
+                                        else
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="epicdownload" id="chkEpicDownload">
+                                        }
+                                        <label class="form-check-label" for="epicdownload">Display in Download</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <hr />
+                        <br />
+                    }
+                    <div class="title">Comment</div>
+                    <form class="form-edit">
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="form-group">
+                                    <div class="col-sm-12 col-xs-12">
+                                        <textarea id="txtComment" rows="3" cols="2" class="col-sm-12 col-xs-12"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-xs-12">
+                                <div class="form-group text-center">
+                                    <a class="button btnPrevious" href="javascript:void(0);">Previous</a>
+                                    <a class="button" href="javascript:void(0);" onclick="EditParty('2');">Done</a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- /Bootstrap Tabs -->
+            <!-- Bootstrap Accordion -->
+            <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true"></div>
+            <!-- /Bootstrap Accordion -->
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalAddPhone" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title title">Add Phone Number</h4>
+            </div>
+            <div class="modal-body" id="divAddPhoneNumber">
+                @Html.Partial("P_AddPhoneNumber")
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalAddEmail" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title title">Add Email Address</h4>
+                <span>(Email cannot be view or accessed by the public.)</span>
+            </div>
+            <div class="modal-body" id="divAddEmail">
+                @Html.Partial("P_AddEmail")
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalAddWebsite" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title title">Add Website</h4>
+            </div>
+            <div class="modal-body" id="divAddWebsite">
+                @Html.Partial("P_AddWebsite")
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modal-fullscreen" id="modalPartyList" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title title">Provider Changes</h4>
+            </div>
+            <div class="modal-body" id="divPartyList">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('.formatphone').each(function () {
+            var phoneno = $(this);
+            formatPhone(phoneno);
+        });
+    });
+
+    $('.btnNext').click(function () {
+        $('.nav-tabs > .active').next('li').find('a').trigger('click');
+    });
+
+    $('.btnPrevious').click(function () {
+        $('.nav-tabs > .active').prev('li').find('a').trigger('click');
+    });
+
+    function formatPhone(obj) {
+        if (obj.length > 0) {
+            if (obj.id == undefined && obj.val() == undefined) {
+                obj = obj[0];
+            }
+            var numbers = obj.val().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.val('');
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.val(value);
+            $("#" + obj.id).val(obj.val());
+        }
+        else {
+            var numbers = obj.value.replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.value = '';
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.value = value;
+            $("#" + obj.id).val(obj.value);
+        }
+    }
+
+    function DatePicker() {
+        var start = new Date();
+        $('#EffectiveDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            minDate: 0,
+            startDate: start
+        });
+        $('#UntillDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            startDate: start
+        });
+    }
+    DatePicker();
+
+    function DeletePhone(phoneId, isStage) {
+        var partyId = $("#hdnPartyId").val();
+        $("#divPhone_" + phoneId).remove();
+        var phoneNumber = $("#txtPhone_" + phoneId).val();
+        $.ajax({
+            url: "@Url.Action("DeletePhone")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId, phoneId: phoneId, phoneNumber: phoneNumber, isStaged: isStage },
+            success: function (i) {
+                if (i.removed == true) {
+                    ShowSuccess("Phone number deleted successfully. :)");
+                }
+                else {
+                    ShowError('Some error occured. :(');
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function DeleteEmail(emailId, isStage) {
+        var partyId = $("#hdnPartyId").val();
+        $("#divEmail_" + emailId).remove();
+        var emailAddress = $("#txtEmail_" + emailId).val();
+        $.ajax({
+            url: "@Url.Action("DeleteEmail")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId, emailId: emailId, emailAddress: emailAddress, isStaged: isStage },
+            success: function (i) {
+                if (i.removed == true) {
+                    ShowSuccess("EmailId deleted successfully. :)");
+                }
+                else {
+                    ShowError('Some error occured. :(');
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function DeleteWebsite(websiteId, isStage) {
+        var partyId = $("#hdnPartyId").val();
+        $("#divWebsite_" + websiteId).remove();
+        var webUrl = $("#txtWebsite_" + websiteId).val();
+        $.ajax({
+            url: "@Url.Action("DeleteWebsite")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId, websiteId: websiteId, webUrl: webUrl, isStaged: isStage },
+            success: function (i) {
+                if (i.removed == true) {
+                    ShowSuccess("Website deleted successfully. :)");
+                }
+                else {
+                    ShowError('Some error occured. :(');
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function DeleteMailingAddress(addressId, isStage) {
+        var partyId = $("#hdnPartyId").val();
+        $("#MAddressId").val("");
+        $("#MAddress").val("");
+        $("#MSuite").val("");
+        $("#MCity").val("");
+        $("#MState").val("");
+        $("#MCounty").val("");
+        $("#MZip").val("");
+        $('#MIsStandard').prop('checked', false);
+        $.ajax({
+            url: "@Url.Action("DeleteMailingAddress")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId, addressId: addressId, isStaged: isStage },
+            success: function (i) {
+                if (i.removed == true) {
+                    ShowSuccess("Mailing address deleted successfully. :)");
+                }
+                else {
+                    ShowError('Some error occured. :(');
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function DeletePhysicalAddress(addressId, isStage) {
+        var partyId = $("#hdnPartyId").val();
+        $("#PAddressId").val("");
+        $("#PAddress").val("");
+        $("#PSuite").val("");
+        $("#PCity").val("");
+        $("#PState").val("");
+        $("#PCounty").val("");
+        $("#PZip").val("");
+        $('#PIsStandard').prop('checked', false);
+        $.ajax({
+            url: "@Url.Action("DeletePhysicalAddress")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId, addressId: addressId, isStaged: isStage },
+            success: function (i) {
+                if (i.removed == true) {
+                    ShowSuccess("Physical address deleted successfully. :)");
+                }
+                else {
+                    ShowError('Some error occured. :(');
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function AddPhoneNumber() {
+        $('#txtNewPhoneNumber').val('');
+        $('#txtNewExtension').val('');
+        $('#modalAddPhone').modal('show');
+    }
+
+    function AddEmail() {
+        $('#txtNewEmail').val('');
+        $('#modalAddEmail').modal('show');
+    }
+
+    function AddWebsite() {
+        $('#txtNewWebsite').val('');
+        $('#modalAddWebsite').modal('show');
+    }
+
+    function SavePhone() {
+        var partyId = $("#hdnPartyId").val();
+        var type = $("#ddlphoneType").val();
+        var phoneNumber = $("#txtNewPhoneNumber").val();
+        var extension = $("#txtNewExtension").val();
+        if (phoneNumber == "") {
+            ShowError("Please enter valid Phone Number :(");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("SavePhone")",
+                datatype: 'html',
+                type: 'Get',
+                data: { partyId: partyId, type: type, phoneNumber: phoneNumber, extension: extension },
+                success: function (i) {
+                    $('#modalAddPhone').modal('hide');
+                    $("#divNewPhone").append(i);
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                    $('#modalAddPhone').modal('hide');
+                }
+            });
+        }
+    }
+
+    function SaveEmail() {
+        var partyId = $("#hdnPartyId").val();
+        var email = $("#txtNewEmail").val();
+        if (email == "") {
+            ShowError("Please enter valid EmailId :(");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("SaveEmail")",
+                datatype: 'html',
+                type: 'Get',
+                data: { partyId: partyId, email: email },
+                success: function (i) {
+                    $('#modalAddEmail').modal('hide');
+                    $("#divNewEmail").append(i);
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                    $('#modalAddEmail').modal('hide');
+                }
+            });
+        }
+    }
+
+    function SaveWebsite() {
+        var partyId = $("#hdnPartyId").val();
+        var website = $("#txtNewWebsite").val();
+        if (website == "") {
+            ShowError("Please enter valid Website URL :(");
+        } else {
+            $.ajax({
+                url: "@Url.Action("SaveWebsite")",
+                datatype: 'html',
+                type: 'Get',
+                data: { partyId: partyId, website: website },
+                success: function (i) {
+                    $('#modalAddWebsite').modal('hide');
+                    $("#divNewWebsite").append(i);
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                    $('#modalAddWebsite').modal('hide');
+                }
+            });
+        }
+    }
+
+    function GotoSearch() {
+        window.location.href = "../SearchParty/SearchParty";
+    }
+
+    function EditParty(type) {
+        var partyId = $("#hdnPartyId").val();
+
+        var partyData = new FormData();
+        partyData.append("ProviderId", partyId);
+        partyData.append("ProviderName", $("#ProviderName").val());
+
+        partyData.append("PAddressId", $("#PAddressId").val());
+        partyData.append("PAddress", $("#PAddress").val());
+        partyData.append("PSuite", $("#PSuite").val());
+        partyData.append("PCity", $("#PCity").val());
+        partyData.append("PState", $("#PState").val());
+        partyData.append("PCounty", $("#PCounty").val());
+        partyData.append("PZip", $("#PZip").val());
+        partyData.append("PIsStageData", $("#PIsStageData").is(':checked'));
+
+        partyData.append("MAddressId", $("#MAddressId").val());
+        partyData.append("MAddress", $("#MAddress").val());
+        partyData.append("MSuite", $("#MSuite").val());
+        partyData.append("MCity", $("#MCity").val());
+        partyData.append("MState", $("#MState").val());
+        partyData.append("MCounty", $("#MCounty").val());
+        partyData.append("MZip", $("#MZip").val());
+        partyData.append("MIsStageData", $("#MIsStageData").is(':checked'));
+        partyData.append("Comment", $("#txtComment").val());
+
+        partyData.append("IsPartnerInCare", $("#chkPartnerInCare").is(':checked'));
+        partyData.append("IsComprehensiveCare", $("#chkComprehensiveCare").is(':checked'));
+        partyData.append("DisplayOnMs", $("#chkMsRecord").is(':checked'));
+        partyData.append("ShowInPortal", $("#chkEpicPortal").is(':checked'));
+        partyData.append("ShowInDownload", $("#chkEpicDownload").is(':checked'));
+
+        // Phone Numbers
+        var i = 0;
+        $(".Phones").each(function () {
+            var id = this.id.replace("divPhone_", "");
+            if ($("#hdnIsStagePhone_" + id).val() == "true" && $("#txtPhone_" + id).val() != "") {
+                partyData.append("PhoneList[" + i + "].PhoneId", id);
+                partyData.append("PhoneList[" + i + "].PhoneNumber", $("#txtPhone_" + id).val());
+                partyData.append("PhoneList[" + i + "].PhoneTypeId", $("#phoneTypeId_" + id).text());
+                partyData.append("PhoneList[" + i + "].PhoneType", $("#phoneType_" + id)[0].innerText);
+                partyData.append("PhoneList[" + i + "].Extension", $("#txtExtension_" + id).val());
+                partyData.append("PhoneList[" + i + "].IsStageData", $("#hdnIsStagePhone_" + id).val());
+                //partyData.append("PhoneList[" + i + "].IsPreferred", $("#chkPreferred_" + id).prop('checked'));
+                i++;
+            }
+        });
+
+        // Emails
+        var j = 0;
+        $(".Emails").each(function () {
+            var id = this.id.replace("divEmail_", "");
+            if ($("#hdnIsStageEmail_" + id).val() == "true") {
+                partyData.append("EmailList[" + j + "].EmailId", id);
+                partyData.append("EmailList[" + j + "].EmailAddress", $("#txtEmail_" + id).val());
+                partyData.append("EmailList[" + j + "].EmailTypeId", "1");
+                partyData.append("EmailList[" + j + "].EmailType", "General");
+                partyData.append("EmailList[" + j + "].IsStageData", $("#hdnIsStageEmail_" + id).val());
+                //partyData.append("EmailList[" + j + "].IsPreferred", $("#IsPreferredEmail_" + id).prop('checked'));
+                j++;
+            }
+        });
+
+        // Websites
+        var k = 0;
+        $(".Websites").each(function () {
+            var id = this.id.replace("divWebsite_", "");
+            if ($("#hdnIsStageWebsite_" + id).val() == "true" && $("#txtWebsite_" + id).val() != "") {
+                partyData.append("WebsiteList[" + k + "].WebsiteId", id);
+                partyData.append("WebsiteList[" + k + "].WebsiteAddress", $("#txtWebsite_" + id).val());
+                partyData.append("WebsiteList[" + k + "].WebsiteTypeId", "1");
+                partyData.append("WebsiteList[" + k + "].WebsiteType", "Website");
+                partyData.append("WebsiteList[" + k + "].IsStageData", $("#hdnIsStageWebsite_" + id).val());
+                //partyData.append("WebsiteList[" + k + "].IsPreferred", $("#IsPreferredWeb_" + id).prop('checked'));
+                k++;
+            }
+        });
+
+        // Profile
+        if ($("#chkProvidesMemoryCare")) {
+            partyData.append("IsMemoryCare", $("#chkProvidesMemoryCare").is(':checked'));
+            if ($("#chkProvidesMemoryCare").is(':checked')) {
+                var n = 0;
+                try {
+                    $(".Profiles").each(function () {
+                        if (this.children.length == 3) {
+                            var ppId = this.children[0].id.replace("chkProvProfile_", "");
+                            var pdId = this.children[1].id.replace("chkProfDef_", "");
+                            var pdName = this.children[1].value;
+                            partyData.append("Profiles[" + n + "].ProviderProfileId", ppId);
+                            partyData.append("Profiles[" + n + "].ProfileDefinitionId", pdId);
+                            partyData.append("Profiles[" + n + "].ProfileDefinitionName", pdName);
+                            n++;
+                        }
+                    });
+                } catch (err) {
+                    ShowError('Some error occured. :(');
+                }
+            }
+        }
+
+        $.ajax({
+            url: "@Url.Action("EditParty")",
+            type: "POST",
+            cache: false,
+            data: partyData,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                debugger;
+                ShowSuccess("Party details saved successfully. :)");
+                //$("#divPartyList").empty();
+                //$('#modalPartyList').modal('show');
+                //$("#divPartyList").append(data);
+                window.setTimeout(function () {
+                    window.location.href = "../SearchParty/Continue?partyId=" + partyId;
+                }, 1000);
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+
+    function formatThisPhone(obj) {
+        if (obj.length > 0) {
+            if (obj.id == undefined && obj.val() == undefined) {
+                obj = obj[0];
+            }
+            var numbers = obj.val().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.val('');
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.val(value);
+            $("#" + obj.id).val(obj.val());
+        }
+        else {
+            var numbers = obj.value.replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+            obj.value = '';
+            var value = "";
+            for (var i = 0; i < numbers.length; i++) {
+                value += (char[i] || '') + numbers[i];
+            }
+            obj.value = value;
+            $("#" + obj.id).val(obj.value);
+        }
+    }
+</script>
+
+<script>
+    //Save All Tabs
+    function SaveDbaName() {
+        var partyId = $("#hdnPartyId").val();
+        var dbaName = $("#ProviderName").val();
+        if (dbaName == "" || dbaName == 'undefined') {
+            ShowError("Please enter DbaName :(");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("SaveDbaName")",
+                datatype: 'json',
+                type: 'Get',
+                data: { partyId: partyId, dbaName: dbaName },
+                success: function (i) {
+                    console.log("Provider name saved successfully. :)");
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                }
+            });
+        }
+    }
+
+    function SaveAddress() {
+        console.log("Start Call: SaveAddress");
+        var partyId = $("#hdnPartyId").val();
+        var partyAddressData = new FormData();
+        partyAddressData.append("ProviderId", partyId);
+
+        //physical address
+        partyAddressData.append("PAddressId", $("#PAddressId").val());
+        partyAddressData.append("PAddress", $("#PAddress").val());
+        partyAddressData.append("PSuite", $("#PSuite").val());
+        partyAddressData.append("PCity", $("#PCity").val());
+        partyAddressData.append("PState", $("#PState").val());
+        partyAddressData.append("PCounty", $("#PCounty").val());
+        partyAddressData.append("PZip", $("#PZip").val());
+        partyAddressData.append("PIsStageData", $("#PIsStageData").is(':checked'));
+
+        //mailing address
+        partyAddressData.append("MAddressId", $("#MAddressId").val());
+        partyAddressData.append("MAddress", $("#MAddress").val());
+        partyAddressData.append("MSuite", $("#MSuite").val());
+        partyAddressData.append("MCity", $("#MCity").val());
+        partyAddressData.append("MState", $("#MState").val());
+        partyAddressData.append("MCounty", $("#MCounty").val());
+        partyAddressData.append("MZip", $("#MZip").val());
+        partyAddressData.append("MIsStageData", $("#MIsStageData").is(':checked'));
+
+        $.ajax({
+            url: "@Url.Action("SavePartyAddress")",
+            type: "POST",
+            cache: false,
+            data: partyAddressData,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                console.log("End Call: SaveAddress");
+                ShowSuccess("Provider address saved successfully. :)");
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function SavePhoneEmail() {
+        var partyId = $("#hdnPartyId").val();
+        var partyPhoneEmailData = new FormData();
+        partyPhoneEmailData.append("ProviderId", partyId);
+
+        // Phone Numbers
+        var i = 0;
+        $(".Phones").each(function () {
+            var id = this.id.replace("divPhone_", "");
+            if ($("#hdnIsStagePhone_" + id).val() == "true" && $("#txtPhone_" + id).val() != "") {
+                partyPhoneEmailData.append("PhoneList[" + i + "].PhoneId", id);
+                partyPhoneEmailData.append("PhoneList[" + i + "].PhoneNumber", $("#txtPhone_" + id).val());
+                partyPhoneEmailData.append("PhoneList[" + i + "].PhoneTypeId", $("#phoneTypeId_" + id).text());
+                partyPhoneEmailData.append("PhoneList[" + i + "].PhoneType", $("#phoneType_" + id)[0].innerText);
+                partyPhoneEmailData.append("PhoneList[" + i + "].Extension", $("#txtExtension_" + id).val());
+                partyPhoneEmailData.append("PhoneList[" + i + "].IsStageData", $("#hdnIsStagePhone_" + id).val());
+                i++;
+            }
+        });
+
+        // Emails
+        var j = 0;
+        $(".Emails").each(function () {
+            var id = this.id.replace("divEmail_", "");
+            if ($("#hdnIsStageEmail_" + id).val() == "true") {
+                partyPhoneEmailData.append("EmailList[" + j + "].EmailId", id);
+                partyPhoneEmailData.append("EmailList[" + j + "].EmailAddress", $("#txtEmail_" + id).val());
+                partyPhoneEmailData.append("EmailList[" + j + "].EmailTypeId", "1");
+                partyPhoneEmailData.append("EmailList[" + j + "].EmailType", "General");
+                partyPhoneEmailData.append("EmailList[" + j + "].IsStageData", $("#hdnIsStageEmail_" + id).val());
+                j++;
+            }
+        });
+
+        // Websites
+        var k = 0;
+        $(".Websites").each(function () {
+            var id = this.id.replace("divWebsite_", "");
+            if ($("#hdnIsStageWebsite_" + id).val() == "true" && $("#txtWebsite_" + id).val() != "") {
+                partyPhoneEmailData.append("WebsiteList[" + k + "].WebsiteId", id);
+                partyPhoneEmailData.append("WebsiteList[" + k + "].WebsiteAddress", $("#txtWebsite_" + id).val());
+                partyPhoneEmailData.append("WebsiteList[" + k + "].WebsiteTypeId", "1");
+                partyPhoneEmailData.append("WebsiteList[" + k + "].WebsiteType", "Website");
+                partyPhoneEmailData.append("WebsiteList[" + k + "].IsStageData", $("#hdnIsStageWebsite_" + id).val());
+                k++;
+            }
+        });
+
+        $.ajax({
+            url: "@Url.Action("SavePhoneEmail")",
+            type: "POST",
+            cache: false,
+            data: partyPhoneEmailData,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                debugger;
+                ShowSuccess("Provider contact information saved successfully. :)");
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function SaveProfile(){
+        var partyId = $("#hdnPartyId").val();
+        var partyProfileData = new FormData();
+        partyProfileData.append("ProviderId", partyId);
+        var selectedProfiles = "";
+        // Profile
+        if ($("#chkProvidesMemoryCare")) {
+            partyProfileData.append("IsMemoryCare", $("#chkProvidesMemoryCare").is(':checked'));
+            if ($("#chkProvidesMemoryCare").is(':checked')) {
+                var m = 0;
+                try{
+                    $(".Profiles").each(function () {
+                        if(this.children.length == 3){
+                            var ppId = this.children[0].id.replace("chkProvProfile_", "");
+                            selectedProfiles += ppId + ",";
+                            var pdId = this.children[1].id.replace("chkProfDef_", "");
+                            var pdName = this.children[1].value;
+                            partyProfileData.append("ProviderProfileDataList[" + m + "].ProviderProfileId", ppId);
+                            partyProfileData.append("ProviderProfileDataList[" + m + "].ProfileDefinitionId", pdId);
+                            partyProfileData.append("ProviderProfileDataList[" + m + "].ProfileDefinitionName", pdName);
+                            m++;
+                        }
+                    });
+                }catch(err){
+                    ShowError('Some error occured. :(');
+                }
+
+                if (selectedProfiles != '') {
+                    $.ajax({
+                        url: "@Url.Action("SaveProviderProfile")",
+                        type: "POST",
+                        cache: false,
+                        data: partyProfileData,
+                        processData: false,
+                        contentType: false,
+                        success: function (data) {
+                            ShowSuccess("Provider service saved successfully. :)");
+                        },
+                        error: function () {
+                            ShowError('Some error occured. :(');
+                        }
+                    });
+                }
+            }
+        }
+    }
+
+    var previousIndex = 1;
+    function SaveLastCange(pi) {
+        debugger;
+        if (previousIndex == 1){
+            SaveDbaName();
+            console.log("PreviousIndex: " + previousIndex + " CurrentIndex: " + pi);
+        }
+        else if(previousIndex == 2){
+            SaveAddress();
+            console.log("PreviousIndex: " + previousIndex + " CurrentIndex: " + pi);
+        }
+        else if(previousIndex == 3){
+            SavePhoneEmail();
+            console.log("PreviousIndex: " + previousIndex + " CurrentIndex: " + pi);
+        }
+        else if(previousIndex == 4){
+            SaveProfile();
+            console.log("PreviousIndex: " + previousIndex + " CurrentIndex: " + pi);
+        }
+        previousIndex = pi;
+    }
+</script>
+
+<script>
+    ($ => {
+        $(() => {
+            $.prototype.fullscreen = function () {
+                var $e = $(this);
+                if (!$e.hasClass("modal-fullscreen")) return;
+                bind($e);
+            };
+
+            function cssn($e, props) {
+                let sum = 0;
+                props.forEach(p => {
+                    sum += parseInt($e.css(p).match(/\d+/)[0]);
+                });
+                return sum;
+            }
+            function g($e) {
+                return {
+                    width: cssn($e, [
+                        "margin-left",
+                        "margin-right",
+                        "padding-left",
+                        "padding-right",
+                        "border-left-width",
+                        "border-right-width"
+                    ]),
+                    height: cssn($e, [
+                        "margin-top",
+                        "margin-bottom",
+                        "padding-top",
+                        "padding-bottom",
+                        "border-top-width",
+                        "border-bottom-width"
+                    ])
+                };
+            }
+            function calc($e) {
+                const wh = $(window).height();
+                const ww = $(window).width();
+                const $d = $e.find(".modal-dialog");
+                $d.css("width", "initial");
+                $d.css("height", "initial");
+                $d.css("max-width", "initial");
+                $d.css("margin", "5px");
+                const d = g($d);
+                const $h = $e.find(".modal-header");
+                const $f = $e.find(".modal-footer");
+                const $b = $e.find(".modal-body");
+                $b.css("overflow-y", "scroll");
+                const bh =
+                    wh -
+                    $h.outerHeight() -
+                    $f.outerHeight() -
+                    ($b.outerHeight() - $b.height()) -
+                    d.height;
+                $b.height(bh);
+            }
+            function bind($e) {
+                $e.on("show.bs.modal", e => {
+                    const $e = $(e.currentTarget).css("visibility", "hidden");
+                });
+                $e.on("shown.bs.modal", e => {
+                    calc($(e.currentTarget));
+                    const $e = $(e.currentTarget).css("visibility", "visible");
+                });
+            }
+            $(window).resize(() => {
+                calc($(".modal.modal-fullscreen.in"));
+            });
+            bind($(".modal-fullscreen"));
+        });
+    })(jQuery);
+
+
+    $("#divpartnercare input:checkbox").on('click', function () {
+        // in the handler, 'this' refers to the box clicked on
+        var $box = $(this);
+        if ($box.is(":checked")) {
+            // the name of the box is retrieved using the .attr() method
+            // as it is assumed and expected to be immutable
+            var group = "input:checkbox[name='" + $box.attr("name") + "']";
+            // the checked state of the group/box on the other hand will change
+            // and the current value is retrieved using .prop() method
+            $(group).prop("checked", false);
+            $box.prop("checked", true);
+        } else {
+            $box.prop("checked", false);
+        }
+    });
+</script>

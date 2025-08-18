@@ -1,0 +1,117 @@
+﻿@model Carelike.Models.CustomerAPI
+@{
+    ViewBag.Title = "EpicLiveReport";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+<link href="~/Content/carelike/css/apistats.css" rel="stylesheet" />
+
+<div class="row CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="row">
+        <div class="charts">
+            <div class="col-md-12 col-sm-12">
+                <h4 class="title">Fax outreach</h4>
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label>Select State: </label>
+                        @if (ViewBag.StateList != null)
+                        {
+                            @Html.DropDownList("State", (IEnumerable<SelectListItem>)ViewBag.StateList, new { @class = "form-control countrytext", name = "State", title = "State", @onchange = "GetBoxCount(); " })
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="P_ProgressList">
+                @Html.Partial("P_ProgressList")
+            </div>
+            <div class="clearfix"> </div>
+        </div>
+    </div>
+</div>
+<div id="dvProgressLoading" style="display: none;">
+    <div style="width: 100%; height: 100%; z-index: 10000; position: fixed; top: 0; left: 0; float: left; background-color: #333333; opacity: 0.9;">
+        <div style="margin: 15% auto;width: 350px;white-space: nowrap;text-align: center;z-index: 1000;">
+            <span style="text-align: center;">
+                <img src="/Content/images/progess-bar2.gif" style="width:50%;height:100%;background:#fff;" alt="">
+            </span>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        if ($("#P_Customer")) {
+            $("#P_Customer").hide();
+        }
+        if ($("#P_ImporterCompany")) {
+            $("#P_ImporterCompany").hide();
+        }
+        if ($("#apigenerator")) {
+            $("#apigenerator").hide();
+        }
+        if ($("#P_ResourceProvider")) {
+            $("#P_ResourceProvider").hide();
+        }
+        if ($("#P_AnalyticsAllbusiness")) {
+            $("#P_AnalyticsAllbusiness").hide();
+        }
+        if ($("#P_41")) {
+            $("#P_41").hide();
+        }
+        if ($("#P_39")) {
+            $("#P_39").hide();
+        }
+    });
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#apigenerator").text("Trinity Live Report");
+        $("#showLeftPush").click();
+        GetBoxCount();
+        //addOption();
+        //$('#State').val("MI");
+        $("#dvLoading").css("display", "none");
+        setInterval(function () { GetBoxCount(); }, 5000);
+        $("#dvProgressLoading").css("display", "block");
+        setTimeout(function () {
+            $("#dvProgressLoading").css("display", "none");
+        }, 5000);
+    });
+
+    function addOption() { 
+       optionText = 'All'; 
+       optionValue = 'All';
+       $('#State').prepend(`<option value='${optionValue}'>${optionText}</option>`); 
+	   //document.getElementById("State").disabled = true;
+    } 
+
+    function GetBoxCount() {
+        $("#dvLoading").css("display", "none");
+        let state = $("#State").val();
+        //if (selectedValues == 'All') {
+        //    debugger;
+        //    //$('#State option').map(function () {
+        //    //    return $(this).val();
+        //    //});
+        //    selectedValues = '';
+        //    $("#State option").each(function () {
+        //        if ($(this).val() != 'All') {
+        //            selectedValues += $(this).val() + ",";
+        //        }
+        //    });
+        //}
+         $.ajax({
+             type: 'Get',
+            url: '@Url.Action("GetBoxCount", "Epic")',
+            datatype: 'html',
+             data: { state: state },
+             global: false,
+            success: function (i) {
+                 $('#P_ProgressList').empty();
+                $('#P_ProgressList').append(i);
+                $("#dvLoading").css("display", "none");
+             }
+            });
+         }
+</script>

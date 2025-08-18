@@ -1,0 +1,227 @@
+﻿@{
+    ViewBag.Title = "Membership";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<div class="forms CheckActive1" id="ReviewReport">
+    <div class="form-grids row">
+        <h3 class="title1">Provider Membership Review</h3>
+        <div class="blank-page widget-shadow scroll" id="divList">
+            <a class="settingsicn pull-left" href="/ReviewReport/ReviewReport" style="cursor: pointer; font-size: 30px;" title="go back"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-center">
+                <b>FileName: </b>
+                <span>@ViewBag.FileName</span>
+            </div>
+            <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5 text-center">
+                <b>Category: </b>
+                <span>@ViewBag.Category</span>
+                <input type="hidden" value="@ViewBag.Category" id="hdnCategory" />
+                <input type="hidden" value="@ViewBag.State" id="hdnState" />
+                <input type="hidden" value="@ViewBag.FileId" id="hdnFileId" />
+            </div>
+            <div class="form-body">
+                <div id="P_List">
+                    @Html.Partial("P_MemberShipCommitList")
+                </div>
+            </div>
+            <form class="form-horizontal">
+                <div class="text-center clearfix">
+                    <button id="btnCommitAll" type="button" class="btn btn-primary btn-lg" onclick="CommitAll();">Commit All</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="MembershipDetailModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document" style="width:100%; margin:10px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" style="color:#e74c3c;" id="feedMatchModalLabel">Membership Detail</h4>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-center">
+                <b>FileName: </b>
+                <span>@ViewBag.FileName</span>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-center">
+                <b>Category: </b>
+                <span>@ViewBag.Category</span>
+            </div>
+            <div class="clearfix"></div>
+            <div id="divMembershipDetail" style="max-height: 91vh; overflow-x: scroll">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('#tblMembership #checkAll').click(function () {
+        if ($("#tblMembership #checkAll").is(':checked')) {
+            $("#tblMembership input[type=checkbox]").each(function () {
+                if (this.id != "checkAll") {
+                    $(this).attr('checked', 'checked');
+                }
+            });
+
+        } else {
+            $("#tblMembership input[type=checkbox]").each(function () {
+                if (this.id != "checkAll") {
+                    $(this).removeAttr('checked');
+                }
+            });
+        }
+    });
+
+    function CommitAll() {
+        debugger;
+        $("#btnCommitAll").attr("disabled", "disabled");
+        var data = new FormData();
+        var i = 0;
+
+        $("input:checkbox").each(function () {
+            var $this = $(this);
+            if ($this.is(":checked")) {
+                data.append("ProvidersList[" + i + "].FileId", $("#hdnFileId").val());
+                data.append("ProvidersList[" + i + "].ProviderId", $this[0].id);
+                data.append("ProvidersList[" + i + "].CategoryIds", $this[0].alt);
+                data.append("ProvidersList[" + i + "].EpmtIds", $this[0].title);
+                i++;
+            }
+        });
+
+        $.ajax({
+            url: '/ReviewReport/CommitSelected',
+            type: "POST",
+            data: data,
+            processData: false,
+            contentType: false,
+            success: function (result) {
+                if (result.isCommited) {
+                    ShowSuccess("Selected providers committed successfully. :)");
+                    GetSavedMembershipCommitData();
+                }
+                else {
+                    ShowError('Some error occured. :(');
+                }
+
+                $('#btnCommitAll').removeAttr('disabled');
+            },
+            error: function (result) {
+                ShowError('Some error occured. :(');
+                $('#btnCommitAll').removeAttr('disabled');
+            }
+        });
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();        
+        $("#tblMembership").DataTable({
+            aLengthMenu: [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]],
+            iDisplayLength: -1
+        });
+        $('#tblMembership #checkAll').click(function () {
+            if ($("#tblMembership #checkAll").is(':checked')) {
+                $("#tblMembership input[type=checkbox]").each(function () {
+                    if (this.id != "checkAll") {
+                        $(this).attr('checked', 'checked');
+                    }
+                });
+
+            } else {
+                $("#tblMembership input[type=checkbox]").each(function () {
+                    if (this.id != "checkAll") {
+                        $(this).removeAttr('checked');
+                    }
+                });
+            }
+        });
+    });
+
+    function GetFilteredList() {
+        var fileId = $("#hdnFileId").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("CommitMembershipFilterData")',
+            datatype: 'html',
+            data: { fileId: fileId },
+            success: function (i) {
+                $("#P_List").empty();
+                $("#P_List").html(i);
+                $("#tblMembership").DataTable({
+                    aLengthMenu: [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]],
+                    iDisplayLength: -1
+                });
+
+                $('#tblMembership #checkAll').click(function () {
+                    if ($("#tblMembership #checkAll").is(':checked')) {
+                        $("#tblMembership input[type=checkbox]").each(function () {
+                            if (this.id != "checkAll") {
+                                $(this).attr('checked', 'checked');
+                            }
+                        });
+
+                    } else {
+                        $("#tblMembership input[type=checkbox]").each(function () {
+                            if (this.id != "checkAll") {
+                                $(this).removeAttr('checked');
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    function GetSavedMembershipCommitData() {
+        var fileId = $("#hdnFileId").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetSavedMembershipCommitData")',
+            datatype: 'html',
+            data: { fileId: fileId },
+            success: function (i) {
+                $("#P_List").empty();
+                $("#P_List").html(i);
+                $("#tblMembership").DataTable({
+                    aLengthMenu: [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]],
+                    iDisplayLength: -1
+                });
+
+                $('#tblMembership #checkAll').click(function () {
+                    if ($("#tblMembership #checkAll").is(':checked')) {
+                        $("#tblMembership input[type=checkbox]").each(function () {
+                            if (this.id != "checkAll") {
+                                $(this).attr('checked', 'checked');
+                            }
+                        });
+
+                    } else {
+                        $("#tblMembership input[type=checkbox]").each(function () {
+                            if (this.id != "checkAll") {
+                                $(this).removeAttr('checked');
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    function MembershipDetail(providerId) {
+        var fileId = $("#hdnFileId").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("MembershipDetailForCommit")',
+            datatype: 'html',
+            data: { providerId: providerId, fileId: fileId },
+            success: function (i) {
+                $("#divMembershipDetail").show();
+                $("#divMembershipDetail").empty();
+                $("#divMembershipDetail").html(i);
+            }
+        });
+    }
+</script>

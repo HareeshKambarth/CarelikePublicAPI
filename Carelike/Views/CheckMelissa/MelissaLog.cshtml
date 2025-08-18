@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>CareLike</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link href="~/Content/carelike/css/bootstrap.css" rel='stylesheet' type='text/css' />
+    <link href="~/Content/carelike/css/font-awesome.css" rel="stylesheet">
+    <script src="~/Content/carelike/js/jquery-1.11.1.min.js"></script>
+    <link href='//fonts.googleapis.com/css?family=Roboto+Condensed:400,300,300italic,400italic,700,700italic' rel='stylesheet' type='text/css'>
+    <link href="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script type="text/javascript" src="http://www.codecovers.eu/assets/js/modules/materialadmin/libs/utils/html5shiv.js?1422823601"></script>
+    <script type="text/javascript" src="http://www.codecovers.eu/assets/js/modules/materialadmin/libs/utils/respond.min.js?1422823601"></script>
+    <![endif]-->
+    <style>
+        footer {
+            padding: 0;
+            display: none;
+        }
+
+        .container {
+            display: none;
+        }
+        .table-responsive {
+            overflow:auto;
+        }
+    </style>
+</head>
+<body class="cbp-spmenu-push">
+    <div class="main-content">
+        <div class="sticky-header header-section">
+            <div class="col-lg-4">
+                <div class="logo">
+                    <a href="#">
+                        <img alt="Home" src="~/Content/carelike/images/logo.png" />
+                    </a>
+                </div>
+            </div>
+            <div class="clearfix"> </div>
+        </div>
+        <div id="page-wrapper" style="margin: 0 0.5em 0 0.5em;">
+            <div class="main-page">
+                <div class="forms CheckActive1">
+                    <div class=" form-grids row form-grids-right" id="divList">
+                        <div class="widget-shadow ">
+                            <div class="form-title">
+                                <h4>Mellisa Hit Log</h4>
+                            </div>
+                            <div class="form-body">
+                                <div id="P_List" style="padding:10px;">
+                                    <div class="table-responsive">
+                                        <table id="tbl_MelissaLog" class="table table-bordered table-striped table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width:15%;" rowspan="2">File/Api Name</th>
+                                                    <th style="width:15%;" rowspan="2">Provider Name</th>
+                                                    <th style="width:30%;" colspan="5" class="text-center">File</th>
+                                                    <th style="width:30%;" colspan="5" class="text-center">Melissa</th>
+                                                    <th style="width:5%;" rowspan="2">Address&nbsp;Type</th>
+                                                    <th style="width:2%;" rowspan="2">Created&nbsp;Date</th>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width:40%;">Address</th>
+                                                    <th style="width:20%;">City</th>
+                                                    <th style="width:10%;">State</th>
+                                                    <th style="width:20%;">County</th>
+                                                    <th style="width:10%;">PostalCode</th>
+
+                                                    <th style="width:40%;">Address</th>
+                                                    <th style="width:20%;">City</th>
+                                                    <th style="width:10%;">State</th>
+                                                    <th style="width:20%;">County</th>
+                                                    <th style="width:10%;">PostalCode</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (ViewBag.MelissaLogData != null)
+                                                {
+                                                    foreach (var item in ViewBag.MelissaLogData)
+                                                    {
+                                                        <tr>
+                                                            <td>@item.FileName</td>
+                                                            <td>@item.ProviderName</td>
+
+                                                            <td>@item.FileAddress</td>
+                                                            <td>@item.FileCity</td>
+                                                            <td>@item.FileState</td>
+                                                            <td>@item.FileCounty</td>
+                                                            <td>@item.FilePostalCode</td>
+
+                                                            <td>@item.ProdAddress</td>
+                                                            <td>@item.ProdCity</td>
+                                                            <td>@item.ProdState</td>
+                                                            <td>@item.ProdCounty</td>
+                                                            <td>@item.ProdPostalCode</td>
+
+                                                            <td>@item.AddressType</td>
+                                                            <td>@item.CreatedDate</td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="~/Content/carelike/js/bootstrap.js"> </script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/jquery.dataTables.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/js/dataTables.bootstrap.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/js/jquery-datatable.js"></script>
+
+    <script src="~/Scripts/DevScript.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#tbl_MelissaLog").DataTable();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+﻿<div class="modal-body" style="position: relative;">
+    <div class="row">
+        <div class="col-md-12">
+            <div role="tabpanel" class="tab-pane fade active in" id="Rules" aria-labelledby="Rules-tab">
+                <div class="row groupmaster">
+                    <div class="col-lg-3 col-md-3 col-sm-3">
+                        <label>Select Category: </label>
+                        @if (ViewBag.CustomCategoryList != null)
+                        {
+                            @Html.DropDownList("ddlCustomCat", (IEnumerable<SelectListItem>)ViewBag.CustomCategoryList, "--Select--", new { @class = "form-control", title = "CustomCategory", onchange = "GetSelectedCategories()" })
+                        }
+                    </div>
+                </div>
+                <div class="row" id="_customCategorylistdiv">
+                    <div class="col-lg-12">
+                        <label for="CustomCategory">Category </label>
+                    </div>
+                    <div id="CustomCatDragable">
+                        @foreach (var item in ViewBag.CatData)
+                        {
+                            <div class="col-lg-3" draggable="true">
+                                <label for="cg_@item.Value" class="draggablePanel" style="padding-left: 21px;">
+                                    @if (item.Selected == true)
+                                    {
+                                        <input type="checkbox" class="quechk" title="cg_@item.Text" id="cg_@item.Value" name="CustomCategoryList" checked="checked" value="cg_@item.Value">
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" class="quechk" title="cg_@item.Text" id="cg_@item.Value" name="CustomCategoryList" value="cg_@item.Value">
+                                    }
+                                    @item.Text
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-primary" onclick="SaveCustomCategoryMapping();">Save</button>
+    <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+</div>
+
+<script>
+    function SaveCustomCategoryMapping() {
+        debugger;
+        let custCatId = $("#ddlCustomCat").val();
+        let apiId = $("#APIId").val();
+        var selected = [];
+        $('#CustomCatDragable input:checked').each(function () {
+            selected.push($(this).attr('id').replace('cg_',''));
+        });
+        $.ajax({
+           type: 'Post',
+           url: '@Url.Action("SaveCustomCategoryMapping")',
+           datatype: 'json',
+            data: { apiId: apiId, custCatId: custCatId, catIds: selected },
+            success: function (i) {
+                $("#dvLoading").css("display", "block");
+                if (i.isSaved == true) {
+                    ShowSuccess("Category mapped successfully.");
+                    //$.each(selected, function (index, value) {                        
+                    //    $('#CatDragable #' + value).attr('checked', 'checked');
+                    //});
+                    $('#CatDragable input:checked').each(function () {
+                        $(this).removeAttr("checked");
+                    });
+                    if (i.catIds != null) {
+                        $.each(i.catIds, function (index, value) {
+                            $('#CatDragable #' + value).attr('checked', 'checked');
+                        });
+                    }
+                    setTimeout(onchnage, 1000);
+                    setTimeout(selectAllQuestions, 2000);
+                }
+           },
+           error: function () {
+                $("#dvLoading").css("display", "none");
+              }
+        });
+    }
+
+    function selectAllQuestions() {
+        $('#selectallquenm').trigger('click');
+    }
+</script>

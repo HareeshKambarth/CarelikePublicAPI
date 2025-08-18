@@ -1,0 +1,40 @@
+﻿<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover" id="tblPSubMenu">
+        <thead>
+            <tr>
+                <th>Sub-Menu Name</th>
+                <td>Menu Name</td>
+                <th>Visible in Menu?</th>
+                <th>Display Order</th>
+                <th style="text-align: center !important;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.ApiPortalSubMenuList != null)
+            {
+                foreach (var cgData in ViewBag.ApiPortalSubMenuList)
+                {
+                    <tr id="pmId_@cgData.SubMenuID">
+                        <td>@cgData.SubMenuName</td>
+                        <td>@cgData.MenuName</td>
+                        <td>
+                            @if (cgData.VisibleInMenu == true)
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                        <td>@cgData.DisplayOrder</td>
+                        <td style="text-align: center !important;">
+                            <a href="javascript:void(0);" onclick="EditPortalSubMenu('@cgData.SubMenuID');"><i class="fa fa-edit green" aria-hidden="true" title="Edit"></i></a>
+                            <a href="javascript:void(0);" onclick="DeletePortalSubMenu('@cgData.SubMenuID');" style="margin-left:7px;"><i class="fa fa-trash-o red" aria-hidden="true" title="Delete"></i></a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

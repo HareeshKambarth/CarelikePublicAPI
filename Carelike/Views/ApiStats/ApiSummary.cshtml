@@ -1,0 +1,94 @@
+﻿@{
+    ViewBag.Title = "ApiSummary";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .attrTable {
+        width: 250px;
+    }
+
+    .attrName, .attrValue {
+        border: 1px solid #ccc;
+        padding: 5px 10px 5px 10px;
+        background: beige;
+    }
+
+    .dt-body-center {
+        text-align: center;
+    }
+</style>
+
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row form-grids-right">
+        <h3 class="title1">Api Report</h3>
+        <div class="widget-shadow" id="style-2 div1">
+            <div id="P_Main" style="padding: 0; padding-top: 1px;background: #fff;">
+                @Html.Partial("P_Main")
+            </div>
+            <div id="P_List" style="padding: 0;background: #fff;">
+                @Html.Partial("P_List")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        datatablelist();
+        window.DatePicker();
+    });
+</script>
+
+<!-- Paging , Document ready  OnComplete  -->
+<script type="text/javascript">
+    function datatablelist() {        
+        var startDate = $("#Startdate").val();
+        var endDate = $("#Enddate").val();
+        $('#errormsg').empty();
+        $("#FeedTable").dataTable().fnDestroy();
+        $('#FeedTable').dataTable({
+            "aLengthMenu": [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]],
+            "iDisplayLength": 25,
+            "filter": true,
+            "aoColumnDefs": [
+            { 'bSortable': false, 'aTargets': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+            { 'className': "dt-body-center", "targets": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+            { 'className': "dt-head-center", "targets": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }
+            ],
+            "bPaginate": true,
+            "bFilter": true,
+            "bInfo": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "categoryName", "value": "", "name": "startDate", "value": startDate, "name": "endDate", "value": endDate });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("fnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#FeedTable").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>

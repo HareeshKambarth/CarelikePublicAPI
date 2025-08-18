@@ -1,0 +1,38 @@
+﻿<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover" id="tblPRestrictedProvider">
+        <thead>
+            <tr>
+                <th>Provider Name</th>
+                <th>Category</th>
+                <th>Active?</th>
+                <th style="text-align: center !important;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.ApiPortalRestrictedProviderList != null)
+            {
+                foreach (var cgData in ViewBag.ApiPortalRestrictedProviderList)
+                {
+                    <tr id="pmId_@cgData.APIRestrictedProviderId">
+                        <td>@cgData.DBAName</td>
+                        <td>@cgData.ProfileDefinitionName</td>
+                        <td>
+                            @if (cgData.IsActive == true)
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                        <td style="text-align: center !important;">
+                            <a href="javascript:void(0);" onclick="EditPortalRestrictedProvider('@cgData.APIRestrictedProviderId');"><i class="fa fa-edit green" aria-hidden="true" title="Edit"></i></a>
+                            <a href="javascript:void(0);" onclick="DeletePortalRestrictedProvider('@cgData.APIRestrictedProviderId');" style="margin-left:7px;"><i class="fa fa-trash-o red" aria-hidden="true" title="Delete"></i></a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

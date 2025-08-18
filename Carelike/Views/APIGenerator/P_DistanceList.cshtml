@@ -1,0 +1,47 @@
+﻿<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover" id="tblPDistance">
+        <thead>
+            <tr>
+                <th>Distance</th>
+                <th>Default?</th>
+                <th>Active?</th>
+                <th style="text-align: center !important;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.ApiDistanceList != null)
+            {
+                foreach (var cgData in ViewBag.ApiDistanceList)
+                {
+                    <tr id="pdId_@cgData.APIDistanceId">
+                        <td>@cgData.Distances</td>
+                        <td>
+                            @if (cgData.IsDefault == true)
+                            {
+                                <a href="javascript:void(0);" onclick="SetDefaultDistance('@cgData.APIDistanceId','Y')" class="btn ink-reaction btn-raised btn-sm btn-success">Yes</a>
+                            }
+                            else
+                            {
+                                <a href="javascript:void(0);" onclick="SetDefaultDistance('@cgData.APIDistanceId','N')" class="btn ink-reaction btn-raised btn-sm btn-danger">No</a>
+                            }
+                        </td>
+                        <td>
+                            @if (cgData.IsActive == true)
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                        <td style="text-align: center !important;">
+                            <a href="javascript:void(0);" onclick="EditDistance('@cgData.APIDistanceId');"><i class="fa fa-edit green" aria-hidden="true" title="Edit"></i></a>
+                            <a href="javascript:void(0);" onclick="DeleteDistance('@cgData.APIDistanceId');" style="margin-left:7px;"><i class="fa fa-trash-o red" aria-hidden="true" title="Delete"></i></a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

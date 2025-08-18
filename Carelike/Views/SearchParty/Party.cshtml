@@ -1,0 +1,28 @@
+﻿@{
+    ViewBag.Title = "Provider";
+    Layout = "~/Views/Shared/_WhitelistLayout.cshtml";
+}
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+<style>
+    .display-none{display:none;}
+</style>
+<div class="forms CheckActive1" id="Party">
+    <div class="form-grids row widget-shadow" id="divEdit">
+        <div class="form-title">
+            <h4>Edit Provider</h4>
+        </div>
+        <div class="form-body">
+            <div id="P_Main">
+                @Html.Partial("P_EditParty")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        $("#P_Party a").addClass("active");
+    });
+</script>

@@ -1,0 +1,246 @@
+﻿@{
+    ViewBag.Title = "Upload";
+    //Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+    Layout = "~/Views/Shared/_WhitelistLayout.cshtml";
+}
+<link href="~/Scripts/dropzone/basic.css" rel="stylesheet" />
+<link href="~/Scripts/dropzone/dropzone.css" rel="stylesheet" />
+
+<style>
+    .navbar-right {
+        display: none;
+    }
+
+    .dropFileArea {
+        background: #eee none repeat scroll 0 0;
+        border: 1px dashed #aaa;
+        height: 35vh;
+        width: 100%;
+    }
+
+    .form-group {
+        line-height: 30px;
+    }
+
+    input[type="radio"] {
+        margin-top: 8px;
+    }
+
+    .form-horizontal .checkbox-inline {
+        margin-top: 5px;
+    }
+
+    /*.dataTables_length, .dataTables_filter {
+        display: none;
+    }*/
+
+    #dropZone {
+        background: gray;
+        border: black dashed 3px;
+        /*width: 280px;*/
+        padding: 50px;
+        text-align: center;
+        color: white;
+    }
+
+    .dropzone .dz-preview {
+        width: 100%;
+    }
+
+        .dropzone .dz-preview.dz-file-preview .dz-image {
+            width: 100%;
+        }
+
+    #gridSystemModal .settings {
+        width: 60%;
+    }
+
+    .dropzone.dz-clickable .dz-message, .dropzone.dz-clickable .dz-message * {
+        font-size: 20px;
+    }
+
+    #fileStartingInfoDiv .form-control {
+        width: auto;
+        display: inline-table;
+        margin: 5px;
+    }
+
+    #fileStartingInfoDiv .modal-header {
+        background: #337ab7;
+        color: #fff;
+    }
+
+    #gridErrorCount .modal-header {
+        background: #337ab7;
+        color: #fff;
+    }
+
+    #headerstringdiv input.form-control {
+        float: left;
+    }
+
+    #ExistingHeaderformatdiv input.form-control {
+        float: left;
+    }
+
+    #NewHeaderformatdiv input.form-control {
+        float: left;
+    }
+
+    #fileName {
+        font-weight: bold;
+    }
+
+    #exceptionListId {
+        padding: 5%;
+        color: red;
+    }
+
+    .popupColumn {
+        text-align: right;
+        line-height: 3;
+    }
+
+    .tab-pane {
+        margin-top: 15px;
+    }
+
+    .newTab {
+        display: none;
+        border: 0 none;
+        margin-bottom: -20px;
+        padding: 0.7rem;
+        position: relative;
+        z-index: 2;
+        border-radius: 2px;
+        box-shadow: 0 8px 17px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        background-color: #19b1e4;
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    .nav-tabs.newTab > li.active > a, .nav-tabs.newTab > li.active > a:hover, .nav-tabs.newTab > li.active > a:focus {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        color: #fff;
+        transition: all 1s ease 0s;
+        outline: none;
+        border: none;
+    }
+
+    .nav-tabs.newTab > li > a {
+        color: #fff;
+        text-align: center;
+        border: 0;
+        background: none;
+    }
+
+    #fileStartingInfoDiv .modal-dialog {
+        width: 70vw;
+    }
+
+    #_filenamespan {
+        width: 100% !important;
+    }
+
+    #HeaderFormatFileData .form-control {
+        width: auto;
+        display: inline-table;
+        margin: 5px;
+    }
+
+    ul#exceptionListId li {
+        margin-bottom: 5px;
+    }
+
+    .ms-options.ms-active {
+        width: 150%;
+    }
+
+    #tableMultipleFiles .form-control {
+        width: 100% !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter label {
+        white-space: normal;
+    }
+</style>
+
+<div class="CheckActive1 container-fluid search" id="SearchParty">
+    <div class="" id="divEdit">
+        <div class="col-lg-12">
+            <div class="title"> Upload Arthritis Foundation Excel</div>
+            <div id="P_Main">
+                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" id="divUploadMultipleFile">
+                    <div class="jumbotron" style="padding: 0;">
+                        <form action="~/Arthritis/UploadFile" method="post" enctype="multipart/form-data" class="dropzone" id="multipleUploadDropzoneForm" style="background: none; border: none;">
+                            <div class="fallback">
+                                <input name="file" type="file" />
+                            </div>
+                        </form>
+                    </div>
+                    <div id="filelink">
+                        <a href="" id="anklnk" target="_blank"></a>
+                    </div>
+                    <div id="filelinkNew">
+                        <a href="http://publicapi.carelike.com/Arthritis/FileLog/" target="_blank">Open File History</a>
+                    </div>
+
+                    @*<div id="filelink">
+                            <!-- /btn-group -->
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <input type="text" class="form-control txtDrop" placeholder="Email" id="txtSearchEmail">
+                                </div>
+                            </div>
+                        </div>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/dropzone/dropzone.js"></script>
+<script>
+    Dropzone.options.multipleUploadDropzoneForm = {
+        maxFiles: 10,
+        dictDefaultMessage: "Drag and drop .xls,.xlsx files here",
+        acceptedFiles: ".xls,.xlsx",
+        addRemoveLinks: false,
+        accept: function (file, done) {
+            done();
+        },
+        uploadMultiple: false,
+        maxfilesexceeded: function (file) {
+            this.removeAllFiles();
+            this.addFile(file);
+        },
+        init: function () {
+            this.on("error", function (file) {
+                if (!file.accepted) {
+                    var fileType = file.type.split('/').length > 1 ? file.type.split('/')[1] : file.type;
+                    var fileName = file.name;
+                    ShowError(fileType + " file type not accepted. " + fileName + " is rejected.");
+                    this.removeFile(file);
+                }
+            });
+            this.on('sending', function (file, xhr, formData) {
+            });
+            this.on("complete", function (data) {
+            });
+            this.on("success", function (data) {
+
+                var res = JSON.parse(data.xhr.responseText);
+                if (res.flag) {
+                    $('#anklnk').attr('href', res.filename);
+                    //$('#anklnk').html(res.filename);
+                    var fname = res.filename.split('/');
+                    $('#anklnk').html(fname[3]);
+                    ShowSuccess("File upload successfully");
+                }
+                else {
+                    ShowError("Some error occurred");
+                }
+            });
+        }
+    };
+</script>

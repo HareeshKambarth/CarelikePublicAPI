@@ -1,0 +1,64 @@
+﻿@model Carelike.Models.AdminModel.MenuModel
+@{
+    int count = 0;
+}
+@foreach (var i in Model.MenuList)
+{
+    count++;
+    if (count < 20)
+    {
+        <div class="span1" style="">
+            <ul class="unstyled the-icons">
+                <li style="cursor: pointer; color: #333;">
+                    <i class="@i.Text" data-value="@i.Value" onclick="clickeicons('@i.Value','@i.Text')"></i>
+                </li>
+            </ul>
+        </div>
+    }
+    else if (count > 20 && count < 40)
+    {
+        <div class="span1" style="">
+            <ul class="unstyled the-icons">
+                <li style="cursor: pointer; color: #333;">
+                    <i class="@i.Text" data-value="@i.Value" onclick="clickeicons('@i.Value','@i.Text')"></i>
+                </li>
+            </ul>
+        </div>
+    }
+    else if (count > 40 && count < 60)
+    {
+        <div class="span1" style="">
+            <ul class="unstyled the-icons">
+                <li style="cursor: pointer; color: #333;">
+                    <i class="@i.Text" data-value="@i.Value" onclick="clickeicons('@i.Value','@i.Text')"></i>
+                </li>
+            </ul>
+        </div>
+    }
+    else
+    {
+        <div class="span1" style="">
+            <ul class="unstyled the-icons">
+                <li style="cursor: pointer; color: #333;">
+                    <i class="@i.Text" data-value="@i.Value" onclick="clickeicons('@i.Value','@i.Text')"></i>
+                </li>
+            </ul>
+        </div>
+    }
+}
+<script>
+    function clickeicons(e, icon) {
+        $.ajax({
+            url: '/Menu/ClickMenuIcons',
+            data: { Menuiconid: e },
+            error: function () {
+                $('#info').html('<p>An error has occurred</p>');
+            },
+            success: function (data) {
+                $('#myModal').modal('hide');
+                document.getElementById('selectedi').className = icon;
+            },
+        });
+    }
+</script>
+

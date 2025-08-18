@@ -1,0 +1,174 @@
+﻿@model Carelike.Models.AdminModel.QuestionMappingModel
+@{
+    ViewBag.Title = "QuestionMapping";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row">
+        <h3 class="title1">Map Question</h3>
+        <div class="blank-page widget-shadow scroll" id="style-2 div1">
+            <div class="form-body">
+                <form class="form-horizontal">
+                    @Html.HiddenFor(m => m.FileId)
+                    @Html.HiddenFor(m => m.FileFormatId)
+                    @Html.HiddenFor(m => m.FileUploadId)
+                    @Html.HiddenFor(m => m.FileName)
+                    @Html.HiddenFor(m => m.FileType)
+                    @Html.HiddenFor(m => m.FromRow)
+                    @Html.HiddenFor(m => m.ToRow)
+                    @Html.HiddenFor(m => m.FileTypeId)
+
+                    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                        <div class="form-group">
+                            <b>File Name/ApiUrl: </b>
+                            <span>@Model.FileName</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                        <div class="form-group">
+                            <b>File type: </b>
+                            <span>.@Model.FileType</span>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                    <hr>
+
+                    <table class="table table-bordered table-striped table-hover dataTable" id="tblMapQuestionData">
+                        <thead>
+                            <tr>
+                                <th style="display: none;">Id</th>
+                                <th width="20%">Category</th>
+                                <th style="display: none;">QuestionId</th>
+                                <th width="60%">Question</th>
+                                <th width="20%">Incoming Fields</th>
+                                <th style="display: none;">AnswerType</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr>
+                                <th style="display: none;">Id</th>
+                                <th width="20%">Category</th>
+                                <th style="display: none;">QuestionId</th>
+                                <th width="60%">Question</th>
+                                <th width="20%">Incoming Fields</th>
+                                <th style="display: none;">AnswerType</th>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            @if (Model.ProfileDefinitionLists != null && Model.ProfileDefinitionLists.Any())
+                            {
+                                var count = 0;
+                                foreach (var item in Model.ProfileDefinitionLists)
+                                {
+                                    <tr>
+                                        <td style="display: none;">
+                                            @item.ProfileDefinitionId
+                                        </td>
+                                        <td>
+                                            @item.ProfileDefinitionName
+                                        </td>
+                                        <td style="display: none;">
+                                            @item.QuestionId
+                                        </td>
+                                        <td>
+                                            @item.QuestionName
+                                        </td>
+                                        <td>
+                                            @Html.DropDownListFor(m => item.FieldName, @item.FileColumnList, "Select", new { @class = "form-control", @id = "FieldNameForMapping_" + @count })
+                                        </td>
+                                        <td style="display: none;">@item.AnswerType</td>
+                                    </tr>
+                                    count++;
+                                }
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="card-actionbar">
+                        <div class="card-actionbar-row">
+                            <button class="btn ink-reaction btn-raised btn-primary" type="button" onclick="GetMappedData()" id="btnMapData">Next</button>&nbsp;&nbsp;
+                            <button class="btn ink-reaction btn-raised btn-primary pull-right" type="button" onclick="Skip()" id="btnSkipData">Skip</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function Skip() {
+        var fileId = $("#FileId").val();
+        var fileFormatId = $("#FileFormatId").val();
+        window.location.href = "../MappedTempData/MappedTempData?fileId=" + fileId + "&fileFormatId=" + fileFormatId;
+    }
+
+    function GetMappedData() {
+        $('#btnMapData').attr('disabled', true);
+        $('#btnSkipData').attr('disabled', true);
+
+        var fileFormatId = $("#FileFormatId").val();
+        var fileId = $("#FileId").val();
+
+        var data = new FormData();
+        var j = 0;
+
+        var table = document.getElementById("tblMapQuestionData");
+        var mapData = "";
+        for (var i = 0, row; row = table.rows[i]; i++) {
+
+            if (i != 0 && i != (table.rows.length - 1) && $(row.cells[4]).find('select.form-control').val() != "" && $(row.cells[5]).find('select.form-control').val() != "") {
+                var rowdata = "";
+                rowdata += row.cells[0].innerHTML.trim() + "$$";
+                rowdata += row.cells[2].innerHTML.trim() + "$$";
+                rowdata += $(row.cells[4]).find('select.form-control').val() + "$$";
+                rowdata += row.cells[5].innerHTML.trim() + "$$";
+                mapData += rowdata + "##";
+
+                data.append("MappedDataList[" + j + "].ProfileDefinitionId", row.cells[0].innerHTML.trim());
+                data.append("MappedDataList[" + j + "].QuestionId", row.cells[2].innerHTML.trim());
+                data.append("MappedDataList[" + j + "].FieldName", $(row.cells[4]).find('select.form-control').val());
+                data.append("MappedDataList[" + j + "].AnswerType", row.cells[5].innerHTML.trim());
+                j++;
+            }
+        }
+        data.append("FileTypeId", $("#FileTypeId").val());
+        data.append("FileId", $("#FileId").val());
+
+        if (mapData == "") {
+            ShowError("Please map some data. :(");
+            $('#btnMapData').removeAttr('disabled');
+            $('#btnSkipData').removeAttr('disabled');
+        } else {
+            $.ajax({
+                url: '/QuestionMapping/SaveQuestionMapping',
+                type: "POST",
+                data: data,
+                processData: false,
+                contentType: false,
+                error: function () {
+                    $('#btnMapData').removeAttr('disabled');
+                    $('#btnSkipData').removeAttr('disabled');
+                    ShowError('Some error occured. :(');
+                },
+                success: function (retData) {
+                    if (retData.isMapped) {
+                        ShowSuccess("Data mapped successfully. :)");
+                        setTimeout(function () {
+                            window.location.href = "../MappedTempData/MappedTempData?fileId=" + fileId + "&fileFormatId=" + fileFormatId;
+                        }, 1000);
+                    } else {
+                        $('#btnMapData').removeAttr('disabled');
+                        $('#btnSkipData').removeAttr('disabled');
+                        ShowError('Some error occured. :(');
+                    }
+                }
+            });
+        }
+    }
+</script>

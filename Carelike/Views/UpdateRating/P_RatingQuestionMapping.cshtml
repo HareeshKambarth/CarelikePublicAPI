@@ -1,0 +1,176 @@
+﻿<div class="row">
+    <div class="col-lg-4 col-md-4 col-sm-12">
+        <label>Name: </label>
+        <input type="text" id="txtRatingName" maxlength="200" required="required" class="form-control" />
+    </div>
+    <div class="col-lg-4 col-md-4 col-sm-12">
+        <label>Select Category: </label>
+        @if (ViewBag.CategoryList != null)
+        {
+            @Html.DropDownList("ddlCatId", (IEnumerable<SelectListItem>)ViewBag.CategoryList, new { @class = "form-control", title = "Category" })
+        }
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-8 col-md-8 col-sm-12">
+        <label>Select Question: </label>
+        @if (ViewBag.QuestionList != null)
+        {
+            @Html.DropDownList("ddlQueId", (IEnumerable<SelectListItem>)ViewBag.QuestionList, new { @class = "form-control", title = "Question" })
+        }
+    </div>
+    <div class="col-lg-2 col-md-2 col-sm-2" style="margin-top:20px;">
+        <input type="hidden" id="hdnMappingId" />
+        <button type="button" onclick="AddNewRating();" id="btnAddCat" class="btn ink-reaction btn-raised btn-primary">Save</button>
+        <button type="button" onclick="ClearRating();" id="btnClearCat" class="btn ink-reaction btn-raised btn-danger">Clear</button>
+    </div>
+</div>
+<br />
+<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover" id="tblCat" style="width: 100% !important;">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Question</th>
+                <th>Category</th>
+                <th style="text-align: center !important;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.RatingQuestionMappingList != null)
+            {
+                foreach (var cgData in ViewBag.RatingQuestionMappingList)
+                {
+                    <tr id="rtId_@cgData.RatingQuestionMappingId">
+                        <td>@cgData.RatingName</td>
+                        <td>@cgData.QuestionText</td>
+                        <td>@cgData.CategoryName</td>
+                        <td style="text-align: center !important;">
+                            <a href="javascript:void(0);" onclick="EditMapping('@cgData.RatingQuestionMappingId');"><i class="fa fa-edit green" aria-hidden="true" title="Edit"></i></a>
+                            <a href="javascript:void(0);" onclick="DeleteMapping('@cgData.RatingQuestionMappingId');" style="margin-left:7px;"><i class="fa fa-trash-o red" aria-hidden="true" title="Delete"></i></a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#tblCat').dataTable();
+    });
+    function AddNewRating() {
+        let name = $("#txtRatingName").val();
+        let mappingId = $("#hdnMappingId").val();
+        if (mappingId == "") {
+            mappingId = 0;
+        }
+
+        let catId = $("#ddlCatId").val();
+        let queId = $("#ddlQueId").val();
+        debugger;
+        if (name != "" && catId != "" && queId != "") {
+            $.ajax({
+                url: "@Url.Action("SaveRatingMapping")",
+                datatype: 'html',
+                type: 'Get',
+                data: { name: name, catId: catId, queId: queId, mappingId: mappingId },
+                success: function (i) {
+                    console.log(i.saved);
+                    if (i.saved == true) {
+                        let disp = 'No';
+                        let dispNsp = 'No';
+                        if (isNsp == true) {
+                            dispNsp = 'Yes';
+                        }
+                        if (isDisplay == true) {
+                            disp = 'Yes';
+                        }
+                        let trow = "<tr id='rtId_" + mappingId + "'><td>" + name + "</td><td>" + $("#ddlQueId option:selected").text() + "</td><td>" + $("#ddlCatId option:selected").text() + "</td><td style='text-align: center !important; '><a href='javascript: void(0);' onclick=EditMapping('" + mappingId + "')><i class='fa fa-edit green' aria-hidden='true' title='Edit'></i></a><a href='javascript: void(0);' onclick=DeleteMapping('" + mappingId + "') style='margin-left: 7px;'><i class='fa fa-trash - o red' aria-hidden='true' title='Delete'></i></a></td></tr>";
+                        if (mappingId != 0) {
+                            $("#tblCat tr#rtId_" + mappingId).replaceWith(trow);
+                        }
+                        else {
+                            $("#tblCat").append(trow);
+                        }
+                        $("#txtRatingName").val('');
+                        $("#hdnMappingId").val('');
+                        $('#tblCat').dataTable();
+                    }
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                }
+            });
+        } else {
+            if (name == "") {
+                ShowError('Please enter name. :(');
+            } else if (catId == "" || catId == undefined) {
+                ShowError('Please select category. :(');
+            } else if (queId == "" || queId == undefined) {
+                ShowError('Please select question. :(');
+            }
+        }
+    }
+
+    function EditMapping(mappingId) {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetRatingMappingById")',
+            datatype: 'json',
+            data: { mappingId: mappingId},
+            success: function (i) {
+                debugger;
+                $("#txtRatingName").val(i.catData.RatingName);
+                $("#hdnMappingId").val(mappingId);
+                $("#ddlQueId").val(i.catData.QuestionId);
+                $("#ddlCatId").val(i.catData.CategoryId);
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function ClearRating() {
+        $("#txtRatingName").val('');
+        $("#hdnMappingId").val('');
+    }
+
+    function DeleteMapping(mappingId) {
+        $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this Rating?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            url: '@Url.Action("DeleteRatingMapping")',
+                            datatype: 'json',
+                            data: { mappingId: mappingId},
+                            success: function (i) {
+                               if (i.isDeleted == true || i.isDeleted == 'true') {
+                                   $("#tblCat tr#rtId_" + mappingId).remove();
+                                   ShowSuccess("Category deleted successfully.");
+                                   $('#tblCat').dataTable();
+                               }
+                            },
+                            error: function () {
+                                 $("#dvLoading").css("display", "none");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+
+</script>

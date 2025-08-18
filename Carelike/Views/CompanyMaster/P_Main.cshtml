@@ -1,0 +1,195 @@
+﻿@model Carelike.Models.AdminModel.CustomerModel
+@{
+    <style type="text/css">
+        .label1 {
+            display: block;
+            max-width: 100%;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+
+        .example {
+            width: 100% !important;
+        }
+
+        .mediumcheckbox {
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0;
+            width: 22px;
+        }
+    </style>
+}
+
+@if (!string.IsNullOrEmpty(Session["UserId"].ToString()))
+{
+    using (Ajax.BeginForm("CompanyMaster", "CompanyMaster", FormMethod.Post, new AjaxOptions { OnBegin = "Begin", OnSuccess = "Onsuccess();", OnComplete = "datatablelist();OnComplete();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data", id = "defaultForm" }))
+    {
+        <div class="card">
+            <div class="card-body">
+                <input type="hidden" value="@ViewBag.ImagePath" id="hdnImage" />
+                @if (ViewBag.Edit == "Edit")
+                {
+                    @Html.HiddenFor(x => x.CustomerId)
+                }
+                @Html.HiddenFor(x => x.IsDeleted)
+                @Html.HiddenFor(x => x.Active)
+
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            @Html.CheckBoxFor(model => model.Active, new { @class = "form-control mediumcheckbox", name = "Active", maxlength = "50" })
+                            <label for="Active">Active</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-10">
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="CompanyName">Company Name</label>
+                            @Html.TextBoxFor(model => model.CompanyName, new { @class = "form-control", name = "CompanyName", required = "", maxlength = "50", title = "CompanyName is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Username">Username</label>
+                            @if (ViewBag.Edit == "Edit")
+                            {
+                                @Html.TextBoxFor(model => model.Username, new { maxlength = "50", @class = "form-control", name = "Username", required = "", title = "Username is required.", @readonly = "readonly" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.Username, new { maxlength = "50", @class = "form-control", name = "Username", required = "", onchange = "checkusername();", title = "Username is required." })
+                            }                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="FirstName">Contact First Name </label>
+                            @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control", name = "FirstName", required = "", maxlength = "50", title = "FirstName is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="LastName">Contact Last Name </label>
+                            @Html.TextBoxFor(model => model.LastName, new { @class = "form-control", name = "LastName", required = "", maxlength = "50", title = "LastName is required." })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Password">Password</label>
+                            @Html.TextBoxFor(model => model.Password, new { maxlength = "50", @class = "form-control", type = "password", name = "Password", required = "", title = "Password is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="ConfirmPassword">Confirm Password</label>
+                            @if (Model != null && !string.IsNullOrEmpty(Model.Password))
+                            {
+                                <input type="password" class="form-control" name="repeatpassword" value="@Model.Password" id="ConfirmPassword" required="" maxlength="50" title="ConfirmPassword is required." onblur="PasswordConfirmation();">
+                            }
+                            else
+                            {
+                                <input type="password" class="form-control" name="repeatpassword" id="ConfirmPassword" required="" maxlength="50" title="ConfirmPassword is required." onblur="PasswordConfirmation();">
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="Email">Email</label>
+                            @Html.TextBoxFor(model => model.Email, new { @class = "form-control", name = "Email", required = "", type = "email", title = "Email-id is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="PhoneNumber">Phone</label>
+                            @Html.TextBoxFor(model => model.PhoneNumber, new { @class = "form-control", name = "PhoneNumber", required = "", @onkeypress = "return formatPhone(this);", maxlength = "16" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="FromDate">Start Date </label>
+                            @Html.TextBoxFor(model => model.FromDate, "{0:MM/dd/yyyy}", new { @required = "required", @class = "form-control " })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="ToDate">End Date </label>
+                            @Html.TextBoxFor(model => model.ToDate, "{0:MM/dd/yyyy}", new { @required = "required", @class = "form-control " })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <br />
+            <div class="card-actionbar">
+                <div class="card-actionbar-row">
+                    @if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+                    {
+                        <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                    }
+                    <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset(); OnComplete(); scrolltop(); ClearSelection();">Clear</button>
+                </div>
+            </div>
+        </div>
+    }
+}
+<script>
+    function DatePicker() {
+        var start = new Date();
+        $('#FromDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            minDate: 0,
+            startDate: start
+        }).on('changeDate', function () {
+            // set the "toDate" start to not be later than "fromDate" ends:
+            $('#ToDate').datepicker('setStartDate', new Date($(this).val()));
+        });
+        $('#ToDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            startDate: start
+        }).on('changeDate', function () {
+            // set the "toDate" start to not be later than "fromDate" ends:
+            $('#FromDate').datepicker('setEndDate', new Date($(this).val()));
+        });
+    }
+    DatePicker();
+    function formatPhone(obj) {
+        var numbers = obj.value.replace(/\D/g, ''),
+         char = { 0: '(', 3: ') ', 6: ' - ' };
+        obj.value = '';
+        for (var i = 0; i < numbers.length; i++) {
+            obj.value += (char[i] || '') + numbers[i];
+        }
+        $("#PhoneNumber").val(obj.value);
+    }
+</script>

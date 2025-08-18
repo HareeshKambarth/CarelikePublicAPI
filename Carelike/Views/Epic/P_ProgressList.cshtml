@@ -1,0 +1,86 @@
+﻿<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+<div class="section-admin container-fluid">
+    <div class="row" style="margin:0;">
+        <div class="col-lg-3 col-xs-12"></div>
+        <div class="col-lg-2 col-sm-2 text-center">
+            <div class="admin-content bg-blue-grey text-light text-center">
+                <span class="counter-icon counter-icon-big icon_cart"></span>
+                @if (ViewBag.TotalCount != null)
+                {
+                    <span class="counter">
+                        @ViewBag.TotalCount
+                    </span>
+                }
+                else
+                {
+                    <span class="counter">0</span>
+                }
+                <h3>Providers</h3>
+            </div>
+        </div>
+        <div class="col-lg-2 col-sm-2 text-center">
+            <div class="admin-content bg-blue-grey text-light text-center">
+                <span class="counter-icon counter-icon-big icon_cart"></span>
+                @if (ViewBag.WoFax != null)
+                {
+                    <span class="counter">
+                        @ViewBag.WoFax
+                    </span>
+                }
+                else
+                {
+                    <span class="counter">0</span>
+                }
+                <h3>W/O Fax</h3>
+            </div>
+        </div>
+        <div class="col-lg-2 col-sm-2 text-center">
+            <div class="admin-content bg-blue-grey text-light text-center">
+                <span class="counter-icon counter-icon-big icon_cart"></span>
+                @if (ViewBag.TotalProgress != null)
+                {
+                    <span class="counter">
+                        @ViewBag.TotalProgress %
+                    </span>
+                }
+                else
+                {
+                    <span class="counter">0 %</span>
+                }
+                <h3>Progress</h3>
+            </div>
+        </div>
+        <div class="col-lg-3 col-xs-12"></div>
+    </div>
+    <div class="row admin text-center" style="margin:0;">
+        <div class="table-responsive table-border">
+            <table id="ProgressTable" class="table order-column hover table-striped">
+                <thead>
+                    <tr>
+                        <th align="center">Day</th>
+                        <th align="center">Date</th>
+                        <th align="center">Added</th>
+                        @*<th align="center">Progress</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (ViewBag.UpdateFaxList != null)
+                    {
+                        foreach (var item in ViewBag.UpdateFaxList)
+                        {
+                            <tr>
+                                <td align="left">@item.DayName</td>
+                                <td align="left">@item.Date</td>
+                                <td align="left">@item.RecordUpdated</td>
+                                @*<td align="left">@item.ProgressRatio %</td>*@
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

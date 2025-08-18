@@ -1,0 +1,225 @@
+﻿@using Carelike.Helper
+@{
+    ViewBag.Title = "ClientDashboard";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+    var roleId = Convert.ToInt32(HttpContext.Current.Session["RoleId"].ToString());
+}
+
+@if (roleId != General.RoleId.SuperAdmin)
+{
+    <link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+    <script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+    <script src="~/Scripts/PieChart/highcharts.js"></script>
+    <script src="~/Scripts/PieChart/no-data-to-display.js"></script>
+    <script src="~/Scripts/PieChart/exporting.js"></script>
+
+    <div class="row CheckActive1" id="Dashboard">
+        <div class="row">
+            <div class="form-group col-lg-12">
+                <label class="col-lg-2 control-label">From Date </label>
+                <div class="col-lg-3">
+                    @Html.TextBox("Startdate", "", new { @class = "form-control", @placeholder = "Start Date" })
+                </div>
+                <label class="col-lg-1 control-label">To Date</label>
+                <div class="col-lg-3">
+                    @Html.TextBox("Enddate", "", new { @class = "form-control", @placeholder = "End Date" })
+                </div>
+                <div class="col-lg-3">
+                    <button class="btn btn-primary btn-lg" onclick="GetCharts();">Go</button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="charts">
+                <div class="col-md-12 col-sm-12">
+                    <h4 class="title">API Usage</h4>
+                    <div id="divColletionChart"></div>
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            GetCharts();
+        });
+
+        $('#Startdate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true
+        });
+        $('#Enddate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true
+        });
+
+        function GetCharts() {
+            var startDate = $("#Startdate").val();
+            var endDate = $("#Enddate").val();
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("GetOverallUsage", "Dashboard")',
+                datatype: 'json',
+                data: { startDate: startDate, endDate: endDate },
+                success: function (result) {
+                    debugger;
+                    var first = result.usageList;
+                    var data = [], labelData = [];
+                    $.each(first, function (key, val) {
+                        var datestring = val.RetrivedOn.replace('(', '');
+                        datestring = datestring.replace(')', '');
+                        datestring = datestring.replace('/', '');
+                        datestring = datestring.replace('Date', '');
+                        var date = new Date(parseInt(datestring));
+                        data.push({ name: date.toDateString(), y: val.UsageTotal });
+                        labelData.push(date.toDateString());
+                    });
+
+                    MonthlyColletionChart(data, labelData);
+                }
+            });
+        }
+
+        function MonthlyColletionChart(series, labelData) {
+            $('#divColletionChart').empty().highcharts({
+                chart: {
+                    type: 'column',
+                    height: 500
+                },
+                title: {
+                    text: 'Api Usage'
+                },
+                subtitle: {
+                    text: ''
+                },
+                xAxis: {
+                    categories: labelData
+                },
+                yAxis: {
+                    title: {
+                        text: 'Total Usage'
+                    }
+                },
+                legend: {
+                    enabled: false
+                },
+                plotOptions: {
+                    line: {
+                        dataLabels: {
+                            enabled: false
+                        }
+                    },
+                    series: {
+                        pointWidth: 40
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">Usage: </td>' + '<td style="padding:0"><b>{point.y:.0f}</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                series: [{
+                    name: 'Usage',
+                    colorByPoint: true,
+                    data: series,
+                    maxPointWidth: 50
+                }]
+            });
+        }
+    </script>
+
+    <!-- Chart -->
+    <script type="text/javascript">
+        $(document).ready(function () {
+            Highcharts.getOptions().colors = Highcharts.map(Highcharts.getOptions().colors, function (color) {
+                return {
+                    radialGradient: {
+                        cx: 0.5,
+                        cy: 0.3,
+                        r: 0.7
+                    },
+                    stops: [
+                        [0, color],
+                        [1, Highcharts.Color(color).brighten(-0.3).get('rgb')] // darken
+                    ]
+                };
+            });
+
+            Highcharts.theme = {
+                chart: {
+                    style: {
+                        fontFamily: "'Roboto Condensed', sans-serif"
+                    }
+                }
+            };
+            Highcharts.setOptions(Highcharts.theme);
+        });
+    </script>
+    
+    if (roleId == General.RoleId.Client)
+    {
+        <script>
+            $(document).ready(function () {
+                if ($("#P_Dashboard")) {
+                    $("#P_Dashboard a").attr("href", "/ClientDashboard/ClientDashboard");
+                    $("#P_Dashboard a").addClass("active");
+                }
+                if ($("#P_9")) {
+                    $("#P_9").hide();
+                }
+                if ($("#P_1")) {
+                    $("#P_1").hide();
+                }
+                if ($("#P_ClientApplication")) {
+                    $("#P_ClientApplication").hide();
+                }
+                if ($("#P_7")) {
+                    $("#P_7").hide();
+                }
+                if ($("#P_ImporterCompany")) {
+                    $("#P_ImporterCompany").hide();
+                }
+
+                if ($("#apigenerator")) {
+                    $("#apigenerator").html("API Generator");
+                }
+                if ($("#P_ResourceProvider")) {
+                    $("#P_ResourceProvider").hide();
+                }
+                if ($("#P_AnalyticsAllbusiness")) {
+                    $("#P_AnalyticsAllbusiness").hide();
+                }
+                if ($("#P_41")) {
+                    $("#P_41").hide();
+                }
+                if ($("#P_39")) {
+                    $("#P_39").hide();
+                }
+                if ($("#P_ApiStats")) {
+                    $("#P_ApiStats").hide();
+                }
+            });
+        </script>
+    }
+}
+else
+{
+    <div class="col-lg-12 text-center">
+        <img src="~/ComingSoon/images/carelikelogo.png" style="" />
+    </div>
+}
+
+

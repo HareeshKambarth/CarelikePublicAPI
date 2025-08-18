@@ -1,0 +1,17 @@
+﻿@model IEnumerable<Carelike.Models.AdminModel.EmailTemplateModel>
+
+<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+<div class="table-responsive">
+    <table id="emailTemplateTable" class="table table-bordered table-striped table-hover" style="width: 100% !important;">
+        <thead>
+            <tr>
+                <th>Email Type</th>
+                <th>Subject</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>

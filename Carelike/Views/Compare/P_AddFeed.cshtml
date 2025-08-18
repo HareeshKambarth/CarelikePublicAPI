@@ -1,0 +1,229 @@
+﻿@model Carelike.Models.AdminModel.StageDataModel
+
+<div class="form-body">
+
+    @if (!string.IsNullOrEmpty(Session["UserId"].ToString()))
+    {
+        using (Ajax.BeginForm("AddFeedData", "Compare", FormMethod.Post, new AjaxOptions { OnComplete = "datatablelist();OnComplete();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data", id = "addFeedForm" }))
+        {
+            @Html.HiddenFor(p => p.FileId)
+            @Html.HiddenFor(p => p.Category)
+            <div class="card">
+                <div class="card-body">
+                    <h3>Provider Detail</h3>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="Name">Admin First name/Contact/Attention</label>
+                                @Html.TextBoxFor(model => model.Name, new { @class = "form-control", name = "Name", required = "", maxlength = "50", title = "Admin Name is required." })
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="Name">First name</label>
+                                @Html.TextBoxFor(model => model.AdminFirstName, new { @class = "form-control", name = "AdminFirstName", maxlength = "50", title = "FirstName is required." })
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="LastName">Last Name</label>
+                                @Html.TextBoxFor(model => model.AdminLastName, new { @class = "form-control", name = "AdminLastName", maxlength = "50", title = "LastName is required." })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="StateLicensedBeds">State Licensed Beds</label>
+                                @Html.TextBoxFor(model => model.StateLicensedBeds, new { @class = "form-control", maxlength = "50", type = "number", title = "StateLicensedBeds is required." })
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="MedicareLicensedBeds">Medicare Licensed Beds</label>
+                                @Html.TextBoxFor(model => model.MedicareLicensedBeds, new { @class = "form-control", maxlength = "50", type = "number", title = "MedicareLicensedBeds is required." })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="LicenseNumber">LicenseNumber</label>
+                                @Html.TextBoxFor(model => model.LicenseNumber, new { @class = "form-control", maxlength = "50", title = "Licensenumber is required." })
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="FacilityId">Facility Id</label>
+                                @Html.TextBoxFor(model => model.FacilityId, new { @class = "form-control", maxlength = "50", title = "Facility Id is required." })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="FacilityId">Website Url</label>
+                                @Html.TextBoxFor(model => model.SWebsiteUrl, new { @class = "form-control", maxlength = "50" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+                    <h3>Physical Address</h3>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="SpAddress">Address</label>
+                                @Html.TextBoxFor(model => model.SpAddress, new { @class = "form-control", name = "SpAddress", title = "Physical address is required." })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="SpCity">City</label>
+                                @Html.TextBoxFor(model => model.SpCity, new { @class = "form-control", name = "SpCity", title = "City is required." })
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="SpState">State </label>
+                                @Html.TextBoxFor(model => model.SpState, "{0:MM/dd/yyyy}", new { @class = "form-control", title = "State is required." })
+                            </div>
+                        </div>
+                       
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="SpCounty">County </label>
+                                @Html.TextBoxFor(model => model.SpCounty, new { @class = "form-control", name = "SpCounty", title = "County is required." })
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="SpZip">Zip </label>
+                                @Html.TextBoxFor(model => model.SpZip, "{0:MM/dd/yyyy}", new { @class = "form-control", title = "Zip is required." })
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+                    <h3>Mailing Address</h3>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="SmAddress">Address</label>
+                                @Html.TextBoxFor(model => model.SmAddress, new { @class = "form-control", title = "Physical address is required." })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="SmCity">City</label>
+                                @Html.TextBoxFor(model => model.SmCity, new { @class = "form-control", title = "City is required." })
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="SmState">State </label>
+                                @Html.TextBoxFor(model => model.SmState, "{0:MM/dd/yyyy}", new { @class = "form-control", title = "State is required." })
+                            </div>
+                        </div>
+                    </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="SmCounty">County</label>
+                                    @Html.TextBoxFor(model => model.SmCounty, new { @class = "form-control", title = "County is required." })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="SmZip">Zip </label>
+                                    @Html.TextBoxFor(model => model.SmZip, "{0:MM/dd/yyyy}", new { @class = "form-control", title = "Zip is required." })
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr />
+                        <h3>Email</h3>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="Email">Email</label>
+                                    @Html.TextBoxFor(model => model.Email, new { @class = "form-control", type = "email", title = "Email is required." })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                            </div>
+                        </div>
+
+                        <hr />
+                        <h3>Phone</h3>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="Phone">Phone</label>
+                                    @Html.TextBoxFor(model => model.Phone, new { @class = "form-control", title = "Phone is required.", @onkeypress = "return formatPhone(this);", maxlength = "16" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="Fax">Fax</label>
+                                    @Html.TextBoxFor(model => model.Fax, new { @class = "form-control", title = "Fax is required.", @onkeypress = "return formatFax(this);", maxlength = "16" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <br />
+                <br />
+                <div class="card-actionbar">
+                    <div class="card-actionbar-row">
+                        <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                        <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset(); OnComplete(); scrolltop(); ClearSelection();">Clear</button>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<script>
+    function OnComplete() {
+        var fileId = $("#FileId").val();
+        fnReset();
+        $("#addFeedModal").modal("hide");
+        $("#hdnFileId").val(fileId);
+        $("#hdnFilterId").val(1);
+    }
+    function formatPhone(obj2) {
+        if (obj2.id == undefined && obj2.value == undefined) {
+            obj2 = obj2[0];
+        }
+        var numbers2 = obj2.value.replace(/\D/g, ''),
+            char2 = { 0: '(', 3: ') ', 6: ' - ' };
+        obj2.value = '';
+        for (var i = 0; i < numbers2.length; i++) {
+            obj2.value += (char2[i] || '') + numbers2[i];
+        }
+        $("#" + obj.id).val(obj.value);
+    }
+    function formatFax(obj1) {
+        if (obj1.id == undefined && obj1.value == undefined) {
+            obj1 = obj1[0];
+        }
+        var numbers1 = obj1.value.replace(/\D/g, ''),
+            char1 = { 0: '(', 3: ') ', 6: ' - ' };
+        obj1.value = '';
+        for (var i = 0; i < numbers1.length; i++) {
+            obj1.value += (char1[i] || '') + numbers1[i];
+        }
+        $("#" + obj.id).val(obj.value);
+    }
+</script>

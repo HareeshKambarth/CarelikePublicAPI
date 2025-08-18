@@ -1,0 +1,271 @@
+﻿@{
+    ViewBag.Title = "Application";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<style>
+    .dt-body-center{text-align:center;}
+    .dt-head-center {text-align: center;}
+</style>
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divEdit">
+        <div class="form-title">
+            <h4>Application</h4>
+            <span class="pull-right" onclick="showList();"><i class="fa fa-list" aria-hidden="true"></i></span>
+        </div>
+        <div class="form-body">
+            <div id="P_Main">
+                @Html.Partial("P_Main")
+            </div>
+        </div>
+    </div>
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4>Application Listing</h4>
+                @if (ViewBag.RightAdd == "True")
+                {
+                    <span class="pull-right" onclick="showEdit();"><i class="fa fa-plus-circle" aria-hidden="true"></i></span>
+                }
+            </div>
+            <div class="form-body">
+                <div id="P_List">
+                    @Html.Partial("P_List")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        datatablelist();
+        OnComplete();
+    });
+
+    function onBegin() { }
+    function editcharCount() { }
+    function SetActiveDeactive(id, active) {
+        var msg = "activate";
+        if (active === 'Y') {
+            msg = "de-activate";
+        }
+        var cnf = "Activation";
+        if (active === 'Y') {
+            cnf = "De-activation";
+        }
+        $.confirm({
+            'title': '' + cnf + ' Confirmation',
+            'message': 'Are you sure, you want to ' + msg + ' this application?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            url: '@Url.Action("SetActiveDeactive")',
+                            datatype: 'html',
+                            data: { AppId: id },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                ShowSuccess("Application " + msg + "d successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    };
+
+    function Ondelete(uid) {
+        $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this application?',
+            'buttons': {
+                'Yes': {
+                    'class': 'blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("Delete")',
+                            data: { AppId: uid },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                fnReset();
+                                OnComplete();
+                                ShowSuccess("Application deleted successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+    function OnComplete() {
+        fnReset();
+        showList();
+    }
+
+    function clearClient() {
+        return false;
+    }
+
+    function clearTextarea() {
+        $('#textarea_desc').text('');
+        $('#textarea_desc').text('Characters left: 200');
+    }
+
+    function showList() {
+        $("#divEdit").hide();
+        $("#divList").show();
+        //alert('add');
+        //$('#userFile').add(Attr, 'required');
+    }
+
+    function showEdit() {
+        $("#divEdit").show();
+        $("#divList").hide();
+    }
+
+    function removeRequired() {
+        //alert('remove');
+        //$('#userFile').removeAttr('required');
+    }
+
+    function checkApplicationname() {
+        var appName = document.getElementById("AppName").value;
+        if (appName !== "") {
+            $.ajax({
+                type: 'Get',
+                url: '@Url.Action("CheckApplicationnamevalidation")',
+                datatype: 'html',
+                data: { cApplicationName: appName },
+                success: function (i) {
+                    var flag = i.flag;
+                    if (flag === true) {
+                        document.getElementById("AppName").value = "";
+                        ShowError("This Application name is already exist. Please try another.");
+                    }
+                }
+            });
+        }
+    }
+
+    function DeleteAll() {
+        var ApplicationsIds = getCheckedBoxes("chk_checkbox");
+        if (ApplicationsIds === "") {
+            ShowError('Please select Applications to delete. :(');
+            return false;
+        }
+
+        $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete these selected Applications?',
+            'buttons': {
+                'Yes': {
+                    'class': 'blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("DeleteAll")',
+                            data: { AppIds: ApplicationsIds },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                fnReset();
+                                OnComplete();
+                                ShowSuccess("Selected Applications deleted successfully. :)");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'gray ink-reaction',
+                    'action': function () {
+                    }
+                }
+            }
+        });
+        return true;
+    }
+
+    function getCheckedBoxes(chkboxName) {
+        var checkboxes = document.getElementsByClassName(chkboxName);
+        var checkboxesChecked = "";
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].checked) {
+                checkboxesChecked = checkboxesChecked + (checkboxes[i].id.replace('chk_', '')) + ',';
+            }
+        }
+        return checkboxesChecked;
+    }
+</script>
+
+<!-- Paging , Document ready  OnComplete  -->
+<script type="text/javascript">
+
+    function datatablelist() {
+        $('#errormsg').empty();
+        $("#datatable2").dataTable().fnDestroy();
+        $('#datatable2').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+               { 'bSortable': false, 'aTargets': [0,1,2,3] },               
+               { 'className': "dt-body-center", "targets": [1, 2, 3] },
+               { 'className': "dt-head-center", "targets": [1, 2, 3] }
+            ],            
+            "aoColumns": [
+            { "sWidth": "25%" },
+            { "sWidth": "25%" },            
+            { "sWidth": "25%" },
+            { "sWidth": "25%" }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push();
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("fnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#datatable2").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>

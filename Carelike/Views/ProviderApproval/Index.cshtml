@@ -1,0 +1,212 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+<style>
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+
+    #datatable2 thead tr th:first-child,
+    #datatable2 tbody tr td:first-child {
+        max-width: 50vw;
+        overflow: auto !important;
+    }
+
+    .mt-2 {
+        margin-top: 15px;
+    }
+</style>
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h3 class="title1">Provider Profile Approval</h3>
+            </div>
+            <div class="form-body">
+                <div class="row">
+                    <div class="col-md-4 form-group mt-2">
+                        @Html.DropDownList("profileDefinationId", (IEnumerable<SelectListItem>)ViewBag.FacilityTypeList, "All", new { @name = "profileDefinationId", @id = "profileDefinationId",
+                       @class = "form-control" })
+                    </div>
+                    <div class="col-md-4 mt-2">
+                        <select id="profileStatus" name="profileStatus" class="form-control">
+                            <option value="pending" selected>Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mt-2">
+                        @Html.TextBox("FromDate", "", new { @class = "form-control", @placeholder = "Start Date", @autocomplete = "off" })
+                    </div>
+                    <div class="col-md-4 mt-2">
+                        @Html.TextBox("ToDate", "", new { @class = "form-control", @placeholder = "End Date", @autocomplete = "off" })
+                    </div>
+                    <div class="col-md-4 mt-2">
+                        <button type="button" class="btn btn-primary" onclick="DataTableWithPaging()"> Search</button>
+                        <button type="button" class="btn btn-default" onclick="fnClear()"> Clear</button>
+                    </div>
+                </div>
+                <div id="P_List" class="clearfix margin-top">
+                    <div class="table-responsive table-border">
+                        <table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">
+                            <thead>
+                                <tr>
+                                    <th>Select</th>
+                                    <th>ProviderId</th>
+                                    <th>Provider</th>
+                                    <th>Profile</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="approveTable"></tbody>
+                        </table>
+                    </div>
+                    <style>
+                        .circle {
+                            text-align: center;
+                        }
+                    </style>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <button class='btn btn-success' type='button' onclick='fnApprove(true)'> Approve</button>
+                        <button class='btn btn-danger' type='button' onclick='fnApprove(false)'> Reject</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        DataTableWithPaging();
+        DatePicker();
+
+
+    });
+
+    function fnClear() {
+        $('#profileDefinationId').val('');
+        $('#profileStatus').val('pending');
+        $('#FromDate').val('');
+        $('#FromDate').datepicker('setDate', '');
+        $('#ToDate').val('');
+        $('#ToDate').datepicker('setDate', '');
+
+    }
+
+     function DataTableWithPaging() {
+        var table = $('#datatable2').DataTable();
+        table.destroy();
+        $("#datatable2").show();
+        var table = $('#datatable2').dataTable({
+            "filter": true,
+
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bFilter": true,
+            "bInfo": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "searching": true,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("fnPagination")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "profileDefinationId", "value": $('#profileDefinationId').val() });
+                aoData.push({ "name": "profileStatus", "value": $('#profileStatus').val() });
+                aoData.push({ "name": "fromDate", "value": $('#FromDate').val() });
+                aoData.push({ "name": "toDate", "value": $('#ToDate').val() });
+
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("fnPagination")",
+                    "data": aoData,
+                    "success": function (sb) {
+
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    function saveApproveFlag(Ids, isApproved ) {
+        $.ajax({
+            url: '/ProviderApproval/saveApproval',
+            "type": "POST",
+            data: {
+                Ids: Ids, isApproved: isApproved
+            },
+            datatype: 'json',
+            error: function () {
+                ShowError('Some error occured. :(');
+                return false;
+            },
+            success: function (data) {
+                if (data.updatedRecords > 0) {
+                    DataTableWithPaging();
+                    ShowSuccess(`Record${(data.updatedRecords > 1 ? 's' : '')} updated successfully!!!`);
+                }
+            }
+        });
+    }
+
+    function fnApprove(isApproved) {
+        var Ids = Array.from($('[name="approvedflag"]')).filter(e => e.checked == true).map(e => e.id);
+        saveApproveFlag(Ids, isApproved);
+    }
+
+    function DatePicker() {
+        var start = new Date();
+        $('#FromDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            //minDate: 0,
+            //startDate: start
+        }).on('changeDate', function () {
+            // set the "toDate" start to not be later than "fromDate" ends:
+            $('#ToDate').datepicker('setStartDate', new Date($(this).val()));
+        });
+        $('#ToDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            //startDate: start,
+            maxDate: start,
+        }).on('changeDate', function () {
+            $('#FromDate').datepicker('setEndDate', new Date($(this).val()));
+        });
+    }
+
+</script>

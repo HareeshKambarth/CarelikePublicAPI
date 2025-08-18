@@ -1,0 +1,120 @@
+﻿@{
+    ViewBag.Title = "RatingsReport";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<style>
+    .form-body {
+        padding: 1em 2em;
+    }
+
+    .modal .row {
+        margin: 0 0;
+    }
+
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+</style>
+<style>
+    .filledstar {
+        color: darkgoldenrod;
+    }
+
+    .emptystar {
+        color: lightgray;
+    }
+</style>
+<div class="forms CheckActive1" id="ReviewReport">
+    <div class="form-grids row">
+        <h3 class="title1">Ratings Report</h3>
+        <div class="blank-page widget-shadow scroll" id="divList">
+
+            <div class="form-body">
+
+                <div id="P_List">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        GetFilteredList();
+    });
+
+    function GetFilteredList() {
+
+
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetRatingsData")',
+            datatype: 'Json',
+            data: {},
+            success: function (Data) {
+                var str = '<div class="table-responsive table-border"><table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">' +
+                   ' <thead><tr><th >Name</th><th >Category</th><th>Overall Rating</th><th>Health Insapection Rating</th><th>QM Rating</th><th>Staffing Rating</th><th>RN Staff Rating</th></tr></thead>' +
+                   '<tfoot><tr><th >Name</th><th >Category</th><th>Overall Rating</th><th>Health Insapection Rating</th><th>QM Rating</th><th>Staffing Rating</th><th>RN Staff Rating</th></tr></tfoot><tbody>';
+                $.each(Data, function (index, val) {
+                    str += '<tr><td >' + val[0].DBAName + '</td><td >' + val[0].DBAName + '</td>' + FilterRatings(val) + '</tr>';
+                });
+                str += '</tbody></table></div>';
+                $('#P_List').html(str);
+
+
+
+                $("#datatable2").DataTable();
+            }
+        });
+    }
+
+    function FilterRatings(_array) {
+        var _overall = 0;
+        var _hi = 0;
+        var _qm = 0;
+        var _sr = 0;
+        var _rn = 0;
+        $.each(_array, function (i, val) {
+            if (val.QuestionId == 33) {
+                _overall = parseInt(val.PropertyDecimal);
+            }
+            if (val.QuestionId == 89) {
+                _hi = parseInt(val.PropertyDecimal);
+            }
+            if (val.QuestionId == 354) {
+                _qm = parseInt(val.PropertyDecimal);
+            }
+            if (val.QuestionId == 355) {
+                _sr = parseInt(val.PropertyDecimal);
+            }
+            if (val.QuestionId == 361) {
+                _rn = parseInt(val.PropertyDecimal);
+            }
+        });
+
+        return '<td>' + fnCreateStar(_overall) + '</td><td>' + fnCreateStar(_hi) + '</td><td>' + fnCreateStar(_qm) + '</td><td>' + fnCreateStar(_sr) + '</td><td>' + fnCreateStar(_rn) + '</td>';
+    }
+
+    function fnCreateStar(count) {
+        var str = '';
+        for (var i = 0; i < 5; i++) {
+            if (i <= count) {
+                str += '<i class="fa fa-star filledstar"></i>';
+            }
+            else {
+                str += '<i class="fa fa-star emptystar"></i>';
+            }
+        }
+        return str;
+    }
+
+</script>

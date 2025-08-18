@@ -1,0 +1,135 @@
+﻿@{
+    ViewBag.Title = "SearchProvider";
+    Layout = "~/Views/Shared/_WhitelistLayout.cshtml";
+}
+
+<div class="CheckActive1 container-fluid search" id="SearchParty">
+    <input type="hidden" id="hdnReqCount" value="@ViewBag.RequestCount" />
+    <div id="divEdit">
+        <div class="col-lg-12">
+            <div class="title">Search Criteria</div>
+            <span>(Click below to search more criteria)</span>
+            <div id="P_Main">
+                @Html.Partial("P_SearchParty")
+            </div>
+        </div>
+
+        <div id="divList" style="display:none;">
+            <div class="col-md-12">
+                <div class="card col-md-12">
+                    <div id="P_List">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="providerRemovalModal" tabindex="-1" role="dialog" aria-labelledby="providerRemovalModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="providerRemovalModalLabel">Flag for Removal</h4>
+                    <input type="hidden" id="hdnRemovalPartyId" />
+                </div>
+                <div class="modal-body">
+                    <div class="row data">
+                        <div class="col-md-4"><label>Type of Reason</label></div>
+                        <div class="col-md-8">
+                            <select class="form-control" id="ddlReason">
+                                <option value="1">This business has closed</option>
+                                <option value="2">This is duplicate listing</option>
+                                <option value="4">Provider has moved</option>
+                                <option value="3">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row data">
+                        <div class="col-md-4"><label>Explain in Detail</label></div>
+                        <div class="col-md-8"><textarea rows="5" id="txtDescription"></textarea></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">CLOSE</button>
+                    <button type="button" class="btn btn-primary" onclick="SendRemovealRequest();">SUBMIT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="disclaimer search-bar">
+        <div class="col-lg-12" style="padding:0;">
+            HealthLink Dimensions obtains provider information from State and Federal sources which are typically updated 3-4 times per year.
+            HealthLink Dimensions has developed a hierarchy of data acceptance rules making the primary data authority the provider
+            themselves and secondarily, State and Federal sources. To mitigate risks,
+            Healthlink Dimensions will not make any exceptions to these rules. Therefore,
+            it is always best to encourage the provider to claim and update their business listing
+            on our website at   <a href="https://healthlinkdimensions.com/join-the-network/" target="_blank">https://healthlinkdimensions.com/join-the-network/</a>.
+            Providers who claim their listing can add additional information about their business including,
+            but not limited to, specialty services offered, forms of payment accepted, languages spoken,
+            experience and credentials, and more. The data added by a provider is the highest quality therefore,
+            it behooves all parties involved for the provider to login and claim their listing. In the event a valid change
+            request is for a listing claimed by a provider, a good faith effort will be made to contact the provider to validate or,
+            to login and update their listing.
+            <br />
+            <br />
+            Healthlink Dimensions will typically update data elements not available through State and Federal sources, such as website URL’s, additional phone numbers and email addresses and will update the listing once that data is vetted. Healthlink Dimensions appreciates all efforts to improve the database and all changes will be considered.
+        </div>
+    </div>
+</div>
+
+<style>
+    .showNotification {
+    }
+
+    .notChild {
+        background: #FFFF00;
+        display: inline-block;
+        float: right;
+        margin-top: 15px;
+        padding: 7px;
+    }
+
+        .notChild a {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+</style>
+
+<script>
+    $(document).ready(function () {
+        var reqCount = $("#hdnReqCount").val();
+        if (reqCount != "" && reqCount != "0") {
+            $("#divNot").html("<div class='notChild'><a href='../SearchParty/Continue'>See your " + reqCount + " recent modification requests<a/></div>");
+        }
+    });
+
+    function SetPartyId(partyId) {
+        $("#providerRemovalModal").modal("show");
+        $("#hdnRemovalPartyId").val(partyId);
+    }
+
+    function SendRemovealRequest() {
+        var reason = $("#ddlReason").val();
+        var description = $("#txtDescription").val();
+        var providerId = $("#hdnRemovalPartyId").val();
+        if (providerId != '' && reason != '') {
+            $.ajax({
+                type: 'get',
+                url: '@Url.Action("SendRemovealRequest")',
+                datatype: 'json',
+                data: { providerId: providerId, reason: reason, description: description },
+                success: function (data) {
+                    ShowSuccess('Successfully send removal request :(');
+                    $("#providerRemovalModal").modal("hide");
+                    $("#txtDescription").val("");
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                }
+            });
+        } else {
+            ShowError('Please fill all details. :(');
+        }
+    }
+</script>

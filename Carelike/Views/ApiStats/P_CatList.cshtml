@@ -1,0 +1,127 @@
+﻿@using Carelike.Models.AdminModel;
+@{
+    int total = 0;
+    int noOfRows = 1;
+    Random rand = new Random();
+    IEnumerable<MsCategoryBoxModel> boxModel = new List<MsCategoryBoxModel>();
+    IEnumerable<MsCategoryBoxModel> tempBoxModel = new List<MsCategoryBoxModel>();
+    IEnumerable<MsCategoryBoxModel> tempGroupBoxModel = new List<MsCategoryBoxModel>();
+    IEnumerable<MsCategoryGroupBoxModel> groupBoxModel = new List<MsCategoryGroupBoxModel>();
+    if (ViewBag.ApiHitData != null)
+    { boxModel = ViewBag.ApiHitData; }
+    if (ViewBag.CategoryGroup != null)
+    { groupBoxModel = ViewBag.CategoryGroup; }
+
+    string[] colors = { "bg-blue", "bg-red", "bg-dark-blue", "bg-green", "bg-yellow", "bg-purple", "bg-dark-green", "bg-orange", "bg-android", "bg-behance", "bg-css3", "bg-delicious", "bg-deviantart", "bg-digg", "bg-dribbble", "bg-dropbox", "bg-drupal", "bg-facebook", "bg-flickr", "bg-google-plus", "bg-google-wallet", "bg-hacker-news", "bg-html5", "bg-instagram", "bg-jsfiddle", "bg-lastfm", "bg-linkedin", "bg-paypal", "bg-pinterest", "bg-share-alt", "bg-skype", "bg-slideshare", "bg-soundcloud", "bg-spotify", "bg-stack-exchange", "bg-stack-overflow", "bg-stumbleupon", "bg-tumblr", "bg-twitch", "bg-twitter", "bg-vimeo-square", "bg-vine", "bg-vk", "bg-windows", "bg-wordpress", "bg-xing", "bg-yahoo", "bg-yelp", "bg-youtube", "bg-rss", "bg-cloud" };
+    //if (ViewBag.TotalCount != null)
+    //{
+    //    total = ViewBag.TotalCount;
+    //    //try
+    //    //{
+    //    //    double divs = total / 6;
+    //    //    noOfRows = Convert.ToInt32(Math.Ceiling(divs));
+    //    //}
+    //    //catch { }
+    //}
+}
+<style>
+    /*.admin-content{padding:12px !important;}*/
+    .borderright {
+        border-right: 10px solid darkblue;
+    }
+
+    .margintop {
+        margin: 0;
+    }
+
+    .admin-content {
+        padding: 12px;
+        height: 89px;
+    }
+</style>
+<div class="section-admin container-fluid">
+    <div class="row" style="margin:0;">
+        <div class="col-lg-5 col-xs-12"></div>
+        <div class="col-lg-2 col-sm-2 text-center">
+            <div class="admin-content bg-blue-grey text-light text-center">
+                <span class="counter-icon counter-icon-big icon_cart"></span>
+                @if (ViewBag.TotalCount != null)
+                {
+                    <span class="counter">
+                        @ViewBag.TotalCount
+                    </span>
+                }
+                else
+                {
+                    <span class="counter">0</span>
+                }
+                <h3>Total</h3>
+            </div>
+        </div>
+        <div class="col-lg-5 col-xs-12"></div>
+    </div>
+    <div class="row admin text-center" style="margin:0;">
+        @if (ViewBag.CategoryGroup != null)
+        {
+            foreach (var groupItem in ViewBag.CategoryGroup)
+            {
+                int index = rand.Next(colors.Length);
+                <div class="row admin text-center">
+                    <div class="col-lg-2 col-sm-6 borderright">
+                        <div class="admin-content bg-blue-grey text-light text-center">
+                            <span class="counter-icon counter-icon-big icon_cart"></span>
+                            <span class="counter">@groupItem.GroupSearchCount</span>
+                            <h3>@groupItem.CategoryGroupName</h3>
+                        </div>
+                    </div>
+                    <div class="col-lg-10">
+                        @if (ViewBag.ApiHitData != null)
+                        {
+                            {
+                                tempBoxModel = boxModel.Where(p => p.CategoryGroupName == groupItem.CategoryGroupName).ToList();
+                                total = tempBoxModel.Count();
+                                double divs = total / 5;
+                                noOfRows = Convert.ToInt32(Math.Ceiling(divs));
+                            }
+
+                            for (int divitem = 0; divitem <= noOfRows; divitem++)
+                            {
+                                <div class="row margintop">
+                                    @{
+                                        tempGroupBoxModel = tempBoxModel.Skip(divitem * 5).Take(5).ToList();
+                                    }
+
+                                    @foreach (var item in tempGroupBoxModel)
+                                    {
+                                        int index1 = rand.Next(colors.Length);
+                                        <div class="col-lg-2 col-sm-6">
+                                            <div class="admin-content @colors[index1] text-light text-center">
+                                                <span class="counter-icon counter-icon-big icon_cart"></span>
+                                                <a href="javascript:void(0);" onclick="ShowDetail('@item.CategoryName');"><span class="counter">@item.SearchCount</span></a>
+                                                <h5>@item.CategoryName</h5>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+<script>
+    function ShowDetail(categoryName) {
+        if (categoryName != '') {
+            window.detailDatatableList(categoryName);
+            $('#detailModal').modal('show');
+            //var width = $(window).width() - 200;
+            $('#detailModal').find(".modal-lg").css('width', '66%');
+            //$('#detailModal').find(".modal-body").css('margin-top', '0');
+            $('#detailModal').find(".modal-body").css('max-height', '850px');
+            $('#detailModal').find(".modal-body container").css('max-height', '850px');
+            $('#detailModal').find(".modal-body container").css('overflow-y', 'scroll');
+        }
+    }
+</script>

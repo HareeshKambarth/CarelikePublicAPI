@@ -1,0 +1,63 @@
+﻿@model Carelike.Models.AdminModel.UserModel
+
+<div class="table-responsive">
+    <table id="datatable3" class="table order-column hover table-striped">
+        <thead>
+            <tr>
+                <th>Application Name</th>
+                <th>Application Logo</th>
+                <th>Direct Login</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.LstDirectLogins)
+            {
+                <tr>
+                    <td>@item.ApplicationName</td>
+                    @if (!string.IsNullOrEmpty(item.AppLogo))
+                    {
+                        <td> <img src="@item.AppLogo" alt="Img" style="height: 50px; width: 50px; border: 1px solid #D8D8D8;"/> </td>
+                    }
+                    else
+                    {
+                        <td>  <img src="~/images/default.png" style="height: 50px; width: 50px; border: 1px solid #D8D8D8;" />  </td>
+                    }
+                    @*@if (!string.IsNullOrEmpty(item.ApplicationLink))
+                    {
+                        <td>@item.ApplicationLink</td>
+                    }
+                    else
+                    {
+                        <td>
+                            Application Link not found
+                        </td>
+                    }*@
+
+                    @if (!string.IsNullOrEmpty(item.ApplicationLink))
+                    {
+                        <td>
+                            <a href="@item.DirectLoginlink">
+                                <span class="glyphicon glyphicon-log-in" style="font-size: 18px;"></span>
+                            </a>
+                        </td>
+                    }
+                    else
+                    {
+                        <td>
+                            Unable to get direct login url.
+                        </td>
+                    }
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<style>
+    .demo-icon-hover {
+        line-height: 32px;
+        padding: 8px;
+        padding-left: 10px;
+        text-align: center;
+    }
+</style>

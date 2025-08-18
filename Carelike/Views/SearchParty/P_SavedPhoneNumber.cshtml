@@ -1,0 +1,70 @@
+﻿@model Carelike.Models.AdminModel.PartyPhoneList
+<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 Phones" id="divPhone_@Model.PhoneId">
+    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+        <div class="form-group">
+            <label for="phoneType_@Model.PhoneId" class="col-sm-4 control-label">Purpose</label>
+            <div class="col-sm-8" style="padding-right:0;">
+                <select name="phoneType" id="phoneType_@Model.PhoneId" class="form-control">
+                    @if (Model.PhoneTypeId == 1)
+                    {
+                        <option value="1" selected="selected">General</option>
+                    }
+                    else
+                    {
+                        <option value="1">General</option>
+                    }
+                    @if (Model.PhoneTypeId == 2)
+                    {
+                        <option value="2" selected="selected">Phone</option>
+                    }
+                    else
+                    {
+                        <option value="2">Phone</option>
+                    }
+                    @if (Model.PhoneTypeId == 3)
+                    {
+                        <option value="3" selected="selected">Mobile</option>
+                    }
+                    else
+                    {
+                        <option value="3">Mobile</option>
+                    }
+                    @if (Model.PhoneTypeId == 4)
+                    {
+                        <option value="4" selected="selected">Fax</option>
+                    }
+                    else
+                    {
+                        <option value="4">Fax</option>
+                    }
+                    @if (Model.PhoneTypeId == 5)
+                    {
+                        <option value="5" selected="selected">Intake Fax</option>
+                    }
+                    else
+                    {
+                        <option value="5">Intake Fax</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+        <div class="form-group">
+            <label for="txtPhone_@Model.PhoneId" class="col-sm-4 control-label">Phone Number</label>
+            <div class="col-sm-8">
+                <input type="hidden" id="hdnIsStagePhone_@Model.PhoneId" value="false" />
+                <input type="text" id="txtPhone_@Model.PhoneId" class="form-control formatPhone" value="@Model.PhoneNumber" onkeypress="return formatPhone(this);">
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+        <div class="form-group">
+            <label for="txtExtension_@Model.PhoneId" class="col-sm-4 control-label">Extension</label>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" id="txtExtension_@Model.PhoneId" value="@Model.Extension">
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</div>

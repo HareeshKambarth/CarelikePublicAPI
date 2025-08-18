@@ -1,0 +1,64 @@
+﻿<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="FeedDate">Feed Date</label>
+                    @*@Html.TextBox("FeedDate", "", new { @class = "form-control", @placeholder = "Feed Date", required = "required", onchange = "datatablelist();" })*@
+                    @Html.TextBox("Startdate", "", new { @class = "form-control", @placeholder = "Start Date" })
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="FeedDate">Feed Date</label>
+                    @Html.TextBox("Enddate", "", new { @class = "form-control", @placeholder = "End Date" })
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <button class="btn btn-primary btn-lg" onclick="GetBoxCount();">Go</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<script src="/Content/carelike/js/bootstrap-datepicker.js"></script>
+<script>
+    function DatePicker() {
+        var date = new Date();
+        var today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        //$('#FeedDate').datepicker({
+        //    todayBtn: "linked",
+        //    keyboardNavigation: false,
+        //    forceParse: false,
+        //    calendarWeeks: true,
+        //    autoclose: true,
+        //    format: "mm/dd/yyyy",
+        //    todayHighlight: true
+        //});
+        //$('#FeedDate').datepicker('setDate', today);
+    }
+
+    $('#Startdate').datepicker({
+        todayBtn: "linked",
+        keyboardNavigation: false,
+        forceParse: false,
+        calendarWeeks: true,
+        autoclose: true,
+        format: "mm/dd/yyyy",
+        todayHighlight: true,
+        setDate: today
+    });
+    $('#Enddate').datepicker({
+        todayBtn: "linked",
+        keyboardNavigation: false,
+        forceParse: false,
+        calendarWeeks: true,
+        autoclose: true,
+        format: "mm/dd/yyyy",
+        todayHighlight: true,
+        setDate: today
+    });
+</script>

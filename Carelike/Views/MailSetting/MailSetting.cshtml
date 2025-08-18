@@ -1,0 +1,68 @@
+﻿
+@{
+    ViewBag.Title = "MailSetting";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divEdit">
+        <div class="form-title">
+            <h4>Email Setting</h4>
+        </div>
+        <div class="form-body">
+            <div id="P_Main">
+                @Html.Partial("P_Main")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        SetMailSettingsData("1");
+    });
+
+    function SetMailSettingsData(id) {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("SetMailSettingsData", "MailSetting")',
+            datatype: 'json',
+            data: { id: id },
+            success: function (result) {
+                var data = result.MailList;
+                var flag = 0;
+                $.each(data, function (key, val) {
+                    flag = 1;
+                    document.getElementById('FromName').value = val.FromName;
+                    document.getElementById('UserName').value = val.UserName;
+                    document.getElementById('Password').value = val.Password;
+                    document.getElementById('ServerHost').value = val.ServerHost;
+                    document.getElementById('ServerPort').value = val.ServerPort;
+
+                    if (val.SSL === true) {
+                        document.getElementById('Ssl').checked = true;
+                    }
+                    if (val.SRA === true) {
+                        document.getElementById('Sra').checked = true;
+                    }
+                });
+
+                if (flag === 0) {
+                    clearcheckbox();
+                    document.getElementById('FromName').value = '';
+                    document.getElementById('FromEmail').value = '';
+                    document.getElementById('UserName').value = '';
+                    document.getElementById('Password').value = '';
+                    document.getElementById('ServerHost').value = '';
+                    document.getElementById('ServerPort').value = '';
+                }
+            }
+        });
+    }
+
+    function clearcheckbox() {
+        document.getElementById('Ssl').checked = false;
+        document.getElementById('Sra').checked = false;
+    }
+</script>
+

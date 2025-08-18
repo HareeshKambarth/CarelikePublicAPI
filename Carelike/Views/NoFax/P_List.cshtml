@@ -1,0 +1,26 @@
+﻿<div class="table-responsive">
+    <table id="tblNoFax" class="table table-bordered table-striped table-hover" style="width:100% !important;">
+        <thead>
+            <tr>
+                <th align="center">ID</th>
+                <th align="center">Name</th>
+                <th align="center">Address</th>
+                <th align="center">Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.ProviderList != null)
+            {
+                foreach (var item in ViewBag.ProviderList)
+                {
+                    <tr>
+                        <td align="center">@item.CarelikeProviderID</td>
+                        <td align="center">@item.DBAName</td>
+                        <td align="left">@item.PhysicalAddressStreet, @item.PhysicalAddressCity, @item.PhysicalAddressState - @item.PhysicalAddressZip</td>
+                        <td align="center">@item.Phone</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

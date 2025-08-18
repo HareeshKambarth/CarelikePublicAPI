@@ -1,0 +1,251 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+
+    <title>CareLike</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+    <!-- Bootstrap Core CSS -->
+    <link href="~/Content/carelike/css/bootstrap.css" rel='stylesheet' type='text/css' />
+    <!-- Custom CSS -->
+    <link href="~/Content/carelike/style.css" rel='stylesheet' type='text/css' />
+    <!-- font CSS -->
+    <!-- font-awesome icons -->
+    <link href="~/Content/carelike/css/font-awesome.css" rel="stylesheet">
+    <!-- //font-awesome icons -->
+    <!-- js-->
+    <script src="~/Content/carelike/js/jquery-1.11.1.min.js"></script>
+    <script src="~/Content/carelike/js/modernizr.custom.js"></script>
+    <!--webfonts-->
+    <link href='//fonts.googleapis.com/css?family=Roboto+Condensed:400,300,300italic,400italic,700,700italic' rel='stylesheet' type='text/css'>
+    <!--//webfonts-->
+    <!--animate-->
+    <link href="~/Content/carelike/css/animate.css" rel="stylesheet" type="text/css" media="all">
+    <script src="~/Content/carelike/js/wow.min.js"></script>
+    <script>
+        new WOW().init();
+    </script>
+    <!--//end-animate-->
+    <!-- Metis Menu -->
+    <script src="~/Content/carelike/js/metisMenu.min.js"></script>
+    <script src="~/Content/carelike/js/custom.js"></script>
+    <link href="~/Content/carelike/custom.css" rel="stylesheet">
+    <!--//Metis Menu -->
+
+</head>
+<body class="cbp-spmenu-push cbp-spmenu-push-toright" onload="startTime()">
+    <div class="main-content">
+        <!--left-fixed -navigation-->
+        <!--left-fixed -navigation-->
+        <!-- header-starts -->
+        <div class="sticky-header header-section ">
+            <div class="header-left">
+                <!--toggle button start-->
+                <!--toggle button end-->
+                <!--logo -->
+                <div class="logo"> <a href="#"> <img alt="Home" src="~/Content/carelike/images/logo.png" /> </a> </div>
+                <!--//logo-->
+                <div class="clearfix"> </div>
+            </div>
+            <h3 style="padding:20px 10px; display:inline-block;">Category Fill Rate</h3>
+            <div class="header-right">
+
+                <!--notification menu end -->
+                <div class="profile_details" style="padding:20px 10px">
+                    <form>
+                        <label id="txt">10/6/2017 04:52 PM</label>
+                    </form>
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+            <div class="clearfix"> </div>
+        </div>
+        <!-- //header-ends -->
+        <!-- main content start-->
+        <div id="page-wrapper">
+            <div class="main-page">
+                <div class="blank-page widget-shadow scroll" id="style-2 div1">
+                    <div style="text-align: center;" class="text-center clearfix">Overall Fill Percentage of requested Categories & Questions:&nbsp;<strong>0</strong>%</div><br />
+                    <p><b>Individual Breakups By Category</b></p>
+                    <div class="clearfix">
+                        <form class="form-horizontal">
+                            <input type="hidden" id="APIID" name="APIID" value="@ViewBag.APIID" />
+                            @foreach (var item in ViewBag.CateogryList)
+                            {
+                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label for="@item.Value">
+                                            <input data-val="true" id="@item.Value" name="ProfileDefinitoinIdstr" type="checkbox" onclick="fnChangeData();">
+                                            @item.Text &nbsp;<span id="catrate_@item.Value">0</span><span>%</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            }
+                        </form>
+                    </div>
+                    <div id="accordion" class="accordion">
+                        <div class="card m-b-0" id="accordianparent">
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!--footer-->
+        <div class="footer">
+            <p>&copy; 2017 CareLike. All Rights Reserved.</p>
+        </div>
+        <!--//footer-->
+    </div>
+    <div id="dvLoading" style="display: none;">
+        <div style="width: 100%; height: 100%; z-index: 10000; position: fixed; top: 0; left: 0; float: left; background-color: #333333; opacity: 0.9;">
+            <div style="margin: 15% auto;width: 350px;white-space: nowrap;text-align: center;z-index: 1000;">
+                <span style="text-align: center;">
+                    <img src="/Content/images/loading.gif" style="width:50%;height:100%;background:#fff;" alt="">
+                </span>
+            </div>
+        </div>
+    </div>
+    <!-- Classie -->
+    <script src="~/Content/carelike/js/classie.js"></script>
+    <script>
+        $(document).ajaxStart(function () {
+            $("#dvLoading").css("display", "block");
+        });
+
+        $(document).ajaxComplete(function () {
+            $("#dvLoading").css("display", "none");
+        });
+
+        function fnChangeData() {
+            var ProfileDefinitoinIdstr = '';
+            $.each($('input[name="ProfileDefinitoinIdstr"]:checked'), function (index, val) {
+                if (ProfileDefinitoinIdstr.length > 0) {
+                    ProfileDefinitoinIdstr += ',' + val.id;
+                }
+                else {
+                    ProfileDefinitoinIdstr = val.id;
+                }
+            });
+
+
+            $.ajax({
+                type: "Get",
+                url: '/CategoryFillrate/GetCategoryData',
+                data: { apiId: $('#APIID').val(), ProfileDefinitoinIdstr: ProfileDefinitoinIdstr },
+                dataType: 'json',
+                success: function (_data) {
+                    var _result = _data.Categories;
+                    var _totalPercentage = _data.TotalFilRate;
+                    var _catPercentage = _data.AvgFillRates;
+                    debugger;
+                    var str = '';
+                    var CatId = 0;
+                    var TotalPercentage = 0;
+                    $.each(_result, function (index, val) {
+                        if (CatId != val.CategoryId) {
+                            if (str.length > 0) {
+                                str += '</tbody></table></div>';
+                            }
+                            str += '<div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse_' + val.CategoryId + '"> ' +
+                                ' <a class="card-title"> ' +
+                                    val.Category +
+                                '     </a> ' +
+                            ' </div>';
+                            str += '<div id="collapse_' + val.CategoryId + '" class="card-block collapse"> ' +
+                                ' <table class="table table-bordered table-striped table-hover js-basic-example dataTable"> ' +
+                            ' <thead> ' +
+                            ' <tr> ' +
+                            //' <th>Category</th> '+
+                            //' <th>QuestionId</th> '+
+                            ' <th>QuestionText</th> ' +
+                            ' <th>ResponseCount</th> ' +
+                            ' <th>Questions Fill Rate</th> ' +
+                            ' </tr> ' +
+                            ' </thead> ' +
+                            ' <tfoot> ' +
+                            ' <tr> ' +
+                            //' <th>Category</th> '+
+                            //'                 <th>QuestionId</th> '+
+                            ' <th>QuestionText</th> ' +
+                            ' <th>ResponseCount</th> ' +
+                            ' <th>Questions Fill Rate</th> ' +
+                            ' </tr> ' +
+                                            '                                     </tfoot> ' +
+                                    ' <tbody>';
+                        }
+                        CatId = val.CategoryId;
+                        str += '<tr><td>' + val.QuestionText + '</td><td>' + val.ResponseCount + '</td><td>' + val.FillRate.toFixed(2) + '%</td></tr>';
+                        TotalPercentage += parseFloat(val.FillRate.toFixed(2));
+                    });
+                    if (str.length > 0) {
+                        str += '</tbody></table></div>';
+                    }
+                    $('#accordianparent').empty();
+                    $('#accordianparent').append(str);
+
+                    $.each(_catPercentage, function (index, val) {
+                        $('#catrate_' + val.CategoryId).text(val.FillRate.toFixed(2));
+                    });
+
+                    //if (TotalPercentage > 0) {
+                    //    $('#page-wrapper strong').text((TotalPercentage / _result.length).toFixed(2));
+                    //}
+                    //else {
+                    if (_totalPercentage > 0) {
+                        $('#page-wrapper strong').text(_totalPercentage.toFixed(2));
+                    }
+                    else {
+                        $('#page-wrapper strong').text(0);
+                    }
+                    //}
+                }
+            });
+        }
+        if ($('input[name="ProfileDefinitoinIdstr"]').length > 0) { $($('input[name="ProfileDefinitoinIdstr"]')[0]).trigger('click'); }
+        $('.collapse').collapse();
+    </script>
+
+    <script>
+        function startTime() {
+            var today = new Date();
+            var d = today.getDate();
+            var Mm = today.getMonth() + 1;
+            var y = today.getFullYear();
+            var h = today.getHours();
+            var m = today.getMinutes();
+            var s = today.getSeconds();
+            m = checkTime(m);
+            s = checkTime(s);
+            d = checkTime(d);
+            Mm = checkTime(Mm);
+            var ampm = h >= 12 ? 'PM' : 'AM';
+
+            document.getElementById('txt').innerHTML =
+            Mm + '/' + d + '/' + y + ' ' + h + ":" + m + " " + ampm;
+            var t = setTimeout(startTime, 500);
+        }
+        function checkTime(i) {
+            if (i < 10) { i = "0" + i };  // add zero in front of numbers < 10
+            return i;
+        }
+    </script>
+
+    <script>
+
+    </script>
+    <!--scrolling js-->
+    <script src="~/Content/carelike/js/jquery.nicescroll.js"></script>
+    <script src="~/Content/carelike/js/scripts.js"></script>
+    <!--//scrolling js-->
+    <!-- Bootstrap Core JavaScript -->
+    <script src="~/Content/carelike/js/bootstrap.js"> </script>
+</body>
+</html>

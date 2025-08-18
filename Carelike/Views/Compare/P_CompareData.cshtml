@@ -1,0 +1,1991 @@
+﻿@model Carelike.Models.AdminModel.DataFieldCompareModel
+<div class="blank-page widget-shadow scroll" id="style-2 div1">
+    <!--<a class="settings" href=""><i class="fa fa-cog" aria-hidden="true"></i></a>-->
+    <input type="hidden" id="LagacyProviderId" name="LagacyProviderId" value="@(Model.LagacyData != null ? Model.LagacyData.ProviderId : Model.ImporterData[0].ProviderId)" />
+    <input type="hidden" id="ImporterProviderId" name="ImporterProviderId" value="@Model.ImporterData[0].ProviderId" />
+    <div class="form-body">
+        <form class="form-horizontal">
+            <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                <div class="form-group">
+                    <h4><label for="">@Model.DBAName</label> </h4>
+                </div>
+            </div>
+            @if (Model.IsClaimed != null && Model.IsClaimed == true)
+            {
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <div class="pull-right">
+                            <img src="~/Content/carelike/images/allclaimed.png" style="width:70%;" />
+                        </div>
+                    </div>
+                </div>
+            }
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">Address : </label>
+                    <span>@Model.Address </span>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">ID: @Model.ProviderId</label>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">Website : </label>
+                    <span><a href="@Model.WebSite">@Model.WebSite</a> </span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">Voice : </label>
+                    <span>@Model.PhoneNumber</span>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">Fax : </label>
+                    <span>@Model.Fax</span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                    <label for="">Email : </label>
+                    <span><a href="mailto:@Model.Email">@Model.Email</a></span>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </form>
+    </div>
+
+    <div class="clearfix"><h4>Licenses</h4></div>
+    <table class="table table-bordered ">
+        <thead>
+            <tr>
+                <th>EmptId</th>
+                <th>Membership</th>
+                <th>Issuer</th>
+                <th>Member No.</th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th>EmptId</th>
+                <th>Membership</th>
+                <th>Issuer</th>
+                <th>Member No.</th>
+            </tr>
+        </tfoot>
+        <tbody>
+            @foreach (var item in Model.Licenses)
+            {
+                <tr>
+                    <td>
+                        @item.MembershipId
+                    </td>
+                    <td>
+                        @item.MemberShip
+                    </td>
+                    <td>
+                        @item.Issuer
+                    </td>
+                    <td>
+                        @item.MembershipNumber
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+    <div class="clearfix"><h4>Field Review items</h4></div>
+    <div class="fieldreview">
+        <table class="table table-bordered ">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Feed</th>
+                    <th>Production</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.LagacyData != null)
+                {
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Name) && Model.LagacyData.Name.Replace(".", "").Replace(",", "").ToLower().Trim() != Model.ImporterData[0].Name.Replace(".", "").Replace(",", "").ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Facility/Provider Name	</td>
+                            <td>@Model.ImporterData[0].Name</td>
+                            <td>@Model.LagacyData.Name</td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.Name))
+                                                    {
+                                                        <input type="radio" checked="" name="DBANamero" rotype="Accept" value="DBAName" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" name="DBANamero" rotype="Accept" value="DBAName" />
+                                                    }
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="DBANamero" rotype="Reject" value="DBAName" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.Name))
+                                                    {
+                                                        <input type="radio" name="DBANamero" rotype="Differ" value="DBAName" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" checked="" name="DBANamero" rotype="Differ" value="DBAName" />
+                                                    }
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.Name))
+                                                        {
+                                                            <input type="radio" checked="" name="DBANamero" rotype="Substitution" value="DBAName" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="DBANamero" rotype="Substitution" value="DBAName" />
+                                                        }
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].FirstName) && Model.LagacyData.FirstName.ToLower().Trim() != Model.ImporterData[0].FirstName.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Administrator First Name</td>
+                            <td>@Model.ImporterData[0].FirstName</td>
+                            <td>@Model.LagacyData.FirstName</td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.FirstName))
+                                                    {
+                                                        <input type="radio" checked="" name="FirstName" rotype="Accept" value="FKAName" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" name="FirstName" rotype="Accept" value="FKAName" />
+                                                    }
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="FirstName" rotype="Reject" value="FKAName" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.FirstName))
+                                                    {
+                                                        <input type="radio" name="FirstName" rotype="Differ" value="FKAName" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" checked="" name="FirstName" rotype="Differ" value="FKAName" />
+                                                    }
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.FirstName))
+                                                        {
+                                                            <input type="radio" checked="" name="FirstName" rotype="Substitution" value="FKAName" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="FirstName" rotype="Substitution" value="FKAName" />
+                                                        }
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].LastName) && Model.LagacyData.LastName.ToLower().Trim() != Model.ImporterData[0].LastName.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Administrator Last Name	</td>
+                            <td>@Model.ImporterData[0].LastName</td>
+                            <td>@Model.LagacyData.LastName</td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.LastName))
+                                                    {
+                                                        <input type="radio" checked="" name="LastName" rotype="Accept" value="LAName" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" name="LastName" rotype="Accept" value="LAName" />
+                                                    }
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="LastName" rotype="Reject" value="LAName" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.LastName))
+                                                    {
+                                                        <input type="radio" name="LastName" rotype="Differ" value="LAName" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" checked="" name="LastName" rotype="Differ" value="LAName" />
+                                                    }
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.LastName))
+                                                        {
+                                                            <input type="radio" checked="" name="LastName" rotype="Substitution" value="LAName" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="LastName" rotype="Substitution" value="LAName" />
+                                                        }
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+
+                    if ((Model.LagacyData.pAddress.ToLower().Trim() != Model.ImporterData[0].pAddress.ToLower().Trim()) || (Model.LagacyData.pCity.ToLower().Trim() != Model.ImporterData[0].pCity.ToLower().Trim())
+                    || (Model.LagacyData.pState.ToLower().Trim() != Model.ImporterData[0].pState.ToLower().Trim()) || (Model.LagacyData.pZip.ToLower().Trim() != Model.ImporterData[0].pZip.ToLower().Trim())
+                    || (Model.LagacyData.pCounty.ToLower().Trim() != Model.ImporterData[0].pCounty.ToLower().Trim()))
+                    {
+                        if ((!string.IsNullOrEmpty(Model.ImporterData[0].pAddress)) || (!string.IsNullOrEmpty(Model.ImporterData[0].pCity))
+                        || (!string.IsNullOrEmpty(Model.ImporterData[0].pState)) || (!string.IsNullOrEmpty(Model.ImporterData[0].pZip))
+                        || (!string.IsNullOrEmpty(Model.ImporterData[0].pCounty)))
+                        {
+                            <tr><td colspan="4"><b>Physical Address</b></td></tr>
+                        }
+
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pAddress) && Model.LagacyData.pAddress.ToLower().Trim() != Model.ImporterData[0].pAddress.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>Address	</td>
+                                <td>@Model.ImporterData[0].pAddress</td>
+                                <td>@Model.LagacyData.pAddress</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pAddress))
+                                                        {
+                                                            <input type="radio" checked="" name="pAddress" rotype="Accept" value="PAddress" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="pAddress" rotype="Accept" value="PAddress" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pAddress" rotype="Reject" value="PAddress" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pAddress))
+                                                        {
+                                                            <input type="radio" name="pAddress" rotype="Differ" value="PAddress" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="pAddress" rotype="Differ" value="PAddress" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.pAddress))
+                                                            {
+                                                                <input type="radio" name="pAddress" rotype="Substitution" value="PAddress" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="pAddress" rotype="Substitution" value="PAddress" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pCity) && Model.LagacyData.pCity.ToLower().Trim() != Model.ImporterData[0].pCity.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>City	</td>
+                                <td>@Model.ImporterData[0].pCity</td>
+                                <td>@Model.LagacyData.pCity</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pCity))
+                                                        {
+                                                            <input type="radio" checked="" name="pCity" rotype="Accept" value="PCity" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="pCity" rotype="Accept" value="PCity" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pCity" rotype="Reject" value="PCity" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pCity))
+                                                        {
+                                                            <input type="radio" name="pCity" rotype="Differ" value="PCity" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="pCity" rotype="Differ" value="PCity" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.pCity))
+                                                            {
+                                                                <input type="radio" name="pCity" rotype="Substitution" value="PCity" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="pCity" rotype="Substitution" value="PCity" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pState) && Model.LagacyData.pState.ToLower().Trim() != Model.ImporterData[0].pState.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>State	</td>
+                                <td>@Model.ImporterData[0].pState</td>
+                                <td>@Model.LagacyData.pState</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pState))
+                                                        {
+                                                            <input type="radio" checked="" name="pState" rotype="Accept" value="PState" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="pState" rotype="Accept" value="PState" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pState" rotype="Reject" value="PState" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pState))
+                                                        {
+                                                            <input type="radio" name="pState" rotype="Differ" value="PState" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="pState" rotype="Differ" value="PState" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.pState))
+                                                            {
+                                                                <input type="radio" name="pState" rotype="Substitution" value="PState" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="pState" rotype="Substitution" value="PState" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pCounty) && Model.LagacyData.pCounty.ToLower().Trim() != Model.ImporterData[0].pCounty.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>County</td>
+                                <td>@Model.ImporterData[0].pCounty</td>
+                                <td>@Model.LagacyData.pCounty</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pCounty))
+                                                        {
+                                                            <input type="radio" checked="" name="pCounty" rotype="Accept" value="PCounty" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="pCounty" rotype="Accept" value="PCounty" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pCounty" rotype="Reject" value="PCounty" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pCounty))
+                                                        {
+                                                            <input type="radio" name="pCounty" rotype="Differ" value="PCounty" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="pCounty" rotype="Differ" value="PCounty" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.pCounty))
+                                                            {
+                                                                <input type="radio" name="pCounty" rotype="Substitution" value="PCounty" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="pCounty" rotype="Substitution" value="PCounty" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pZip) && Model.LagacyData.pZip.ToLower().Trim() != Model.ImporterData[0].pZip.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>Zip	</td>
+                                <td>@Model.ImporterData[0].pZip</td>
+                                <td>@Model.LagacyData.pZip</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pZip))
+                                                        {
+                                                            <input type="radio" checked="" name="pZip" rotype="Accept" value="PZip" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="pZip" rotype="Accept" value="PZip" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pZip" rotype="Reject" value="PZip" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.pZip))
+                                                        {
+                                                            <input type="radio" name="pZip" rotype="Differ" value="PZip" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="pZip" rotype="Differ" value="PZip" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.pZip))
+                                                            {
+                                                                <input type="radio" name="pZip" rotype="Substitution" value="PZip" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="pZip" rotype="Substitution" value="PZip" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                    if ((Model.LagacyData.mAddress.ToLower().Trim() != Model.ImporterData[0].mAddress.ToLower().Trim()) || (Model.LagacyData.mCity.ToLower().Trim() != Model.ImporterData[0].mCity.ToLower().Trim())
+                    || (Model.LagacyData.mState.ToLower().Trim() != Model.ImporterData[0].mState.ToLower().Trim()) || (Model.LagacyData.mZip.ToLower().Trim() != Model.ImporterData[0].mZip.ToLower().Trim())
+                    || (Model.LagacyData.mCounty.ToLower().Trim() != Model.ImporterData[0].mCounty.ToLower().Trim()))
+                    {
+                        if ((!string.IsNullOrEmpty(Model.ImporterData[0].mAddress)) || (!string.IsNullOrEmpty(Model.ImporterData[0].mCity))
+                        || (!string.IsNullOrEmpty(Model.ImporterData[0].mState)) || (!string.IsNullOrEmpty(Model.ImporterData[0].mZip))
+                        || (!string.IsNullOrEmpty(Model.ImporterData[0].mCounty)))
+                        {
+                            <tr><td colspan="4"><b>Mailing Address</b></td></tr>
+                        }
+
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mAddress) && Model.LagacyData.mAddress.ToLower().Trim() != Model.ImporterData[0].mAddress.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>Address	</td>
+                                <td>@Model.ImporterData[0].mAddress</td>
+                                <td>@Model.LagacyData.mAddress</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mAddress))
+                                                        {
+                                                            <input type="radio" checked="" name="mAddress" rotype="Accept" value="MAddress" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="mAddress" rotype="Accept" value="MAddress" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mAddress" rotype="Reject" value="MAddress" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mAddress))
+                                                        {
+                                                            <input type="radio" name="mAddress" rotype="Differ" value="MAddress" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="mAddress" rotype="Differ" value="MAddress" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.mAddress))
+                                                            {
+                                                                <input type="radio" name="mAddress" rotype="Substitution" value="MAddress" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="mAddress" rotype="Substitution" value="MAddress" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mCity) && Model.LagacyData.mCity.ToLower().Trim() != Model.ImporterData[0].mCity.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>City	</td>
+                                <td>@Model.ImporterData[0].mCity</td>
+                                <td>@Model.LagacyData.mCity</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mCity))
+                                                        {
+                                                            <input type="radio" checked="" name="mCity" rotype="Accept" value="MCity" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="mCity" rotype="Accept" value="MCity" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mCity" rotype="Reject" value="MCity" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mCity))
+                                                        {
+                                                            <input type="radio" name="mCity" rotype="Differ" value="MCity" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="mCity" rotype="Differ" value="MCity" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.mCity))
+                                                            {
+                                                                <input type="radio" name="mCity" rotype="Substitution" value="MCity" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="mCity" rotype="Substitution" value="MCity" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mState) && Model.LagacyData.mState.ToLower().Trim() != Model.ImporterData[0].mState.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>State	</td>
+                                <td>@Model.ImporterData[0].mState</td>
+                                <td>@Model.LagacyData.mState</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mState))
+                                                        {
+                                                            <input type="radio" checked="" name="mState" rotype="Accept" value="MState" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="mState" rotype="Accept" value="MState" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mState" rotype="Reject" value="MState" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mState))
+                                                        {
+                                                            <input type="radio" name="mState" rotype="Differ" value="MState" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="mState" rotype="Differ" value="MState" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.mState))
+                                                            {
+                                                                <input type="radio" name="mState" rotype="Substitution" value="MState" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="mState" rotype="Substitution" value="MState" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mCounty) && Model.LagacyData.mCounty.ToLower().Trim() != Model.ImporterData[0].mCounty.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>County</td>
+                                <td>@Model.ImporterData[0].mCounty</td>
+                                <td>@Model.LagacyData.mCounty</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mCounty))
+                                                        {
+                                                            <input type="radio" checked="" name="mCounty" rotype="Accept" value="MCounty" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="mCounty" rotype="Accept" value="MCounty" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mCounty" rotype="Reject" value="MCounty" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mCounty))
+                                                        {
+                                                            <input type="radio" name="mCounty" rotype="Differ" value="MCounty" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="mCounty" rotype="Differ" value="MCounty" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.mCounty))
+                                                            {
+                                                                <input type="radio" name="mCounty" rotype="Substitution" value="MCounty" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="mCounty" rotype="Substitution" value="MCounty" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mZip) && Model.LagacyData.mZip.ToLower().Trim() != Model.ImporterData[0].mZip.ToLower().Trim())
+                        {
+                            <tr>
+                                <td>Zip	</td>
+                                <td>@Model.ImporterData[0].mZip</td>
+                                <td>@Model.LagacyData.mZip</td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mZip))
+                                                        {
+                                                            <input type="radio" checked="" name="mZip" rotype="Accept" value="MZip" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" name="mZip" rotype="Accept" value="MZip" />
+                                                        }
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mZip" rotype="Reject" value="MZip" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.mZip))
+                                                        {
+                                                            <input type="radio" name="mZip" rotype="Differ" value="MZip" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="mZip" rotype="Differ" value="MZip" />
+                                                        }
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            @if (string.IsNullOrEmpty(Model.LagacyData.mZip))
+                                                            {
+                                                                <input type="radio" name="mZip" rotype="Substitution" value="MZip" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" checked="" name="mZip" rotype="Substitution" value="MZip" />
+                                                            }
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Email) && Model.LagacyData.Email.ToLower().Trim() != Model.ImporterData[0].Email.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Email	</td>
+                            <td>@Model.ImporterData[0].Email</td>
+                            <td>@Model.LagacyData.Email</td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.Email))
+                                                    {
+                                                        <input type="radio" checked="" name="Email" rotype="Accept" value="EmailAddress" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" name="Email" rotype="Accept" value="EmailAddress" />
+                                                    }
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="Email" rotype="Reject" value="EmailAddress" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.Email))
+                                                    {
+                                                        <input type="radio" name="Email" rotype="Differ" value="EmailAddress" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" checked="" name="Email" rotype="Differ" value="EmailAddress" />
+                                                    }
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.Email))
+                                                        {
+                                                            <input type="radio" name="Email" rotype="Substitution" value="EmailAddress" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="Email" rotype="Substitution" value="EmailAddress" />
+                                                        }
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Phone) && Model.LagacyData.Phone.ToLower().Trim() != Model.ImporterData[0].Phone.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Phone	</td>
+                            <td>@Model.ImporterData[0].Phone</td>
+                            <td>@Model.LagacyData.Phone</td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.Phone))
+                                                    {
+                                                        <input type="radio" checked="" name="Phone" rotype="Accept" value="Phone" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" name="Phone" rotype="Accept" value="Phone" />
+                                                    }
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="Phone" rotype="Reject" value="Phone" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.Phone))
+                                                    {
+                                                        <input type="radio" name="Phone" rotype="Differ" value="Phone" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" checked="" name="Phone" rotype="Differ" value="Phone" />
+                                                    }
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.Phone))
+                                                        {
+                                                            <input type="radio" name="Phone" rotype="Substitution" value="Phone" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="Phone" rotype="Substitution" value="Phone" />
+                                                        }
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Fax) && Model.LagacyData.Fax.ToLower().Trim() != Model.ImporterData[0].Fax.ToLower().Trim())
+                    {
+                        <tr>
+                            <td>Fax	</td>
+                            <td>@Model.ImporterData[0].Fax</td>
+                            <td>@Model.LagacyData.Fax</td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.Fax))
+                                                    {
+                                                        <input type="radio" checked="" name="Fax" rotype="Accept" value="Fax" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" name="Fax" rotype="Accept" value="Fax" />
+                                                    }
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="Fax" rotype="Reject" value="Fax" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    @if (string.IsNullOrEmpty(Model.LagacyData.Fax))
+                                                    {
+                                                        <input type="radio" name="Fax" rotype="Differ" value="Fax" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" checked="" name="Fax" rotype="Differ" value="Fax" />
+                                                    }
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        @if (string.IsNullOrEmpty(Model.LagacyData.Fax))
+                                                        {
+                                                            <input type="radio" name="Fax" rotype="Substitution" value="Fax" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" checked="" name="Fax" rotype="Substitution" value="Fax" />
+                                                        }
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Name))
+                    {
+                        <tr>
+                            <td>Facility/Provider Name	</td>
+                            <td>@Model.ImporterData[0].Name</td>
+                            <td></td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" checked="" name="DBANamero" rotype="Accept" value="DBAName" />
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="DBANamero" rotype="Reject" value="DBAName" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="DBANamero" rotype="Differ" value="DBAName" />
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="DBANamero" rotype="Substitution" value="DBAName" />
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].FirstName))
+                    {
+                        <tr>
+                            <td>Administrator First Name		</td>
+                            <td>@Model.ImporterData[0].FirstName</td>
+                            <td></td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" checked="" name="FirstName" rotype="Accept" value="FKAName" />
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="FirstName" rotype="Reject" value="FKAName" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="FirstName" rotype="Differ" value="FKAName" />
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="FirstName" rotype="Substitution" value="FKAName" />
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].LastName))
+                    {
+                        <tr>
+                            <td>Administrator Last Name	</td>
+                            <td>@Model.ImporterData[0].LastName</td>
+                            <td></td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" checked="" name="LastName" rotype="Accept" value="LAName" />
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="LastName" rotype="Reject" value="LAName" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="LastName" rotype="Differ" value="LAName" />
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="LastName" rotype="Substitution" value="LAName" />
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    if ((!string.IsNullOrEmpty(Model.ImporterData[0].pAddress)) || (!string.IsNullOrEmpty(Model.ImporterData[0].pCity))
+                    || (!string.IsNullOrEmpty(Model.ImporterData[0].pState)) || (!string.IsNullOrEmpty(Model.ImporterData[0].pZip))
+                    || (!string.IsNullOrEmpty(Model.ImporterData[0].pCounty)))
+                    {
+                        <tr><td colspan="4"><b>Physical Address</b></td></tr>
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pAddress))
+                        {
+                            <tr>
+                                <td>Address	</td>
+                                <td>@Model.ImporterData[0].pAddress</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="pAddress" rotype="Accept" value="PAddress" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pAddress" rotype="Reject" value="PAddress" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pAddress" rotype="Differ" value="PAddress" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="pAddress" rotype="Substitution" value="PAddress" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pCity))
+                        {
+                            <tr>
+                                <td>City	</td>
+                                <td>@Model.ImporterData[0].pCity</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="pCity" rotype="Accept" value="PCity" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pCity" rotype="Reject" value="PCity" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pCity" rotype="Differ" value="PCity" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="pCity" rotype="Substitution" value="PCity" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pState))
+                        {
+                            <tr>
+                                <td>State	</td>
+                                <td>@Model.ImporterData[0].pState</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="pState" rotype="Accept" value="PState" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pState" rotype="Reject" value="PState" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pState" rotype="Differ" value="PState" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="pState" rotype="Substitution" value="PState" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pCounty))
+                        {
+                            <tr>
+                                <td>County	</td>
+                                <td>@Model.ImporterData[0].pCounty</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="pCounty" rotype="Accept" value="PCounty" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pCounty" rotype="Reject" value="PCounty" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pCounty" rotype="Differ" value="PCounty" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="pCounty" rotype="Substitution" value="PCounty" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].pZip))
+                        {
+                            <tr>
+                                <td>Zip	</td>
+                                <td>@Model.ImporterData[0].pZip</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="pZip" rotype="Accept" value="PZip" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pZip" rotype="Reject" value="PZip" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="pZip" rotype="Differ" value="PZip" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="pZip" rotype="Substitution" value="PZip" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                    if ((!string.IsNullOrEmpty(Model.ImporterData[0].mAddress)) || (!string.IsNullOrEmpty(Model.ImporterData[0].mCity))
+                    || (!string.IsNullOrEmpty(Model.ImporterData[0].mState)) || (!string.IsNullOrEmpty(Model.ImporterData[0].mZip))
+                    || (!string.IsNullOrEmpty(Model.ImporterData[0].mCounty)))
+                    {
+                        <tr><td colspan="4"><b>Mailing Address</b></td></tr>
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mAddress))
+                        {
+                            <tr>
+                                <td>Address	</td>
+                                <td>@Model.ImporterData[0].mAddress</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="mAddress" rotype="Accept" value="MAddress" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mAddress" rotype="Reject" value="MAddress" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mAddress" rotype="Differ" value="MAddress" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="mAddress" rotype="Substitution" value="MAddress" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mCity))
+                        {
+                            <tr>
+                                <td>City	</td>
+                                <td>@Model.ImporterData[0].mCity</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="mCity" rotype="Accept" value="MCity" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mCity" rotype="Reject" value="MCity" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mCity" rotype="Differ" value="MCity" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="mCity" rotype="Substitution" value="MCity" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mState))
+                        {
+                            <tr>
+                                <td>State	</td>
+                                <td>@Model.ImporterData[0].mState</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="mState" rotype="Accept" value="MState" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mState" rotype="Reject" value="MState" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mState" rotype="Differ" value="MState" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="mState" rotype="Substitution" value="MState" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mCounty))
+                        {
+                            <tr>
+                                <td>County</td>
+                                <td>@Model.ImporterData[0].mCounty</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="mCounty" rotype="Accept" value="MCounty" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mCounty" rotype="Reject" value="MCounty" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mCounty" rotype="Differ" value="MCounty" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="mCounty" rotype="Substitution" value="MCounty" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        if (!string.IsNullOrEmpty(Model.ImporterData[0].mZip))
+                        {
+                            <tr>
+                                <td>Zip	</td>
+                                <td>@Model.ImporterData[0].mZip</td>
+                                <td></td>
+                                <td>
+                                    <form class="form-horizontal">
+                                        <div class="form-group">
+                                            <div class="">
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" checked="" name="mZip" rotype="Accept" value="MZip" />
+                                                        Accept
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mZip" rotype="Reject" value="MZip" />
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="mZip" rotype="Differ" value="MZip" />
+                                                        Defer
+                                                    </label>
+                                                </div>
+                                                @if (Model.HasMaskingAbility == true)
+                                                {
+                                                    <div class="radio-inline">
+                                                        <label>
+                                                            <input type="radio" name="mZip" rotype="Substitution" value="MZip" />
+                                                            Substitution
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Email))
+                    {
+                        <tr>
+                            <td>Email	</td>
+                            <td>@Model.ImporterData[0].Email</td>
+                            <td></td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" checked="" name="Email" rotype="Accept" value="EmailAddress" />
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="Email" rotype="Reject" value="EmailAddress" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="Email" rotype="Differ" value="EmailAddress" />
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="Email" rotype="Substitution" value="EmailAddress" />
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Phone))
+                    {
+                        <tr>
+                            <td>Phone	</td>
+                            <td>@Model.ImporterData[0].Phone</td>
+                            <td></td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" checked="" name="Phone" rotype="Accept" value="Phone" />
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="Phone" rotype="Reject" value="Phone" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="Phone" rotype="Differ" value="Phone" />
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="Phone" rotype="Substitution" value="Phone" />
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    if (!string.IsNullOrEmpty(Model.ImporterData[0].Fax))
+                    {
+                        <tr>
+                            <td>Fax	</td>
+                            <td>@Model.ImporterData[0].Fax</td>
+                            <td></td>
+                            <td>
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" checked="" name="Fax" rotype="Accept" value="Fax" />
+                                                    Accept
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="Fax" rotype="Reject" value="Fax" />
+                                                    Reject
+                                                </label>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <label>
+                                                    <input type="radio" name="Fax" rotype="Differ" value="Fax" />
+                                                    Defer
+                                                </label>
+                                            </div>
+                                            @if (Model.HasMaskingAbility == true)
+                                            {
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input type="radio" name="Fax" rotype="Substitution" value="Fax" />
+                                                        Substitution
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <form class="form-horizontal">
+        <div class="form-group">
+            <label for="txtarea1" class="col-sm-1 control-label">Comment</label>
+            <div class="col-sm-11">
+                <textarea name="txtarea1" id="txtarea1" cols="50" rows="4" class="form-control1"></textarea>
+            </div>
+        </div>
+
+        <div class="text-center clearfix">
+            <button id="btnCommit" type="button" class="btn btn-primary btn-lg " onclick="fnSaveDataFieldReview(@((int)Carelike.Enum.FeedAction.Commit), 'Commit', '@Model.NextPartyId')">Commit</button>
+            <button id="btnEscalate" type="button" class="btn btn-primary btn-lg " onclick="fnSaveDataFieldReview(@((int)Carelike.Enum.FeedAction.Escalate), 'Incoming data escalat', '@Model.NextPartyId')">Escalate</button>
+            <button id="btnRevert" type="button" class="btn btn-primary btn-lg " onclick="fnSaveDataFieldReview(@((int)Carelike.Enum.FeedAction.Revert), 'Revert', '@Model.NextPartyId')">Revert</button>
+            @*<button id="btnCancel" type="button" class="btn btn-primary btn-lg " data-dismiss="modal" onclick="fnSaveDataFieldReview(@((int)Carelike.Enum.FeedAction.Cancel), 'Incoming data cancell', @Model.NextPartyId)">Cancel</button>*@
+            <button id="btnCancel" type="button" class="btn btn-primary btn-lg" data-dismiss="modal">Cancel</button>
+        </div>
+    </form>
+
+    <div class="clearfix"></div>
+</div>
+
+<script>
+    function fnSaveDataFieldReview(actionId, action, nextPartyId) {
+        $("#btnCommit").attr("disabled", "disabled");
+        $("#btnEscalate").attr("disabled", "disabled");
+        $("#btnRevert").attr("disabled", "disabled");
+        $("#btnCancel").attr("disabled", "disabled");
+
+        var feedData = new FormData();
+        feedData.append("FileId", $("#FileId").val());
+        feedData.append("LagacyProviderId", $('#LagacyProviderId').val());
+        feedData.append("ImporterProviderId", $("#ImporterProviderId").val());
+        feedData.append("ActionId", actionId);
+        feedData.append("Comment", $("#txtarea1").val());
+        var Acceptstr = '';
+        $.each($('input[rotype="Accept"]:checked'), function (key, value) {
+            if (Acceptstr.length > 0) {
+                Acceptstr += ',' + $(value).val();
+            }
+            else {
+                Acceptstr = $(value).val();
+            }
+        });
+
+        feedData.append("AcceptString", Acceptstr);
+
+        var Rejectstr = '';
+        $.each($('input[rotype="Reject"]:checked'), function (key, value) {
+            if (Rejectstr.length > 0) {
+                Rejectstr += ',' + $(value).val();
+            }
+            else {
+                Rejectstr = $(value).val();
+            }
+        });
+        feedData.append("RejectedString", Rejectstr);
+
+        var Deferstr = '';
+        $.each($('input[rotype="Differ"]:checked'), function (key, value) {
+            if (Deferstr.length > 0) {
+                Deferstr += ',' + $(value).val();
+            }
+            else {
+                Deferstr = $(value).val();
+            }
+        });
+        feedData.append("DeferString", Deferstr);
+
+        var Substitutionstr = '';
+        $.each($('input[rotype="Substitution"]:checked'), function (key, value) {
+            if (Substitutionstr.length > 0) {
+                Substitutionstr += ',' + $(value).val();
+            }
+            else {
+                Substitutionstr = $(value).val();
+            }
+        });
+
+        feedData.append("SubstitutionString", Substitutionstr);
+
+        $.ajax({
+            url: "@Url.Action("SaveDataFieldReview")",
+            type: 'POST',
+            cache: false,
+            data: feedData,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                if (data.isSuccess) {
+                    ShowSuccess(data.message == '' ? action + "ed successfully. :)" : data.message);
+                    $("#feedMatchModal").modal("hide");
+                    window.GetSavedFilteredList(nextPartyId);
+                } else {
+                    ShowError('Some error occured. :(');
+                    $("#feedMatchModal").modal("hide");
+                }
+
+                $('#btnCommit').removeAttr('disabled');
+                $('#btnEscalate').removeAttr('disabled');
+                $('#btnRevert').removeAttr('disabled');
+                $('#btnCancel').removeAttr('disabled');
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $("#feedMatchModal").modal("hide");
+
+                $('#btnCommit').removeAttr('disabled');
+                $('#btnEscalate').removeAttr('disabled');
+                $('#btnRevert').removeAttr('disabled');
+                $('#btnCancel').removeAttr('disabled');
+            }
+        });
+    }
+</script>

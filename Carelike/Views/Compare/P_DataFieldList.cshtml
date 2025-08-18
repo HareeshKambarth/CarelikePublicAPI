@@ -1,0 +1,68 @@
+﻿<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+<div class="table-responsive">
+    <table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">
+        <thead>
+            <tr>
+                <th>PartyId</th>
+                <th>Name</th>
+                <th>City, State Zip</th>
+                <th>Phone</th>
+                <th>InUse</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.FilteredDataFieldData != null)
+            {
+                foreach (var item in ViewBag.FilteredDataFieldData)
+                {
+                    <tr id="@item.ProviderId">
+                        <td>@item.ProviderId</td>
+                        <td>
+                            @if (item.Reviewd > 0)
+                            {
+                                @item.DBAName
+                            }
+                            else
+                            {
+                                <a id="nextPartyId_@item.ProviderId" href="javascript:void(0);" data-toggle="modal" data-target="#feedMatchModal" style="display: block;" onclick="CompareWithLegacyData('@item.ProviderId','@item.NextProviderId')">@item.DBAName</a>
+                            }
+                        </td>
+                        <td>
+                            @item.Address
+                        </td>
+                        <td>
+                            @item.Phone
+                        </td>
+                        <td>
+                            @if (item.Reviewd > 0)
+                            {
+                                <i class="fa fa-circle inuse" aria-hidden="true"></i>
+                            }
+                        </td>
+                        <td>
+                            @if (item.EscalateStatus == true)
+                            {
+                                <span class="label label-warning">Escalate</span>
+                            }
+                            else if (item.RejectStatus)
+                            {
+                                <span class='label label-danger'>Reject</span>
+                            }
+                            else if (item.NewStatus)
+                            {
+                                <span class='label label-success'>New</span>
+                            }
+                            else if (item.UpdateStatus)
+                            {
+                                <span class='label label-success'>Update</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

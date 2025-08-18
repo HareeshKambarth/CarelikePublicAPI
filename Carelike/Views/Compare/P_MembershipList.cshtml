@@ -1,0 +1,80 @@
+﻿<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+<div class="table-responsive">
+    <table id="datatable2" class="table order-column hover table-striped" style="width: 100% !important;">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="checkAll" /> Select All</th>
+                <th>PartyId</th>
+                <th>Name</th>
+                <th>Importer DBAName</th>
+                <th>City, State Zip</th>
+                <th>Phone</th>
+                <th>Until Date</th>
+                <th>Matched Rule</th>
+                <th>IsClaim</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.DataFieldCommitData != null)
+            {
+                foreach (var item in ViewBag.DataFieldCommitData)
+                {
+            <tr>
+                <td>
+                    <input type="checkbox" class="checkBox" id="@item.ProviderId">
+                </td>
+                <td>
+                    @item.ProviderId
+                </td>
+                <td>
+                    @if (item.IsLegacyData)
+                    {
+                        @item.DBAName;
+                    }
+                    else
+                    {
+                        <a href="javascript:void(0);" data-toggle="modal" data-target="#feedMatchModal" style="display: block;" onclick="CompareWithLegacyData('@item.ProviderId','@item.ImporterProviderId')">@item.DBAName</a>
+                    }
+                </td>
+                <td>@item.ImporterDBAName</td>
+                <td>@item.Address</td>
+                <td>@item.Phone</td>
+                <td>@item.UntilDate</td>
+                <td>@item.MatchedRule</td>
+
+                @if (item.IsClaim)
+                {
+                    <td>Yes</td>
+                }
+                else
+                {
+                    <td>No</td>
+                }
+
+                <td>
+                    @if (item.EscalateStatus == true)
+                    {
+                        <span class="label label-warning">Escalate</span>
+                    }
+                    else if (item.RejectStatus)
+                    {
+                        <span class="label label-danger">Reject</span>
+                    }
+                    else if (item.NewStatus)
+                    {
+                        <span class="label label-success">New</span>
+                    }
+                    else if (item.UpdateStatus)
+                    {
+                        <span class="label label-success">Update</span>
+                    }
+                </td>
+            </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

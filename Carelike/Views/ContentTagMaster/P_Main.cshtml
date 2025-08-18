@@ -1,0 +1,66 @@
+﻿@model Carelike.Models.AdminModel.ContentTagModel
+
+@using (Ajax.BeginForm("ContentTag","ContentTagMaster" ,FormMethod.Post, new AjaxOptions { OnSuccess = "Onsuccess();fnReset();OnComplete();", OnComplete = "datatablelist();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data" }))
+{
+    <div class="card">
+        <div class="card-body">
+            @Html.HiddenFor(model => model.ContentTagId)
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="ContentTagName">ContentTag Name </label>
+                        @Html.TextBoxFor(m => m.ContentTagName, new { required = "required", @class = "form-control ", name = "ContentTag Name ", maxlength = "200", title = "ContentTag name is required." })
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="ContentTagDesc">Description </label>
+                        @Html.TextAreaFor(m => m.ContentTagDesc, new { required = "required", @class = "form-control", rows = "1", name = "ContentTag Description", maxlength = "500", title = "ContentTag description is required." })
+                    </div>
+
+                    <div class="form-group">
+                        <label id="textarea_desc"></label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card-actionbar">
+            <div class="card-actionbar-row">
+                @*@if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+                {*@
+                    <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                @*}*@
+                <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset();clearTextarea();scrolltop();">Clear</button>
+            </div>
+        </div>
+    </div>
+}
+
+<script type="text/javascript">
+    var totalremain = 500 - parseInt($('#ContentTagDesc').val().length);
+
+    $('#textarea_desc').text('Characters left: ' + totalremain);
+    var entercount = 0;
+    $("#ContentTagDesc").on('keyup', function (e) {
+        var code = e.keyCode || e.which;
+        if ($(this).val().length === 0) {
+            entercount = 0;
+        }
+        if (code === 13) {
+            entercount++;
+        }
+        var left = parseInt($(this).attr('maxlength')) - ($(this).val().length + entercount);
+        if (left < 0) {
+            left = 0;
+        }
+        $('#textarea_desc').text('Characters left: ' + left);
+    });
+
+    
+</script>
+
+

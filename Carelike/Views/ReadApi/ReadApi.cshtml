@@ -1,0 +1,29 @@
+﻿
+@{
+    ViewBag.Title = "ReadApi";
+    Layout = "~/Views/Shared/_WhitelistLayout.cshtml";
+}
+<style>
+    .navbar ul{ display:none;}
+</style>
+<div class="CheckActive1 container-fluid search" id="SearchParty">
+    <input type="hidden" id="hdnReqCount" value="@ViewBag.RequestCount" />
+    <div id="divEdit">
+        <div class="col-lg-12">
+            <div class="title">Search Criteria</div>
+            <span>(Click below to search more criteria)</span>
+            <div id="P_Main">
+                @Html.Partial("P_SearchParty")
+            </div>
+        </div>
+
+        <div id="divList" style="display:none;">
+            <div class="col-md-12">
+                <div class="card col-md-12">
+                    <div id="P_List">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

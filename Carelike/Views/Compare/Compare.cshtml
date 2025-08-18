@@ -1,0 +1,1701 @@
+﻿@model Carelike.Models.AdminModel.MapDataModel
+@{
+    ViewBag.Title = "Compare";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+    var isMs = Model.IsMsFile;
+}
+@{
+    int parentUserId = 0;
+    try
+    {
+        parentUserId = !string.IsNullOrEmpty(Convert.ToString(Session["ParentUserId"])) ? Convert.ToInt32(Convert.ToString(Session["ParentUserId"])) : 0;
+    }
+    catch { }
+}
+
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<link href="~/Content/Css/fSelect.css" rel="stylesheet" />
+<style>
+    .form-body {
+        padding: 0em 2em;
+    }
+
+    .modal .row {
+        margin: 0 0;
+    }
+
+    .esc {
+        color: #f5bb1e;
+    }
+
+    .inuse {
+        color: #337ab7;
+    }
+
+    #appliedRules, .rulesFilter {
+        border: 1px solid;
+        padding: 5px 12px;
+        display: block;
+    }
+
+    #datatable2_processing {
+        position: absolute;
+        top: 30%;
+        left: 50%;
+        width: 30%;
+        height: 40px;
+        margin-left: -20%;
+        margin-top: -25px;
+        padding-top: 20px;
+        padding-bottom: 20px;
+        text-align: center;
+        font-size: 1.2em;
+        background: #eee;
+    }
+
+    .groupmaster input {
+        width: 100%;
+    }
+
+    fieldset.scheduler-border {
+        border: 1px groove #ddd !important;
+        padding: 0 1.4em 1.4em 1.4em !important;
+        margin: 0 0 1.5em 0 !important;
+        -webkit-box-shadow: 0px 0px 0px 0px #000;
+        box-shadow: 0px 0px 0px 0px #000;
+    }
+
+    legend.scheduler-border {
+        font-size: 1.2em !important;
+        font-weight: bold !important;
+        text-align: left !important;
+        width: 100% !important; /* Or auto */
+        padding: 0 10px !important; /* To give a bit of padding on the left and right */
+        border-bottom: none;
+        margin-bottom: 10px !important;
+    }
+
+    legend {
+        display: block;
+        width: inherit;
+        padding: 0;
+        margin-bottom: 10px;
+        font-size: inherit;
+        line-height: 0;
+        color: inherit;
+        border: 0;
+        border-bottom: none;
+    }
+
+    .fs-wrap {
+        padding: 0 !important;
+    }
+
+    #btnAddRules {
+        margin-top: 22%;
+    }
+</style>
+<div class="forms CheckActive1" id="ReviewReport">
+    <div class="form-grids row">
+        <h3 class="title1">Items for identity review</h3>
+        <div class="blank-page widget-shadow scroll" id="divList">
+            <a class="settingsicn pull-left" href="/ReviewReport/ReviewReport" style="cursor: pointer;" title="go back" id="backTolist"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+            <div class="col-lg-11 col-md-11 col-sm-11 col-xs-12 text-center">
+                <b>Category: </b>
+                <span>@ViewBag.CategoryName</span>
+            </div>
+            @if (!isMs)
+            {
+                <a class="settingsicn" href="" data-toggle="modal" data-target="#gridSystemModal" style="display: block; padding-left: 10px;"><i class="fa fa-cog" aria-hidden="true" title="Settings"></i></a>
+                <a class="settingsicn" href="" data-toggle="modal" data-target="#addFeedModal" style="display: block;"><i class="fa fa-plus-square" aria-hidden="true" title="AddFeed"></i></a>
+            }
+            <div class="form-body">
+                <form class="form-horizontal">
+                    <input type="hidden" id="hdnFileId" value="@ViewBag.FileId" />
+                    <input type="hidden" id="hdnStateName" value="@ViewBag.StateName" />
+                    <input type="hidden" id="hdnRuleFilterId" value="1" />
+                    <input type="hidden" id="hdnLicenseFilterId" value="1" />
+                    @if (ViewBag.UserFileList != null)
+                    {
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label for="FileId">File </label>
+                                @Html.DropDownListFor(m => m.FileId, (IEnumerable<SelectListItem>)ViewBag.UserFileList, new { @class = "form-control formcontrol", title = "Files", @onchange = "GetFileData(this);" })
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <label>Rules Applied </label>
+                            <span id="appliedRules"></span>
+                        </div>
+                    }
+                    <div class="clearfix"></div>
+                </form>
+                <br />
+                <div id="P_Form" class="feedReview row">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                        <h5>License Filter</h5>
+                        <div class="rulesFilter">
+                            <div class="radio-inline">
+                                <label>
+                                    <input type="radio" checked="checked" name="LicenseFilter" value="1" onchange="ChangeLicenseFilter(1);" />
+                                    All Items
+                                </label>
+                            </div>
+                            <div class="radio-inline">
+                                <label>
+                                    <input type="radio" name="LicenseFilter" value="2" onchange="ChangeLicenseFilter(2);" />
+                                    Only Expired items
+                                </label>
+                            </div>
+                            <div class="radio-inline">
+                                <label>
+                                    <input type="radio" name="LicenseFilter" value="3" onchange="ChangeLicenseFilter(3);" />
+                                    Only Active items
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                        <h5>Rule Filter</h5>
+                        <div class="rulesFilter">
+                            <div class="radio-inline">
+                                <label>
+                                    <input type="radio" checked="checked" name="RuleFilter" value="1" onchange="ChangeRuleFilter(1);">
+                                    @if (isMs)
+                                    {
+                                        <span>1 to 1 matched items</span>
+                                    }
+                                    else
+                                    {
+                                        <span id="onlyOrOneToOne">Only matched items</span>
+                                    }
+                                </label>
+                            </div>
+                            <div class="radio-inline">
+                                <label>
+                                    <input type="radio" name="RuleFilter" value="2" onchange="ChangeRuleFilter(2);">
+                                    Only unmatched items
+                                </label>
+                            </div>
+                            @if (!isMs)
+                            {
+                                <div class="radio-inline ">
+                                    <label>
+                                        <input type="radio" name="RuleFilter" value="3" onchange="ChangeRuleFilter(3);">
+                                        All Items
+                                    </label>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="radio-inline ">
+                                    <label>
+                                        <input type="radio" name="RuleFilter" value="4" onchange="ChangeRuleFilter(4);">
+                                        1 to Many Match
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div id="P_List">
+                    @*@Html.Partial("P_List")*@
+                    @Html.Partial("P_FilteredList")
+                </div>
+                @if (isMs)
+                {
+                    <form class="form-horizontal">
+                        <div class="text-center clearfix">
+                            <button id="btnCommitAll" type="button" class="btn btn-primary btn-lg" onclick="CommitAll();">Commit All</button>
+                        </div>
+                    </form>
+                }
+                <input type="hidden" id="hdnParentUserId" value="@parentUserId" />
+                @if (parentUserId == 21)
+                {
+                    <div class="chkNewOnlyShowHide dvBtnCommitAllNew">
+                        <form class="form-horizontal">
+                            <div class="text-center clearfix">
+                                <button id="btnCommitNewOnly" type="button" class="btn btn-primary btn-lg" onclick="CommitAllNewOnly();">Commit All New</button>
+                            </div>
+                        </form>
+                    </div>
+                }
+
+                <div class="chkShowHide">
+                    <form class="form-horizontal">
+                        <div class="text-center clearfix">
+                            <button id="btnOneToOneCommitAll" type="button" class="btn btn-primary btn-lg" onclick="OneToOneCommitAll();">Commit All</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="gridSystemModal" tabindex="-1" role="dialog" aria-labelledby="gridSystemModalLabel">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="gridSystemModalLabel">Settings</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul id="myTabs" class="nav nav-tabs newTab" role="tablist">
+                            <li role="presentation" class=""> <a href="#Compare" role="tab" id="Compare-tab" data-toggle="tab" aria-controls="Compare" aria-expanded="true">Compare</a></li>
+                            <li role="presentation" class=""> <a href="#Results" role="tab" id="profile-tab" data-toggle="tab" aria-controls="profile" aria-expanded="true">Results</a></li>
+                            <li role="presentation" class=""> <a href="#Colors" role="tab" id="Colors-tab" data-toggle="tab" aria-controls="Colors" aria-expanded="true">Colors</a></li>
+                            <li role="presentation" class="active"> <a href="#Rules" role="tab" id="Rules-tab" data-toggle="tab" aria-controls="Rules" aria-expanded="true">Rules</a></li>
+                        </ul>
+                        <div id="myTabContent" class="tab-content tabcard col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                            <div role="tabpanel" class="tab-pane fade" id="Compare" aria-labelledby="Compare-tab">
+                                <div class="form-group detailBox">
+                                    <label for="checkbox" class="control-label">Ignore</label>
+                                    <div class="detailBoxCheck">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.IgnoreCase)
+                                                        {
+                                                            <input type="checkbox" id="chkIgnoreCase" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkIgnoreCase">
+                                                        }
+                                                        Case
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.IgnoreLinebreakStyles)
+                                                        {
+                                                            <input type="checkbox" id="chkLinebreakStyle" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkLinebreakStyle">
+                                                        }
+                                                        Linebreak styles
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline display-none">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.IgnoreComments)
+                                                        {
+                                                            <input type="checkbox" id="chkCommnets" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkCommnets">
+                                                        }
+                                                        Commnets
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group detailBox">
+                                    <label for="checkbox" class="control-label">Ignore white space in lines</label>
+                                    <div class="detailBoxCheck">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.WsAll)
+                                                        {
+                                                            <input type="checkbox" id="chkWsAll" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkWsAll">
+                                                        }
+                                                        All
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.WsLeading)
+                                                        {
+                                                            <input type="checkbox" id="chkWsLeading" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkWsLeading">
+                                                        }
+                                                        Leading
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.WsTrailing)
+                                                        {
+                                                            <input type="checkbox" id="chkWsTrailing" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkWsTrailing">
+                                                        }
+                                                        Trailing
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline display-none">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.WsChangeAmount)
+                                                        {
+                                                            <input type="checkbox" id="chkWsAmount" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkWsAmount">
+                                                        }
+                                                        Changes in amount
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group detailBox">
+                                    <label for="checkbox" class="control-label">Ignore lines</label>
+                                    <div class="detailBoxCheck">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.AllBlankLines)
+                                                        {
+                                                            <input type="checkbox" id="chkAllBreakLines" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkAllBreakLines">
+                                                        }
+                                                        All blank lines
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline display-none">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.LinesAtEof)
+                                                        {
+                                                            <input type="checkbox" id="chkBreakLineEof" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkBreakLineEof">
+                                                        }
+                                                        Blank lines at the end of file
+                                                    </label>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row display-none">
+                                            <div class="col-md-12 detailsText">
+                                                <label>Lines matching regular expression <i class="fa fa-star" aria-hidden="true"></i></label>
+                                                <input id="lineMatchExpre" type="text" value="@Model.CompareUserMapping.LineMatchExpression" placeholder="Default Input" />
+                                            </div>
+                                        </div>
+                                        <div class="row display-none">
+                                            <div class="col-md-12 detailsText">
+                                                <label>Lines ranges <i class="fa fa-star" aria-hidden="true"></i> <span data-toggle="tooltip" data-placement="top" title="" data-original-title="Tooltip on top" class="que"><i class="fa fa-question-circle" aria-hidden="true"></i></span></label>
+                                                <input id="lineRange" type="text" value="@Model.CompareUserMapping.LinesRanges" placeholder="Default Input" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group detailBox display-none">
+                                    <label for="checkbox" class="control-label">Ignore parts of each line</label>
+                                    <div class="detailBoxCheck">
+                                        <div class="row">
+                                            <div class="col-md-12 detailsText">
+                                                <label>Parts matching regular expression <i class="fa fa-star" aria-hidden="true"></i></label>
+                                                <input id="partMatching" type="text" value="@Model.CompareUserMapping.PartMatchingExpression" placeholder="Default Input" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 detailsText">
+                                                <label>Column ranges <i class="fa fa-star" aria-hidden="true"></i> <span data-toggle="tooltip" data-placement="top" title="" data-original-title="Tooltip on top" class="que"><i class="fa fa-question-circle" aria-hidden="true"></i></span></label>
+                                                <input id="columnRange" type="text" value="@Model.CompareUserMapping.ColumnRanges" placeholder="Default Input" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group detailBox display-none">
+                                    <label for="checkbox" class="control-label">Binary Comparison</label>
+                                    <div class="detailBoxCheck">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.CompareUserMapping.BinaryComparison)
+                                                        {
+                                                            <input type="checkbox" id="chkBinaryComparison" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkBinaryComparison">
+                                                        }
+                                                        Force binary comparison <i class="fa fa-star" aria-hidden="true"></i>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div role="tabpanel" class="tab-pane fade" id="Results" aria-labelledby="Results-tab">
+                                <div class="form-group detailBox">
+                                    <label for="checkbox" class="control-label">Results</label>
+                                    <div class="detailBoxCheck">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.ResultUserMapping.SplitResultsHorizontally)
+                                                        {
+                                                            <input type="checkbox" id="chkSplitHorizontally" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkSplitHorizontally">
+                                                        }
+                                                        Split results horizontally
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.ResultUserMapping.ShowOnlyDifferences)
+                                                        {
+                                                            <input type="checkbox" id="chkShowDifferencesOnly" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkShowDifferencesOnly">
+                                                        }
+                                                        Show only differences
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.ResultUserMapping.ShowLineInspector)
+                                                        {
+                                                            <input type="checkbox" id="chkShowLineInspector" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkShowLineInspector">
+                                                        }
+                                                        Show line inspector
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12  detailsText">
+                                                <label>Lines count limit (0 for unlimited) <i class="fa fa-star" aria-hidden="true"></i> <span data-toggle="tooltip" data-placement="top" title="" data-original-title="Tooltip on top" class="que"><i class="fa fa-question-circle" aria-hidden="true"></i></span></label>
+                                                <input id="lineCountLimit" type="text" value="@Model.ResultUserMapping.LineCountLimit" placeholder="Default Input" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group detailBox">
+                                    <label for="checkbox" class="control-label">Word Wrap</label>
+                                    <div class="detailBoxCheck">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="checkbox-inline">
+                                                    <label>
+                                                        @if (Model.ResultUserMapping.WordWrap)
+                                                        {
+                                                            <input type="checkbox" id="chkWordWrap" checked="checked">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkWordWrap">
+                                                        }
+                                                        Enable Word Wrap *
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12  detailsText">
+                                                <label>Wrap Width <i class="fa fa-star" aria-hidden="true"></i></label>
+                                                <input id="wrapWidth" type="text" value="@Model.ResultUserMapping.WrapWidth" placeholder="Default Input" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div role="tabpanel" class="tab-pane fade" id="Colors" aria-labelledby="Colors-tab">
+                                <table class="rwd-table" id="tblColors">
+                                    <tr>
+                                        <th style="display: none;">Id</th>
+                                        <th>Preview</th>
+                                        <th>Text Color</th>
+                                        <th>Background color</th>
+                                        <th class="uline">Underline</th>
+                                        <th class="sthrought">Strikethrough</th>
+                                    </tr>
+                                    @if (Model.ColorRuleList.Any())
+                                    {
+                                        foreach (var colorRuleType in Model.ColorRules.Select(m => m.ColorRuleType).Distinct())
+                                        {
+                                            var cRuleType = @colorRuleType;
+                                            <tr>
+                                                <td class="title" colspan="5"><label>@colorRuleType</label></td>
+                                            </tr>
+                                            foreach (var colorRule in Model.ColorRules.Where(m => m.ColorRuleType == cRuleType).Distinct())
+                                            {
+                                                var ruleId = @colorRule.ColorRuleId;
+                                                <tr>
+                                                    <td style="display: none;">@ruleId</td>
+                                                    <td data-th="Preview">@colorRule.ColorRuleName</td>
+                                                    @foreach (var item in Model.ColorRuleList.Where(m => m.ColorRuleId == ruleId))
+                                                    {
+                                                        <td>
+                                                            <input type="color" name="txtColor" value="@item.TextColor" id="txtColor_@item.ColorRuleId">
+                                                        </td>
+                                                        <td>
+                                                            <input type="color" name="bgColor" value="@item.BgColor" id="txtbgColor_@item.ColorRuleId">
+                                                        </td>
+                                                        if (item.IsUnderline)
+                                                        {
+                                                            <td><input type="checkbox" id="chkUnderline_@item.ColorRuleId" checked="checked" /></td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td><input type="checkbox" id="chkUnderline_@item.ColorRuleId" /></td>
+                                                        }
+                                                        if (item.IsStrikethrough)
+                                                        {
+                                                            <td><input type="checkbox" id="chkStrikethrough_@item.ColorRuleId" checked="checked" /></td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td><input type="checkbox" id="chkStrikethrough_@item.ColorRuleId" /></td>
+                                                        }
+                                                    }
+                                                </tr>
+                                            }
+                                        }
+                                    }
+                                </table>
+                            </div>
+                            <div role="tabpanel" class="tab-pane fade active in" id="Rules" aria-labelledby="Rules-tab">
+                                <fieldset class="scheduler-border">
+                                    <legend>Add Rule</legend>
+                                    <div class="row groupmaster">
+                                        <div class="col-lg-3 col-md-3 col-sm-3">
+                                            <label>Group Name: </label>
+                                            <input type="text" id="txtRuleGroupName" maxlength="50" required="required" />
+                                        </div>
+                                        <div class="col-lg-5 col-md-5 col-sm-5">
+                                            <label>Group Description: </label>
+                                            <input type="text" id="txtRuleGroupDescription" maxlength="200" />
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-3">
+                                            <label>Select Rules: </label>
+                                            @Html.DropDownList("ddlRuleId", (IEnumerable<SelectListItem>)ViewBag.ManualRuleList, new { @multiple = "multiple", @class = "form-control multiSelect", title = "Files" })
+                                        </div>
+                                        <div class="col-lg-1 col-md-1 col-sm-1">
+                                            <button type="button" onclick="AddNewRule();" id="btnAddRules" class="btn ink-reaction btn-raised btn-primary pull-right">Add Rule</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <br />
+                                <table class="rwd-table" id="tblRules">
+                                    <tr>
+                                        <th></th>
+                                        <th>Rule</th>
+                                        <th>Rule Detail</th>
+                                        @*<th style="text-align: center !important;">Action</th>*@
+                                    </tr>
+                                    @if (Model.RuleMasterList.Any())
+                                    {
+                                        foreach (var ruleData in Model.RuleMasterList)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @{bool res = false;}
+                                                    @if (Model.RuleFileMappingList.Any())
+                                                    {
+                                                        foreach (var mapData in Model.RuleFileMappingList)
+                                                        {
+                                                            if (ruleData.GroupId == mapData.RuleId)
+                                                            {
+                                                                res = true;
+                                                            }
+                                                        }
+                                                    }
+                                                    @if (res == true)
+                                                    {
+                                                        <input type="checkbox" name="cmpRule" id="chkRule_@ruleData.GroupId" checked="checked" title="@ruleData.Name" alt="@ruleData.RuleIds" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" name="cmpRule" id="chkRule_@ruleData.GroupId" title="@ruleData.Name" alt="@ruleData.RuleIds" />
+                                                    }
+                                                </td>
+                                                <td>@ruleData.Name</td>
+                                                <td>@ruleData.Description</td>
+                                                @*<td style="text-align: center !important;"><a href="javascript:void(0);" onclick="DeleteRuleGroup('@ruleData.GroupId');"><i class="fa fa-trash-o red" aria-hidden="true" title="Delete"></i></a></td>*@
+                                            </tr>
+                                        }
+                                    }
+                                </table>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="btnMapRules" onclick="MapRules();">Save Changes</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="addFeedModal" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="addfeedModalLabel">Add Feed</h4>
+            </div>
+            <div class="modal-body" id="divAddFeed">
+                @Html.Partial("P_AddFeed", Model.StageDataModel)
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="feedMatchModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false" style="padding-right:0px !important;">
+    <div class="modal-dialog settings" role="document" style="width:100%; margin:0px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" style="color:#e74c3c;" id="feedMatchModalLabel">Data Feed Match</h4>
+            </div>
+            <div class="" id="divCompare" style="max-height: 91vh;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="searchFeedModal" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="searchfeedModalLabel">Search</h4>
+            </div>
+            <div class="modal-body" id="divSearchFeed">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="melissaCompareModal" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="melissaCompareModalLabel">Melissa Compare</h4>
+            </div>
+            <div class="modal-body" id="divMelissaData">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Content/Js/fSelect.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        //$("#filterDatatable").dataTable();
+        GetFilteredList();
+        $("#P_ReviewReport a").addClass("active");
+
+        $('#chkWsAll').click(function () {
+            var $checkboxes = $(this).parent().parent().parent().find('input[type=checkbox]');
+            $checkboxes.prop('checked', $(this).is(':checked'));
+        });
+
+        if ($('#chkWsAll').is(':checked')) {
+            $('#chkWsLeading').prop('checked', 'checked');
+            $('#chkWsTrailing').prop('checked', 'checked');
+        }
+
+        $('#chkWsLeading').click(function () {
+            if ($(this).is(':checked') == false) {
+                $('#chkWsAll').removeAttr('checked');
+            }
+            if ($(this).is(':checked') && $('#chkWsTrailing').is(':checked')) {
+                $('#chkWsAll').prop('checked', 'checked');
+            }
+        });
+
+        $('#chkWsTrailing').click(function () {
+            if ($(this).is(':checked') == false) {
+                $('#chkWsAll').removeAttr('checked');
+            }
+            if ($(this).is(':checked') && $('#chkWsLeading').is(':checked')) {
+                $('#chkWsAll').prop('checked', 'checked');
+            }
+        });
+        //if ($("#ddlRuleId").val() == null) {
+        //    $("#ddlRuleId").attr("disabled", "disabled");
+        //    $("#btnAddRules").attr("disabled", "disabled");
+        //}
+        $(".chkShowHide").css("display", "none");
+        $(".chkNewOnlyShowHide").css("display", "none");
+    });
+
+    function ProcessForMsFile() {
+        try {
+            if (@isMs == true) {
+            }
+        }
+        catch{ }
+    }
+
+    //Script for rules setting
+    function MapRules() {
+        $('#btnMapRules').attr('disabled', true);
+        var rules = "", masterRules = "";
+        //Start Compare Rules
+        var compareData = new FormData();
+        compareData.append("IgnoreCase", $("#chkIgnoreCase").is(':checked'));
+        compareData.append("IgnoreLinebreakStyles", $("#chkLinebreakStyle").is(':checked'));
+        compareData.append("IgnoreComments", $("#chkCommnets").is(':checked'));
+        compareData.append("WsAll", $("#chkWsAll").is(':checked'));
+        compareData.append("WsLeading", $("#chkWsLeading").is(':checked'));
+        compareData.append("WsTrailing", $("#chkWsTrailing").is(':checked'));
+        compareData.append("WsChangeAmount", $("#chkWsAmount").is(':checked'));
+        compareData.append("AllBlankLines", $("#chkAllBreakLines").is(':checked'));
+        compareData.append("LinesAtEof", $("#chkBreakLineEof").is(':checked'));
+        compareData.append("LineMatchExpression", $("#lineMatchExpre").val());
+        compareData.append("LinesRanges", $("#lineRange").val());
+        compareData.append("PartMatchingExpression", $("#partMatching").val());
+        compareData.append("ColumnRanges", $("#columnRange").val());
+        compareData.append("BinaryComparison", $("#chkBinaryComparison").is(':checked'));
+        //End
+
+        //Start Result Rules
+        compareData.append("ShowDifferencesOnly", $("#chkShowDifferencesOnly").is(':checked'));
+        compareData.append("SplitHorizontally", $("#chkSplitHorizontally").is(':checked'));
+        compareData.append("ShowLineInspector", $("#chkShowLineInspector").is(':checked'));
+        compareData.append("LineCountLimit", $("#lineCountLimit").val());
+        compareData.append("WordWrap", $("#chkWordWrap").is(':checked'));
+        compareData.append("WrapWidth", $("#wrapWidth").val());
+        //End
+
+        // Start Color Rules
+        var table = document.getElementById("tblColors");
+        for (var i = 0, row; row = table.rows[i]; i++) {
+            var rowdata = "";
+            if (row.innerText.indexOf('Background color') <= 0 && row.cells[0].colSpan != 5) {
+                var ruleId = row.cells[0].innerText;
+                var textColor = $(row.cells[2]).find('input').val();
+                var bgColor = $(row.cells[3]).find('input').val();
+                var isUnderLine = $(row.cells[4]).find('input').is(':checked');
+                var isStrikethrough = $(row.cells[5]).find('input').is(':checked');
+                rowdata += ruleId + "$$" + textColor + "$$" + bgColor + "$$" + isUnderLine + "$$" + isStrikethrough;
+            }
+            rules += rowdata + "##";
+        }
+        var mappedColorRules = rules;
+        compareData.append("MappedColorRules", mappedColorRules);
+        // End
+
+        //Start Master Rule
+        var checkedVals = $('#tblRules input:checkbox').map(function () {
+            if (this.checked)
+            { return this.id.replace("chkRule_", ""); }
+        }).get();
+        masterRules += checkedVals.join(",");
+        compareData.append("MasterRules", masterRules);
+        //
+
+        //Set FileId
+        var fileId = getUrlParameter('fileId');
+        compareData.append("FileId", fileId);
+        console.log("Map Rule FileId: " + fileId);
+        //
+
+        $.ajax({
+            url: "@Url.Action("MapRules")",
+            type: "POST",
+            cache: false,
+            data: compareData,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                if (data.rulesMapped) {
+                    ShowSuccess("Settings saved successfully. :)");
+                    $('#btnMapRules').removeAttr('disabled');
+                    $('#gridSystemModal').modal('hide');
+                    GetFilteredList();
+                    GetAppliedRules();
+                } else {
+                    $('#btnMapRules').removeAttr('disabled');
+                    ShowError('Some error occured. :(');
+                    $('#gridSystemModal').modal('hide');
+                }
+            },
+            error: function () {
+                $('#btnMapRules').removeAttr('disabled');
+                ShowError('Some error occured. :(');
+                $('#gridSystemModal').modal('hide');
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        GetAppliedRules();
+        $("#lineCountLimit").keypress(function (e) {
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                return false;
+            }
+            return true;
+        });
+        $("#wrapWidth").keypress(function (e) {
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                return false;
+            }
+            return true;
+        });
+    });
+
+    //Match
+    function CompareWithLegacyData(partyId, nextPartyId) {
+        $('#feedMatchModal').css("padding-right", "0px !important");
+        $('#divCompare').empty();
+        var isUnMatched = false;
+        var selected = $('input[name=RuleFilter]:checked').val();
+        if (selected == "2")
+            isUnMatched = true;
+        var statename = $("#hdnStateName").val();
+        var categoryName = '@ViewBag.CategoryName';
+
+        //Set FileId
+        var fileId = getUrlParameter('fileId');
+        console.log("Map Rule FileId: " + fileId);
+        //
+
+        ////Get next Id
+        //var nextPartyId = 0
+        //try{
+        //    var nextRow = $("#" + partyId).closest('tr').next('tr')[0];
+        //    nextPartyId = nextRow.id;
+        //}
+        //catch(err){
+        //    console.log("Error while not getting Next Id: " + err);
+        //    try{
+        //        var nextRow = $("#" + partyId).closest('tr').prev('tr')[0];
+        //        nextPartyId = nextRow.id;
+        //        console.log("Previous Id: " + nextPartyId);
+        //    }
+        //    catch (err1) {
+        //        console.log("Error while not getting Previous Id: " + err1);
+        //    }
+        //}
+        //console.log("Next PartyId: " + nextPartyId);
+        ////
+
+        $.ajax({
+            url: "@Url.Action("CompareData")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId, categoryName: categoryName, statename: statename, isUnMatched: isUnMatched, fileId: fileId, nextPartyId: nextPartyId },
+            success: function (i) {
+                try {
+                    $('#divCompare').empty();
+                    $('#divCompare').append(i);
+                } catch (err) {
+                    console.log(err);
+                }
+                if ($("#hdnLegacyDataCount")) {
+                    var legacyDataCount = $("#hdnLegacyDataCount").val();
+                    if (legacyDataCount > 1) {
+                        $("#divLegacyData").empty();
+                        $("#divLegacyData").html($("#divLegacyDataList").html());
+                        //$("#legacyFeedMatchModal").modal("show");
+                    }
+                }
+                try {
+                    let filename = $("#FileId")[0].selectedOptions[0].text;
+                    $("#uploadedFileName").text(filename);
+                    $("#dataSourceName").text('@ViewBag.CategoryName');
+                    $("#btnNewParty").removeAttr("disabled");
+                    //try {
+                    //    if (filename.includes('_Award.json')) {
+                    //        $("#btnNewParty").attr("disabled", "disabled");
+                    //    } else {
+                    //        $("#btnNewParty").removeAttr("disabled");
+                    //    }
+                    //}
+                    //catch{
+                    //    $("#btnNewParty").removeAttr("disabled");
+                    //}
+                }
+                catch (err) { }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function GetFileData(obj) {
+        $("#hdnFileId").val(obj.value);
+        GetFilteredList();
+    }
+
+    function ChangeFilter(filterId) {
+        $("#hdnFilterId").val(filterId);
+        GetFilteredList();
+    }
+
+    function ChangeRuleFilter(filterId) {
+        $("#hdnRuleFilterId").val(filterId);
+        if ($("#btnCommitAll")) {
+            if (filterId != 1 && filterId != 2) {
+                $("#btnCommitAll").attr("disabled", "disabled");
+            } else {
+                $('#btnCommitAll').removeAttr('disabled');
+            }
+        }
+        if ($("#btnOneToOneCommitAll")) {
+            if (filterId != 1) {
+                $("#btnOneToOneCommitAll").attr("disabled", "disabled");
+                $("#filterDatatable .chkShowHide").css("display", "none");
+            } else {
+                $('#btnOneToOneCommitAll').removeAttr('disabled');
+                $("#filterDatatable .chkShowHide").css("display", "block");
+            }
+        }
+        GetFilteredList();
+    }
+
+    function showEscalated() {
+
+    }
+
+    function ChangeLicenseFilter(filterId) {
+        $("#hdnLicenseFilterId").val(filterId);
+        GetFilteredList();
+    }
+
+    var getUrlParameter = function getUrlParameter(sParam) {
+        try{
+            var sPageURL = decodeURIComponent(window.location.search.substring(1)),
+            sURLVariables = sPageURL.split('&'),
+            sParameterName,
+            i;
+
+            for (i = 0; i < sURLVariables.length; i++) {
+                sParameterName = sURLVariables[i].split('=');
+
+                if (sParameterName[0] === sParam) {
+                    return sParameterName[1] === undefined ? true : sParameterName[1];
+                }
+            }
+        }
+        catch (er) {
+        }
+    };
+
+    function GetFilteredList() {
+        $("#dvLoading").css("display", "block");
+        var ruleFilteredId = $("#hdnRuleFilterId").val();
+        var fileId = getUrlParameter('fileId');
+        try{
+            var url = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+            if (fileId == "0" || fileId == 0) {
+                fileId = url[2].replace("fileId=", "");
+            }
+        }
+        catch(err){}
+
+        var licenseFilterId = $("#hdnLicenseFilterId").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("RuleFilterData")',
+            datatype: 'html',
+            data: { fileId: fileId, ruleFilteredId: ruleFilteredId, licenseFilterId: licenseFilterId },
+            success: function (i) {
+                $("#P_List").empty();
+                $("#P_List").html(i);
+                $("#filterDatatable").dataTable({
+                    "stateSave": true,
+                    "lengthMenu": [[10, 25, 50, 100, 200, 500], [10, 25, 50, 100, 200, 500]],
+                });
+                $("#dvLoading").css("display", "none");
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+        setTimeout(function () {
+            if (ruleFilteredId == 1 && $("#onlyOrOneToOne").text() == "1 to 1 Match") {
+                $("#filterDatatable .chkShowHide").css("display", "block");
+            } else {
+                $("#filterDatatable .chkShowHide").css("display", "none");
+            }
+
+            if ($("#appliedRules").text().indexOf("New Only") != -1) {
+                $(".chkNewOnlyShowHide").css("display", "block");
+            } else if ($("#onlyOrOneToOne").text() == "1 to 1 Match") {
+                $(".chkNewOnlyShowHide").css("display", "block");
+                $(".dvBtnCommitAllNew").css("display", "none");
+            } else {
+                $(".chkNewOnlyShowHide").css("display", "none");
+            }
+        }, 1000);
+    }
+
+    function GetFilteredSavedData(nextPartyId) {
+        $("#dvLoading").css("display", "block");
+        var ruleFilteredId = $("#hdnRuleFilterId").val();
+        var fileId = getUrlParameter('fileId');
+        //var fileId = $("#hdnFileId").val();
+        var url = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+        if (fileId == "0" || fileId == 0) {
+            fileId = url[2].replace("fileId=", "");
+        }
+        var licenseFilterId = $("#hdnLicenseFilterId").val();
+
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetFilteredSavedData")',
+            datatype: 'html',
+            data: { fileId: fileId, ruleFilteredId: ruleFilteredId, licenseFilterId: licenseFilterId, nextPartyId: nextPartyId },
+            success: function (i) {
+                $("#P_List").empty();
+                $("#P_List").html(i);                
+                $("#filterDatatable").dataTable({
+                    "stateSave": true,
+                    "lengthMenu": [[10, 25, 50, 100, 200, 500], [10, 25, 50, 100, 200, 500]],
+                });
+                setTimeout(function () {
+                    if (nextPartyId != 0)
+                    $("#nextPartyId_" + nextPartyId).click();
+                }, 1000);
+
+                $("#dvLoading").css("display", "none");
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function ClearFsSelection() {
+        var $wrap = $(".multiSelect").closest('.fs-wrap');
+        var selected = [];
+        $wrap.find('.fs-option').each(function (i, el) {
+            $(this).removeClass('selected');
+        });
+        $wrap.find('select').val(selected);
+        $wrap.find('select').fSelect('reloadDropdownLabel');
+    }
+
+    function AddNewRule() {
+        var groupName = $("#txtRuleGroupName").val();
+        var groupDescription = $("#txtRuleGroupDescription").val();
+        var ruleId = "";
+        if ($("#ddlRuleId").val() != null) {
+            ruleId = ($("#ddlRuleId").val()).join(',');
+        }
+        if (groupName != "" && ruleId != "") {
+            $.ajax({
+                url: "@Url.Action("AddManualRule")",
+                datatype: 'html',
+                type: 'Get',
+                data: { ruleId: ruleId, groupName: groupName, groupDescription: groupDescription },
+                success: function (i) {
+                    if (i.manulaRule != '') {
+                        $("#tblRules").append(i.manulaRule);
+                        $("#txtRuleGroupName").val('');
+                        $("#txtRuleGroupDescription").val('');
+                        ClearFsSelection();
+                    }
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                }
+            });
+        } else {
+            if (groupName == "") {
+                ShowError('Please enter Group name . :(');
+            }
+            if ($("#ddlRuleId").val() == null) {
+                ShowError('Please select rules. :(');
+            }
+        }
+    }
+
+    function DeleteRuleGroup(ruleGroupId) {
+        $.confirm({
+            'title': 'Delete Rule Confirmation',
+            'message': 'Are you sure, you want to delete this rule?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Get',
+                            datatype: 'html',
+                            url: '@Url.Action("DeleteRuleGroup")',
+                            data: { ruleGroupId: ruleGroupId },
+                            success: function (i) {
+                                if (i.manulaRule == 'remove') {
+                                    $("#chkRule_" + ruleGroupId + "").closest('tr').remove();
+                                    ShowError('Rule deleted successfully.');
+                                }
+                            },
+                            error: function () {
+                                ShowError('Some error occured. :(');
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+    function MelissaCompare(partyId, feedId) {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("MelissaCompareData")',
+            datatype: 'html',
+            data: { partyId: partyId, feedId: feedId },
+            success: function (i) {
+                $("#melissaCompareModal").modal("show");
+                $("#divMelissaData").show();
+                $("#divMelissaData").empty();
+                $("#divMelissaData").html(i);
+            }
+        });
+    }
+
+    function CompareWithPatryId(providerId) {
+        $("#legacyFeedMatchModal").modal("hide");
+        var stageProviderId = $("#hdnPartyId").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetLegacyDataById")',
+            datatype: 'html',
+            data: { providerId: providerId, stageProviderId: stageProviderId },
+            success: function (i) {
+                $("#divLegacyData").show();
+                $("#divLegacyData").empty();
+                $("#divLegacyData").html(i);
+                if ($("#ltxtProviderPhone"))
+                    window.formatPhone($("#ltxtProviderPhone"));
+                if ($("#ltxtProviderFax"))
+                    window.formatFax($("#ltxtProviderFax"));
+                if ($("#txtProviderPhone"))
+                    window.formatPhone($("#txtProviderPhone"));
+                if ($("#txtProviderFax"))
+                    window.formatFax($("#txtProviderFax"));
+
+                window.HideMoreDetail();
+                window.CompareStagingAndLegacyData();
+
+                $("#btnCommit").removeAttr("disabled");
+            }
+        });
+    }
+
+    $("#feedMatchModal").on('shown.bs.modal', function () {
+        $("#feedMatchModal").css("padding-right", "inherit");
+    });
+
+    function CompareWithPatryIdAndLicence(providerId, licenceId, licenceNumber) {
+        $("#legacyFeedMatchModal").modal("hide");
+        $("#btnReject").prop("disabled", false);
+        //let filename = $("#FileId")[0].selectedOptions[0].text;
+        //try {
+        //    if (filename.includes('_Award.json')) {
+        //        $("#btnNewParty").prop("disabled", true);
+        //    } else {
+        //        $("#btnNewParty").prop("disabled", false);
+        //    }
+        //}
+        //catch{
+        //    $("#btnNewParty").prop("disabled", false);
+        //}
+        $("#btnNewParty").prop("disabled", false);
+        $("#btnCommit").prop("disabled", false);
+        $("#btnEscalate").prop("disabled", false);
+        $("#annkmoreinfo").css("display", "block");
+        $("#divLegacyData").css("max-height", "inherit");
+        $("#divLegacyData").css("overflow-y", "inherit");
+        $(".scroll").css("overflow-y", "hidden");
+        var stageProviderId = $("#hdnPartyId").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetLegacyDataByIdAndLicence")',
+            datatype: 'html',
+            data: { providerId: providerId, stageProviderId: stageProviderId, licenceId: licenceId, licenceNumber: licenceNumber },
+            success: function (i) {
+                $("#divLegacyData").show();
+                $("#divLegacyData").empty();
+                $("#divLegacyData").html(i);
+                if ($("#ltxtProviderPhone"))
+                    window.formatPhone($("#ltxtProviderPhone"));
+                if ($("#ltxtProviderFax"))
+                    window.formatFax($("#ltxtProviderFax"));
+                if ($("#txtProviderPhone"))
+                    window.formatPhone($("#txtProviderPhone"));
+                if ($("#txtProviderFax"))
+                    window.formatFax($("#txtProviderFax"));
+
+                window.HideMoreDetail();
+                window.CompareStagingAndLegacyData();
+
+                $("#btnCommit").removeAttr("disabled");
+            }
+        });
+    }
+
+    function GetSearchModel() {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetSearchModel")',
+            datatype: 'html',
+            data: {},
+            success: function (i) {
+                $("#searchFeedModal").modal("show");
+                $("#divSearchFeed").show();
+                $("#divSearchFeed").empty();
+                $("#divSearchFeed").html(i);
+            }
+        });
+    }
+
+    function CloseFeedSearch() {
+        $("#searchFeedModal").modal("hide");
+    }
+
+    var ruleArr = new Array();
+    function GetAppliedRules() {
+        $("#appliedRules").text('');
+        ruleArr = new Array();
+        $("#tblRules input:checkbox:checked").map(function () {
+            $("#appliedRules").append("" + $(this).attr("title") + ", ");
+            //var chkId = $(this).attr("id").replace("chkRule_", "");
+            var ruleIds = $(this).attr("alt");
+            var ruleIdArr = ruleIds.split(',');
+            if (ruleIdArr.length > 1) {
+                $.each(ruleIdArr, function (i, val) {
+                    ruleArr.push(ruleIdArr[i]);
+                });
+            } else {
+                ruleArr.push(ruleIds);
+            }
+            if (jQuery.inArray("10", ruleArr) !== -1 && ruleArr.length > 2) {
+                $("#onlyOrOneToOne").text("1 to 1 Match");
+                $("#filterDatatable .chkShowHide").css("display", "block");
+            }
+            else if (ruleIds == "1,2,6" || ruleIds == "1,2,3" || ruleIds == "2,1,3" || ruleIds == "2,3,1" || ruleIds == "3,2,1" || ruleIds == "2,6,1" || ruleIds == "2,3,6" || ruleIds == "6,2,1") {
+                $("#onlyOrOneToOne").text("1 to 1 Match");
+                $("#filterDatatable .chkShowHide").css("display", "block");
+            }
+            else {
+                $("#filterDatatable .chkShowHide").css("display", "none");
+                $("#onlyOrOneToOne").text("Only matched items");
+            }
+        }).get();
+
+        var strVal = $.trim($("#appliedRules").text());
+        if (strVal == '') {
+            $("#appliedRules").text("No Rules applied");
+        } else {
+            var lastChar = strVal.slice(-1);
+            if (lastChar == ',') {
+                $("#appliedRules").text(strVal.slice(0, -1));
+            }
+        }
+        if ($("#appliedRules").text().indexOf("New Only") != -1) {
+            $(".chkNewOnlyShowHide").css("display", "block");
+        } else if ($("#onlyOrOneToOne").text() == "1 to 1 Match") {
+            $(".chkNewOnlyShowHide").css("display", "block");
+            $(".dvBtnCommitAllNew").css("display", "none");
+        } else {
+            $(".chkNewOnlyShowHide").css("display", "none");
+        }
+    }
+    $('.multiSelect').fSelect();
+
+    function GetSearchByName(name) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", name);
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPAdd(address) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", address);
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPCity(city) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", city);
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPState(state) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", state);
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPZip(zip) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", zip);
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPhone(phone) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", phone);
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByFax(fax) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", fax);
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByEmail(email) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", email);
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByUrl(url) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", url);
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function SearchCompareLegacyData(formdata) {
+        $.ajax({
+            url: "@Url.Action("SearchFeedData")",
+            type: 'POST',
+            cache: false,
+            data: formdata,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                $("#divSearchedData").empty();
+                $("#divSearchedData").html(data);
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function CommitAll() {
+        
+        $("#btnCommitAll").attr("disabled", "disabled");
+        let filterId = $("#hdnRuleFilterId").val();
+        let fileId = getUrlParameter('fileId');
+        //var data = new FormData();
+        //var i = 0;
+
+        //$("input:checkbox").each(function () {
+        //    var $this = $(this);
+        //    if ($this.is(":checked")) {
+        //        if ($this[0].id != "checkAll") {
+        //            data.append("ProvidersList[" + i + "].ProviderId", $this[0].id);
+        //            data.append("ProvidersList[" + i + "].FileId", $("#FileId").val());
+        //            i++;
+        //        }
+        //    }
+        //});
+
+        if (filterId == 1) {
+            $.ajax({
+                url: '@Url.Action("CommitAllMs")',
+                type: "GET",
+                data: { fileId: fileId },
+                success: function (result) {
+                    //if (result.isSuccess) {
+                    //    ShowSuccess("All providers committed successfully. :)");
+                    //}
+                    //else {
+                    //    ShowError("Some error occured. :(");
+                    //}
+                    ShowSuccess("All providers committed successfully. We are processing records it will take time :)");
+                    //GetFilteredList();
+                    //$('#btnCommitAll').removeAttr('disabled');
+                    $("#btnCommitAll").attr("disabled", "disabled");
+                    $("#backTolist").trigger("click");
+                    $("#dvLoading").css("display", "block");
+                    window.location.href = '@Url.Action("ReviewReport","ReviewReport")';
+                },
+                error: function (result) {
+                    ShowError('Some error occured. :(');
+                    $('#btnCommitAll').removeAttr('disabled');
+                }
+            });
+        }
+        if (filterId == 2) {
+            $.ajax({
+                url: '@Url.Action("CommitAllUnmatchedMs")',
+                type: "GET",
+                data: { fileId: fileId },
+                success: function (result) {
+                    //if (result.isSuccess) {
+                    //    ShowSuccess("All providers committed successfully. :)");
+                    //}
+                    //else {
+                    //    ShowError("Some error occured. :(");
+                    //}
+                    ShowSuccess("All providers committed successfully. We are processing records it will take time :)");
+                    //GetFilteredList();
+                    //$('#btnCommitAll').removeAttr('disabled');
+                    $("#btnCommitAll").attr("disabled", "disabled");
+                    $("#backTolist").trigger("click");
+                    $("#dvLoading").css("display", "block");
+                    window.location.href = '@Url.Action("ReviewReport","ReviewReport")';
+                },
+                error: function (result) {
+                    ShowError('Some error occured. :(');
+                    $('#btnCommitAll').removeAttr('disabled');
+                }
+            });
+        }
+    }
+
+
+    function OneToOneCommitAll() {
+        $("#btnOneToOneCommitAll").attr("disabled", "disabled");
+        let filterId = $("#hdnRuleFilterId").val();
+        let fileId = getUrlParameter('fileId');
+        let selected = '';
+        $('#filterDatatable input:checked').each(function () {
+            selected += $(this).attr('id').replace('chk_', '') + ',';
+        });
+        console.log(selected);
+        if (filterId == 1 && selected != '') {
+            $.ajax({
+                url: '@Url.Action("OneToOneCommitSelected")',
+                type: "GET",
+                data: { fileId: fileId, selectedPartyIds: selected},
+                success: function (result) {
+                    if (result.isCommited) {
+                        ShowSuccess("All selected providers committed successfully. :)");
+                    }
+                    else {
+                        ShowError("Some error occured. :(");
+                    }
+                    setTimeout(function () {
+                        window.location.reload();
+                    }, 3000);
+                    $("#dvLoading").css("display", "block");
+                    GetFilteredList();
+                    $('#btnOneToOneCommitAll').removeAttr('disabled');
+                },
+                error: function (result) {
+                    ShowError('Some error occured. :(');
+                    $('#btnOneToOneCommitAll').removeAttr('disabled');
+                }
+            });
+        } else {
+            ShowError("Please choose 1 to 1 Match and atleast select one Party :(");
+        }
+    }
+
+    function CommitAllNewOnly() {
+        $("#btnCommitNewOnly").attr("disabled", "disabled");
+        let fileId = getUrlParameter('fileId');
+        let selected = '';
+        $('#filterDatatable input:checked').each(function () {
+            selected += $(this).attr('id').replace('chk_', '') + ',';
+        });
+        $.ajax({
+                url: '@Url.Action("CommitAllNewOnly")',
+                type: "GET",
+                data: { fileId: fileId, selectedPartyIds:selected },
+                success: function (result) {
+                    if (result.isSuccess) {
+                        ShowSuccess("All providers committed successfully. We are processing records it will take time :)");
+                    }
+                    else {
+                        ShowError("Some error occured. :(");
+                    }
+                    $("#btnCommitNewOnly").attr("disabled", "disabled");
+                    $("#backTolist").trigger("click");
+                    $("#dvLoading").css("display", "block");
+                    window.location.href = '@Url.Action("ReviewReport","ReviewReport")';
+                },
+                error: function (result) {
+                    ShowError('Some error occured. :(');
+                    $('#btnCommitNewOnly').removeAttr('disabled');
+                }
+            });
+    }
+</script>
+
+<script>
+    @*function DataTableWithPaging() {
+        var ruleFilteredId = $("#hdnRuleFilterId").val();
+        var fileId = getUrlParameter('fileId');
+        var licenseFilterId = $("#hdnLicenseFilterId").val();
+        $('#filterDatatable').dataTable({
+            "aLengthMenu": [[10, 25, 50, 100, 200, 500], [25, 50, 100, 200, 500]],
+            "iDisplayLength": 10000,
+            "filter": true,
+            "aoColumnDefs": [{ 'bSortable': false, 'aTargets': [] }],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bFilter": true,
+            "bInfo": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "searching": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnIdentityReviewPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "FileId", "value": fileId }, { "name": "RuleFilteredId", "value": ruleFilteredId }, { "name": "LicenseFilterId", "value": licenseFilterId });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnIdentityReviewPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#filterDatatable").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            },
+            scrollY: 400
+        });
+    }*@
+</script>

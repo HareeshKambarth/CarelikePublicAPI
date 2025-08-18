@@ -1,0 +1,2991 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{3B7E9A84-68C4-4329-9B5A-AA2B4D81C4F7}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Carelike</RootNamespace>
+    <AssemblyName>Carelike</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Dapper, Version=1.50.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Dapper.1.50.0\lib\net45\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetZip, Version=1.10.1.0, Culture=neutral, PublicKeyToken=6583c7c814667745, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetZip.1.10.1\lib\net20\DotNetZip.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EPPlus">
+      <HintPath>Reflibrary\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelNumberFormat, Version=1.0.3.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelNumberFormat.1.0.3\lib\net20\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="FastMember, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FastMember.1.3.0\lib\net45\FastMember.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Office.Interop.PowerPoint, Version=12.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
+      <HintPath>..\packages\Microsoft.Office.Interop.PowerPoint.12.0.4518.1014\lib\net20\Microsoft.Office.Interop.PowerPoint.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Excel.14.0.4760.1000\lib\net20\Office.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="Spire.Common">
+      <HintPath>..\packages\Spire.XLS.7.12.55\lib\net40\Spire.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.License">
+      <HintPath>..\packages\Spire.XLS.7.12.55\lib\net40\Spire.License.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.Pdf">
+      <HintPath>..\packages\Spire.XLS.7.12.55\lib\net40\Spire.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.XLS">
+      <HintPath>..\packages\Spire.XLS.7.12.55\lib\net40\Spire.XLS.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Http, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.0.0\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.0.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AppCode\Code.cs" />
+    <Compile Include="ApplicationAuthenticationHandler.cs" />
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\AdminPanelUserController.cs" />
+    <Compile Include="Controllers\AdvertiseController.cs" />
+    <Compile Include="Controllers\AllCategoriesController.cs" />
+    <Compile Include="Controllers\AlzController.cs" />
+    <Compile Include="Controllers\AnalyticsAllbusinessController.cs" />
+    <Compile Include="Controllers\APIGeneratorController.cs" />
+    <Compile Include="Controllers\ApiStatsController.cs" />
+    <Compile Include="Controllers\ApplicationController.cs" />
+    <Compile Include="Controllers\AppOrchardController.cs" />
+    <Compile Include="Controllers\ArthritisController.cs" />
+    <Compile Include="Controllers\AwardController.cs" />
+    <Compile Include="Controllers\BannerReportController.cs" />
+    <Compile Include="Controllers\CareLikeController.cs" />
+    <Compile Include="Controllers\CareLikeDynamicController.cs" />
+    <Compile Include="Controllers\CategoryFillrateController.cs" />
+    <Compile Include="Controllers\CategoryListController.cs" />
+    <Compile Include="Controllers\CategoryMappingController.cs" />
+    <Compile Include="Controllers\CategorysQuestionListController.cs" />
+    <Compile Include="Controllers\CheckApiController.cs" />
+    <Compile Include="Controllers\CheckMelissaController.cs" />
+    <Compile Include="Controllers\ClaimProviderController.cs" />
+    <Compile Include="Controllers\ClientApplicationController.cs" />
+    <Compile Include="Controllers\ClientDashboardController.cs" />
+    <Compile Include="Controllers\CmsDateUpdateController.cs" />
+    <Compile Include="Controllers\CompanyDashboardController.cs" />
+    <Compile Include="Controllers\CompanyMasterController.cs" />
+    <Compile Include="Controllers\CompareController.cs" />
+    <Compile Include="Controllers\ContentTagMasterController.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\CustomerController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
+    <Compile Include="Controllers\DynamicParaTest.cs" />
+    <Compile Include="Controllers\EmailTemplateController.cs" />
+    <Compile Include="Controllers\EpicController.cs" />
+    <Compile Include="Controllers\EpicDefaultController.cs" />
+    <Compile Include="Controllers\FeedReportController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ImporterCompanyController.cs" />
+    <Compile Include="Controllers\ImporterUserController.cs" />
+    <Compile Include="Controllers\LicenseMasterController.cs" />
+    <Compile Include="Controllers\LoadTrackerReportController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\MailSettingController.cs" />
+    <Compile Include="Controllers\ManageLicenceController.cs" />
+    <Compile Include="Controllers\ManagementTeamAnalyticsController.cs" />
+    <Compile Include="Controllers\MapDataController.cs" />
+    <Compile Include="Controllers\MappedTempDataController.cs" />
+    <Compile Include="Controllers\MembershipController.cs" />
+    <Compile Include="Controllers\MenuController.cs" />
+    <Compile Include="Controllers\MorCareProviderDetailController.cs" />
+    <Compile Include="Controllers\MorCareV2Controller.cs" />
+    <Compile Include="Controllers\MorecareCheckController.cs" />
+    <Compile Include="Controllers\MoreCareController.cs" />
+    <Compile Include="Controllers\MoreCareDownloadController.cs" />
+    <Compile Include="Controllers\MsAllCategoriesController.cs" />
+    <Compile Include="Controllers\MsProviderController.cs" />
+    <Compile Include="Controllers\MsProviderInfoController.cs" />
+    <Compile Include="Controllers\MsProviderMultiController.cs" />
+    <Compile Include="Controllers\MsProvidersDetailController.cs" />
+    <Compile Include="Controllers\MsProvidersDetailMultiController.cs" />
+    <Compile Include="Controllers\MsProvidersDetailV2Controller.cs" />
+    <Compile Include="Controllers\MsProvidersListController.cs" />
+    <Compile Include="Controllers\MsProviderWithQAController.cs" />
+    <Compile Include="Controllers\NationwideServiceProviderController.cs" />
+    <Compile Include="Controllers\NoFaxController.cs" />
+    <Compile Include="Controllers\NspDetailController.cs" />
+    <Compile Include="Controllers\NspListController.cs" />
+    <Compile Include="Controllers\ProfileDefinationController.cs" />
+    <Compile Include="Controllers\ProviderApprovalController.cs" />
+    <Compile Include="Controllers\ProviderClaimImportLogController.cs" />
+    <Compile Include="Controllers\ProviderController.cs" />
+    <Compile Include="Controllers\ProvidersDetailController.cs" />
+    <Compile Include="Controllers\ProvidersFeedController.cs" />
+    <Compile Include="Controllers\QuestionMappingController.cs" />
+    <Compile Include="Controllers\RatingController.cs" />
+    <Compile Include="Controllers\ReadApiController.cs" />
+    <Compile Include="Controllers\ResourceProviderController.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\ResourceProviderDetailDisplayController.cs" />
+    <Compile Include="Controllers\ReviewReportController.cs" />
+    <Compile Include="Controllers\SearchLoginController.cs" />
+    <Compile Include="Controllers\SearchPartyController.cs" />
+    <Compile Include="Controllers\SearchUserController.cs" />
+    <Compile Include="Controllers\TextAPIController.cs" />
+    <Compile Include="Controllers\ResetController.cs" />
+    <Compile Include="Controllers\RightsMasterController.cs" />
+    <Compile Include="Controllers\RoleController.cs" />
+    <Compile Include="Controllers\SessionController.cs" />
+    <Compile Include="Controllers\UpdateRatingController.cs" />
+    <Compile Include="Controllers\UploadController.cs" />
+    <Compile Include="Controllers\UserMasterController.cs" />
+    <Compile Include="Controllers\VerifyMelissaController.cs" />
+    <Compile Include="Controllers\WhitelistController.cs" />
+    <Compile Include="Controllers\WhitelistSessionController.cs" />
+    <Compile Include="DBHelper\DashboardDAL.cs" />
+    <Compile Include="DBHelper\dbHelper.cs" />
+    <Compile Include="DBHelper\MoreCareDAL.cs" />
+    <Compile Include="Enum\Enum.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\Api.cs" />
+    <Compile Include="Helper\CommonDataOperations.cs" />
+    <Compile Include="Helper\ConnectionSetting.cs" />
+    <Compile Include="Helper\Cryptography.cs" />
+    <Compile Include="Helper\CSV.cs" />
+    <Compile Include="Helper\DbContext.cs" />
+    <Compile Include="Helper\ExportFile.cs" />
+    <Compile Include="Helper\ExtractPPT.cs" />
+    <Compile Include="Helper\General.cs" />
+    <Compile Include="Helper\LogFile.cs" />
+    <Compile Include="Helper\Melissa.cs" />
+    <Compile Include="Helper\ReadJson.cs" />
+    <Compile Include="Helper\ReadXml.cs" />
+    <Compile Include="Helper\SendEmail.cs" />
+    <Compile Include="Helper\WriteToFile.cs" />
+    <Compile Include="Models\AddressType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AdminModel\AdminPanelUserModel.cs" />
+    <Compile Include="Models\AdminModel\AnalyticsAllbusinessModel.cs" />
+    <Compile Include="Models\AdminModel\APIModel.cs" />
+    <Compile Include="Models\AdminModel\ApiStatsModel.cs" />
+    <Compile Include="Models\AdminModel\ApplicationModel.cs" />
+    <Compile Include="Models\AdminModel\AwardModel.cs" />
+    <Compile Include="Models\AdminModel\BannerModel.cs" />
+    <Compile Include="Models\AdminModel\ChkMelissaModel.cs" />
+    <Compile Include="Models\AdminModel\CareMatchProviderModel.cs" />
+    <Compile Include="Models\AdminModel\CLDbLogModels.cs" />
+    <Compile Include="Models\AdminModel\CompanyAddressMappingModel.cs" />
+    <Compile Include="Models\AdminModel\CompanyEmailMappingModel.cs" />
+    <Compile Include="Models\AdminModel\CompanyMembershipMappingModel.cs" />
+    <Compile Include="Models\AdminModel\CompanyPhoneMappingModel.cs" />
+    <Compile Include="Models\AdminModel\CompanyPlanMappingModel.cs" />
+    <Compile Include="Models\AdminModel\CompareModel.cs" />
+    <Compile Include="Models\AdminModel\ContactProviderModel.cs" />
+    <Compile Include="Models\AdminModel\ContentTagModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Models\AdminModel\CustomerCategoryMappingModel.cs" />
+    <Compile Include="Models\AdminModel\CustomerModel.cs" />
+    <Compile Include="Models\AdminModel\CustomerQuestionMappingModel.cs" />
+    <Compile Include="Models\AdminModel\CustomerStateMappingModel.cs" />
+    <Compile Include="Models\AdminModel\DashboardModel.cs" />
+    <Compile Include="Models\AdminModel\EmailTemplateModel.cs" />
+    <Compile Include="Models\AdminModel\EpicModel.cs" />
+    <Compile Include="Models\AdminModel\EpicUploadHistoryModel.cs" />
+    <Compile Include="Models\AdminModel\FeedReportModel.cs" />
+    <Compile Include="Models\AdminModel\FilterResult.cs" />
+    <Compile Include="Models\AdminModel\GoogleApiResponseModel.cs" />
+    <Compile Include="Models\AdminModel\ImporterCompanyModel.cs" />
+    <Compile Include="Models\AdminModel\ImporterUserModel.cs" />
+    <Compile Include="Models\AdminModel\ImportUserCompareRuleModel.cs" />
+    <Compile Include="Models\AdminModel\LicenseModel.cs" />
+    <Compile Include="Models\AdminModel\LoadTrackerModel.cs" />
+    <Compile Include="Models\AdminModel\LogModel.cs" />
+    <Compile Include="Models\AdminModel\MailSettingModel.cs" />
+    <Compile Include="Models\AdminModel\ManageLicenceModel.cs" />
+    <Compile Include="Models\AdminModel\MapDataModel.cs" />
+    <Compile Include="Models\AdminModel\MappedTempDataModel.cs" />
+    <Compile Include="Models\AdminModel\MelissadataModel.cs" />
+    <Compile Include="Models\AdminModel\MelissaResponse.cs" />
+    <Compile Include="Models\AdminModel\MembershipModel.cs" />
+    <Compile Include="Models\AdminModel\MenuModel.cs" />
+    <Compile Include="Models\AdminModel\ProviderClaimImportLogModel.cs" />
+    <Compile Include="Models\AdminModel\ProviderDetailedViewModel.cs" />
+    <Compile Include="Models\AdminModel\QuestionMappingModel.cs" />
+    <Compile Include="Models\AdminModel\RatingFileModel.cs" />
+    <Compile Include="Models\AdminModel\RegionDefinitionModel.cs" />
+    <Compile Include="Models\AdminModel\RegisterProviderModel.cs" />
+    <Compile Include="Models\AdminModel\ResourceProviderDetailDisplayModel.cs" />
+    <Compile Include="Models\AdminModel\ResourceProviderModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Models\AdminModel\RightsListModel.cs" />
+    <Compile Include="Models\AdminModel\RightsMasterModel.cs" />
+    <Compile Include="Models\AdminModel\RoleModel.cs" />
+    <Compile Include="Models\AdminModel\SavedProvidersModel.cs" />
+    <Compile Include="Models\AdminModel\SearchModel.cs" />
+    <Compile Include="Models\AdminModel\SearchPartyModel.cs" />
+    <Compile Include="Models\AdminModel\SearchUserModel.cs" />
+    <Compile Include="Models\AdminModel\UploadFileModel.cs" />
+    <Compile Include="Models\AdminModel\UserModel.cs" />
+    <Compile Include="Models\AdminModel\WebsiteProviderModel.cs" />
+    <Compile Include="Models\AnalyticalControl.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIAddressMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APICategory.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIColorCode.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIDistance.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIDynamicColumn.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIEmail.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIEmailMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIFilterMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIMembershipMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIMenu.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIPDFMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIPDFQuestionMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIPhoneMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIPlanMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIProviderLabel.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIQuestionMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIRestrictedProvider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APIState.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\APISubMenu.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Award.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BannerAd.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BannerClickCount.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BannerStateMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CareLikeDb.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CareLikeDb.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CareLikeDb.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CareLikeDb.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CareLikeDb.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CareLikeDb1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CareLikeDb.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CarelikeDbContextLog.cs" />
+    <Compile Include="Models\CareLikeReport.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CarelikeTheme.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CarelikeTheme.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CarelikeTheme.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CarelikeTheme.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CarelikeTheme.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Category.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CategoryGroup.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ClaimReview.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CompanyAddressMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CompanyEmailMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CompanyMembershipMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CompanyPhoneMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CompanyPlanMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ContentTagMaster.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Customer.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerAPI.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerCategoryMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerStateMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DO_CareLike_PROD.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DO_CareLike_PROD.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DO_CareLike_PROD.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DO_CareLike_PROD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DO_CareLike_PROD.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DO_CareLike_PROD.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EmailType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EpicDefaultMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EpicMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EpicPortalMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EpicSpecialty.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EpicUploadHistory.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ExcludedEpmt.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FeedType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FilteredIdentityReview_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FontFamily.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GenerateCareseekerCareMatchResults_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GenerateProviderDataMatchResults_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetAllCareMatchedproviders_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetAllSavedFavoriteProviders_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCareMatchProviderResultForCareSeeker_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCareMatchProviderResultForProviderData_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCategoryFillRate_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCompareListFromStaging_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCustomerState_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetExpiredImporterProviderData_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFeedFileReportData_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFeedReportCompareResults_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFileDetailsForHash_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFileWorkFlowSummary_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetLegacyDataByName_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetLegacyDataByRules_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetLegacyDataBySearch_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetMemberShipCommitData_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetMenuList_Result.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetMultiProfile_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetNspSearch_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetPointProvidersByRadius_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderAddress_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderByFavoriteForCareSeeker_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderDetailsForHash_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderLicenceCount_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderListForDataFields_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderListForEscalatedData_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderListForMembershipReview_Paging_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderListForMembershipReview_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderMembershipDetail_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderMembershipList_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderProfileList_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetProviderSubscriptions_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetQuestionList_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetRegionData_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetReviewReportList_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetRightsDetail_Result.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetRoleList_Result.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetStagingDataById_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetStateName_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetTableDetails_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetUserList_Result.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetUserMenuDetail_Result.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetUserUploadedFiles_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetUserUploadFileDetails_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IdentityReview_Result.cs" />
+    <Compile Include="Models\ImportColorRule.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterCompany.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterDataFieldReviewHistory.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProvider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderAddress.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderAwardsDetail.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderCategoryMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderContact.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderEmail.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderMembership.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderPhone.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderProfile.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderQueRespMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterProviderQuestionMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterRating.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterRatingDetail.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterRatingsReview.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterReview.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterRuleFileMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterRuleGroup.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterRuleMaster.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterRuleUserMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImporterUser.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportExceptionTypeMaster.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportFileClmnFormat.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportFileColorRule.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportFileException.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportFileFormat.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportFileFormatMapDtl.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportFileResultRule.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportFileTypeMaster.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportFileUpload.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportFileUploadDtl.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportMultiFile.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportQueRespMappingFormat.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportQuestionMappingFormat.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportRuleUserMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportUpdateMerge.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportUserColorRule.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportUserCompareRule.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ImportUserResultRule.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LicenseMaster.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoadTracker.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoadTrackerLog.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Log_ProviderLicence.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Map_SNAP_Party_Provider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Membership.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MembershipCustomerAPIMappingExcluded.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MembershipType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MngmgntAnalyticsActiveProvidersByCategory_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MngmgntAnalyticsTotalActiveProviderTrend_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Ms_GetQuestionAndAnswer_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NationwideServiceProvider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PhoneType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PhotoType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PlanType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProfileDefinationShortForm.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProfileDefinition.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProfileMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Provider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderAddress.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderAward.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderClaimCart.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderContact.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderEmail.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderKeyField.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderMembership.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderPhone.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderPhoto.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderProfile.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderProfileApprove.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderProfileProperty.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderProfilePropertyRespOption.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderRegion.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderSocialMedia.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderSubscription.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProviderUser.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Question.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\QuestionType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RatingFile.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RatingQuestionMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Reason.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ReferralCategory.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ReferralType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RegionType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RegisterProvider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Repository\AdminPanelUserRepository.cs" />
+    <Compile Include="Models\Repository\AnalyticsAllbusinessRepository.cs" />
+    <Compile Include="Models\Repository\APIRepository.cs" />
+    <Compile Include="Models\Repository\ApiStatsRepository.cs" />
+    <Compile Include="Models\Repository\ApplicationRepository.cs" />
+    <Compile Include="Models\Repository\AwardRepository.cs" />
+    <Compile Include="Models\Repository\BannerReportRepository.cs" />
+    <Compile Include="Models\Repository\ChkMelissaRepository.cs" />
+    <Compile Include="Models\Repository\ClaimProviderRepository.cs" />
+    <Compile Include="Models\Repository\CompareRepository.cs" />
+    <Compile Include="Models\Repository\ContentTagRepository.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Models\Repository\CustomerRepository.cs" />
+    <Compile Include="Models\Repository\DashboardRepository.cs" />
+    <Compile Include="Models\Repository\EmailTemplateRepository.cs" />
+    <Compile Include="Models\Repository\EpicRepository.cs" />
+    <Compile Include="Models\Repository\FeedReportRepository.cs" />
+    <Compile Include="Models\Repository\FeedRepository.cs" />
+    <Compile Include="Models\Repository\ImporterCompanyRepository.cs" />
+    <Compile Include="Models\Repository\ImporterRepository.cs" />
+    <Compile Include="Models\Repository\ImporterUserRepository.cs" />
+    <Compile Include="Models\Repository\LicenseRepository.cs" />
+    <Compile Include="Models\Repository\LoadTrackerRepository.cs" />
+    <Compile Include="Models\Repository\LogRepository.cs" />
+    <Compile Include="Models\Repository\MailSettingRepository.cs" />
+    <Compile Include="Models\Repository\ManageLicenceRepository.cs" />
+    <Compile Include="Models\Repository\MappedTempDataRepository.cs" />
+    <Compile Include="Models\Repository\MelissaRepository.cs" />
+    <Compile Include="Models\Repository\MembershipRepository.cs" />
+    <Compile Include="Models\Repository\MenuRepository.cs" />
+    <Compile Include="Models\Repository\ProfileDefinationRepository.cs" />
+    <Compile Include="Models\Repository\ProviderClaimImportLogRepository.cs" />
+    <Compile Include="Models\Repository\QuestionList.cs" />
+    <Compile Include="Models\Repository\QuestionMappingRepository.cs" />
+    <Compile Include="Models\Repository\ReadApiRepository.cs" />
+    <Compile Include="Models\Repository\ResourceProviderDetailDisplayRepository.cs" />
+    <Compile Include="Models\Repository\ResourceProviderRepository.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Models\Repository\RightsListRepository.cs" />
+    <Compile Include="Models\Repository\RightsMasterRepository.cs" />
+    <Compile Include="Models\Repository\RoleRepository.cs" />
+    <Compile Include="Models\Repository\SearchPartyRepository.cs" />
+    <Compile Include="Models\Repository\SearchUserRepository.cs" />
+    <Compile Include="Models\Repository\SendException.cs" />
+    <Compile Include="Models\Repository\UpdateRatingRepository.cs" />
+    <Compile Include="Models\Repository\UploadRepository.cs" />
+    <Compile Include="Models\Repository\UserRepository.cs" />
+    <Compile Include="Models\Repository\WhitelistRepository.cs" />
+    <Compile Include="Models\ResourceProvider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ResourceProviderCategoryMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ResourceProviderDtl.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ResourceProviderFileLog.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ResourceProviderTagMapping.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ResponseColumnType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ResponseOption.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SavedProvidersPD_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SearchApiParty_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SearchMsApiParty_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SearchParty_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SocialMediaType.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Sp_FileUsage_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SP_FullMayoCMS_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SP_GetCategoriesForRating_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SP_GetLegacyRatings_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Sp_GetLicenceTypeByApiId_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Sp_GetParentMenuByChildId_Result.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SP_GetProviderRatings_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sp_helpdiagramdefinition_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sp_helpdiagrams_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Sp_MenuRightsList_Result.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SP_MsBulkUpload_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sp_MsProvider_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Sp_OverallUsage_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Sp_WhitelistProvider_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StateCityInfo.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SummarizedReviewRecordList_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SummarizedReviewReport_Result.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TblLicenceData.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_AdminPanelUserMaster.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_API.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_Application.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_Client.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_EditedPartyDetails.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_ImporterProviderAction.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_ImporterProviderActionLog.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_ImporterProviderMembershipLog.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_MailSettings.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_MelissaLog.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_MenuIcon.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_MenuMaster.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_MsFiles.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_NewOnlyFile.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_Param.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_ProviderRemoval.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_ReviewReportList.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_RightsMaster.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_RoleMaster.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_SearchUsers.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_TemplateMaster.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_UserApp.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_UserState.cs">
+      <DependentUpon>CarelikeTheme.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_ImporterProvider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_LegacyData.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_MsProvider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vw_NewImporterProvider.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\WebPortalContent.cs">
+      <DependentUpon>CareLikeDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SqlServerTypes\Loader.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="CarelikePrivacyPolicty.html" />
+    <Content Include="ComingSoon\assets\css\bootstrap.min.css" />
+    <Content Include="ComingSoon\assets\css\font-awesome.min.css" />
+    <Content Include="ComingSoon\assets\css\style.css" />
+    <Content Include="ComingSoon\assets\fonts\fontawesome-webfont.svg" />
+    <Content Include="ComingSoon\assets\images\loading.gif" />
+    <Content Include="ComingSoon\assets\images\pattern.png" />
+    <Content Include="ComingSoon\assets\js\functions.js" />
+    <Content Include="ComingSoon\assets\js\html5shiv.js" />
+    <Content Include="ComingSoon\assets\js\jquery-2.1.0.min.js" />
+    <Content Include="ComingSoon\assets\js\jquery.ajaxchimp.min.js" />
+    <Content Include="ComingSoon\assets\js\modernizr-2.8.0.min.js" />
+    <Content Include="ComingSoon\assets\js\plugins.js" />
+    <Content Include="ComingSoon\images\background\page-top.jpg" />
+    <Content Include="ComingSoon\images\bg.png" />
+    <Content Include="ComingSoon\images\carelikelogo.png" />
+    <Content Include="ComingSoon\images\FiatLogo.png" />
+    <Content Include="ComingSoon\images\header.png" />
+    <Content Include="ComingSoon\images\logomain.png" />
+    <Content Include="ComingSoon\index.html" />
+    <Content Include="Content\blueimp\css\blueimp-gallery-indicator.css" />
+    <Content Include="Content\blueimp\css\blueimp-gallery-video.css" />
+    <Content Include="Content\blueimp\css\blueimp-gallery.css" />
+    <Content Include="Content\blueimp\css\blueimp-gallery.min.css" />
+    <Content Include="Content\blueimp\css\demo.css" />
+    <Content Include="Content\blueimp\img\error.png" />
+    <Content Include="Content\blueimp\img\error.svg" />
+    <Content Include="Content\blueimp\img\loading.gif" />
+    <Content Include="Content\blueimp\img\play-pause.png" />
+    <Content Include="Content\blueimp\img\play-pause.svg" />
+    <Content Include="Content\blueimp\img\video-play.png" />
+    <Content Include="Content\blueimp\img\video-play.svg" />
+    <Content Include="Content\bootstrap-select.min.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstraptemp.css" />
+    <Content Include="Content\c3.min.css" />
+    <Content Include="Content\carelike\css\animate.css" />
+    <Content Include="Content\carelike\css\apistats.css" />
+    <Content Include="Content\carelike\css\bootstrap.css" />
+    <Content Include="Content\carelike\css\bootstrap.min.css" />
+    <Content Include="Content\carelike\css\calendar.css" />
+    <Content Include="Content\carelike\css\clndr.css" />
+    <Content Include="Content\carelike\css\custom.css" />
+    <Content Include="Content\carelike\css\datepicker3.css" />
+    <Content Include="Content\carelike\css\font-awesome.css" />
+    <Content Include="Content\carelike\css\jqvmap.css" />
+    <Content Include="Content\carelike\css\style.css" />
+    <Content Include="Content\carelike\custom.css" />
+    <Content Include="Content\carelike\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\carelike\images\1.png" />
+    <Content Include="Content\carelike\images\2.png" />
+    <Content Include="Content\carelike\images\3.png" />
+    <Content Include="Content\carelike\images\a.png" />
+    <Content Include="Content\carelike\images\allclaimed.png" />
+    <Content Include="Content\carelike\images\healthlink-logo.png" />
+    <Content Include="Content\carelike\images\horizontal.png" />
+    <Content Include="Content\carelike\images\i1.png" />
+    <Content Include="Content\carelike\images\i2.png" />
+    <Content Include="Content\carelike\images\i3.png" />
+    <Content Include="Content\carelike\images\i4.png" />
+    <Content Include="Content\carelike\images\img1.png" />
+    <Content Include="Content\carelike\images\lock.png" />
+    <Content Include="Content\carelike\images\logo.png" />
+    <Content Include="Content\carelike\images\logoclold.png" />
+    <Content Include="Content\carelike\images\logomain.png" />
+    <Content Include="Content\carelike\images\logoslogan.png" />
+    <Content Include="Content\carelike\images\melissa-small.png" />
+    <Content Include="Content\carelike\images\melissa_1_25.png" />
+    <Content Include="Content\carelike\images\mellisa-small.jpg" />
+    <Content Include="Content\carelike\images\ms-logo.png" />
+    <Content Include="Content\carelike\images\recordlock.png" />
+    <Content Include="Content\carelike\images\tick.png" />
+    <Content Include="Content\carelike\images\trinity-logo.png" />
+    <Content Include="Content\carelike\images\uiehalth-logo.png" />
+    <Content Include="Content\carelike\images\user.png" />
+    <Content Include="Content\carelike\images\vertical.png" />
+    <Content Include="Content\carelike\js\bootstrap-datepicker.js" />
+    <Content Include="Content\carelike\js\bootstrap.js" />
+    <Content Include="Content\carelike\js\Chart.js" />
+    <Content Include="Content\carelike\js\classie.js" />
+    <Content Include="Content\carelike\js\clndr.js" />
+    <Content Include="Content\carelike\js\custom.js" />
+    <Content Include="Content\carelike\js\jquery-1.11.1.min.js" />
+    <Content Include="Content\carelike\js\jquery.circlechart.js" />
+    <Content Include="Content\carelike\js\jquery.nicescroll.js" />
+    <Content Include="Content\carelike\js\jquery.vmap.js" />
+    <Content Include="Content\carelike\js\jquery.vmap.sampledata.js" />
+    <Content Include="Content\carelike\js\jquery.vmap.world.js" />
+    <Content Include="Content\carelike\js\metisMenu.min.js" />
+    <Content Include="Content\carelike\js\modernizr.custom.js" />
+    <Content Include="Content\carelike\js\moment-2.2.1.js" />
+    <Content Include="Content\carelike\js\scripts.js" />
+    <Content Include="Content\carelike\js\site.js" />
+    <Content Include="Content\carelike\js\skycons.js" />
+    <Content Include="Content\carelike\js\split.js" />
+    <Content Include="Content\carelike\js\underscore-min.js" />
+    <Content Include="Content\carelike\js\validator.min.js" />
+    <Content Include="Content\carelike\js\wow.min.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\extensions\export\buttons.flash.min.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\extensions\export\buttons.html5.min.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\extensions\export\buttons.print.min.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\extensions\export\dataTables.buttons.min.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\extensions\export\jszip.min.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\extensions\export\pdfmake.min.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\extensions\export\vfs_fonts.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\jquery.dataTables.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\css\dataTables.bootstrap.css" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\css\dataTables.bootstrap.min.css" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\images\favicon.ico" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\images\sort_asc.png" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\images\sort_asc_disabled.png" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\images\sort_both.png" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\images\sort_desc.png" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\images\sort_desc_disabled.png" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\js\dataTables.bootstrap.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\js\dataTables.bootstrap.min.js" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\js\jquery-datatable.js" />
+    <Content Include="Content\carelike\style.css" />
+    <Content Include="Content\component.css" />
+    <Content Include="Content\Css\bootstrap.css" />
+    <Content Include="Content\Css\font-awesome.css" />
+    <Content Include="Content\Css\fSelect.css" />
+    <Content Include="Content\Css\jquery-ui.css" />
+    <Content Include="Content\Css\jquery.multiselect.css" />
+    <Content Include="Content\Css\mapData.css" />
+    <Content Include="Content\Css\style.css" />
+    <Content Include="Content\Css\style1.css" />
+    <Content Include="Content\dataTables.colVis.css" />
+    <Content Include="Content\dataTables.tableTools.css" />
+    <Content Include="Content\datepicker3.css" />
+    <Content Include="Content\font-awesome.min.css" />
+    <Content Include="Content\font-awesome\4.5.0\css\font-awesome.min.css" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\Fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\Fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\HighChart\exporting.js" />
+    <Content Include="Content\HighChart\highcharts.js" />
+    <Content Include="Content\HighChart\no-data-to-display.js" />
+    <Content Include="Content\Images\404.png" />
+    <Content Include="Content\Images\500.png" />
+    <Content Include="Content\Images\about_bg.jpg" />
+    <Content Include="Content\Images\avatar.jpg" />
+    <Content Include="Content\Images\CareLike-Nuke-Option2.png" />
+    <Content Include="Content\Images\customSelect-arrow.gif" />
+    <Content Include="Content\Images\favicon.ico" />
+    <Content Include="Content\Images\loading.gif" />
+    <Content Include="Content\Images\logo.png" />
+    <Content Include="Content\Images\logool.png" />
+    <Content Include="Content\Images\notavailable.png" />
+    <Content Include="Content\Images\right-bottom-left.png" />
+    <Content Include="Content\Images\right-top.png" />
+    <Content Include="Content\jQuery-slimScroll-1.3.0\jquery.slimscroll.js" />
+    <Content Include="Content\jQuery-slimScroll-1.3.0\jquery.slimscroll.min.js" />
+    <Content Include="Content\jquery-ui.css" />
+    <Content Include="Content\jquery.confirm.css" />
+    <Content Include="Content\jquery.dataTables.css" />
+    <Content Include="Content\Js\001jquery.min.js" />
+    <Content Include="Content\Js\bootstrap-datetimepicker.min.js" />
+    <Content Include="Content\Js\bootstrap-youtube.js" />
+    <Content Include="Content\Js\bootstrap.min.js" />
+    <Content Include="Content\Js\fSelect.js" />
+    <Content Include="Content\Js\jquery-ui.min.js" />
+    <Content Include="Content\Js\jquery.mCustomScrollbar.js" />
+    <Content Include="Content\Js\jquery.min.js" />
+    <Content Include="Content\Js\jquery.mixitup.min.js" />
+    <Content Include="Content\Js\jquery.multiselect.js" />
+    <Content Include="Content\Js\jquery.ui.touch-punch.min.js" />
+    <Content Include="Content\Js\wow.js" />
+    <Content Include="Content\material-design-iconic-font.min.css" />
+    <Content Include="Content\materialadmin.css" />
+    <Content Include="Content\morris.core.css" />
+    <Content Include="Content\rickshaw.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Content\style.css" />
+    <Content Include="Content\sweetalert.css" />
+    <Content Include="Content\toastr.css" />
+    <Content Include="Content\Toolbox\addResourceProvider.html" />
+    <Content Include="Content\Toolbox\analyticsAllbusiness.html" />
+    <Content Include="Content\Toolbox\css\animate.css" />
+    <Content Include="Content\Toolbox\css\bootstrap.css" />
+    <Content Include="Content\Toolbox\css\bootstrap.min.css" />
+    <Content Include="Content\Toolbox\css\calendar.css" />
+    <Content Include="Content\Toolbox\css\clndr.css" />
+    <Content Include="Content\Toolbox\css\custom.css" />
+    <Content Include="Content\Toolbox\css\dataTables.bootstrap.css" />
+    <Content Include="Content\Toolbox\css\font-awesome.css" />
+    <Content Include="Content\Toolbox\css\jqvmap.css" />
+    <Content Include="Content\Toolbox\css\lc_switch.css" />
+    <Content Include="Content\Toolbox\css\style.css" />
+    <Content Include="Content\Toolbox\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\Toolbox\images\carelogo.png" />
+    <Content Include="Content\Toolbox\images\chart.png" />
+    <Content Include="Content\Toolbox\images\GD.gif" />
+    <Content Include="Content\Toolbox\images\horizontal.png" />
+    <Content Include="Content\Toolbox\images\loading.gif" />
+    <Content Include="Content\Toolbox\images\lock.png" />
+    <Content Include="Content\Toolbox\images\logo.png" />
+    <Content Include="Content\Toolbox\images\logomain.png" />
+    <Content Include="Content\Toolbox\images\medal.png" />
+    <Content Include="Content\Toolbox\images\texteditor.png" />
+    <Content Include="Content\Toolbox\images\texteditorempty.png" />
+    <Content Include="Content\Toolbox\images\tick.png" />
+    <Content Include="Content\Toolbox\images\user.png" />
+    <Content Include="Content\Toolbox\images\vertical.png" />
+    <Content Include="Content\Toolbox\images\xml.png" />
+    <Content Include="Content\Toolbox\js\bootstrap.js" />
+    <Content Include="Content\Toolbox\js\Chart.js" />
+    <Content Include="Content\Toolbox\js\classie.js" />
+    <Content Include="Content\Toolbox\js\clndr.js" />
+    <Content Include="Content\Toolbox\js\custom.js" />
+    <Content Include="Content\Toolbox\js\dataTables.bootstrap.js" />
+    <Content Include="Content\Toolbox\js\jquery-1.11.1.min.js" />
+    <Content Include="Content\Toolbox\js\jquery-datatable.js" />
+    <Content Include="Content\Toolbox\js\jquery.circlechart.js" />
+    <Content Include="Content\Toolbox\js\jquery.dataTables.js" />
+    <Content Include="Content\Toolbox\js\jquery.nicescroll.js" />
+    <Content Include="Content\Toolbox\js\jquery.vmap.js" />
+    <Content Include="Content\Toolbox\js\jquery.vmap.sampledata.js" />
+    <Content Include="Content\Toolbox\js\jquery.vmap.world.js" />
+    <Content Include="Content\Toolbox\js\lc_switch.css" />
+    <Content Include="Content\Toolbox\js\lc_switch.js" />
+    <Content Include="Content\Toolbox\js\metisMenu.min.js" />
+    <Content Include="Content\Toolbox\js\modernizr.custom.js" />
+    <Content Include="Content\Toolbox\js\moment-2.2.1.js" />
+    <Content Include="Content\Toolbox\js\scripts.js" />
+    <Content Include="Content\Toolbox\js\site.js" />
+    <Content Include="Content\Toolbox\js\skycons.js" />
+    <Content Include="Content\Toolbox\js\split.js" />
+    <Content Include="Content\Toolbox\js\underscore-min.js" />
+    <Content Include="Content\Toolbox\js\validator.min.js" />
+    <Content Include="Content\Toolbox\js\wow.min.js" />
+    <Content Include="Content\Toolbox\resourceProvider.html" />
+    <Content Include="Content\Upload\Application\636350027771469736.png" />
+    <Content Include="Content\Upload\Application\636350027981782231.png" />
+    <Content Include="Content\Upload\Application\636378460013896206.png" />
+    <Content Include="Content\Upload\Application\Thumb_636350027771469736.png" />
+    <Content Include="Content\Upload\Application\Thumb_636350027981782231.png" />
+    <Content Include="Content\Upload\Application\Thumb_636378460013896206.png" />
+    <Content Include="Content\Upload\Logo\636350018148500973.png" />
+    <Content Include="Content\Upload\Logo\636350018150689070.png" />
+    <Content Include="Content\Upload\Logo\636350028199282494.png" />
+    <Content Include="Content\Upload\Logo\636350429376443349.png" />
+    <Content Include="Content\Upload\TextFile\test.txt" />
+    <Content Include="Content\whitelist\css\bootstrap-theme.css" />
+    <Content Include="Content\whitelist\css\bootstrap-theme.min.css" />
+    <Content Include="Content\whitelist\css\bootstrap.css" />
+    <Content Include="Content\whitelist\css\bootstrap.min.css" />
+    <Content Include="Content\whitelist\css\style.css" />
+    <Content Include="Content\whitelist\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\whitelist\img\1.png" />
+    <Content Include="Content\whitelist\img\2.png" />
+    <Content Include="Content\whitelist\img\3.png" />
+    <Content Include="Content\whitelist\img\4.png" />
+    <Content Include="Content\whitelist\img\5.png" />
+    <Content Include="Content\whitelist\img\6.png" />
+    <Content Include="Content\whitelist\img\7.png" />
+    <Content Include="Content\whitelist\img\8.png" />
+    <Content Include="Content\whitelist\img\9.png" />
+    <Content Include="Content\whitelist\img\bgLogin.png" />
+    <Content Include="Content\whitelist\img\headerlogo.png" />
+    <Content Include="Content\whitelist\img\headerlogocl.png" />
+    <Content Include="Content\whitelist\img\logoLogin.png" />
+    <Content Include="Content\whitelist\img\logoLogincl.png" />
+    <Content Include="Content\whitelist\img\profile.png" />
+    <Content Include="Content\whitelist\img\search.png" />
+    <Content Include="Content\whitelist\img\tabactive.png" />
+    <Content Include="Content\whitelist\js\accordion.js" />
+    <Content Include="Content\whitelist\js\bootstrap.js" />
+    <Content Include="Content\whitelist\js\bootstrap.min.js" />
+    <Content Include="Content\whitelist\js\ie-emulation-modes-warning.js" />
+    <Content Include="Content\whitelist\js\ie10-viewport-bug-workaround.js" />
+    <Content Include="Content\whitelist\js\main.js" />
+    <Content Include="Content\whitelist\js\npm.js" />
+    <Content Include="Content\wizard.css" />
+    <Content Include="DB_Scripts\AB-HL704-07082023\Websitefield_Addition_Intheselectedlist_Procedure_SpGetRegisterdProviderById.sql" />
+    <Content Include="DB_Scripts\BP-HL-2098\BannerCategoryMapping.sql" />
+    <Content Include="DB_Scripts\BP-HL-2098\GetAARPCategoriesForBanner.SQL" />
+    <Content Include="DB_Scripts\BP-HL-2098\GetSelectedCategoriesByType.sql" />
+    <Content Include="DB_Scripts\BP-HL-2536\SearchMsApiPartyV2.sql" />
+    <Content Include="DB_Scripts\BP-HL-2721\GetQuestionResponseByProviderId.sql" />
+    <Content Include="DB_Scripts\BP-HL1049-18102023\GetClaimPartiesCount_NewProcedure.sql" />
+    <Content Include="EmailTemplate\ClaimApproved.html" />
+    <Content Include="EmailTemplate\ClaimRejected.html" />
+    <Content Include="EmailTemplate\EscalateParty.html" />
+    <Content Include="EmailTemplate\Exception.html" />
+    <Content Include="EmailTemplate\ForgotPassword.html" />
+    <Content Include="EmailTemplate\AsClaimApproved.html" />
+    <Content Include="EmailTemplate\MsClaimApproved.html" />
+    <Content Include="EmailTemplate\AsClaimRejected.html" />
+    <Content Include="EmailTemplate\MsClaimRejected.html" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Global.asax" />
+    <Content Include="Images\2017_06_17_12_53_15.jpg" />
+    <Content Include="Images\2017_06_17_14_22_21.jpg" />
+    <Content Include="Images\csscheckbox_b.png" />
+    <Content Include="Models\CarelikeTheme.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CarelikeTheme.edmx</DependentUpon>
+      <LastGenOutput>CarelikeTheme.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\CarelikeTheme.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CarelikeTheme.edmx</DependentUpon>
+      <LastGenOutput>CarelikeTheme.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\DO_CareLike_PROD.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DO_CareLike_PROD.edmx</DependentUpon>
+      <LastGenOutput>DO_CareLike_PROD.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\DO_CareLike_PROD.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DO_CareLike_PROD.edmx</DependentUpon>
+      <LastGenOutput>DO_CareLike_PROD.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\43ef607ee92d94826432d1d6f09372e1.js" />
+    <Content Include="Scripts\63d0445130d69b2868a8d28c93309746.js" />
+    <Content Include="Scripts\9782537cea5b6dc42cb13bd7821cceca.js" />
+    <Content Include="Scripts\additional-methods.min.js" />
+    <Content Include="Scripts\attrvalidate.jquery.js" />
+    <Content Include="Scripts\bootstrap-datepicker.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\c3.min.js" />
+    <Content Include="Scripts\ckeditor\adapters\jquery.js" />
+    <Content Include="Scripts\ckeditor\ckeditor.js" />
+    <Content Include="Scripts\ckeditor\config.js" />
+    <Content Include="Scripts\ckeditor\contents.css" />
+    <Content Include="Scripts\ckeditor\images\spacer.gif" />
+    <Content Include="Scripts\ckeditor\lang\af.js" />
+    <Content Include="Scripts\ckeditor\lang\ar.js" />
+    <Content Include="Scripts\ckeditor\lang\bg.js" />
+    <Content Include="Scripts\ckeditor\lang\bn.js" />
+    <Content Include="Scripts\ckeditor\lang\bs.js" />
+    <Content Include="Scripts\ckeditor\lang\ca.js" />
+    <Content Include="Scripts\ckeditor\lang\cs.js" />
+    <Content Include="Scripts\ckeditor\lang\cy.js" />
+    <Content Include="Scripts\ckeditor\lang\da.js" />
+    <Content Include="Scripts\ckeditor\lang\de.js" />
+    <Content Include="Scripts\ckeditor\lang\el.js" />
+    <Content Include="Scripts\ckeditor\lang\en-au.js" />
+    <Content Include="Scripts\ckeditor\lang\en-ca.js" />
+    <Content Include="Scripts\ckeditor\lang\en-gb.js" />
+    <Content Include="Scripts\ckeditor\lang\en.js" />
+    <Content Include="Scripts\ckeditor\lang\eo.js" />
+    <Content Include="Scripts\ckeditor\lang\es.js" />
+    <Content Include="Scripts\ckeditor\lang\et.js" />
+    <Content Include="Scripts\ckeditor\lang\eu.js" />
+    <Content Include="Scripts\ckeditor\lang\fa.js" />
+    <Content Include="Scripts\ckeditor\lang\fi.js" />
+    <Content Include="Scripts\ckeditor\lang\fo.js" />
+    <Content Include="Scripts\ckeditor\lang\fr-ca.js" />
+    <Content Include="Scripts\ckeditor\lang\fr.js" />
+    <Content Include="Scripts\ckeditor\lang\gl.js" />
+    <Content Include="Scripts\ckeditor\lang\gu.js" />
+    <Content Include="Scripts\ckeditor\lang\he.js" />
+    <Content Include="Scripts\ckeditor\lang\hi.js" />
+    <Content Include="Scripts\ckeditor\lang\hr.js" />
+    <Content Include="Scripts\ckeditor\lang\hu.js" />
+    <Content Include="Scripts\ckeditor\lang\id.js" />
+    <Content Include="Scripts\ckeditor\lang\is.js" />
+    <Content Include="Scripts\ckeditor\lang\it.js" />
+    <Content Include="Scripts\ckeditor\lang\ja.js" />
+    <Content Include="Scripts\ckeditor\lang\ka.js" />
+    <Content Include="Scripts\ckeditor\lang\km.js" />
+    <Content Include="Scripts\ckeditor\lang\ko.js" />
+    <Content Include="Scripts\ckeditor\lang\ku.js" />
+    <Content Include="Scripts\ckeditor\lang\lt.js" />
+    <Content Include="Scripts\ckeditor\lang\lv.js" />
+    <Content Include="Scripts\ckeditor\lang\mk.js" />
+    <Content Include="Scripts\ckeditor\lang\mn.js" />
+    <Content Include="Scripts\ckeditor\lang\ms.js" />
+    <Content Include="Scripts\ckeditor\lang\nb.js" />
+    <Content Include="Scripts\ckeditor\lang\nl.js" />
+    <Content Include="Scripts\ckeditor\lang\no.js" />
+    <Content Include="Scripts\ckeditor\lang\pl.js" />
+    <Content Include="Scripts\ckeditor\lang\pt-br.js" />
+    <Content Include="Scripts\ckeditor\lang\pt.js" />
+    <Content Include="Scripts\ckeditor\lang\ro.js" />
+    <Content Include="Scripts\ckeditor\lang\ru.js" />
+    <Content Include="Scripts\ckeditor\lang\sk.js" />
+    <Content Include="Scripts\ckeditor\lang\sl.js" />
+    <Content Include="Scripts\ckeditor\lang\sr-latn.js" />
+    <Content Include="Scripts\ckeditor\lang\sr.js" />
+    <Content Include="Scripts\ckeditor\lang\sv.js" />
+    <Content Include="Scripts\ckeditor\lang\th.js" />
+    <Content Include="Scripts\ckeditor\lang\tr.js" />
+    <Content Include="Scripts\ckeditor\lang\ug.js" />
+    <Content Include="Scripts\ckeditor\lang\uk.js" />
+    <Content Include="Scripts\ckeditor\lang\vi.js" />
+    <Content Include="Scripts\ckeditor\lang\zh-cn.js" />
+    <Content Include="Scripts\ckeditor\lang\zh.js" />
+    <Content Include="Scripts\ckeditor\lang\_languages.js" />
+    <Content Include="Scripts\ckeditor\lang\_translationstatus.txt" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\dialogs\a11yhelp.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\cs.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\cy.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\da.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\de.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\el.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\en.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\eo.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\fa.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\fi.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\fr.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\gu.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\he.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\it.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\ku.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\mk.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\nb.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\nl.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\no.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\pt-br.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\ro.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\sk.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\tr.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\ug.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\vi.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\zh-cn.js" />
+    <Content Include="Scripts\ckeditor\plugins\a11yhelp\lang\_translationstatus.txt" />
+    <Content Include="Scripts\ckeditor\plugins\about\dialogs\about.js" />
+    <Content Include="Scripts\ckeditor\plugins\about\dialogs\logo_ckeditor.png" />
+    <Content Include="Scripts\ckeditor\plugins\adobeair\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\ajax\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\autogrow\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\bbcode\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\clipboard\dialogs\paste.js" />
+    <Content Include="Scripts\ckeditor\plugins\colordialog\dialogs\colordialog.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\bg.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\cs.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\cy.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\da.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\de.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\el.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\en.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\eo.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\et.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\fa.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\fi.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\fr.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\gu.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\he.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\hr.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\it.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\ku.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\nb.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\nl.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\no.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\pl.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\pt-br.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\sk.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\tr.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\ug.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\uk.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\vi.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\zh-cn.js" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\lang\_translationstatus.txt" />
+    <Content Include="Scripts\ckeditor\plugins\devtools\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\dialog\dialogDefinition.js" />
+    <Content Include="Scripts\ckeditor\plugins\div\dialogs\div.js" />
+    <Content Include="Scripts\ckeditor\plugins\docprops\dialogs\docprops.js" />
+    <Content Include="Scripts\ckeditor\plugins\docprops\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\find\dialogs\find.js" />
+    <Content Include="Scripts\ckeditor\plugins\flash\dialogs\flash.js" />
+    <Content Include="Scripts\ckeditor\plugins\flash\images\placeholder.png" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\button.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\checkbox.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\form.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\hiddenfield.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\radio.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\select.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\textarea.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\dialogs\textfield.js" />
+    <Content Include="Scripts\ckeditor\plugins\forms\images\hiddenfield.gif" />
+    <Content Include="Scripts\ckeditor\plugins\iframedialog\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\iframe\dialogs\iframe.js" />
+    <Content Include="Scripts\ckeditor\plugins\iframe\images\placeholder.png" />
+    <Content Include="Scripts\ckeditor\plugins\imagebrowser\browser\browser.css" />
+    <Content Include="Scripts\ckeditor\plugins\imagebrowser\browser\browser.html" />
+    <Content Include="Scripts\ckeditor\plugins\imagebrowser\browser\browser.js" />
+    <Content Include="Scripts\ckeditor\plugins\imagebrowser\browser\jquery-1.9.1.min.js" />
+    <Content Include="Scripts\ckeditor\plugins\imagebrowser\LICENSE.txt" />
+    <Content Include="Scripts\ckeditor\plugins\imagebrowser\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\image\dialogs\image.js" />
+    <Content Include="Scripts\ckeditor\plugins\link\dialogs\anchor.js" />
+    <Content Include="Scripts\ckeditor\plugins\link\dialogs\link.js" />
+    <Content Include="Scripts\ckeditor\plugins\link\images\anchor.gif" />
+    <Content Include="Scripts\ckeditor\plugins\liststyle\dialogs\liststyle.js" />
+    <Content Include="Scripts\ckeditor\plugins\pagebreak\images\pagebreak.gif" />
+    <Content Include="Scripts\ckeditor\plugins\pastefromword\filter\default.js" />
+    <Content Include="Scripts\ckeditor\plugins\pastetext\dialogs\pastetext.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\dialogs\placeholder.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\bg.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\cs.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\cy.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\da.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\de.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\el.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\en.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\eo.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\et.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\fa.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\fi.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\fr.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\he.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\hr.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\it.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\ku.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\nb.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\nl.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\no.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\pl.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\pt-br.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\sk.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\tr.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\ug.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\uk.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\vi.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\zh-cn.js" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\lang\_translationstatus.txt" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\placeholder.gif" />
+    <Content Include="Scripts\ckeditor\plugins\placeholder\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\preview\preview.html" />
+    <Content Include="Scripts\ckeditor\plugins\scayt\dialogs\options.js" />
+    <Content Include="Scripts\ckeditor\plugins\scayt\dialogs\toolbar.css" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_address.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_blockquote.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_div.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h1.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h2.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h3.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h4.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h5.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_h6.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_p.png" />
+    <Content Include="Scripts\ckeditor\plugins\showblocks\images\block_pre.png" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\dialogs\smiley.js" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\angel_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\angry_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\broken_heart.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\confused_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\cry_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\devil_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\embaressed_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\envelope.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\heart.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\kiss.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\lightbulb.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\omg_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\regular_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\sad_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\shades_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\teeth_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\thumbs_down.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\thumbs_up.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\tounge_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\smiley\images\wink_smile.gif" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\dialogs\specialchar.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\cs.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\cy.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\de.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\el.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\en.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\eo.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\et.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\fa.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\fi.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\fr.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\he.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\hr.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\it.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\ku.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\nb.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\nl.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\no.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\pt-br.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\tr.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\ug.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\zh-cn.js" />
+    <Content Include="Scripts\ckeditor\plugins\specialchar\lang\_translationstatus.txt" />
+    <Content Include="Scripts\ckeditor\plugins\stylesheetparser\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\styles\styles\default.js" />
+    <Content Include="Scripts\ckeditor\plugins\tableresize\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\tabletools\dialogs\tableCell.js" />
+    <Content Include="Scripts\ckeditor\plugins\table\dialogs\table.js" />
+    <Content Include="Scripts\ckeditor\plugins\templates\dialogs\templates.js" />
+    <Content Include="Scripts\ckeditor\plugins\templates\templates\default.js" />
+    <Content Include="Scripts\ckeditor\plugins\templates\templates\images\template1.gif" />
+    <Content Include="Scripts\ckeditor\plugins\templates\templates\images\template2.gif" />
+    <Content Include="Scripts\ckeditor\plugins\templates\templates\images\template3.gif" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\dialogs\uicolor.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\bg.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\cs.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\cy.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\da.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\de.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\el.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\en.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\eo.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\et.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\fa.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\fi.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\fr.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\he.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\hr.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\it.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\ku.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\mk.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\nb.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\nl.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\no.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\pl.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\pt-br.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\sk.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\tr.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\ug.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\uk.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\vi.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\zh-cn.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\lang\_translationstatus.txt" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\plugin.js" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\uicolor.gif" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\yui\assets\hue_bg.png" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\yui\assets\hue_thumb.png" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\yui\assets\picker_mask.png" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\yui\assets\picker_thumb.png" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\yui\assets\yui.css" />
+    <Content Include="Scripts\ckeditor\plugins\uicolor\yui\yui.js" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\dialogs\ciframe.html" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\dialogs\tmpFrameset.html" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\dialogs\wsc.css" />
+    <Content Include="Scripts\ckeditor\plugins\wsc\dialogs\wsc.js" />
+    <Content Include="Scripts\ckeditor\plugins\xml\plugin.js" />
+    <Content Include="Scripts\ckeditor\skins\kama\dialog.css" />
+    <Content Include="Scripts\ckeditor\skins\kama\editor.css" />
+    <Content Include="Scripts\ckeditor\skins\kama\icons.png" />
+    <Content Include="Scripts\ckeditor\skins\kama\icons_rtl.png" />
+    <Content Include="Scripts\ckeditor\skins\kama\images\dialog_sides.gif" />
+    <Content Include="Scripts\ckeditor\skins\kama\images\dialog_sides.png" />
+    <Content Include="Scripts\ckeditor\skins\kama\images\dialog_sides_rtl.png" />
+    <Content Include="Scripts\ckeditor\skins\kama\images\mini.gif" />
+    <Content Include="Scripts\ckeditor\skins\kama\images\noimage.png" />
+    <Content Include="Scripts\ckeditor\skins\kama\images\sprites.png" />
+    <Content Include="Scripts\ckeditor\skins\kama\images\sprites_ie6.png" />
+    <Content Include="Scripts\ckeditor\skins\kama\images\toolbar_start.gif" />
+    <Content Include="Scripts\ckeditor\skins\kama\skin.js" />
+    <Content Include="Scripts\ckeditor\skins\kama\templates.css" />
+    <Content Include="Scripts\ckeditor\skins\office2003\dialog.css" />
+    <Content Include="Scripts\ckeditor\skins\office2003\editor.css" />
+    <Content Include="Scripts\ckeditor\skins\office2003\icons.png" />
+    <Content Include="Scripts\ckeditor\skins\office2003\icons_rtl.png" />
+    <Content Include="Scripts\ckeditor\skins\office2003\images\dialog_sides.gif" />
+    <Content Include="Scripts\ckeditor\skins\office2003\images\dialog_sides.png" />
+    <Content Include="Scripts\ckeditor\skins\office2003\images\dialog_sides_rtl.png" />
+    <Content Include="Scripts\ckeditor\skins\office2003\images\mini.gif" />
+    <Content Include="Scripts\ckeditor\skins\office2003\images\noimage.png" />
+    <Content Include="Scripts\ckeditor\skins\office2003\images\sprites.png" />
+    <Content Include="Scripts\ckeditor\skins\office2003\images\sprites_ie6.png" />
+    <Content Include="Scripts\ckeditor\skins\office2003\skin.js" />
+    <Content Include="Scripts\ckeditor\skins\office2003\templates.css" />
+    <Content Include="Scripts\ckeditor\skins\v2\dialog.css" />
+    <Content Include="Scripts\ckeditor\skins\v2\editor.css" />
+    <Content Include="Scripts\ckeditor\skins\v2\icons.png" />
+    <Content Include="Scripts\ckeditor\skins\v2\icons_rtl.png" />
+    <Content Include="Scripts\ckeditor\skins\v2\images\dialog_sides.gif" />
+    <Content Include="Scripts\ckeditor\skins\v2\images\dialog_sides.png" />
+    <Content Include="Scripts\ckeditor\skins\v2\images\dialog_sides_rtl.png" />
+    <Content Include="Scripts\ckeditor\skins\v2\images\mini.gif" />
+    <Content Include="Scripts\ckeditor\skins\v2\images\noimage.png" />
+    <Content Include="Scripts\ckeditor\skins\v2\images\sprites.png" />
+    <Content Include="Scripts\ckeditor\skins\v2\images\sprites_ie6.png" />
+    <Content Include="Scripts\ckeditor\skins\v2\images\toolbar_start.gif" />
+    <Content Include="Scripts\ckeditor\skins\v2\skin.js" />
+    <Content Include="Scripts\ckeditor\skins\v2\templates.css" />
+    <Content Include="Scripts\ckeditor\themes\default\theme.js" />
+    <Content Include="Scripts\ckfinder\bin\Debug\CKFinder.dll" />
+    <Content Include="Scripts\ckfinder\bin\Release\CKFinder.dll" />
+    <Content Include="Scripts\ckfinder\changelog.txt" />
+    <Content Include="Scripts\ckfinder\ckfinder.html" />
+    <Content Include="Scripts\ckfinder\ckfinder.js" />
+    <Content Include="Scripts\ckfinder\ckfinder_v1.js" />
+    <Content Include="Scripts\ckfinder\config.ascx" />
+    <Content Include="Scripts\ckfinder\config.js" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\connector.aspx" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\bg.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\ca.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\cs.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\cy.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\da.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\de.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\el.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\en.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\eo.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\es-mx.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\es.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\et.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\fa.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\fi.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\fr.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\gu.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\he.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\hi.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\hr.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\hu.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\it.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\ja.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\lt.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\lv.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\nb.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\nl.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\nn.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\no.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\pl.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\pt-br.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\ro.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\ru.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\sk.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\sl.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\sr.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\sv.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\tr.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\vi.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\zh-cn.xml" />
+    <Content Include="Scripts\ckfinder\core\connector\aspx\lang\zh-tw.xml" />
+    <Content Include="Scripts\ckfinder\help\cs\files\001.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\002.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\003.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\004.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\005.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\006.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\007.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\008.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\009.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\010.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\011.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\012.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\013.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\014.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\015.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\header.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\license.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\suggestions.html" />
+    <Content Include="Scripts\ckfinder\help\cs\files\toc.html" />
+    <Content Include="Scripts\ckfinder\help\cs\index.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\001.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\002.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\003.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\004.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\005.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\006.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\007.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\008.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\009.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\010.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\011.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\012.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\013.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\014.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\015.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\header.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\license.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\suggestions.html" />
+    <Content Include="Scripts\ckfinder\help\en\files\toc.html" />
+    <Content Include="Scripts\ckfinder\help\en\index.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\001.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\002.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\003.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\004.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\005.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\006.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\007.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\008.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\009.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\010.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\011.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\012.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\013.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\header.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\001.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\002.gif" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\003.gif" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\004.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\005.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\006.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\007.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\008.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\009.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\010.gif" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\011.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\012.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\013.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\014.gif" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\015.gif" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\016.gif" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\017.gif" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\018.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\019.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\images\020.png" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\license.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\suggestions.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\files\toc.html" />
+    <Content Include="Scripts\ckfinder\help\es-mx\index.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\001.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\002.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\003.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\004.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\005.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\006.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\007.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\008.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\009.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\010.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\011.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\012.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\013.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\header.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\001.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\002.gif" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\003.gif" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\004.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\005.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\006.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\007.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\008.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\009.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\010.gif" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\011.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\012.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\013.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\014.gif" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\015.gif" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\016.gif" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\017.gif" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\018.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\019.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\images\020.png" />
+    <Content Include="Scripts\ckfinder\help\es\files\license.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\suggestions.html" />
+    <Content Include="Scripts\ckfinder\help\es\files\toc.html" />
+    <Content Include="Scripts\ckfinder\help\es\index.html" />
+    <Content Include="Scripts\ckfinder\help\files\images\002.gif" />
+    <Content Include="Scripts\ckfinder\help\files\images\003.gif" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_basket_clear.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_basket_drag.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_basket_empty.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_basket_file_menu.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_basket_remove.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_already_exists.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_copied.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_delete.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_display_01.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_display_02.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_display_03.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_display_04.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_drag_copy.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_drag_move.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_menu.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_moved.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_pane.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_rename.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_resize.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_resize_both.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_resize_new.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_resize_overwrite.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_resize_resized.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_resize_thumbnails.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_select_hovered.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_select_selected.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_select_unselected.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_view_list.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_file_view_thumbnails.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_collapse.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_copied_from_basket.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_delete.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_expand.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_loading.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_menu.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_moved_from_basket.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_new.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_pane.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_rename.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_folder_select.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_interface.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_menu_arrow.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_menu_arrows.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_resize_lock.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_resize_reset.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_resize_unlock.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_settings.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_status_empty.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_status_file.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_status_folder.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_toolbar.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_toolbar_help.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_toolbar_refresh.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_upload_01.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_upload_03.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_upload_04.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_upload_09.png" />
+    <Content Include="Scripts\ckfinder\help\files\images\CKFinder_upload_10.png" />
+    <Content Include="Scripts\ckfinder\help\files\other\help.css" />
+    <Content Include="Scripts\ckfinder\help\files\other\help.js" />
+    <Content Include="Scripts\ckfinder\help\fi\files\001.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\002.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\003.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\004.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\005.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\006.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\007.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\008.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\009.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\010.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\011.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\012.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\013.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\header.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\001.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\002.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\003.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\004.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\005.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\006.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\007.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\008.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\009.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\010.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\011.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\012.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\013.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\014.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\015.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\016.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\017.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\018.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\019.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\images\020.gif" />
+    <Content Include="Scripts\ckfinder\help\fi\files\license.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\suggestions.html" />
+    <Content Include="Scripts\ckfinder\help\fi\files\toc.html" />
+    <Content Include="Scripts\ckfinder\help\fi\index.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\001.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\002.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\003.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\004.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\005.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\006.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\007.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\008.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\009.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\010.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\011.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\012.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\013.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\header.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\001.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\002.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\003.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\004.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\005.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\006.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\007.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\008.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\009.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\010.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\011.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\012.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\013.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\014.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\015.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\016.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\017.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\018.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\019.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\images\020.gif" />
+    <Content Include="Scripts\ckfinder\help\lt\files\license.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\suggestions.html" />
+    <Content Include="Scripts\ckfinder\help\lt\files\toc.html" />
+    <Content Include="Scripts\ckfinder\help\lt\index.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\001.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\002.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\003.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\004.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\005.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\006.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\007.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\008.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\009.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\010.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\011.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\012.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\013.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\014.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\015.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\header.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\license.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\suggestions.html" />
+    <Content Include="Scripts\ckfinder\help\pl\files\toc.html" />
+    <Content Include="Scripts\ckfinder\help\pl\index.html" />
+    <Content Include="Scripts\ckfinder\install.txt" />
+    <Content Include="Scripts\ckfinder\lang\bg.js" />
+    <Content Include="Scripts\ckfinder\lang\ca.js" />
+    <Content Include="Scripts\ckfinder\lang\cs.js" />
+    <Content Include="Scripts\ckfinder\lang\cy.js" />
+    <Content Include="Scripts\ckfinder\lang\da.js" />
+    <Content Include="Scripts\ckfinder\lang\de.js" />
+    <Content Include="Scripts\ckfinder\lang\el.js" />
+    <Content Include="Scripts\ckfinder\lang\en.js" />
+    <Content Include="Scripts\ckfinder\lang\eo.js" />
+    <Content Include="Scripts\ckfinder\lang\es-mx.js" />
+    <Content Include="Scripts\ckfinder\lang\es.js" />
+    <Content Include="Scripts\ckfinder\lang\et.js" />
+    <Content Include="Scripts\ckfinder\lang\fa.js" />
+    <Content Include="Scripts\ckfinder\lang\fi.js" />
+    <Content Include="Scripts\ckfinder\lang\fr.js" />
+    <Content Include="Scripts\ckfinder\lang\gu.js" />
+    <Content Include="Scripts\ckfinder\lang\he.js" />
+    <Content Include="Scripts\ckfinder\lang\hi.js" />
+    <Content Include="Scripts\ckfinder\lang\hr.js" />
+    <Content Include="Scripts\ckfinder\lang\hu.js" />
+    <Content Include="Scripts\ckfinder\lang\it.js" />
+    <Content Include="Scripts\ckfinder\lang\ja.js" />
+    <Content Include="Scripts\ckfinder\lang\lt.js" />
+    <Content Include="Scripts\ckfinder\lang\lv.js" />
+    <Content Include="Scripts\ckfinder\lang\nb.js" />
+    <Content Include="Scripts\ckfinder\lang\nl.js" />
+    <Content Include="Scripts\ckfinder\lang\nn.js" />
+    <Content Include="Scripts\ckfinder\lang\no.js" />
+    <Content Include="Scripts\ckfinder\lang\pl.js" />
+    <Content Include="Scripts\ckfinder\lang\pt-br.js" />
+    <Content Include="Scripts\ckfinder\lang\ro.js" />
+    <Content Include="Scripts\ckfinder\lang\ru.js" />
+    <Content Include="Scripts\ckfinder\lang\sk.js" />
+    <Content Include="Scripts\ckfinder\lang\sl.js" />
+    <Content Include="Scripts\ckfinder\lang\sr.js" />
+    <Content Include="Scripts\ckfinder\lang\sv.js" />
+    <Content Include="Scripts\ckfinder\lang\tr.js" />
+    <Content Include="Scripts\ckfinder\lang\vi.js" />
+    <Content Include="Scripts\ckfinder\lang\zh-cn.js" />
+    <Content Include="Scripts\ckfinder\lang\zh-tw.js" />
+    <Content Include="Scripts\ckfinder\lang\_translationstatus.txt" />
+    <Content Include="Scripts\ckfinder\license.txt" />
+    <Content Include="Scripts\ckfinder\plugins\dummy\lang\en.js" />
+    <Content Include="Scripts\ckfinder\plugins\dummy\lang\pl.js" />
+    <Content Include="Scripts\ckfinder\plugins\dummy\plugin.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\bin\Debug\CKFinder_FileEditor.dll" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\bin\Release\CKFinder_FileEditor.dll" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\addon\mode\overlay.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\lib\codemirror.css" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\lib\codemirror.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\clike\clike.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\css\css.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\htmlmixed\htmlmixed.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\javascript\javascript.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\markdown\markdown.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\perl\perl.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\python\python.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\rst\rst.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\ruby\ruby.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\sass\sass.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\sql\sql.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\stex\stex.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\mode\xml\xml.js" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\plugin.js" />
+    <Content Include="Scripts\ckfinder\plugins\flashupload\flash\Uploader.swf" />
+    <Content Include="Scripts\ckfinder\plugins\flashupload\Uploader.html" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\colorbox.css" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\border.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\controls.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\ie6\borderBottomCenter.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\ie6\borderBottomLeft.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\ie6\borderBottomRight.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\ie6\borderMiddleLeft.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\ie6\borderMiddleRight.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\ie6\borderTopCenter.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\ie6\borderTopLeft.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\ie6\borderTopRight.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\loading.gif" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\loading_background.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\images\overlay.png" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\jquery.colorbox-min.js" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\jquery.min.js" />
+    <Content Include="Scripts\ckfinder\plugins\gallery\colorbox\license.txt" />
+    <Content Include="Scripts\ckfinder\plugins\imageresize\bin\Debug\CKFinder_ImageResize.dll" />
+    <Content Include="Scripts\ckfinder\plugins\imageresize\bin\Release\CKFinder_ImageResize.dll" />
+    <Content Include="Scripts\ckfinder\plugins\imageresize\images\mini.gif" />
+    <Content Include="Scripts\ckfinder\plugins\imageresize\plugin.js" />
+    <Content Include="Scripts\ckfinder\plugins\watermark\bin\Debug\CKFinder_Watermark.dll" />
+    <Content Include="Scripts\ckfinder\plugins\watermark\bin\Release\CKFinder_Watermark.dll" />
+    <Content Include="Scripts\ckfinder\plugins\watermark\logo.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\app.css" />
+    <Content Include="Scripts\ckfinder\skins\kama\host.css" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\ckffolder.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\ckffolderopened.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\ckfminus.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\ckfnothumb.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\ckfplus.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons.png" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\ai.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\avi.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\bmp.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\cs.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\default.icon.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\dll.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\doc.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\docx.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\exe.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\fla.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\gif.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\jpg.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\js.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\mdb.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\mp3.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\ogg.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\pdf.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\ppt.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\pptx.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\rdp.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\swf.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\swt.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\txt.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\vsd.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\xls.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\xlsx.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\xml.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\16\zip.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\ai.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\avi.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\bmp.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\cs.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\default.icon.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\dll.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\doc.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\docx.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\exe.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\fla.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\gif.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\jpg.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\js.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\mdb.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\mp3.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\ogg.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\ogg.png" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\pdf.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\ppt.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\pptx.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\rdp.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\swf.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\swt.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\txt.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\vsd.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\xls.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\xlsx.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\xml.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\icons\32\zip.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\loaders\16x16.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\loaders\32x32.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\spacer.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\sprites.png" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\sprites_ie6.png" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\toolbar\add.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\toolbar\clear_basket.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\toolbar\delete.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\toolbar\download.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\toolbar\help.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\toolbar\maximize.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\toolbar\refresh.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\toolbar\settings.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\images\toolbar\view.gif" />
+    <Content Include="Scripts\ckfinder\skins\kama\richcombo.css" />
+    <Content Include="Scripts\ckfinder\skins\kama\skin.js" />
+    <Content Include="Scripts\ckfinder\skins\kama\uipanel.css" />
+    <Content Include="Scripts\ckfinder\skins\v1\app.css" />
+    <Content Include="Scripts\ckfinder\skins\v1\host.css" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\ckffolder.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\ckffolderopened.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\ckfminus.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\ckfnothumb.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\ckfplus.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\dialog_sides.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\dialog_sides.png" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\dialog_sides_rtl.png" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons.png" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\ai.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\avi.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\bmp.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\cs.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\default.icon.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\dll.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\doc.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\docx.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\exe.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\fla.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\gif.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\jpg.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\js.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\mdb.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\mp3.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\pdf.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\ppt.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\pptx.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\rdp.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\swf.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\swt.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\txt.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\vsd.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\xls.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\xlsx.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\xml.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\16\zip.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\ai.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\avi.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\bmp.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\cs.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\default.icon.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\dll.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\doc.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\docx.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\exe.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\fla.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\gif.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\jpg.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\js.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\mdb.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\mp3.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\pdf.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\ppt.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\pptx.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\rdp.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\swf.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\swt.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\txt.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\vsd.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\xls.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\xlsx.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\xml.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\icons\32\zip.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\loaders\16x16.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\loaders\32x32.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\spacer.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\sprites.png" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\sprites_ie6.png" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar\add.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar\clear_basket.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar\delete.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar\download.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar\help.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar\maximize.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar\refresh.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar\settings.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar\view.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\images\toolbar_start.gif" />
+    <Content Include="Scripts\ckfinder\skins\v1\richcombo.css" />
+    <Content Include="Scripts\ckfinder\skins\v1\skin.js" />
+    <Content Include="Scripts\ckfinder\skins\v1\uipanel.css" />
+    <Content Include="Scripts\ckfinder\translations.txt" />
+    <Content Include="Scripts\classie.js" />
+    <Content Include="Scripts\css-filters-polyfill.js" />
+    <Content Include="Scripts\cssParser.js" />
+    <Content Include="Scripts\d3.min.js" />
+    <Content Include="Scripts\Demo.js" />
+    <Content Include="Scripts\DemoDashboard.js" />
+    <Content Include="Scripts\DemoFormWizard.js" />
+    <Content Include="Scripts\DemoUIMessages.js" />
+    <Content Include="Scripts\DevScript.js" />
+    <Content Include="Scripts\dropzone\basic.css" />
+    <Content Include="Scripts\dropzone\basic.min.css" />
+    <Content Include="Scripts\dropzone\dropzone-amd-module.js" />
+    <Content Include="Scripts\dropzone\dropzone-amd-module.min.js" />
+    <Content Include="Scripts\dropzone\dropzone.css" />
+    <Content Include="Scripts\dropzone\dropzone.js" />
+    <Content Include="Scripts\dropzone\dropzone.min.css" />
+    <Content Include="Scripts\dropzone\dropzone.min.js" />
+    <Content Include="Scripts\ec2c8835c9f9fbb7b8cd36464b491e73.js" />
+    <Content Include="Scripts\facebook.js" />
+    <Content Include="Scripts\ga.js" />
+    <Content Include="Scripts\highchar\exporting.js" />
+    <Content Include="Scripts\highchar\highcharts.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+    <Content Include="Scripts\jquery-1.11.2.min.js" />
+    <Content Include="Scripts\jquery-2.1.1.js" />
+    <Content Include="Scripts\jquery-migrate-1.2.1.min.js" />
+    <Content Include="Scripts\jquery-ui.js" />
+    <Content Include="Scripts\jquery.autosize.min.js" />
+    <Content Include="Scripts\jquery.blueimp-gallery.min.js" />
+    <Content Include="Scripts\jquery.bootstrap.wizard.min.js" />
+    <Content Include="Scripts\jquery.confirm.js" />
+    <Content Include="Scripts\jquery.disable-autofill.js" />
+    <Content Include="Scripts\jquery.flip.min.js" />
+    <Content Include="Scripts\jquery.form.js" />
+    <Content Include="Scripts\jquery.Jcrop.js" />
+    <Content Include="Scripts\jquery.knob.min.js" />
+    <Content Include="Scripts\jquery.nanoscroller.min.js" />
+    <Content Include="Scripts\jquery.simpleWeather.js" />
+    <Content Include="Scripts\jquery.sparkline.min.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modalEffects.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\modernizr.custom.js" />
+    <Content Include="Scripts\moment.min.js" />
+    <Content Include="Scripts\MonthPicker.min.js" />
+    <Content Include="Scripts\PieChart\exporting.js" />
+    <Content Include="Scripts\PieChart\highcharts.js" />
+    <Content Include="Scripts\PieChart\no-data-to-display.js" />
+    <Content Include="Scripts\prettyPhoto\css\prettyPhoto.min.css" />
+    <Content Include="Scripts\prettyPhoto\images\fullscreen\1.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\fullscreen\2.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\fullscreen\3.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\fullscreen\4.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\fullscreen\5.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\fullscreen\6.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\fullscreen\high.gif" />
+    <Content Include="Scripts\prettyPhoto\images\fullscreen\huge.gif" />
+    <Content Include="Scripts\prettyPhoto\images\fullscreen\wide.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_rounded\btnNext.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_rounded\btnPrevious.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_rounded\contentPattern.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_rounded\default_thumbnail.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_rounded\loader.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_rounded\sprite.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_square\btnNext.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_square\btnPrevious.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_square\contentPattern.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_square\default_thumbnail.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_square\loader.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\dark_square\sprite.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\default\default_thumb.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\default\loader.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\default\sprite.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\default\sprite_next.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\default\sprite_prev.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\default\sprite_x.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\default\sprite_y.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\facebook\btnNext.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\facebook\btnPrevious.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\facebook\contentPatternBottom.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\facebook\contentPatternLeft.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\facebook\contentPatternRight.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\facebook\contentPatternTop.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\facebook\default_thumbnail.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\facebook\loader.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\facebook\sprite.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_rounded\btnNext.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_rounded\btnPrevious.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_rounded\default_thumbnail.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_rounded\loader.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_rounded\sprite.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_square\btnNext.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_square\btnPrevious.png" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_square\default_thumbnail.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_square\loader.gif" />
+    <Content Include="Scripts\prettyPhoto\images\prettyPhoto\light_square\sprite.png" />
+    <Content Include="Scripts\prettyPhoto\images\thumbnails\flash-logo.png" />
+    <Content Include="Scripts\prettyPhoto\images\thumbnails\quicktime-logo.gif" />
+    <Content Include="Scripts\prettyPhoto\images\thumbnails\t_1.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\thumbnails\t_2.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\thumbnails\t_3.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\thumbnails\t_4.jpg" />
+    <Content Include="Scripts\prettyPhoto\images\thumbnails\t_5.jpg" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\rickshaw.min.js" />
+    <Content Include="Scripts\site.avatar.js" />
+    <Content Include="Scripts\spin.min.js" />
+    <Content Include="Scripts\sweetalert.min.js" />
+    <Content Include="Scripts\toastr.js" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\Material-Design-Iconic-Font.ttf" />
+    <Content Include="fonts\Material-Design-Iconic-Font.woff" />
+    <EntityDeploy Include="Models\CareLikeDb.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>CareLikeDb1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\CareLikeDb.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CareLikeDb.edmx</DependentUpon>
+      <LastGenOutput>CareLikeDb.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\CareLikeDb.edmx.diagram">
+      <DependentUpon>CareLikeDb.edmx</DependentUpon>
+    </Content>
+    <Content Include="Models\CareLikeDb.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CareLikeDb.edmx</DependentUpon>
+      <LastGenOutput>CareLikeDb.cs</LastGenOutput>
+    </Content>
+    <Content Include="Content\carelike\fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\carelike\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\carelike\fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\carelike\fonts\FontAwesome.otf" />
+    <Content Include="Content\carelike\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\carelike\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Content\carelike\images\Thumbs.db" />
+    <Content Include="Content\carelike\plugins\jquery-datatable\skin\bootstrap\images\Sorting icons.psd" />
+    <EntityDeploy Include="Models\CarelikeTheme.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>CarelikeTheme.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\CarelikeTheme.edmx.diagram">
+      <DependentUpon>CarelikeTheme.edmx</DependentUpon>
+    </Content>
+    <Content Include="ComingSoon\assets\fonts\fontawesome-webfont.eot" />
+    <Content Include="ComingSoon\assets\fonts\fontawesome-webfont.ttf" />
+    <Content Include="ComingSoon\assets\fonts\fontawesome-webfont.woff" />
+    <Content Include="ComingSoon\assets\fonts\FontAwesome.otf" />
+    <Content Include="ComingSoon\assets\js\jquery-2.1.0.min.map" />
+    <Content Include="after-install.ps1">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="appspec.yml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="before-install.ps1">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <EntityDeploy Include="Models\DO_CareLike_PROD.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DO_CareLike_PROD.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\DO_CareLike_PROD.edmx.diagram">
+      <DependentUpon>DO_CareLike_PROD.edmx</DependentUpon>
+    </Content>
+    <Content Include="Content\Toolbox\fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\Toolbox\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\Toolbox\fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\Toolbox\fonts\FontAwesome.otf" />
+    <Content Include="Content\Toolbox\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\Toolbox\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Content\whitelist\css\bootstrap-theme.css.map" />
+    <Content Include="Content\whitelist\css\bootstrap-theme.min.css.map" />
+    <Content Include="Content\whitelist\css\bootstrap.css.map" />
+    <Content Include="Content\whitelist\css\bootstrap.min.css.map" />
+    <Content Include="Content\whitelist\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\whitelist\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\whitelist\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\whitelist\fonts\glyphicons-halflings-regular.woff2" />
+    <None Include="Properties\PublishProfiles\CarelikeV2.pubxml" />
+    <Content Include="Scripts\dropzone\dropzone-amd-module.min.js.map" />
+    <Content Include="Scripts\dropzone\dropzone.min.js.map" />
+    <None Include="Properties\PublishProfiles\PublishDev.pubxml" />
+    <None Include="Properties\PublishProfiles\PublishRelease.pubxml" />
+    <None Include="Properties\PublishProfiles\PublishStage.pubxml" />
+    <Content Include="Scripts\prettyPhoto\js\jquery.prettyPhoto.min.js" />
+    <None Include="Scripts\_references.js" />
+    <Content Include="EmailTemplate\ReviewEmail.html" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Upload\APILogo\636419988329815459.png" />
+    <Content Include="Upload\APILogo\636419993994504608.png" />
+    <Content Include="Upload\APILogo\636420029673087700.png" />
+    <Content Include="Upload\APILogo\636420029814327093.png" />
+    <Content Include="Upload\Ftp\testftpfile.txt" />
+    <Content Include="Upload\UploadFiles\testftpfile.txt" />
+    <Content Include="Views\ContentTagMaster\ContentTag.cshtml" />
+    <Content Include="Views\ContentTagMaster\P_List.cshtml" />
+    <Content Include="Views\ContentTagMaster\P_Main.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\ResourceProvider\P_List.cshtml" />
+    <Content Include="Views\ResourceProvider\P_Main.cshtml" />
+    <Content Include="Views\ResourceProvider\P_ResourceProviderList.cshtml" />
+    <Content Include="Views\ResourceProvider\ResourceProvider.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Shared\_NewLayout.cshtml" />
+    <Content Include="Views\Customer\Customer.cshtml" />
+    <Content Include="Views\Customer\P_List.cshtml" />
+    <Content Include="Views\Customer\P_Main.cshtml" />
+    <Content Include="Views\Shared\_CareLikeLayout.cshtml" />
+    <Content Include="Views\APIGenerator\Index.cshtml" />
+    <Content Include="Views\APIGenerator\P_List.cshtml" />
+    <Content Include="Views\APIGenerator\P_Main.cshtml" />
+    <Content Include="Views\UserMaster\P_List.cshtml" />
+    <Content Include="Views\UserMaster\P_Main.cshtml" />
+    <Content Include="Views\UserMaster\UserMaster.cshtml" />
+    <Content Include="Views\UserMaster\_DirectLogin.cshtml" />
+    <Content Include="Views\UserMaster\_UserApp.cshtml" />
+    <Content Include="Views\Application\Application.cshtml" />
+    <Content Include="Views\Application\P_List.cshtml" />
+    <Content Include="Views\Application\P_Main.cshtml" />
+    <Content Include="Views\ClientApplication\ClientApplication.cshtml" />
+    <Content Include="Views\ClientApplication\P_List.cshtml" />
+    <Content Include="Views\EmailTemplate\EmailTemplate.cshtml" />
+    <Content Include="Views\EmailTemplate\P_List.cshtml" />
+    <Content Include="Views\EmailTemplate\P_Main.cshtml" />
+    <Content Include="Views\Reset\Reset.cshtml" />
+    <Content Include="Views\ClientDashboard\ClientDashboard.cshtml" />
+    <Content Include="Views\Home\APIText.cshtml" />
+    <Content Include="Views\TextAPI\Index.cshtml" />
+    <Content Include="Views\ImporterCompany\ImporterCompany.cshtml" />
+    <Content Include="Views\ImporterCompany\P_List.cshtml" />
+    <Content Include="Views\ImporterCompany\P_Main.cshtml" />
+    <Content Include="Views\MapData\MapData.cshtml" />
+    <Content Include="Views\MappedTempData\MappedTempData.cshtml" />
+    <Content Include="Views\MappedTempData\P_List.cshtml" />
+    <Content Include="Views\Upload\P_Files.cshtml" />
+    <Content Include="Views\Upload\P_MapData.cshtml" />
+    <Content Include="Views\Upload\Upload.cshtml" />
+    <Content Include="Views\CompanyDashboard\CompanyDashboard.cshtml" />
+    <Content Include="Views\Compare\Compare.cshtml" />
+    <Content Include="Views\Compare\P_Compare.cshtml" />
+    <Content Include="Views\Compare\P_List.cshtml" />
+    <Content Include="Views\ReviewReport\P_List.cshtml" />
+    <Content Include="Views\ReviewReport\ReviewReport.cshtml" />
+    <Content Include="Views\ImporterUser\ImporterUser.cshtml" />
+    <Content Include="Views\ImporterUser\P_List.cshtml" />
+    <Content Include="Views\ImporterUser\P_Main.cshtml" />
+    <Content Include="Views\FeedReport\FeedReport.cshtml" />
+    <Content Include="Views\FeedReport\P_List.cshtml" />
+    <Content Include="Views\FeedReport\P_Main.cshtml" />
+    <Content Include="Views\LicenseMaster\License.cshtml" />
+    <Content Include="Views\LicenseMaster\P_List.cshtml" />
+    <Content Include="Views\LicenseMaster\P_Main.cshtml" />
+    <Content Include="Views\Membership\Membership.cshtml" />
+    <Content Include="Views\Membership\P_List.cshtml" />
+    <Content Include="Views\Membership\P_Main.cshtml" />
+    <Content Include="Views\Compare\P_AddFeed.cshtml" />
+    <Content Include="Views\Compare\DataFieldCompare.cshtml" />
+    <Content Include="Views\Compare\P_CompareData.cshtml" />
+    <Content Include="Views\Compare\P_DataFieldList.cshtml" />
+    <Content Include="Views\Compare\P_MellisaCompareData.cshtml" />
+    <Content Include="Views\Compare\P_SearchedData.cshtml" />
+    <Content Include="Views\Compare\P_SearchFeed.cshtml" />
+    <Content Include="Views\Compare\P_StageData.cshtml" />
+    <Content Include="Views\ReviewReport\P_Summarized_Main.cshtml" />
+    <Content Include="Views\ReviewReport\P_Summarize_List.cshtml" />
+    <Content Include="Views\ReviewReport\SummarizeDetailReviewReport.cshtml" />
+    <Content Include="Views\ReviewReport\SummarizeReviewReport.cshtml" />
+    <Content Include="Views\ReviewReport\P_Compare.cshtml" />
+    <Content Include="Views\ReviewReport\P_SummarizedDetail_List.cshtml" />
+    <Content Include="Views\Compare\P_Map.cshtml" />
+    <Content Include="Views\Upload\P_MultipleFiles.cshtml" />
+    <Content Include="Views\CategoryMapping\Mapping.cshtml" />
+    <Content Include="Views\QuestionMapping\QuestionMapping.cshtml" />
+    <Content Include="Views\ManageLicence\ManageLicence.cshtml" />
+    <Content Include="Views\ManageLicence\P_List.cshtml" />
+    <Content Include="Views\ManageLicence\P_ProviderDetail.cshtml" />
+    <Content Include="Views\ReviewReport\Membership.cshtml" />
+    <Content Include="Views\ReviewReport\P_MembershipInfo.cshtml" />
+    <Content Include="Views\ReviewReport\P_MemberShipList.cshtml" />
+    <Content Include="Views\CategoryFillrate\Index.cshtml" />
+    <Content Include="Views\Compare\P_FilteredList.cshtml" />
+    <Content Include="Views\Compare\MembershipCompare.cshtml" />
+    <Content Include="Views\Compare\P_CompareMembership.cshtml" />
+    <Content Include="Views\Compare\P_MembershipList.cshtml" />
+    <Content Include="Views\ReviewReport\P_MemberShipCommitList.cshtml" />
+    <Content Include="Views\ReviewReport\MembershipCommit.cshtml" />
+    <Content Include="Views\ReviewReport\P_MembershipCommitInfo.cshtml" />
+    <Content Include="Views\Dashboard\P_List.cshtml" />
+    <Content Include="Views\CareLikeDynamic\APIText.cshtml" />
+    <Content Include="Views\AnalyticsAllbusiness\AnalyticsAllbusiness.cshtml" />
+    <Content Include="Views\ManagementTeamAnalytics\Index.cshtml" />
+    <Content Include="Views\AnalyticsAllbusiness\P_List.cshtml" />
+    <Content Include="Views\ResourceProviderDetailDisplay\FileDisplay.cshtml" />
+    <Content Include="Views\ResourceProviderDetailDisplay\P_List.cshtml" />
+    <Content Include="Views\ResourceProviderDetailDisplay\P_Main.cshtml" />
+    <Content Include="Views\Home\CMS.cshtml" />
+    <Content Include="Views\Home\NonCMS.cshtml" />
+    <Content Include="Views\ResourceProviderDetailDisplay\ViewPresentation.cshtml" />
+    <Content Include="Views\CheckMelissa\CheckMelissa.cshtml" />
+    <Content Include="Views\CheckMelissa\MelissaLog.cshtml" />
+    <Content Include="Views\Rating\Index - Copy.cshtml" />
+    <Content Include="Views\Rating\Index.cshtml" />
+    <Content Include="Views\Rating\RatingsReport.cshtml" />
+    <Content Include="Views\Rating\_Ratings.cshtml" />
+    <Content Include="Views\SearchParty\Continue.cshtml" />
+    <Content Include="Views\SearchParty\Party.cshtml" />
+    <Content Include="Views\SearchParty\P_AddEmail.cshtml" />
+    <Content Include="Views\SearchParty\P_AddPhoneNumber.cshtml" />
+    <Content Include="Views\SearchParty\P_AddWebsite.cshtml" />
+    <Content Include="Views\SearchParty\P_ContinuePartyEdit.cshtml" />
+    <Content Include="Views\SearchParty\P_EditParty.cshtml" />
+    <Content Include="Views\SearchParty\P_ForEditPartyList.cshtml" />
+    <Content Include="Views\SearchParty\P_PartyList.cshtml" />
+    <Content Include="Views\SearchParty\P_SavedEmail.cshtml" />
+    <Content Include="Views\SearchParty\P_SavedPhoneNumber.cshtml" />
+    <Content Include="Views\SearchParty\P_SavedWebsite.cshtml" />
+    <Content Include="Views\SearchParty\P_SearchParty.cshtml" />
+    <Content Include="Views\SearchParty\SearchParty.cshtml" />
+    <Content Include="Views\SearchLogin\Login.cshtml" />
+    <Content Include="Views\SearchUser\P_List.cshtml" />
+    <Content Include="Views\SearchUser\P_Main.cshtml" />
+    <Content Include="Views\SearchUser\SearchUser.cshtml" />
+    <Content Include="Views\Whitelist\Continue.cshtml" />
+    <Content Include="Views\Whitelist\P_ContinuePartyEdit.cshtml" />
+    <Content Include="Views\Whitelist\P_ForEditPartyList.cshtml" />
+    <Content Include="Views\Shared\_WhitelistLayout.cshtml" />
+    <Content Include="Views\Arthritis\Upload.cshtml" />
+    <Content Include="Views\Whitelist\P_PartyReview.cshtml" />
+    <Content Include="Views\Home\CMSNonCMSID.cshtml" />
+    <Content Include="Views\Home\FullCMS.cshtml" />
+    <Content Include="Views\ApiStats\ApiStats.cshtml" />
+    <Content Include="Views\ApiStats\ApiSummary.cshtml" />
+    <Content Include="Views\ApiStats\P_CatList.cshtml" />
+    <Content Include="Views\ApiStats\P_List.cshtml" />
+    <Content Include="Views\ApiStats\P_Main.cshtml" />
+    <Content Include="Views\ClaimProvider\ClaimProvider.cshtml" />
+    <Content Include="Views\ClaimProvider\P_Compare.cshtml" />
+    <Content Include="Views\ClaimProvider\P_List.cshtml" />
+    <Content Include="Views\ClaimProvider\P_SearchedData.cshtml" />
+    <Content Include="Views\ClaimProvider\P_SearchFeed.cshtml" />
+    <Content Include="Views\ClaimProvider\P_StageData.cshtml" />
+    <Content Include="Views\ReadApi\ReadApi.cshtml" />
+    <Content Include="Views\ReadApi\P_SearchParty.cshtml" />
+    <Content Include="Views\ReadApi\P_PartyList.cshtml" />
+    <Content Include="Views\Award\Award.cshtml" />
+    <Content Include="Views\Award\P_List.cshtml" />
+    <Content Include="Views\Award\P_Detail.cshtml" />
+    <Content Include="Views\Epic\Epic.cshtml" />
+    <Content Include="Views\APIGenerator\P_CustomMapping.cshtml" />
+    <Content Include="Views\APIGenerator\P_CustomCategoryGroup.cshtml" />
+    <Content Include="Views\APIGenerator\P_CustomCategory.cshtml" />
+    <Content Include="Views\APIGenerator\P_PortalBottom.cshtml" />
+    <Content Include="Views\VerifyMelissa\Melissa.cshtml" />
+    <Content Include="Views\VerifyMelissa\P_List.cshtml" />
+    <Content Include="Views\Home\CMSExcludedEpmt.cshtml" />
+    <Content Include="Views\Epic\P_MappingList.cshtml" />
+    <Content Include="Views\Epic\P_MappingForm.cshtml" />
+    <Content Include="Views\APIGenerator\P_FilterForm.cshtml" />
+    <Content Include="Views\APIGenerator\P_FilterList.cshtml" />
+    <Content Include="Views\UpdateRating\Index.cshtml" />
+    <Content Include="Views\UpdateRating\P_FileList.cshtml" />
+    <Content Include="Views\APIGenerator\P_PdfQuesitonList.cshtml" />
+    <Content Include="Views\APIGenerator\P_PdfQuesitonForm.cshtml" />
+    <Content Include="Views\AppOrchard\Index.cshtml" />
+    <Content Include="Views\Epic\EpicLiveReport.cshtml" />
+    <Content Include="Views\Epic\P_ProgressList.cshtml" />
+    <Content Include="Views\ProvidersFeed\Index.cshtml" />
+    <Content Include="Views\UpdateRating\P_RatingQuestionMapping.cshtml" />
+    <Content Include="Views\Epic\EpicFaxReport.cshtml" />
+    <Content Include="Views\UserMaster\_UserState.cshtml" />
+    <Content Include="Views\EpicDefault\EpicDefault.cshtml" />
+    <Content Include="Views\EpicDefault\P_List.cshtml" />
+    <Content Include="Views\EpicDefault\P_Main.cshtml" />
+    <Content Include="Views\APIGenerator\P_PortalMenu.cshtml" />
+    <Content Include="Views\APIGenerator\P_PortalSubMenu.cshtml" />
+    <Content Include="Views\APIGenerator\P_SubMenuList.cshtml" />
+    <Content Include="Views\APIGenerator\P_MenuList.cshtml" />
+    <Content Include="Views\APIGenerator\P_ApiDistances.cshtml" />
+    <Content Include="Views\APIGenerator\P_DistanceList.cshtml" />
+    <Content Include="Views\APIGenerator\P_PortalEmail.cshtml" />
+    <Content Include="Views\APIGenerator\P_EmailList.cshtml" />
+    <Content Include="Views\APIGenerator\P_PortalRestrictedProvider.cshtml" />
+    <Content Include="Views\APIGenerator\P_RestrictedProviderList.cshtml" />
+    <Content Include="Views\APIGenerator\P_FilterQuestion.cshtml" />
+    <Content Include="Views\APIGenerator\P_FilterQuestionList.cshtml" />
+    <Content Include="Views\NoFax\NoFax.cshtml" />
+    <Content Include="Views\NoFax\P_List.cshtml" />
+    <Content Include="Views\CmsDateUpdate\CmsDateUpdate.cshtml" />
+    <Content Include="Views\APIGenerator\P_BannerList.cshtml" />
+    <Content Include="Views\BannerReport\Index.cshtml" />
+    <Content Include="Views\BannerReport\P_List.cshtml" />
+    <Content Include="Views\BannerReport\P_BannerClickDetailList.cshtml" />
+    <Content Include="Views\Advertise\Advertise.cshtml" />
+    <Content Include="Views\Advertise\P_List.cshtml" />
+    <Content Include="Views\Advertise\P_Main.cshtml" />
+    <Content Include="Views\ProviderClaimImportLog\Index.cshtml" />
+    <Content Include="Views\ProviderClaimImportLog\P_Main.cshtml" />
+    <Content Include="Views\ProviderClaimImportLog\P_List.cshtml" />
+    <Content Include="Views\LoadTrackerReport\Index.cshtml" />
+    <Content Include="Views\LoadTrackerReport\Tracker.cshtml" />
+    <Content Include="Views\ProfileDefination\Index.cshtml" />
+    <Content Include="Views\ProviderApproval\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="DB_Scripts\BP-HL1390\" />
+    <Folder Include="Download\" />
+    <Folder Include="Images\Thumb\" />
+    <Folder Include="Logs\" />
+    <Folder Include="Upload\AwardJson\" />
+    <Folder Include="Views\CategorysQuestionList\" />
+    <Folder Include="Views\MorecareV2\" />
+    <Folder Include="Views\MoreCare\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\countries.json" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\fontawesome-webfont.woff2" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\FontAwesome.otf" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\font-awesome\4.5.0\Fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Content\Fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\Fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\Fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\Fonts\fontawesome-webfont.woff2" />
+    <Content Include="Content\Fonts\FontAwesome.otf" />
+    <Content Include="Content\Fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\Fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\Fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\Fonts\glyphicons-halflings-regular.woff2" />
+    <None Include="Project_Readme.html" />
+    <Content Include="Scripts\ckeditor\plugins\imagebrowser\README.rst" />
+    <Content Include="Scripts\ckfinder\plugins\fileeditor\codemirror\LICENSE" />
+    <Content Include="Scripts\ckfinder\userfiles\.htaccess" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Views\AdminPanelUser\AdminPanelUser.cshtml" />
+    <Content Include="Views\AdminPanelUser\P_List.cshtml" />
+    <Content Include="Views\AdminPanelUser\P_Main.cshtml" />
+    <Content Include="Views\Dashboard\Dashboard.cshtml" />
+    <Content Include="Views\Login\Lock.cshtml" />
+    <Content Include="Views\Login\Login.cshtml" />
+    <Content Include="Views\MailSetting\MailSetting.cshtml" />
+    <Content Include="Views\MailSetting\P_Main.cshtml" />
+    <Content Include="Views\Menu\Menu.cshtml" />
+    <Content Include="Views\Menu\MenuIcons.cshtml" />
+    <Content Include="Views\Menu\P_List.cshtml" />
+    <Content Include="Views\Menu\P_Main.cshtml" />
+    <Content Include="Views\RightsMaster\P_Form.cshtml" />
+    <Content Include="Views\RightsMaster\RightsMaster.cshtml" />
+    <Content Include="Views\Role\P_List.cshtml" />
+    <Content Include="Views\Role\P_Main.cshtml" />
+    <Content Include="Views\Role\Role.cshtml" />
+    <Content Include="Views\Shared\P_Menu.cshtml" />
+    <Content Include="Views\Shared\_AdminLayout.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>62129</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:62140/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

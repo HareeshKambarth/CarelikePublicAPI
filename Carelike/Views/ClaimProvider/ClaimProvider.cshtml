@@ -1,0 +1,360 @@
+﻿@{
+    ViewBag.Title = "Claim Provider";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<link href="~/Content/Css/mapData.css" rel="stylesheet" />
+<link href="~/Content/Css/fSelect.css" rel="stylesheet" />
+<div class="forms CheckActive1" id="ClaimProvider">
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4>Provider Listing</h4>
+            </div>
+            <div class="form-body">
+                <div id="P_List">
+                    @Html.Partial("P_List")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="feedMatchModal" tabindex="-1" role="dialog" aria-labelledby="feedMatchModalLabel" data-backdrop="static" data-keyboard="false" style="padding-right:0px !important;overflow-y:scroll;">
+    <div class="modal-dialog settings" role="document" style="width:100%; margin:0px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" style="color:#e74c3c;" id="feedMatchModalLabel">Data Feed Match</h4>
+            </div>
+            <div class="" id="divCompare" style="max-height: 91vh;">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="searchFeedModal" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="searchfeedModalLabel">Search</h4>
+            </div>
+            <div class="modal-body" id="divSearchFeed">
+
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Content/Js/fSelect.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#apigenerator").text("Claim Providers");
+        $("#showLeftPush").click();
+        $("#P_Continue a").addClass("active");
+        datatablelist();
+    });
+    $("#feedMatchModal").on('shown.bs.modal', function () {
+        $("#feedMatchModal").css("padding-right", "inherit");
+    });
+    function datatablelist() {
+       /* alert("claim providers");*/
+        $('#errormsg').empty();
+        $('#tblPartyList').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+               { 'bSortable': false, 'aTargets': [2,3,4] }
+            ],
+            "aoColumns": [{ "sWidth": "15%" }, { "sWidth": "15%" }, { "sWidth": "20%" }, { "sWidth": "10%" }, { "sWidth": "10%" }, { "sWidth": "15%" }, { "sWidth": "15%" }],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bDestroy": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push();
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#tblPartyList").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                        try {
+                            if (oldfeeds != "" && $("#P_ClaimProvider").length && (sb.roleId == "11" || sb.roleId == "17"  )) { // HL-1049 added autism speaks role id 17 to get claim count 
+                                var menutext = $("#P_ClaimProvider a").html();
+                                if (menutext.includes('(')) {
+                                    var i = menutext.indexOf('(');
+                                    menutext = menutext.substring(0, i).trim();
+                                }
+                                if (oldfeeds != "0") {
+                                    var newmenutext = menutext.replace(menutext, menutext + " (" + oldfeeds + ")");
+                                    $("#P_ClaimProvider a").html(newmenutext);
+                                }
+                                else {
+                                    $("#P_ClaimProvider a").html(menutext);
+                                }
+                            }
+                        } catch{}
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+
+    //Match
+    function CompareWithLegacyData(partyId) {
+        $('#feedMatchModal').css("padding-right", "0px !important");
+        $('#divCompare').empty();
+        $.ajax({
+            url: "@Url.Action("CompareData")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId},
+            success: function (i) {
+                $('#divCompare').empty();
+                $('#divCompare').append(i);
+
+                if ($("#hdnLegacyDataCount")) {
+                    var legacyDataCount = $("#hdnLegacyDataCount").val();
+                    if (legacyDataCount > 1) {
+                        $("#divLegacyData").empty();
+                        $("#divLegacyData").html($("#divLegacyDataList").html());
+                    }
+                }
+                $("#feedMatchModal").modal("show");
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function CompareWithPatryId(providerId) {
+        $("#legacyFeedMatchModal").modal("hide");
+        $("#btnReject").prop("disabled", false);
+        $("#btnNewParty").prop("disabled", false);
+        $("#btnCommit").prop("disabled", false);
+        $("#divLegacyData").css("max-height", "inherit");
+        $("#divLegacyData").css("overflow-y", "inherit");
+        $(".scroll").css("overflow-y", "hidden");
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetLegacyDataById")',
+            datatype: 'html',
+            data: { providerId: providerId },
+            success: function (i) {
+                $("#divLegacyData").show();
+                $("#divLegacyData").empty();
+                $("#divLegacyData").html(i);
+                if ($("#ltxtProviderPhone"))
+                    window.formatPhone($("#ltxtProviderPhone"));
+                if ($("#ltxtProviderFax"))
+                    window.formatFax($("#ltxtProviderFax"));
+                if ($("#txtProviderPhone"))
+                    window.formatPhone($("#txtProviderPhone"));
+                if ($("#txtProviderFax"))
+                    window.formatFax($("#txtProviderFax"));
+
+                window.CompareStagingAndLegacyData();
+
+                $("#btnCommit").removeAttr("disabled");
+            }
+        });
+    }
+</script>
+
+<script>
+    function GetSearchByName(name) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", name);
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPAdd(address) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", address);
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPCity(city) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", city);
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPState(state) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", state);
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPZip(zip) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", zip);
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByPhone(phone) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", phone);
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByFax(fax) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", fax);
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByEmail(email) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", email);
+        searchData.append("SearchWebsite", "");
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function GetSearchByUrl(url) {
+        var searchData = new FormData();
+        searchData.append("SearchProviderName", "");
+        searchData.append("SearchProviderId", "");
+        searchData.append("SearchAddress", "");
+        searchData.append("SearchCity", "");
+        searchData.append("SearchState", "");
+        searchData.append("SearchZip", "");
+        searchData.append("SearchPhone", "");
+        searchData.append("SearchFax", "");
+        searchData.append("SearchEmail", "");
+        searchData.append("SearchWebsite", url);
+
+        SearchCompareLegacyData(searchData);
+    }
+
+    function SearchCompareLegacyData(formdata) {
+        $.ajax({
+            url: "@Url.Action("SearchFeedData")",
+            type: 'POST',
+            cache: false,
+            data: formdata,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                $("#divSearchedData").empty();
+                $("#divSearchedData").html(data);
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function GetSearchModel() {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetSearchModel")',
+            datatype: 'html',
+            data: {},
+            success: function (i) {
+                $("#searchFeedModal").modal("show");
+                $("#divSearchFeed").show();
+                $("#divSearchFeed").empty();
+                $("#divSearchFeed").html(i);
+            }
+        });
+    }
+    function CloseFeedSearch() {
+        $("#searchFeedModal").modal("hide");
+    }
+</script>

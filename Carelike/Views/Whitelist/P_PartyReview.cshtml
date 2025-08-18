@@ -1,0 +1,161 @@
+﻿@model Carelike.Models.AdminModel.PartyReview
+<div class="form-body" style="padding:0;">
+    <form class="form-horizontal">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="">Provider Id: @Model.ProviderId</label>
+                    <input type="hidden" id="hdnContinuePartyId" value="@Model.ProviderId" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="">Provider Name: @Model.ProviderName</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="">Reason: @Model.Reason</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="">Description: @Model.Description</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="">Requested By: @Model.RequestedBy</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="">Requested On: @Model.RequestedOn</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="">Healthlink Id: @Model.MembershipNumber</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label for="">EPMT#: </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center clearfix" style="margin-top: 10%;">
+            <button id="btnAccept" type="button" class="btn btn-primary btn-lg" data-dismiss="modal" onclick="RemoveParty('@Model.ProviderId')">No Longer Practicing</button>
+            <button id="btnReject" type="button" class="btn btn-warning btn-lg" data-dismiss="modal" onclick="RejectParty('@Model.ProviderId')">No Changes</button>            
+            <button id="btnEsclate" type="button" class="btn btn-danger btn-lg" data-dismiss="modal" onclick="EscalateParty('@Model.ProviderId')">Escalate</button>
+        </div>
+    </form>
+</div>
+
+<script type="text/javascript">
+    function RemoveParty(partyId) {
+        $.confirm({
+            'title': 'Remove Confirmation',
+            'message': 'Are you sure, you want to remove this provider?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("RemoveParty")',
+                            data: { partyId: partyId },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                ShowSuccess("Provider removed successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+    function RejectParty(partyId) {
+        $.confirm({
+            'title': 'Reject Confirmation',
+            'message': 'Are you sure, you want to reject provider removal request?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("RejectPartyRemovelRequest")',
+                            data: { partyId: partyId },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                ShowSuccess("Provider removal request rejected successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+    function EscalateParty(partyId) {
+        $.confirm({
+            'title': 'Escalation Confirmation',
+            'message': 'Are you sure, you want to escalate provider ?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("EscalatePartyRequest")',
+                            data: { partyId: partyId },
+                            success: function (i) {
+                                $('#P_List').empty();
+                                $('#P_List').append(i);
+                                datatablelist();
+                                ShowSuccess("Provider escalated successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+</script>
+

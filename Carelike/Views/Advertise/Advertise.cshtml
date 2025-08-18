@@ -1,0 +1,334 @@
+﻿
+@{
+    ViewBag.Title = "Advertise";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<input type="hidden" id="APIId" name="APIId" value="@ViewBag.APIId" />
+<input type="hidden" id="APIKey" name="APIKey" value="@ViewBag.APIKey" />
+
+<script src="https://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divEdit" style="display:none;">
+        <div class="form-title">
+            <h4>Advertise Form</h4>
+            <span class="pull-right" onclick="showList();"><i class="fa fa-list" aria-hidden="true"></i></span>
+        </div>
+        <div class="form-body">
+            <div id="P_Main">
+                @Html.Partial("P_Main")
+            </div>
+        </div>
+    </div>
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4>Advertise Listing</h4>
+                @if (ViewBag.RightAdd == "True")
+                {
+                    <span class="pull-right" onclick="addnew('add'); resetBanner(); "><i class="fa fa-plus-circle" aria-hidden="true"></i></span>
+                }
+            </div>
+            <div class="form-body">
+                <div id="P_List">
+                    @Html.Partial("P_List")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="bannerClickListModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:80%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title" id="BannerCountTitle"></h4>
+            </div>
+            <div id="divBannerClickList" class="modal-body" style="position: relative; line-height: 25px; max-height: 91vh;">
+                <div class="table-responsive">
+                    <table id="datatableGrid" class="display table table-bordered table-striped table-condensed">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Banner Name</th>
+                                <th class="text-center">BannerId</th>
+                                <th class="text-center">Banner Image</th>
+                                <th class="text-center">Count</th>
+                            </tr>
+                        </thead>
+                        <tbody class="tbodycheckbox"></tbody>
+                    </table>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="bannerClickDetailModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:80%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title" id="BannerTitle"></h4>
+            </div>
+            <div id="divBannerClickDetails" class="modal-body" style="position: relative; line-height: 25px; max-height: 91vh;">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="imgModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:80%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title" id="BannerTitle"></h4>
+            </div>
+            <div  class="modal-body" style="position: relative; line-height: 25px; max-height: 91vh;text-align: center;">
+                <img id="bannerImage-lg" />
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#showLeftPush').hide();
+        document.getElementsByTagName('body')[0].classList +=
+            !document.getElementsByTagName('body')[0].classList.contains('cbp-spmenu-push-toright')
+                ? ' cbp-spmenu-push-toright' : '';
+        document.getElementById('cbp-spmenu-s1').classList +=
+            !document.getElementById('cbp-spmenu-s1').classList.contains('cbp-spmenu-open')
+                ? ' cbp-spmenu-open' : '';
+        datatablelistB();
+    })
+</script>
+<script>
+    function addnew(type) { // HL-2098 add param type to know edit/add        
+        $('#divList').hide();
+        $('#divEdit').show();
+         
+        // HL-2098 Reset only if type is 'edit'
+        if (type === 'add') {
+            $('#Id').val(0); // Reset the #Id value to 0
+            $('#selectAllCat')[0].checked = false; // Uncheck the select all category check box
+            GetCategoriesForBanner(''); // HL-2098 passing null value to clear category binding 
+            $('#selectAllState')[0].checked = false;
+        }         
+        setState();  
+    }
+    function showList() {
+        $('#divList').show();
+        $('#divEdit').hide();
+    }
+</script>
+<script>
+    function datatablelistB() {
+
+        $("#datatableB").dataTable().fnDestroy();
+        $('#datatableB').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+               { 'bSortable': false, 'aTargets': [3, 4, 5, 6] }
+            ],
+            "aoColumns": [
+            { "sWidth": "20%" },
+                { "sWidth": "20%" },
+                { "sWidth": "20%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "10%" },
+                { "sWidth": "20%" }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPagingBanr")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "APIId", "value": $('#APIId').val() });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPagingBanr")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#datatableB").show();
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+</script>
+<script>
+    function SetActiveDeactive(id, active) {
+        var msg = "activate";
+        if (active === 'Y') {
+            msg = "de-activate";
+        }
+        var cnf = "Activation";
+        if (active === 'Y') {
+            cnf = "De-activation";
+        }
+        $.confirm({
+            'title': '' + cnf + ' Confirmation',
+            'message': 'Are you sure, you want to ' + msg + ' this API?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'JSON',
+                            url: '@Url.Action("SetActiveDeactive", "Advertise")',
+                            datatype: 'json',
+                            data: { Id: id },
+                            success: function (i) {
+                                datatablelistB();
+                                ShowSuccess("Record " + msg + "d successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    };
+</script>
+
+<script>
+    function DeleteBanner(id) {
+     $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this record?',
+            'buttons': {
+                'Yes': {
+                    'class': 'blue ink-reaction',
+                    'action': function () {
+                         $.ajax({
+            type: 'GEt',
+            url: '@Url.Action("DeleteBanner")',
+            datatype: 'JSON',
+            data: { Id: id },
+            success: function (data) {
+                datatablelistB();
+                ShowSuccess("Record deleted successfully");
+           },
+           error: function () {
+                $("#dvLoading").css("display", "none");
+              }
+        });
+                    }
+                },
+                'No': {
+                    'class': 'gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+
+    }
+</script>
+
+<script>
+    function BannerClick(Id) {
+        dataTableBannerCountList(Id);
+    }
+    function dataTableBannerCountList(Id) {
+        $("#bannerClickListModal").modal("show");
+        $("#datatableGrid").dataTable().fnDestroy();
+        $('#datatableGrid').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+                { 'bSortable': false, 'aTargets': [3] },
+                { "sClass": "text-center", "aTargets": [2, 3, 4] }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPagingBanrcount")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "Id", "value": Id });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPagingBanrcount")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        //$("#datatableB").show();
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+    function GetBannerClickDetails(APIId, ClickDate, BannerName) {
+        $("#BannerTitle").empty().text(BannerName + " Click Details");
+        $("#bannerClickDetailModal").modal("show");
+
+        $.ajax({
+            type: 'Post',
+            datatype: 'html',
+            url: '/BannerReport/BannerClickDetail',
+            data: { APIId: APIId, ClickDate: ClickDate, BannerName: BannerName },
+            success: function (i) {
+                $('#divBannerClickDetails').empty();
+                $('#divBannerClickDetails').append(i);
+            }
+        });
+    }
+</script>
+
+<script>
+    function fnOpenImg(img) {
+        debugger;
+        $('#imgModal').modal('show');
+        $('#bannerImage-lg')[0].src = img;
+    }
+</script>

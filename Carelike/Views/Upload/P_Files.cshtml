@@ -1,0 +1,125 @@
+﻿@using System.Globalization
+@model IEnumerable<Carelike.Models.AdminModel.Files>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped table-hover js-basic-example dataTable" id="tableFiles">
+        <thead>
+            <tr>
+                <th width="40%">FileName/ApiUrl</th>
+                <th width="5%">Type</th>
+                <th width="5%">Status</th>
+                <th width="5%">Ms File?</th>
+                <th width="15%">Upload Date</th>
+                <th width="22%">Action</th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th width="45%">FileName/ApiUrl</th>
+                <th width="5%">Type</th>
+                <th width="5%">Status</th>
+                <th width="5%">Ms File?</th>
+                <th width="15%">Upload Date</th>
+                <th width="22%">Action</th>
+            </tr>
+        </tfoot>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @item.OriginalName @if (item.IsDuplicate)
+                            {
+                                <span class="label label-info">D</span>
+                            }
+                        </td>
+                        <td>@item.Type</td>
+                        <td>
+                            @if (item.IsStaged)
+                            {
+                                <span class="label label-primary">Ready</span>
+                            }
+                            else
+                            {
+                                if (!item.IsRejected)
+                                {
+                                    <span class="label label-success">Accepted</span>
+                                }
+                                else
+                                {
+                                    <span class="label label-danger">Rejected</span>
+                                }
+                            }
+                        </td>
+                        @*<td>
+                                @if (item.ExceptionCount != 0)
+                                {
+                                    <a href="#" onclick="GetExceptionList('@item.FileId', '@item.OriginalName' );">@item.ExceptionCount</a>
+                                }
+                                else
+                                {
+                                    @item.ExceptionCount
+                                }
+                            </td>*@
+                        <td>
+                            @if (item.IsMsFile != null && item.IsMsFile == true)
+                            {
+                                <span class="label label-success">Yes</span>
+                            }
+                            else
+                            {
+                                <span class="label label-danger">No</span>
+                            }
+                        </td>
+                        <td>
+                            @(item.UploadDate.ToString(CultureInfo.InvariantCulture).Contains("0001")
+                                                            ? DateTime.Now.ToString(CultureInfo.InvariantCulture)
+                                                            : item.UploadDate.ToString(CultureInfo.InvariantCulture))
+                        </td>
+                        <td>
+                            @if (!item.IsRejected)
+                            {
+                                @*<a href="../MapData/MapData?fileId=@item.FileId" class="btn btn-primary">Map Data</a>*@
+                                @*<a href="../MapData/MapData?fileId=@item.FileId" class="btn btn-primary"></a>
+                                <a href="../MapData/MapData?fileId=@item.FileId" class="btn btn-primary"></a>*@
+                                <button type="button" class="btn btn-primary" onclick="fnOpenMapData('@item.FileId',@item.ExceptionCount)">Map Data</button>
+                            }
+                            @if (item.MappedColumnCount > 0 && item.FileDataCount > 0 && !item.IsRejected)
+                            {
+                                <button class="btn ink-reaction btn-raised btn-default" type="button" onclick="ViewMappedData('@item.FileId','@item.FileFormatId')" id="btnViewMappedData">View</button>
+                            }
+                            <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="DeleteMappedData('@item.FileId')" id="btnDeleteMappedData">Delete</button>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+}
+
+<script>
+    if ($.fn.dataTable != undefined) {
+        if ($.fn.dataTable.isDataTable('#tableFiles')) {
+            //table = $('#tableFiles').DataTable({
+            //    "lengthMenu": [5, 10, 25, 50, 75, 100],
+            //    "order": [[3, "desc"]]
+            //});
+        }
+        else {
+            table = $('#tableFiles').DataTable({
+                "lengthMenu": [5, 10, 25, 50, 75, 100],
+                "order": [[4, "desc"]]
+            });
+        }
+    }
+
+
+
+    //$('#tableFiles').DataTable({
+    //    "lengthMenu": [5, 10, 25, 50, 75, 100],
+    //    "order": [[3, "desc"]]
+    //});
+</script>

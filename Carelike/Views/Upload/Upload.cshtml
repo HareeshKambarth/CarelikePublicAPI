@@ -1,0 +1,1655 @@
+﻿@model Carelike.Models.AdminModel.UploadFileModel
+@{
+    ViewBag.Title = "Upload";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Scripts/dropzone/basic.css" rel="stylesheet" />
+<link href="~/Scripts/dropzone/dropzone.css" rel="stylesheet" />
+@*<link href="~/Content/Css/fSelect.css" rel="stylesheet" />
+    <script src="~/Content/Js/fSelect.js"></script>*@
+
+<link href="~/Content/Css/jquery.multiselect.css" rel="stylesheet" />
+<script src="~/Content/Js/jquery.multiselect.js"></script>
+<link href="~/Content/Css/fSelect.css" rel="stylesheet" />
+<script src="~/Content/Js/fSelect.js"></script>
+
+<style>
+    .dropFileArea {
+        background: #eee none repeat scroll 0 0;
+        border: 1px dashed #aaa;
+        height: 35vh;
+        width: 100%;
+    }
+
+    .form-group {
+        line-height: 30px;
+    }
+
+    input[type="radio"] {
+        margin-top: 8px;
+    }
+
+    .form-horizontal .checkbox-inline {
+        margin-top: 5px;
+    }
+
+    /*.dataTables_length, .dataTables_filter {
+        display: none;
+    }*/
+
+    #dropZone {
+        background: gray;
+        border: black dashed 3px;
+        width: 200px;
+        padding: 50px;
+        text-align: center;
+        color: white;
+    }
+
+    h3.title1 {
+        font-size: 2em;
+        color: #e94e02;
+        margin-bottom: 0.8em !important;
+    }
+
+    #gridSystemModal .settings {
+        width: 60%;
+    }
+
+    .dropzone.dz-clickable .dz-message, .dropzone.dz-clickable .dz-message * {
+        font-size: 20px;
+    }
+
+    #fileStartingInfoDiv .form-control {
+        width: auto;
+        display: inline-table;
+        margin: 5px;
+    }
+
+    #fileStartingInfoDiv .modal-header {
+        background: #337ab7;
+        color: #fff;
+    }
+
+    #gridErrorCount .modal-header {
+        background: #337ab7;
+        color: #fff;
+    }
+
+    #headerstringdiv input.form-control {
+        float: left;
+    }
+
+    #ExistingHeaderformatdiv input.form-control {
+        float: left;
+    }
+
+    #NewHeaderformatdiv input.form-control {
+        float: left;
+    }
+
+    #fileName {
+        font-weight: bold;
+    }
+
+    #exceptionListId {
+        padding: 5%;
+        color: red;
+    }
+
+    .popupColumn {
+        text-align: right;
+        line-height: 3;
+    }
+
+    .tab-pane {
+        margin-top: 15px;
+    }
+
+    .newTab {
+        display: none;
+        border: 0 none;
+        margin-bottom: -20px;
+        padding: 0.7rem;
+        position: relative;
+        z-index: 2;
+        border-radius: 2px;
+        box-shadow: 0 8px 17px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        background-color: #19b1e4;
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    .nav-tabs.newTab > li.active > a, .nav-tabs.newTab > li.active > a:hover, .nav-tabs.newTab > li.active > a:focus {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        color: #fff;
+        transition: all 1s ease 0s;
+        outline: none;
+        border: none;
+    }
+
+    .nav-tabs.newTab > li > a {
+        color: #fff;
+        text-align: center;
+        border: 0;
+        background: none;
+    }
+
+    #fileStartingInfoDiv .modal-dialog {
+        width: 70vw;
+    }
+
+    #_filenamespan {
+        width: 100% !important;
+    }
+
+    #HeaderFormatFileData .form-control {
+        width: auto;
+        display: inline-table;
+        margin: 5px;
+    }
+
+    ul#exceptionListId li {
+        margin-bottom: 5px;
+    }
+
+    .ms-options.ms-active {
+        width: 150%;
+    }
+
+    #tableMultipleFiles .form-control {
+        width: 100% !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter label {
+        white-space: normal;
+    }
+</style>
+
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row">
+        <h3 class="title1">Upload File</h3>
+        <div class="widget-shadow scroll" id="style-2 div1">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <ul id="myFileUploadTabs" class="nav nav-tabs newTab" role="tablist">
+                    <li role="presentation" class="active"> <a href="#MultipleFileUpload" role="tab" id="Multiple-tab" data-toggle="tab" aria-controls="profile" aria-expanded="true">File Upload</a> </li>
+                </ul>
+                <div id="myFileUploadContents" class="tab-content tabcard col-md-12 col-xs-12 col-sm-12 col-lg-12" style="padding: 0;margin-top: 20px;background: #fff;">
+                    <div role="tabpanel" class="tab-pane fade active in" id="MultipleFileUpload" aria-labelledby="Multiple-tab">
+                        <form class="form-horizontal col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label for="checkbox" class="col-sm-3 control-label"></label>
+                                </div>
+                                <div class="col-sm-9">
+                                    <div class="checkbox-inline">
+                                        <label><input type="checkbox" name="chkAbility" id="chkAbility" onclick="CheckAbility();">Has Ability</label>
+                                    </div>
+                                    <div class="checkbox-inline">
+                                        <label><input type="checkbox" name="chkEpicFile" id="chkEpicFile" onclick="CheckEpic();">Epic</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="radio" class="col-sm-3 control-label">Upload Type</label>
+                                <div class="col-sm-8">
+                                    <div class="radio-inline"><label><input type="radio" name="fileType" id="rbnApi">API</label></div>
+                                    <div class="radio-inline"><label><input type="radio" name="fileType" id="rbnFiles" checked="">Files</label></div>
+                                    <div class="radio-inline"><label><input type="radio" name="fileType" id="rbnAward">HCP Api</label></div>
+                                </div>
+                            </div>
+                            <div class="form-group" >
+                                <label for="feedType" class="col-sm-3 control-label">Feed Type</label>
+                                <div class="col-sm-9">
+                                    @Html.DropDownList("FeedTypeId", (IEnumerable<SelectListItem>)ViewBag.FeedTypeList, "-- Select --", new { @name = "FeedTypeId", @id = "FeedTypeId", @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="form-group" style="display:none;">
+                                <label for="radio" class="col-sm-3 control-label">File type</label>
+                                <div class="col-sm-8">
+                                    <div class="radio-inline"><label><input type="radio" name="ismulticat" id="rbnsinglecat" value="Single" checked="" onclick="$('input[name=\'ismulticat\']:checked').val() == 'Multi' ? $('#_cattypediv').css('display', 'block') : $('#_cattypediv').css('display', 'none')">Single Category</label></div>
+                                    <div class="radio-inline"><label><input type="radio" name="ismulticat" id="rbnmulticat" value="Multi" onclick="$('input[name=\'ismulticat\']:checked').val() == 'Multi' ? $('#_cattypediv').css('display', 'block') : $('#_cattypediv').css('display', 'none')">Multi Category</label></div>
+                                </div>
+                            </div>
+                            <div class="form-group" id="_cattypediv" style="display:none;">
+                                <label for="radio" class="col-sm-3 control-label">Category Type</label>
+                                <div class="col-sm-8">
+                                    <div class="radio-inline"><label><input type="radio" name="cattype" id="rbnrowwisecat" value="Row" checked="">Row wise category</label></div>
+                                    <div class="radio-inline"><label><input type="radio" name="cattype" id="rbncolwisecat" value="Column">Column wise category</label></div>
+                                </div>
+                            </div>
+                            <div class="form-group" id="dvCompany" style="display:none;">
+                                <label for="CustomerId" class="col-sm-3 control-label">Company</label>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(m => m.CustomerId, (IEnumerable<SelectListItem>)ViewBag.CompanyList, "-- Select --", new { @name = "CustomerId", @id = "CustomerId", @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="form-group" id="dvCustomer" style="display:none;">
+                                <label for="EpicCustomerId" class="col-sm-3 control-label">Customer</label>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(m => m.EpicCustomerId, (IEnumerable<SelectListItem>)ViewBag.CompanyList, "-- Select --", new { @name = "EpicCustomerId", @id = "EpicCustomerId", @class = "form-control", @onchange = "GetCustomerApis();" })
+                                </div>
+                            </div>
+                            <div class="form-group" id="dvCustomerApi" style="display:none;">
+                                <label for="CustomerApiKey" class="col-sm-3 control-label">Portal</label>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(m => m.CustomerApiKey, (IEnumerable<SelectListItem>)ViewBag.CustomerApiKeyList, "-- Select --", new { @name = "CustomerApiKey", @id = "CustomerApiKey", @class = "form-control" })
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" id="divUploadMultipleFile">
+                            <div class="jumbotron" style="padding: 0;">
+                                <form action="~/Upload/MultipleFileUpload" method="post" enctype="multipart/form-data" class="dropzone" id="multipleUploadDropzoneForm" style="background: none; border: none;">
+                                    <div class="fallback">
+                                        <input name="file" type="file" />
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="clearfix"></div>
+
+                        <form class="form-horizontal col-lg-6 col-md-6 col-sm-12 col-xs-12" id="divApiUrl">
+                            <div class="form-group">
+                                <label for="selector1" class="col-sm-3 control-label">Map Facility Type</label>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(m => m.FacilityType, (IEnumerable<SelectListItem>)ViewBag.FacilityTypeList, new { @name = "FacilityType", @id = "FacilityType", @class = "form-control ApiMultiSelect", @multiple = "multiple" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="selector1" class="col-sm-3 control-label">EPMT(Membership)</label>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(m => m.LicenceType, (IEnumerable<SelectListItem>)ViewBag.LicenceTypeList, "Select", new { @id = "LicenceType", @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="selector1" class="col-sm-3 control-label">State</label>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(m => m.State, (IEnumerable<SelectListItem>)ViewBag.StateList, new { @name = "State", @id = "State", @class = "form-control ApiMultiSelect", @multiple = "multiple" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="selector1" class="col-sm-3 control-label">Add Url</label>
+                                <div class="col-sm-9">
+                                    @Html.TextBoxFor(m => m.ApiUrl, new { @class = "form-control ", name = "Url", maxlength = "500", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="divYear" style="display:none;">
+                                <label for="selector1" class="col-sm-3 control-label">Year</label>
+                                <div class="col-sm-6">
+                                    @Html.TextBoxFor(m => m.Year, new { @class = "form-control ", name = "Year", maxlength = "50", @autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-3">
+                                    <button class="btn ink-reaction btn-raised btn-primary" type="button" onclick="CreateJsonFile();" id="btnGo">Go</button>
+                                </div>
+                            </div>
+
+                            <div class="clearfix"></div>
+
+                            <div class="form-group">
+                                <div class="col-sm-3"></div>
+                                <div class="col-sm-9">
+                                    <button class="btn ink-reaction btn-raised btn-primary" type="button" onclick="SaveApi();" id="btnSubmit">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="clearfix"></div>
+
+                        <div id="divMultipleFilesData" style="display: none;">
+                            @Html.Partial("P_MultipleFiles")
+                        </div>
+
+                        <div class="clearfix"></div>
+                        <hr />
+
+                        <div id="divMultipleProcessedFileData" style="display: none;">
+                            @Html.Partial("P_Files")
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="fileStartingInfoDiv" tabindex="-1" role="dialog" aria-labelledby="fileStartingInfoModalLabel">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="fileStartingInfoModalLabel">
+                    Please confirm your file/API format for <input id="_filenametb" type="hidden" />
+                    <input id="_ismulticatck" type="hidden" />
+                    <input id="_isrowwisecatck" type="hidden" />
+                    <input id="_fileuploadidtb" type="hidden" />
+                    <span id="_filenametbspan"></span>
+                    <input id="_fileuploadCategory" type="hidden" />
+                    <input id="_fileuploadState" type="hidden" />
+                    <input id="_fileuploadLicenceType" type="hidden" />
+                    <input id="_fileuploadOriginalName" type="hidden" />
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="myTabContent" class="tab-content tabcard col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                            <div role="tabpanel" class="tab-pane fade active in" id="Rules" aria-labelledby="Rules-tab">
+                                <div class="datadifferrule">
+                                    <div style="text-align:center; margin-bottom:20px;display:none" id="_fileerrordiv"></div>
+                                    <div style="margin-bottom:20px;display:none" id="_filedetaildiv">
+                                        <div class="row">
+                                            <div class="col-lg-3 popupColumn" id="divFileNameFormat">
+                                                File name format is:
+                                            </div>
+                                            <div class="col-lg-9" id="divFileNameFormatText">
+                                                <input id="_filenamespan" value="" type="text" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-3 popupColumn">
+                                                Header is at row:
+                                            </div>
+                                            <div class="col-lg-9">
+                                                <input id="_headerspan" value="0" type="number" min="0" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-3 popupColumn">
+                                                File data starts from row:
+                                            </div>
+                                            <div class="col-lg-9">
+                                                <input id="_startspan" value="0" type="number" min="0" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-3 popupColumn">
+                                                File data ends on row:
+                                            </div>
+                                            <div class="col-lg-9">
+                                                <input id="_endspan" value="0" type="number" min="0" class="form-control" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="headerinfodiv" style="display:none">
+                                        <div>Please Confirm Header</div>
+                                        <input type="hidden" id="originalheaderstring" />
+                                        <div style="text-align:center; margin-bottom:20px;" id="headerstringdiv">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="clearfix"> </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="fnGetFileHeader();" id="btnnext" style="display:none;">Next</button>
+                <button type="button" class="btn btn-primary" onclick="fnGetFileList();" data-dismiss="modal" id="btnok" style="display:none;">Ok</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="gridSystemModal" tabindex="-1" role="dialog" aria-labelledby="gridSystemModalLabel">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="gridSystemModalLabel">Define Rule</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="myTabContent" class="tab-content tabcard col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                            <div role="tabpanel" class="tab-pane fade active in" id="Rules" aria-labelledby="Rules-tab">
+                                <div class="datadifferrule">
+                                    <div style="text-align:center; margin-bottom:20px" id="ruleFileName">statefeeds.extractor_NY.xls</div>
+                                    <form class="form-horizontal" style="margin-bottom: 10px;">
+                                        <div class="form-group">
+                                            <label for="selector1" class="col-sm-4 control-label">Choose field for Mapping</label>
+                                            <div class="col-sm-8">
+                                                <select name="selector1" id="selector1" class="form-control">
+                                                    <option>Abbreviation</option>
+                                                    <option>CreateDate</option>
+                                                    <option>Description</option>
+                                                    <option>FullName</option>
+                                                    <option>issuer</option>
+                                                    <option>Logopath</option>
+                                                    <option>MembershipType Id</option>
+                                                    <option>ModifiedDate</option>
+                                                    <option>MoreInfo URL</option>
+                                                    <option>UntilDate</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </form>
+                                    <table class="table table-bordered" id="myTable">
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>Rule</th>
+                                                <th>Rule Detail</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><input type="checkbox"></td>
+                                                <td>Unique Id rule</td>
+                                                <td>Find provider for the given Id and the MembershipId. MembershipId is an attribute of the feed.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><input type="checkbox"></td>
+                                                <td>Exact Name rule</td>
+                                                <td>Find providers with the DBAName.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><input type="checkbox"></td>
+                                                <td>ProviderId rule</td>
+                                                <td>Find the provider with the matching  ProviderId.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><input type="checkbox"></td>
+                                                <td>NamePhysicalZipVoicePhone</td>
+                                                <td>Find providers that have the DBAName, physical zip code and “General” phone number.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><input type="checkbox"></td>
+                                                <td>NamePhysicalZip</td>
+                                                <td>Find provider that have the DBAName and physical zip code</td>
+                                            </tr>
+                                            <tr>
+                                                <td><input type="checkbox"></td>
+                                                <td>PhysicalZipVoicePhone</td>
+                                                <td>Find providers that have the physical zip code and “General” phone number.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><input type="checkbox"></td>
+                                                <td>VoicePhone</td>
+                                                <td>Find providers that have the “General” phone number.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><input type="checkbox"></td>
+                                                <td>PhysicalAddressPhysicalZip</td>
+                                                <td>Find provider who match on physical address and physical zip.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><input type="checkbox"></td>
+                                                <td>ProviderClaimedStatus</td>
+                                                <td>Find provider who have claimed listings but last updated by provider older that x days.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"> </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="gridErrorCount" tabindex="-1" role="dialog" aria-labelledby="gridErrorCountLabel">
+    <div class="modal-dialog settings" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="gridErrorCountLabel">
+                    Exceptions
+                </h4>
+            </div>
+            <div class="modal-body">
+                <h4 id="fileName"></h4>
+                <br />
+                <ul id="exceptionListId" style="padding: 5%;"></ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="gridFileData" tabindex="-1" role="dialog" aria-labelledby="gridErrorCountLabel">
+    <div class="modal-dialog settings" role="document" style="width: 80vw">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="gridErrorCountLabel">
+                    File/API Data
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table id="tblFileData" class="table table-bordered table-striped table-hover dataTable" style="width: 100% !important;">
+                        <thead>
+                            <tr>
+                                <th>Facilty Name</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Facility Id</th>
+                                <th>State Licensed Beds</th>
+                                <th>Profile Definition</th>
+                                <th>Medicare Licensed Beds</th>
+                                <th>License Type</th>
+                                <th>License Expiry Date</th>
+                                <th>License Number</th>
+                                <th>Physical Address</th>
+                                <th>Mailing  Address</th>
+                                <th>Phone</th>
+                                <th>Fax</th>
+                                <th>Email</th>
+                                <th>Website Url</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="NameFormatFileData" tabindex="-1" role="dialog" aria-labelledby="NameFormatCountLabel">
+    <div class="modal-dialog settings" role="document" style="width: 80vw">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="NameFormatCountLabel">
+                    Name Format Data
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <input id="FileFormatIdtb" type="hidden" name="FileFormatIdtb" />
+                    <input id="FileIdtb" type="hidden" name="FileIdtb" />
+                    <input id="ExceptionIdtb" type="hidden" name="ExceptionIdtb" />
+                    <label class="control-label"> Existing Name Format</label>
+                    <input class="form-control" id="existingnameformattb" name="existingnameformattb" readonly />
+                    <label class="control-label"> New Name Format</label>
+                    <input class="form-control" id="newnameformattb" name="newnameformattb" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default" onclick="ResolveNameFormat();">Save Changes</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="HeaderFormatFileData" tabindex="-1" role="dialog" aria-labelledby="HeaderFormatCountLabel">
+    <div class="modal-dialog settings" role="document" style="width: 80vw">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="HeaderFormatCountLabel">
+                    Header Format Data
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <input id="FileFormat_Idtb" type="hidden" name="FileFormat_Idtb" />
+                    <input id="FileId_tb" type="hidden" name="File_Idtb" />
+                    <input id="Exception_Idtb" type="hidden" name="Exception_Idtb" />
+                    <label class="control-label">Header row</label>
+                    <input class="control-label" id="headerrowtb" name="headerrowtb" />
+                    <button type="button" class="btn btn-primary" onclick="fnHeaderMatching();"> Go</button>
+                    <div id="headermatchingdiv" style="display:none;">
+                        <label class="control-label">Start row</label>
+                        <input class="control-label" id="stratrowtb" name="stratrowtb" />
+                        <label class="control-label">Footer row</label>
+                        <input class="control-label" id="foterrowtb" name="foterrowtb" /><br />
+                        <label class="control-label"> Existing Header Format</label>
+                        <div style="text-align:center; margin-bottom:20px;" id="ExistingHeaderformatdiv"></div><br /><div class="clearfix"></div>
+                        <label class="control-label"> New Header Format</label>
+                        <input id="originalnewheaderstring" type="hidden" />
+                        <div style="text-align:center; margin-bottom:20px;" id="NewHeaderformatdiv"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default" onclick="SaveNewHeader();">Save Changes</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+@*<div class="modal fade" id="autocompareDiv" tabindex="-1" role="dialog" aria-labelledby="autocompareModal">
+        <div class="modal-dialog settings" role="document" style="width: 80vw">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">
+                        Auto Compare
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <input type="hidden" id="autocomparefileid" name="autocomparefileid" />
+                        <input type="hidden" id="mappdataredirect" name="mappdataredirect" />
+                        <label><input id="autocomparechk" name="autocomparechk" type="checkbox" /> Auto compare</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" onclick="SaveAutoCompare();">Save Changes</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+    <div id="dvProcessLoading" style="/* display: none; */">
+        <div style="width: 100%; height: 100%; z-index: 10000; position: fixed; top: 0; left: 0; float: left; background-color: #333333; opacity: 0.9;">
+            <div style="margin: 15% auto; width: 350px; white-space: nowrap; text-align: center; z-index: 1000; background: white;">
+                <span style="text-align: center;">
+                    <img src="/Content/images/loading.gif" style="width:50%;height:100%;background:#fff;" alt="">
+                </span> <br />
+                <label id="autocomparecount"></label>
+            </div>
+        </div>
+    </div>*@
+
+<script src="~/Scripts/dropzone/dropzone.js"></script>
+<script>
+    var selectedMultiCat = "";
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        //$('#dvProcessLoading').hide();
+    });
+
+    function defineRule(fileName, fileType) {
+        $("#gridSystemModal").modal("show");
+        $("#ruleFileName").empty().html(fileName);
+    }
+
+    function fnGetFileHeader() {
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetFileHeader")',
+            datatype: 'json',
+            data: { fileName: $('#_filenametb').val(), header: $('#_headerspan').val() },
+            success: function (i) {
+                var str = '<div>';
+                $('#originalheaderstring').val(i);
+                $(i.split(',')).each(function (index, val) {
+                    if (val.length > 0) {
+                        str += '<input name="headerstringdivdata" class="form-control" readonly="readonly" value="' + val + '"/>';
+                    }
+                    else {
+                        str += '<input name="headerstringdivdata" class="form-control" value="' + val + '"/>';
+                    }
+                });
+                str += '</div>';
+                $('#headerstringdiv').empty();
+                $('#headerstringdiv').append(str);
+                $('#headerinfodiv').show();
+                $('#_filedetaildiv').hide();
+                $('#btnnext').hide();
+                $('#btnok').show();
+            }
+        });
+    }
+
+    function fnGetFileList() {
+        var filedata = {};
+        filedata["FileName"] = $('#_filenametb').val();
+        filedata["IsMultiCategory"] = $('#_ismulticatck').val();
+        filedata["IsRowWiseCategory"] = $('#_isrowwisecatck').val();
+        filedata["FileUploadId"] = $('#_fileuploadidtb').val();
+        filedata["FooterRow"] = $('#_endspan').val();
+        filedata["HeaderRow"] = $('#_headerspan').val();
+        filedata["FileNameFormat"] = $('#_filenamespan').val();
+        filedata["StartingRow"] = $('#_startspan').val();
+        filedata["CategoryName"] = $('#_fileuploadCategory').val();
+        filedata["State"] = $('#_fileuploadState').val();
+        filedata["LicenceType"] = $('#_fileuploadLicenceType').val();
+        filedata["FileOriginalName"] = $('#_fileuploadOriginalName').val();
+        filedata["OriginalHeaderString"] = $('#originalheaderstring').val();
+
+
+        filedata["HasMaskingAbility"] = $("#chkAbility").is(":checked");
+        filedata["HasEpicFile"] = $("#chkEpicFile").is(":checked");
+
+                if ($("#chkAbility").is(":checked")) {
+                    filedata["CustomerId"] = $("#CustomerId").val();
+                    filedata["CustomerApiKey"] = '';
+                }
+                if ($("#chkEpicFile").is(":checked")) {
+                    filedata["CustomerId"] = $("#EpicCustomerId").val();
+                    filedata["CustomerApiKey"] = $("#CustomerApiKey").val();
+                }
+        //$('#originalheaderstring')
+        var strval = '';
+        $('input[name="headerstringdivdata"]').each(function (i, val) {
+            if (strval.length > 0) {
+                strval += ',' + $(val).val();
+            } else {
+                strval += $(val).val();
+            }
+        });
+        filedata["HeaderString"] = strval;
+        if ($('#_fileerrordiv').css('display') == 'none') {
+            filedata["ExceptionFlag"] = false;
+        }
+        else {
+            filedata["ExceptionFlag"] = true;
+        }
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("SaveFileDetail")',
+            datatype: 'json',
+            data: { filedata: filedata },
+            success: function (i) {
+                $("#divMultipleProcessedFileData").show();
+                $("#divMultipleProcessedFileData").empty();
+                $("#divMultipleProcessedFileData").html(i);
+            }
+        });
+    }
+
+    function GetFileList() {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetFileList")',
+            datatype: 'html',
+            data: {},
+            success: function (i) {
+                $("#divFilesData").show();
+                $("#divFilesData").empty();
+                $("#divFilesData").html(i);
+            }
+        });
+    }
+</script>
+
+<script>
+    function DeleteMappedData(fileId) {
+        $.confirm({
+            'title': 'Delete Confirmation',
+            'message': 'Are you sure, you want to delete this data?',
+            'buttons': {
+                'Yes': {
+                    'class': 'btn blue ink-reaction',
+                    'action': function () {
+                        $.ajax({
+                            type: 'Post',
+                            datatype: 'html',
+                            url: '@Url.Action("DeleteMappedData", "Upload")',
+                            data: { fileId: fileId },
+                            success: function (i) {
+                                GetSavedMultiFiles();
+                                ShowSuccess("File data deleted successfully.");
+                            }
+                        });
+                    }
+                },
+                'No': {
+                    'class': 'btn gray ink-reaction',
+                    'action': function () { }
+                }
+            }
+        });
+    }
+
+    function GetExceptionList(fileId, fileName) {
+        $("#fileName").html("Filename: " + fileName);
+        $.ajax({
+            type: 'Post',
+            datatype: 'html',
+            url: '@Url.Action("GetExceptionList", "Upload")',
+            data: { fileId: fileId },
+            success: function (i) {
+                $("#exceptionListId").html("");
+                jQuery.each(i.errorList, function (index, item) {
+                    $("#exceptionListId").append("<li>" + item.Description + "  <button class='btn btn-primary' onclick='fnresolveexception(" + fileId + ", " + item.ExceptionTypeId + ")'>Resolve</button></li>");
+                });
+                $("#gridErrorCount").modal("show");
+            }
+        });
+    }
+
+    function fnresolveexception(fileid, exceptionTypeId) {
+        if (exceptionTypeId == '@((int)Carelike.Enum.ExceptionTypeEnum.DuplicateFile)') {
+            $.confirm({
+                'title': 'Confirmation',
+                'message': 'Are you sure, you want to consider this file as new file?',
+                'buttons': {
+                    'Yes': {
+                        'class': 'btn blue ink-reaction',
+                        'action': function () {
+                            $.ajax({
+                                type: 'Post',
+                                datatype: 'json',
+                                url: '@Url.Action("ResolveDuplicateFile")',
+                                data: { fileId: fileid, ExceptionId: exceptionTypeId },
+                                success: function (i) {
+                                    $('#gridErrorCount').modal('hide');
+                                    GetSavedMultiFiles();
+                                }
+                            });
+                        }
+                    },
+                    'No': {
+                        'class': 'btn gray ink-reaction',
+                        'action': function () { }
+                    }
+                }
+            });
+        }
+        else if (exceptionTypeId == '@((int)Carelike.Enum.ExceptionTypeEnum.InvalidNameFormat)') {
+            GetExistingNameFormat(fileid, exceptionTypeId);
+            $('#NameFormatFileData').modal('show');
+        }
+        else if (exceptionTypeId == '@((int)Carelike.Enum.ExceptionTypeEnum.InvalidHeaderFormat)') {
+            GetExistingHeaderFormat(fileid, exceptionTypeId);
+            $('#HeaderFormatFileData').modal('show');
+        }
+        else if (exceptionTypeId == '@((int)Carelike.Enum.ExceptionTypeEnum.UnMappedCategories)') {
+            window.location.href = '../CategoryMapping/Mapping?fileId=' + fileid;
+        }
+    }
+
+    function ViewMappedData(fileId, fileFormatId) {
+
+        $('#errormsg').empty();
+        $('#tblFileData').DataTable().destroy();
+        $('#tblFileData').dataTable({
+            "filter": true,
+            "aoColumnDefs": [],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push({ "name": "FileId", "value": fileId }, { "name": "fileFormatId", "value": fileFormatId });
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#tblFileData").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                        $('#gridFileData').modal('show');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>
+
+<script>
+    Dropzone.options.multipleUploadDropzoneForm = {
+        maxFiles: 10,
+        dictDefaultMessage: "Drag and drop .xls,.xlsx,.xml files here",
+        acceptedFiles: ".xls,.xlsx,.xml",
+        addRemoveLinks: false,
+        accept: function (file, done) {
+            done();
+        },
+        uploadMultiple: true,
+        maxfilesexceeded: function (file) {
+            this.removeAllFiles();
+            this.addFile(file);
+        },
+        init: function () {
+            this.on("error", function (file) {
+                if (!file.accepted) {
+                    var fileType = file.type.split('/').length > 1 ? file.type.split('/')[1] : file.type;
+                    var fileName = file.name;
+                    ShowError(fileType + " file type not accepted. " + fileName + " is rejected.");
+                    this.removeFile(file);
+                }
+            });
+            this.on('sending', function (file, xhr, formData) {
+                formData.append('IsMultiCat', $('input[name="ismulticat"]:checked').val());
+                formData.append('CatType', $('input[name="cattype"]:checked').val());
+                formData.append('HasAbility', $("#chkAbility").is(":checked"));
+                formData.append('HasEpicFile', $("#chkEpicFile").is(":checked"));
+
+                if ($("#chkAbility").is(":checked")) {
+                    formData.append('CustomerId', $("#CustomerId").val());
+                    formData.append('CustomerApiKey', '');
+                }
+                if ($("#chkEpicFile").is(":checked")) {
+                    formData.append('CustomerId', $("#EpicCustomerId").val());
+                    formData.append('CustomerApiKey', $("#CustomerApiKey").val());
+                }
+            });
+            this.on("complete", function (data) {
+                $("#divMultipleFilesData").show();
+                $("#divMultipleFilesData").empty();
+                $("#divMultipleFilesData").html(data.xhr.responseText);
+                if (this.getQueuedFiles().length == 0 && this.getUploadingFiles().length == 0) {
+                    this.removeAllFiles();
+                }
+            });
+        }
+    };
+
+    function AutoImport(fileName,  importId,  extention,  fileOriginalName,  category,  state,  licenceType,  IsMultiCat,  CatType){
+        $.ajax({
+            url: '/Upload/ProcessMultipleFile',
+            data: {
+                fileName: fileName, importId: importId, extention: extention, fileOriginalName: fileOriginalName, category: category, state: state,
+                licenceType: licenceType, IsMultiCat: IsMultiCat, Cattype: CatType
+            },
+            datatype: 'json',
+            error: function () {
+                ShowError('Some error occured. :(');
+                return false;
+            },
+            success: function (data) {
+
+                var filedata = data.fileInfo;
+                $('#_filenametb').val(filedata.FileName);
+                $('#_ismulticatck').val(filedata.IsMultiCategory);
+                $('#_isrowwisecatck').val(filedata.IsRowWiseCategory);
+                $('#_fileuploadidtb').val(filedata.FileUploadId);
+                $('#_filenametbspan').text(filedata.FileOriginalName);
+                $('#_fileuploadCategory').val(filedata.CategoryName);
+                $('#_fileuploadState').val(filedata.State);
+                $('#_fileuploadLicenceType').val(filedata.LicenceType);
+                $('#_fileuploadOriginalName').val(filedata.FileOriginalName);
+                $('#_headerspan').val(filedata.HeaderRow);
+                $('#_startspan').val(filedata.StartingRow);
+                $('#_endspan').val(filedata.FooterRow);
+                $('#_filenamespan').val(filedata.FileNameFormat);
+                $('#_fileerrordiv').empty();
+                $('#_fileerrordiv').append(filedata.Exceptionstr);
+
+                if (filedata.Exceptionflag || filedata.IsProcessed) {
+                    $('#fileStartingInfoDiv').modal('hide');
+                    //debugger;
+                    ////setTimeout(function () {
+                    //if(filedata.IsProcessed){
+                    //        $('#autocomparefileid').val(filedata.FileId);
+                    //        $('#mappdataredirect').val('false');
+                    //        $('#autocompareDiv').modal('show');
+                    //    }
+                    ////}, 1000);
+
+                    GetSavedMultiFiles();
+
+
+                    // GetExceptionList(filedata.FileUploadId, filedata.FileName);
+                    if (filedata.HasHeaderError) {
+                        fnresolveexception(filedata.FileId, @((int)Carelike.Enum.ExceptionTypeEnum.InvalidHeaderFormat));
+                    }
+                }
+                else {
+                    $('#fileStartingInfoDiv').modal('show');
+                    $("#divFileNameFormat").show();
+                    $("#divFileNameFormatText").show();
+                    $('#_filedetaildiv').show();
+                    $('#_fileerrordiv').hide();
+                    $('#headerinfodiv').hide();
+                    $('#btnnext').show();
+                    $('#btnok').hide();
+                }
+                ShowSuccess('File uploaded successfully!!');
+                return true;
+
+            }
+        });
+    }
+
+    function ContinueMapping(fileName, importId, fileId, extention, fileOriginalName, IsMultiCat, CatType, hasMaskingAbility, customerId, customerApiKey) {
+        $("#btnContinue_" + fileId).attr('disabled', true);
+
+        var category = "";
+        if ($("#FileForMappingCategory_" + fileId).val() != null && $("#FileForMappingCategory_" + fileId).val() != "")
+            category = ($("#FileForMappingCategory_" + fileId).val()).join(',');
+
+        var state = "";
+        if ($("#FileForMappingState_" + fileId).val() != null && $("#FileForMappingState_" + fileId).val() != "")
+            state = ($("#FileForMappingState_" + fileId).val()).join(',');
+
+        var licenceType = "";
+        if ($("#FileForMappingLicenceType_" + fileId).val() != null && $("#FileForMappingLicenceType_" + fileId).val() != "")
+            licenceType = $("#FileForMappingLicenceType_" + fileId).val();
+
+        ////if(IsMultiCat != 'True'){
+        ////    if (licenceType == "Select" || licenceType == "") {
+        ////        ShowError("Please select EPMT(Membership) :(");
+        ////        $("#btnContinue_" + fileId).removeAttr('disabled');
+        ////        return false;
+        ////    }
+        ////}
+
+        if($('#CategoryOption_'+fileId).val() == 'single'){
+            IsMultiCat = false;CatType = false;
+        }
+        else if($('#CategoryOption_'+fileId).val() == 'multirowxml'){
+            IsMultiCat = true; CatType = true;
+        }
+        else if($('#CategoryOption_'+fileId).val() == 'multirow'){
+            IsMultiCat = true; CatType = true;
+        }
+        else if($('#CategoryOption_'+fileId).val() == 'multicolumn'){
+            IsMultiCat = true;CatType = false;
+        }
+
+        if (state == "Select" || state == "") {
+            ShowError("Please select State :(");
+            $("#btnContinue_" + fileId).removeAttr('disabled');
+            return false;
+        }
+        $.ajax({
+            url: '/Upload/ProcessMultipleFile',
+            data: { fileName: fileName, importId: importId, extention: extention, fileOriginalName: fileOriginalName, category: category, state: state, licenceType: licenceType, IsMultiCat: IsMultiCat, Cattype: CatType, hasMaskingAbility: hasMaskingAbility, customerId: customerId, customerApiKey: customerApiKey },
+            datatype: 'json',
+            error: function () {
+                ShowError('Some error occured. :(');
+                return false;
+            },
+            success: function (data) {
+                $('#tr_' + fileId).remove();
+                var filedata = data.fileInfo;
+                $('#_filenametb').val(filedata.FileName);
+                $('#_ismulticatck').val(filedata.IsMultiCategory);
+                $('#_isrowwisecatck').val(filedata.IsRowWiseCategory);
+                $('#_fileuploadidtb').val(filedata.FileUploadId);
+                $('#_filenametbspan').text(filedata.FileOriginalName);
+                $('#_fileuploadCategory').val(filedata.CategoryName);
+                $('#_fileuploadState').val(filedata.State);
+                $('#_fileuploadLicenceType').val(filedata.LicenceType);
+                $('#_fileuploadOriginalName').val(filedata.FileOriginalName);
+                $('#_headerspan').val(filedata.HeaderRow);
+                $('#_startspan').val(filedata.StartingRow);
+                $('#_endspan').val(filedata.FooterRow);
+                $('#_filenamespan').val(filedata.FileNameFormat);
+                $('#_fileerrordiv').empty();
+                $('#_fileerrordiv').append(filedata.Exceptionstr);
+
+                if (filedata.Exceptionflag || filedata.IsProcessed) {
+                    $('#fileStartingInfoDiv').modal('hide');
+                    //debugger;
+                    ////setTimeout(function () {
+                    //if(filedata.IsProcessed){
+                    //        $('#autocomparefileid').val(filedata.FileId);
+                    //        $('#mappdataredirect').val('false');
+                    //        $('#autocompareDiv').modal('show');
+                    //    }
+                    ////}, 1000);
+
+                    GetSavedMultiFiles();
+
+
+                    // GetExceptionList(filedata.FileUploadId, filedata.FileName);
+                    if (filedata.HasHeaderError) {
+                        fnresolveexception(filedata.FileId, @((int)Carelike.Enum.ExceptionTypeEnum.InvalidHeaderFormat));
+                    }
+                }
+                else {
+                    $('#fileStartingInfoDiv').modal('show');
+                    $("#divFileNameFormat").show();
+                    $("#divFileNameFormatText").show();
+                    $('#_filedetaildiv').show();
+                    $('#_fileerrordiv').hide();
+                    $('#headerinfodiv').hide();
+                    $('#btnnext').show();
+                    $('#btnok').hide();
+                }
+                return true;
+            }
+        });
+    }
+
+    //function SaveAutoCompare(){
+    //    if ($('#autocomparechk')[0].checked) {
+    //        $('#dvProcessLoading').show();
+    //        $.ajax({
+    //            type: 'Get',
+    //            url: '/MapData/AutoCompare',
+    //            data: { FileId: $('#autocomparefileid').val() },
+    //            error: function ()   {
+    //                setTimeout(function () {
+    //                    $('#dvProcessLoading').hide();
+    //                    //$('#autocompareDiv').modal('hide');
+    //                    if($('#mappdataredirect').val() =='true'){
+    //                        window.location.href = "../MapData/MapData?fileId=" + $('#FileId_tb').val();
+    //                    }
+    //                }, 1000);
+    //            },
+    //            success: function (data) {
+    //                $('#autocomparecount').text(data + " records are auto compared.");
+    //                setTimeout(function () {
+    //                    $('#dvProcessLoading').hide();
+    //                    $('#autocompareDiv').modal('hide');
+    //                    if($('#mappdataredirect').val() =='true'){
+    //                        window.location.href = "../MapData/MapData?fileId=" + $('#FileId_tb').val();
+    //                    }
+    //                }, 1000);
+    //            }
+    //        });
+    //    }
+    //}
+
+
+    function ResetMultipleUpload() {
+        Dropzone.forElement("#multipleUploadDropzoneForm").removeAllFiles(true);
+    }
+
+    function GetMultiFileList() {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetMultiFileList")',
+            datatype: 'html',
+            data: {},
+            success: function (i) {
+                $("#divMultipleFilesData").show();
+                $("#divMultipleFilesData").empty();
+                $("#divMultipleFilesData").html(i);
+            }
+        });
+    }
+    GetMultiFileList();
+
+    function GetSavedMultiFiles() {
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("GetSavedMultiFilesList")',
+            datatype: 'html',
+            data: {},
+            success: function (i) {
+                $("#divMultipleProcessedFileData").show();
+                $("#divMultipleProcessedFileData").empty();
+                $("#divMultipleProcessedFileData").html(i);
+            }
+        });
+    }
+    GetSavedMultiFiles();
+</script>
+
+<script>
+    function GetExistingNameFormat(fileId, ExceptionId) {
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetExistingNameFormat")',
+            datatype: 'json',
+            data: { FileId: fileId },
+            success: function (i) {
+                $('#existingnameformattb').val(i.Name);
+                $('#newnameformattb').val(i.currentFileFormat);
+                $('#FileFormatIdtb').val(i.FileFormatId);
+                $('#ExceptionIdtb').val(ExceptionId);
+                $('#FileIdtb').val(fileId);
+            }
+        });
+    }
+
+    function ResolveNameFormat() {
+        //Open Dialog to Ask for new NameFormat
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("ResolveNameFormat")',
+            datatype: 'json',
+            data: { NameFormat: $('#newnameformattb').val(), FileFormatId: parseInt($('#FileFormatIdtb').val()), ExceptionId: parseInt($('#ExceptionIdtb').val()), FileId: parseInt($('#FileIdtb').val()) },
+            success: function (i) {
+                $('#NameFormatFileData').modal('hide');
+                $('#gridErrorCount').modal('hide');
+                GetSavedMultiFiles();
+            }
+        });
+    }
+</script>
+
+<script>
+    function GetExistingHeaderFormat(fileId, ExceptionId) {
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetExistingHeaderFormat")',
+            datatype: 'json',
+            data: { FileId: fileId },
+            success: function (i) {
+                $('#headerrowtb').val(i.HeaderRow);
+                $('#FileFormat_Idtb').val(i.FileFormatId);
+                $('#Exception_Idtb').val(ExceptionId);
+                $('#FileId_tb').val(fileId);
+                var str = '<div>';
+                $((i.HeaderString).split(',')).each(function (index, val) {
+                    str += '<input class="form-control" readonly="readonly" value="' + val + '"/>';
+                });
+                str += '</div>';
+                $('#ExistingHeaderformatdiv').empty();
+                $('#ExistingHeaderformatdiv').append(str);
+            }
+        });
+    }
+
+    function fnHeaderMatching() {
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetNewHeaderFormat")',
+            datatype: 'json',
+            data: { FileId: $('#FileId_tb').val(), HeaderRow: $('#headerrowtb').val() },
+            success: function (i) {
+                $('#stratrowtb').val(i.StartRow);
+                $('#foterrowtb').val(i.Footer);
+                $('#originalnewheaderstring').val(i.HeaderString);
+                var str = '<div>';
+                $((i.HeaderString).split(',')).each(function (index, val) {
+                    if (val.length > 0) {
+                        str += '<input name="newheaderstringdivdata" class="form-control" readonly="readonly" value="' + val + '"/>';
+                    }
+                    else {
+                        str += '<input name="newheaderstringdivdata" class="form-control" value="' + val + '"/>';
+                    }
+                });
+
+                str += '</div>';
+                $('#NewHeaderformatdiv').empty();
+                $('#NewHeaderformatdiv').append(str);
+                $('#headermatchingdiv').show();
+            }
+        });
+    }
+
+    function SaveNewHeader() {
+        var data = new FormData();
+        data.append("FileId", $('#FileId_tb').val());
+        data.append("FileFormatId", $('#FileFormat_Idtb').val());
+        data.append("ExceptionId", $('#Exception_Idtb').val());
+        data.append("Header", $('#headerrowtb').val());
+        data.append("StartRow", $('#stratrowtb').val());
+        data.append("Footer", $('#foterrowtb').val());
+        data.append("OriginalHeaderString", $('#originalnewheaderstring').val())
+        var strval = '';
+        $('input[name="newheaderstringdivdata"]').each(function (i, val) {
+            if (strval.length > 0) {
+                strval += ',' + ($(val).val() == "" ? ' ': $(val).val());
+            } else {
+                strval += ($(val).val() == "" ? ' ': $(val).val());
+            }
+        });
+
+        data.append("HeaderString", strval);
+
+        $.ajax({
+            type: 'POST',
+            url: '@Url.Action("SaveNewHeaderFormat")',
+            data: data,
+            processData: false,
+            contentType: false,
+            success: function (i) {
+                $('#HeaderFormatFileData').modal('hide');
+                $('#gridErrorCount').modal('hide');
+                //GetSavedMultiFiles();
+                //$('#autocomparefileid').val($('#FileId_tb').val());
+                //$('#mappdataredirect').val('true');
+                ////$('#autocompareDiv').modal('show');
+                window.location.href = "../MapData/MapData?fileId=" + $('#FileId_tb').val();
+            }
+        });
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("#divApiUrl").hide();
+
+        $('.ApiMultiSelect').fSelect();
+
+        $('#rbnApi').click(function () {
+            $("#divUploadMultipleFile").hide();
+            $("#divApiUrl").show();
+            $("#divYear").hide();
+            $("#btnSubmit").removeAttr("disabled");
+            $("#ApiUrl").removeAttr("readonly");
+            $('#ApiUrl').val();
+            $("select#LicenceType option[value='865']").removeAttr("selected");
+            if ($("#chkAbility").is(":checked")) {
+                $("#chkAbility").removeAttr("checked");
+                $("#CustomerId").val(0);
+            }
+            if ($("#chkEpicFile").is(":checked")) {
+                $("#chkEpicFile").removeAttr("checked");
+                $("#CustomerApiKey").val(0);
+                $("#EpicCustomerId").val(0);
+            }
+            $("#dvCompany").hide();
+            $("#dvCustomer").hide();
+            $("#dvCustomerApi").hide();
+        });
+
+        $('#rbnFiles').click(function () {
+            $("#divUploadMultipleFile").show();
+            $("#divApiUrl").hide();
+            $("#divYear").hide();
+            $("#btnSubmit").removeAttr("disabled");
+            $("#ApiUrl").removeAttr("readonly");
+            $("select#LicenceType option[value='865']").removeAttr("selected");
+        });
+
+        $('#rbnAward').click(function () {
+            $("#divUploadMultipleFile").hide();
+            $("#divApiUrl").show();
+            $("#divYear").show();
+            $("#btnSubmit").attr("disabled", "disabled");
+            $("#ApiUrl").val('https://vantage.homecarepulse.com/api/v2_1/get_client_awards');
+            $("#ApiUrl").removeAttr("readonly");
+            $("#Year").removeAttr("readonly");
+            $("#btnGo").removeAttr("disabled");
+            $("select#LicenceType option[value='865']").attr("selected", "selected");
+            if ($("#chkAbility").is(":checked")) {
+                $("#chkAbility").removeAttr("checked");
+                $("#CustomerId").val(0);
+            }
+            if ($("#chkEpicFile").is(":checked")) {
+                $("#chkEpicFile").removeAttr("checked");
+                $("#CustomerApiKey").val(0);
+                $("#EpicCustomerId").val(0);
+            }
+            $("#dvCompany").hide();
+            $("#dvCustomer").hide();
+            $("#dvCustomerApi").hide();
+            //$("select#FacilityType option[value='Home Care']").attr("selected", "selected");
+        });
+    });
+
+    function SaveApi() {
+
+        var facilityType = "";
+        if ($("#FacilityType").val() != null && $("#FacilityType").val() != "")
+            facilityType = ($("#FacilityType").val()).join(',');
+
+        var state = "";
+        if ($("#State").val() != null && $("#State").val() != "")
+            state = ($("#State").val()).join(',');
+
+        var licenceType = "";
+        if ($("#LicenceType").val() != null && $("#LicenceType").val() != "")
+            licenceType = $("#LicenceType").val();
+
+        if (licenceType == "Select" || licenceType == "") {
+            ShowError("Please select EPMT(Membership) :(");
+            $("#btnContinue_" + fileId).removeAttr('disabled');
+            return false;
+        }
+        if (state == "Select" || state == "") {
+            ShowError("Please select State :(");
+            $("#btnContinue_" + fileId).removeAttr('disabled');
+            return false;
+        }
+
+        var apiUrl = $("#ApiUrl").val();
+        if (apiUrl == "") {
+            ShowError("Please enter valid Url :(");
+            return false;
+        }
+        else if (!apiUrl.includes('.json')) {
+            ShowError("Please enter valid Url :(");
+            return false;
+        }
+
+        $.ajax({
+            url: '/Upload/ProcessApi',
+            data: { category: facilityType, state: state, licenceType: licenceType, apiUrl: apiUrl },
+            datatype: 'json',
+            error: function () {
+                $("#ApiUrl").val("");
+                $("#LicenceType").val("");
+                ShowError('Some error occured. :(');
+                return false;
+            },
+            success: function (data) {
+                $("#ApiUrl").val("");
+                $("#LicenceType").val("");
+                var filedata = data.fileInfo;
+                $('#_filenametb').val(filedata.FileOriginalName);
+                $('#_ismulticatck').val(filedata.IsMultiCategory);
+                $('#_isrowwisecatck').val(filedata.IsRowWiseCategory);
+                $('#_fileuploadidtb').val(filedata.FileUploadId);
+                $('#_filenametbspan').text(filedata.FileOriginalName);
+                $('#_fileuploadCategory').val(filedata.CategoryName);
+                $('#_fileuploadState').val(filedata.State);
+                $('#_fileuploadLicenceType').val(filedata.LicenceType);
+                $('#_fileuploadOriginalName').val(filedata.FileOriginalName);
+                $('#_headerspan').val(filedata.HeaderRow);
+                $('#_startspan').val(filedata.StartingRow);
+                $('#_endspan').val(filedata.FooterRow);
+                $('#_filenamespan').val(filedata.FileNameFormat);
+                $('#_fileerrordiv').empty();
+                $('#_fileerrordiv').append(filedata.Exceptionstr);
+
+                if (filedata.Exceptionflag|| filedata.IsProcessed) {
+                    $('#fileStartingInfoDiv').modal('hide');
+
+                    //if(filedata.IsProcessed){
+                    //    $('#autocomparefileid').val(filedata.FileId);
+                    //    $('#mappdataredirect').val('false');
+                    //    $('#autocompareDiv').modal('show');
+                    //}
+                    // GetExceptionList(filedata.FileUploadId, filedata.FileName);
+                    if (filedata.HasHeaderError) {
+                        fnresolveexception(filedata.FileId, @((int)Carelike.Enum.ExceptionTypeEnum.InvalidHeaderFormat));
+                    }
+                    GetSavedMultiFiles();
+                }
+                else {
+                    $('#fileStartingInfoDiv').modal('show');
+                    $("#divFileNameFormat").hide();
+                    $("#divFileNameFormatText").hide();
+                    $('#_filedetaildiv').show();
+                    $('#_fileerrordiv').hide();
+                    $('#headerinfodiv').hide();
+                    $('#btnnext').show();
+                    $('#btnok').hide();
+                }
+                $("#btnSubmit").attr("disabled", "disabled");
+                $("#ApiUrl").val('https://vantage.homecarepulse.com/api/v2_1/get_client_awards');
+                $("#ApiUrl").removeAttr("readonly");
+                $("#Year").removeAttr("readonly");
+                $("#btnGo").removeAttr("disabled");
+                return true;
+            }
+        });
+    }
+</script>
+
+<script>
+    function fnOpenMapData(fileid, count){
+        if(count >0){
+            fnresolveexception(fileid, '@((int)Carelike.Enum.ExceptionTypeEnum.InvalidHeaderFormat)')
+        }
+        else{
+            window.location.href = "../MapData/MapData?fileId=" + fileid;
+        }
+    }
+</script>
+
+<script>
+    function fnchangemulticatddl(elmnt) {
+
+        selectedMultiCat = "";
+        if(elmnt.value != '' && elmnt.value == 'single') {
+            selectedMultiCat = "single";
+            $('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).removeAttr('disabled');
+            //$('#btnContinue_'+ elmnt.id.replace('CategoryOption_','')).removeAttr('disabled');
+
+            var drpMappingState = '#FileForMappingState_'+ elmnt.id.replace('CategoryOption_','');
+            $('#FileForMappingState_'+ elmnt.id.replace('CategoryOption_','')).removeAttr('disabled');
+            $('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).removeAttr('disabled');
+
+            //var elem = $('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).next();
+            //var button = elem[0].children[0];
+            //$(button).removeAttr('disabled');
+
+            $('#FileForMappingState_'+ elmnt.id.replace('CategoryOption_','')).removeAttr('disabled');
+            var _elem = $('#FileForMappingState_'+ elmnt.id.replace('CategoryOption_','')).next();
+            var _button = _elem[0].children[0];
+            $(_button).removeAttr('disabled');
+
+            $('#FileForMappingCategory_'+ elmnt.id.replace('CategoryOption_','')).removeAttr('disabled');
+            var elem_ = $('#FileForMappingCategory_'+ elmnt.id.replace('CategoryOption_','')).next();
+            var button_ = elem_[0].children[0];
+            $(button_).removeAttr('disabled');
+
+        }
+        else if(elmnt.value != '' && elmnt.value != 'single'){
+            $('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).val('');
+            $('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).attr('disabled', 'disabled');
+            //$('#btnContinue_'+ elmnt.id.replace('CategoryOption_','')).removeAttr('disabled');
+
+            //$('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).attr('disabled','disabled');
+            //var elem_ = $('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).next();
+            //var button_ = elem_[0].children[0];
+            //$(button_).attr('disabled','disabled');
+
+            $('#FileForMappingCategory_'+ elmnt.id.replace('CategoryOption_','')).attr('disabled', 'disabled');
+            var elem = $('#FileForMappingCategory_'+ elmnt.id.replace('CategoryOption_','')).next();
+            var button = elem[0].children[0];
+            $(button).attr('disabled', 'disabled');
+
+            $('#FileForMappingState_'+ elmnt.id.replace('CategoryOption_','')).attr('disabled', 'disabled');
+            var _elem = $('#FileForMappingState_'+ elmnt.id.replace('CategoryOption_','')).next();
+            var _button = _elem[0].children[0];
+            $(_button).removeAttr('disabled');
+        }
+        else if(elmnt.value == ''){
+            $('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).val('');
+            $('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).attr('disabled', 'disabled');
+            $('#btnContinue_'+ elmnt.id.replace('CategoryOption_','')).attr('disabled', 'disabled');
+
+            //$('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).attr('disabled','disabled');
+            //var elem = $('#FileForMappingLicenceType_'+ elmnt.id.replace('CategoryOption_','')).next();
+            //var button = elem[0].children[0];
+            //$(button).attr('disabled','disabled');
+
+            $('#FileForMappingState_'+ elmnt.id.replace('CategoryOption_','')).attr('disabled','disabled');
+            var _elem = $('#FileForMappingState_'+ elmnt.id.replace('CategoryOption_','')).next();
+            var _button = _elem[0].children[0];
+            $(_button).attr('disabled','disabled');
+
+            $('#FileForMappingCategory_'+ elmnt.id.replace('CategoryOption_','')).attr('disabled','disabled');
+            var elem_ = $('#FileForMappingCategory_'+ elmnt.id.replace('CategoryOption_','')).next();
+            var button_ = elem_[0].children[0];
+            $(button_).attr('disabled','disabled');
+
+        }
+    }
+
+    function CreateJsonFile() {
+        var apiurl = $("#ApiUrl").val();
+        if (apiurl != '' && apiurl != undefined) {
+            $.ajax({
+                type: 'Get',
+                url: '@Url.Action("GetJsonUrl")',
+                datatype: 'json',
+                data: { apiurl: apiurl, year: $("#Year").val() },
+                success: function (i) {
+                    if (i.JsonUrl != '') {
+                        $('#ApiUrl').val(i.JsonUrl);
+                        $("#btnSubmit").removeAttr("disabled");
+                        $("#ApiUrl").attr("readonly", "readonly");
+                        $("#Year").attr("readonly", "readonly");
+                        $("#btnGo").attr("disabled", "disabled");
+                    }
+                    else {
+                        ShowError('Some error occured. :(');
+                    }
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+                },
+            });
+        }
+        else {
+            ShowError('Please enter Url. :(');
+        }
+    }
+
+    function CheckAbility() {
+        $("#CustomerId").val(0);
+        $("#CustomerApiKey").val(0);
+        $("#EpicCustomerId").val(0);
+        $("#dvCustomer").hide();
+        $("#dvCustomerApi").hide();
+        if ($("#chkAbility").is(":checked"))
+            $("#dvCompany").show();
+        else
+            $("#dvCompany").hide();
+    }
+    function CheckEpic() {
+        $("#CustomerId").val(0);
+        $("#CustomerApiKey").val(0);
+        $("#EpicCustomerId").val(0);
+        $("#dvCompany").hide();
+        $("#dvCustomerApi").hide();
+        if ($("#chkEpicFile").is(":checked"))
+            $("#dvCustomer").show();
+        else
+            $("#dvCustomer").hide();
+    }
+
+
+    function GetCustomerApis() {
+        let customerId = $("#EpicCustomerId").val();
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetCustomerApiList")',
+            datatype: 'json',
+            data: { customerId: customerId },
+            success: function (data) {
+                $("#CustomerApiKey").html("");
+                $("#CustomerApiKey").append($('<option></option>').val(0).html("-- Select --"))
+                $.each($.parseJSON(data), function (i, res) {
+                    $("#CustomerApiKey").append($('<option></option>').val(res.Value).html(res.Text))
+                });
+                $("#dvCustomerApi").show();
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+</script>

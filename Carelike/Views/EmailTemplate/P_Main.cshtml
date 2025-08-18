@@ -1,0 +1,90 @@
+﻿@model Carelike.Models.AdminModel.EmailTemplateModel
+
+@using (Ajax.BeginForm("EmailTemplate", "EmailTemplate", FormMethod.Post, new AjaxOptions { OnBegin = "return validateForm();", OnSuccess = "Onsuccess();fnReset();resetRadio();showList();", OnComplete = "datatablelist();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data" }))
+{
+    <div class="card">
+        <div class="card-body">
+            @Html.HiddenFor(model => model.TemplateId)
+
+            @if (ViewBag.edit == "Edit")
+            {
+                @Html.HiddenFor(model => model.EmailType)
+            }
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="EmailName">Email Name </label>
+                        @Html.TextBoxFor(m => m.EmailName, new { required = "required", @class = "form-control ", name = "Email Name", maxlength = "200", title = "Email name is required." })                        
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Subject">Subject </label>
+                        @Html.TextBoxFor(m => m.Subject, new { required = "required", @class = "form-control ", name = "Subject", maxlength = "250", title = "Subject is required." })                        
+                    </div>
+                </div>
+
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label for="EmailType">Email Type: </label>
+                        @if (ViewBag.EmailTypeList != null)
+                        {
+                            if (ViewBag.selectedtype == null)
+                            {
+                                foreach (var item in ViewBag.EmailTypeList)
+                                {
+                                    string etid = Convert.ToString(item.Id);
+                                    @Html.RadioButtonFor(m => m.EmailType, etid, new { onclick = "OnChecked(this.value);", required = "required", title="Email type is required." }) @item.Description <span>&nbsp;</span>
+                                }
+                            }
+                            else
+                            {
+                                foreach (var item in ViewBag.EmailTypeList)
+                                {
+                                    string etid = Convert.ToString(item.Id);
+                                    if (ViewBag.selectedtype == item.Id)
+                                    {
+                                        @Html.RadioButtonFor(m => m.EmailType, etid, new { @readonly = "readonly", disabled = "disabled", @checked = "checked", onclick = "OnChecked(this.value);" }) @item.Description <span>&nbsp;</span>
+                                    }
+                                    else
+                                    {
+                                        @Html.RadioButtonFor(m => m.EmailType, etid, new { @readonly = "readonly", disabled = "disabled", onclick = "OnChecked(this.value);" }) @item.Description <span>&nbsp;</span>
+                                    }
+                                }
+                            }
+                        }
+                        
+                    </div>
+                </div>
+
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <div id="formtaglist">
+                        </div>
+                        <label for="formtaglist" class="control-label">Tags </label>
+                    </div>
+                </div>
+
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label for="TemplateDescription">Template </label>
+                        @Html.TextAreaFor(m => m.TemplateDescription, new { @class = "form-control", required = "required", title = "Template description is required." })                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="card-actionbar">
+        <div class="card-actionbar-row">
+            @if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+            {
+                <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+            }
+            <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset(); resetRadio(); scrolltop();">Clear</button>
+        </div>
+    </div>
+}

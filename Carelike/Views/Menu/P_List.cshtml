@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Carelike.Models.AdminModel.MenuModel>
+
+<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+<div class="table-responsive">
+    <table id="example" class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr>
+                <th>
+                    <div class="checkbox checkbox-inline checkbox-styled">
+                        <label>
+                            <input type="checkbox" id="select-all" name="select-all" value=""> <span>All</span>
+                        </label>
+                    </div>
+                </th>
+                <th>Menu Name</th>
+                <th>Controller Name</th>
+                <th>Action Name</th>
+                <th>OrderBy</th>
+                <th>Active</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+<div class="form-group">
+    <div>
+        @if (ViewBag.RightDelete == "True")
+        {
+            <button class="btn btn-primary ink-reaction" type="submit" onclick="DeleteAll();">Delete All</button>
+        }
+        else
+        {
+            <button class="btn btn-primary ink-reaction disabled" type="submit" onclick="DeleteAll();">Delete All</button>
+        }
+        <button class="btn btn-default ink-reaction" type="button" onclick="fnReset();OnComplete();scrolltop();">Cancel</button>
+    </div>
+</div>

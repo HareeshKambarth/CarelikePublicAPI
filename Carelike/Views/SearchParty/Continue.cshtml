@@ -1,0 +1,116 @@
+﻿@{
+    ViewBag.Title = "Continue";
+    Layout = "~/Views/Shared/_WhitelistLayout.cshtml";
+}
+
+<div class="container-fluid search CheckActive1" id="Continue" style="padding-top:100px !important;">
+    <div class="row" id="divEdit">
+        <div class="col-lg-12">
+            <div class="title">Provider Listing</div>
+            <a class="settingsicn" href="/SearchParty/SearchParty" style="cursor: pointer; font-size:28px; float:right;" title="Search Provider"><i class="fa fa-search-plus" aria-hidden="true"></i>&nbsp;Start New Search</a>
+            <input type="hidden" id="hdnPartyId" value="@ViewBag.PartyId" />
+        </div>
+
+        <div id="divList">
+            <div class="card col-md-12">
+                <div id="P_List">
+                    @Html.Partial("P_ForEditPartyList")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalContinuePartyEdit" tabindex="-1" role="dialog" aria-labelledby="addFeedModalLabel" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog settings" role="document" style="width:100%; margin:0px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" style="color:#e74c3c;">View Provider Changes</h4>
+            </div>
+            <div class="modal-body" id="divContinuePartyEdit">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#showLeftPush").click();
+        $("#P_Continue a").addClass("active");
+        datatablelist();
+        var partyId = $("#hdnPartyId").val();
+        if (partyId != "") {
+            ContinuePartyEdit(partyId);
+        }
+    });
+
+    function ContinuePartyEdit(partyId) {
+        $.ajax({
+            url: "@Url.Action("ContinuePartyEdit")",
+            datatype: 'html',
+            type: 'Get',
+            data: { partyId: partyId },
+            success: function (data) {
+                $('#modalContinuePartyEdit').modal('show');
+                $("#divContinuePartyEdit").empty().append(data);
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+                $('#modalContinuePartyEdit').modal('hide');
+            }
+        });
+    }
+
+    function getUrlVars() {
+        var vars = [], hash;
+        var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+        for (var i = 0; i < hashes.length; i++) {
+            hash = hashes[i].split('=');
+            vars.push(hash[0]);
+            vars[hash[0]] = hash[1];
+        }
+        return vars;
+    }
+
+    function datatablelist() {
+        $('#errormsg').empty();
+        $('#tblPartyList').dataTable({
+            "filter": true,
+            "aoColumnDefs": [{ 'bSortable': false, 'aTargets': [2], "targets": 4, "className": "text-center" }],
+            "aoColumns": [{ "sWidth": "15%" }, { "sWidth": "30%" }, { "sWidth": "25%" }, { "sWidth": "15%" }, { "sWidth": "15%" }],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bDestroy": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [[3, "desc"]],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push();
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#tblPartyList").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>

@@ -1,0 +1,56 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    <script src="~/Scripts/jquery-1.11.2.min.js"></script>
+</head>
+<body>
+    <div>
+        <textarea id="Querytb"></textarea>
+        <div id="_resultdiv"></div>
+        <button onclick="fnexecuteQuery();">Execute</button>
+    </div>
+    <script>
+        function fnexecuteQuery() {
+            var query = {};
+            query["Query"] = $('#Querytb').val();
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("GetData")',
+                datatype: 'json',
+                data: { query: query },
+                success: function (_result) {
+                    //download(_result.Name, _result.Text);
+                    // _resultdiv
+                    $('#_resultdiv').empty();
+                    $('#_resultdiv').html(_result);
+                    debugger;
+
+                }
+            });
+        }
+
+        function download(filename, text) {
+            var element = document.createElement('a');
+            //  element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+            element.setAttribute('href', window.location.origin + text);
+            element.setAttribute('download', filename);
+
+            element.style.display = 'none';
+            document.body.appendChild(element);
+
+            element.click();
+
+            document.body.removeChild(element);
+            setTimeout(function () { window.close(); }, 10000);
+
+        }
+    </script>
+</body>
+</html>

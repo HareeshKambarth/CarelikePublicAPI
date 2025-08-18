@@ -1,0 +1,38 @@
+﻿<input type="hidden" id="SuccessMessage" value="@ViewBag.SuccessMessage" />
+<input type="hidden" id="ErrorMessage" value="@ViewBag.ErrorMessage" />
+
+<div class="table-responsive table-border">
+    <table id="FeedTable" class="table order-column hover table-striped" style="width: 100% !important;margin-top: -40px !important;">
+        <thead>
+            <tr>
+                <th rowspan="2">#</th>
+                <th rowspan="2">State</th>
+                <th rowspan="2">Feed&nbsp;File&nbsp;Name</th>
+                <th rowspan="2">File&nbsp;Type</th>
+                <th rowspan="2">Date&nbsp;Processed</th>
+                <th rowspan="2">File&nbsp;Creation&nbsp;Date</th>
+                <th rowspan="2">Total&nbsp;No.&nbsp;of&nbsp;Records</th>
+                <th rowspan="2">Total&nbsp;No.&nbsp;of&nbsp;Success</th>
+                <th rowspan="2">Total&nbsp;No.&nbsp;of&nbsp;Failures</th>
+                <th rowspan="2">Process&nbsp;New</th>
+                <th rowspan="2">Process&nbsp;Manual</th>
+                <th rowspan="2">Process&nbsp;Auto</th>
+                <th rowspan="2">Workflow&nbsp;Link</th>
+                <th rowspan="2">Service&nbsp;Type&nbsp;Name&nbsp;&&nbsp;ID</th>
+                <th rowspan="2">Total&nbsp;No.&nbsp;of&nbsp;Escalated&nbsp;Records</th>
+                <th colspan="7" class="text-center">Diagnostics</th>
+            </tr>
+            <tr>
+                @*<th>Compare&nbsp;Result</th>*@
+                <th>Verified&nbsp;Dates</th>
+                <th>MasterMatch</th>
+                <th>Recurrence</th>
+                <th>Service&nbsp;Count</th>
+                <th>Enhanced&nbsp;Property</th>
+                <th>SV&nbsp;Types</th>
+                <th>SV&nbsp;Ids</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>

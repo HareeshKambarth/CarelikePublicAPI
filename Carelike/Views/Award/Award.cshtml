@@ -1,0 +1,137 @@
+﻿@{
+    ViewBag.Title = "Award";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+<style type="text/css">
+    .zoom:hover {transform: scale(5);}
+    .dt-head-center {text-align: center;}
+    .dt-body-center{text-align:center;}
+</style>
+<div class="forms CheckActive1" id="Continue">
+    <div class=" form-grids row form-grids-right" id="divList">
+        <div class="widget-shadow ">
+            <div class="form-title">
+                <h4>Award Listing</h4>
+                <span class="pull-right" onclick="SyncList();"><i class="fa fa-refresh" aria-hidden="true"></i></span>
+            </div>
+            <div class="form-body">
+                <div id="P_List">
+                    @Html.Partial("P_List")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal inmodal fade" id="detailModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:66%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="sr-only">Close</span>
+                </button>
+                <h4 class="modal-title">Award detail</h4>
+            </div>
+            <div class="modal-body" style="position: relative; line-height: 25px; margin-top: -3%;">
+                <div id="P_Detail">
+                    @Html.Partial("P_Detail")
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#apigenerator").text("Award");
+        $("#showLeftPush").click();
+        $("#P_Continue a").addClass("active");
+        datatablelist();
+    });
+    
+    function datatablelist() {
+        $('#errormsg').empty();
+        $('#tblPartyList').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+                { 'bSortable': false, 'aTargets': [0, 1, 2, 3, 4, 5, 6] },
+                { 'className': "dt-body-center", "targets": [3, 4, 5, 6] },
+                { 'className': "dt-head-center", "targets": [3, 4, 5, 6] },
+                { 'className': "zoom", "targets": [3] }
+            ],            
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bDestroy": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "@Url.Action("FnPaging")",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push();
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "@Url.Action("FnPaging")",
+                    "data": aoData,
+                    "success": function (sb) {
+                        var oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#tblPartyList").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    function SyncList()
+    {
+        $.ajax({
+            url: "@Url.Action("SyncAwardApi")",
+            type: 'GET',
+            datatype: 'json',
+            data: {},
+            success: function (response) {
+                console.log(response.isSuccess);
+                datatablelist();
+                if (response.isSuccess == true) {
+                    ShowSuccess("Awards synchronized successfully. :)");
+                }
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+
+    function ShowAward(awardId) {
+        $.ajax({
+            url: "@Url.Action("GetAwardDetail")",
+            type: 'GET',
+            datatype: 'html',
+            data: { awardId: awardId},
+            success: function (response) {
+                $('#P_Detail').empty();
+                $('#P_Detail').append(response);                                
+                $("#detailModal").modal("show");
+            },
+            error: function () {
+                ShowError('Some error occured. :(');
+            }
+        });
+    }
+</script>

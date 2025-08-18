@@ -1,0 +1,97 @@
+﻿@model Carelike.Models.AdminModel.MembershipModel
+
+@using (Ajax.BeginForm("Membership", "Membership", FormMethod.Post, new AjaxOptions { OnSuccess = "Onsuccess();fnReset();OnComplete();", OnComplete = "datatablelist();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "P_List" }, new { @class = "form form-validate", enctype = "multipart/form-data" }))
+{
+    <div class="card">
+        <div class="card-body">
+            @Html.HiddenFor(model => model.MembershipId)
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Issuer">Membership </label>
+                        @if (ViewBag.MembershipTypeList != null)
+                        {
+                            @Html.DropDownListFor(m => m.MembershipTypeId, (IEnumerable<SelectListItem>)ViewBag.MembershipTypeList, new { @class = "form-control formcontrol", title = "Membership Type" })
+                        }
+                        else
+                        {
+                            <select id="UserType" class="form-control formcontrol required">
+                                <option></option>
+                            </select>
+                        }
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Issuer">Issuer </label>
+                        @Html.TextBoxFor(m => m.Issuer, new { required = "required", @class = "form-control ", name = "Issuer", maxlength = "255", title = "Issuer is required." })
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="FullName">Full Name </label>
+                        @Html.TextBoxFor(m => m.FullName, new { required = "required", @class = "form-control ", name = "FullName", maxlength = "255", title = "FullName is required." })
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="Abbreviation">Abbreviation </label>
+                        @Html.TextBoxFor(m => m.Abbreviation, new { required = "required", @class = "form-control ", name = "Abbreviation", maxlength = "50", title = "Abbreviation is required." })
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="MoreInfoURL">More Info. URL </label>
+                        @Html.TextBoxFor(m => m.MoreInfoURL, new { required = "required", @class = "form-control ", name = "MoreInfoURL", maxlength = "1000", title = "More Info URL is required." })
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="LogoPath">Logo Path </label>
+                        @Html.TextBoxFor(m => m.LogoPath, new { required = "required", @class = "form-control ", name = "LogoPath", maxlength = "1000", title = "LogoPath is required." })
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label for="Description">Description </label>
+                        @Html.TextAreaFor(m => m.Description, new { required = "required", @class = "form-control", rows = "1", name = "Description", maxlength = "2000", title = "Membership description is required." })
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="card-actionbar">
+                <div class="card-actionbar-row">
+                    @if ((ViewBag.FormType == "Edit" && ViewBag.RightEdit == "True") || ViewBag.RightAdd == "True")
+                {
+                        <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                }
+                    <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="fnReset();clearTextarea();scrolltop();">Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+
+
+
+

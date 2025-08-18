@@ -1,0 +1,379 @@
+﻿@{
+    ViewBag.Title = "RightsMaster";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<div class="forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divEdit">
+        <div class="form-title">
+            <h4>Rights</h4>
+            @*<span class="pull-right" onclick="showList();"><i class="fa fa-list" aria-hidden="true"></i></span>*@
+            @*<span class="right-align" onclick="showList();">+</span>*@
+        </div>
+        <div class="form-body">
+            <div id="div_Form">
+                @Html.Partial("P_Form")
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#rightMenuList').dataTable({
+            "bPaginate": false,
+            "bInfo": false,
+            "bFilter": false,
+            "aoColumnDefs": [
+               { 'bSortable': false, 'aTargets': [1, 2, 3, 4, 5, 6] }
+            ]
+        });
+    });
+
+    $('#uncheckAll').click(function () {
+        $('input:checkbox').prop('checked', false);
+        $('span').removeClass('checked');
+    });
+
+    $("#checkAll").click(function () {
+        var roleid = document.getElementById("RoleId").value;
+        if (roleid === "") {
+            ShowError("Please select role first. :(");
+            $('input:checkbox').prop('checked', false);
+            return false;
+        }
+        $('input:checkbox').prop('checked', true);
+        $('span').addClass('checked');
+        return true;
+    });
+
+    function resetlist() {
+        document.getElementById("RoleId").value = "";
+        $('input:checkbox').prop('checked', false);
+    }
+
+    function Filtermenulist() {
+        var roleid = document.getElementById("RoleId").value;
+        if (roleid !== "") {
+            $.ajax({
+                cache: false,
+                type: 'Get',
+                url: '@Url.Action("MenuListFilter", "RightsMaster")',
+                datatype: 'html',
+                data: { roleId: roleid },
+                success: function (ilist) {
+
+                    if (ilist.length > 0) {
+                        $.each(ilist,
+                            function (k, ilist) {
+                                var isExists = document.getElementById(ilist.MenuId + '+All');
+                                if (isExists) {
+                                    if (ilist.Add === true &&
+                                        ilist.Delete === true &&
+                                        ilist.Edit === true &&
+                                        ilist.Display === true) {
+                                        isExists.checked = true;
+                                    } else {
+                                        isExists.checked = false;
+                                    }
+                                }
+                                isExists = document.getElementById(ilist.MenuId + '+Add');
+                                if (isExists) {
+                                    if (ilist.Add === true) {
+                                        isExists.checked = true;
+                                    } else {
+                                        isExists.checked = false;
+                                    }
+                                }
+                                isExists = document.getElementById(ilist.MenuId + '+Edit');
+                                if (isExists) {
+                                    if (ilist.Edit === true) {
+                                        isExists.checked = true;
+                                    } else {
+                                        isExists.checked = false;
+                                    }
+                                }
+                                isExists = document.getElementById(ilist.MenuId + '+Delete');
+                                if (isExists) {
+                                    if (ilist.Delete === true) {
+                                        isExists.checked = true;
+                                    } else {
+                                        isExists.checked = false;
+                                    }
+                                }
+                                isExists = document.getElementById(ilist.MenuId + '+Display');
+                                if (isExists) {
+                                    if (ilist.Display === true) {
+                                        isExists.checked = true;
+                                    } else {
+                                        isExists.checked = false;
+                                    }
+                                }
+                            });
+                    }
+                    else {
+                        $('input:checkbox').prop('checked', false);
+                    }
+                }
+            });
+        }
+        else {
+            $('input:checkbox').prop('checked', false);
+        }
+    }
+
+    function checkallthis(menuid, type) {
+
+        var all = menuid + '+All';
+        var add = menuid + '+Add';
+        var edit = menuid + '+Edit';
+        var del = menuid + '+Delete';
+        var display = menuid + '+Display';
+        if (type === 'p') {
+            if (document.getElementById(all).checked === true) {
+                document.getElementById(add).checked = true;
+                document.getElementById(edit).checked = true;
+                document.getElementById(del).checked = true;
+                document.getElementById(display).checked = true;
+            } else {
+
+                document.getElementById(add).checked = false;
+                document.getElementById(edit).checked = false;
+                document.getElementById(del).checked = false;
+                document.getElementById(display).checked = false;
+            }
+        }
+        else {
+            if (
+                document.getElementById(add).checked === true &&
+                document.getElementById(edit).checked === true &&
+                document.getElementById(del).checked === true &&
+                document.getElementById(display).checked === true
+                ) {
+                document.getElementById(all).checked = true;
+            } else {
+                document.getElementById(all).checked = false;
+            }
+        }
+    }
+
+    function SaveList() {
+        var roleid = document.getElementById("RoleId").value;
+        if (roleid === "") {
+            ShowError("Please select role first. :(");
+            $('input:checkbox').prop('checked', false);
+            return false;
+        }
+
+        $.ajax({
+            url: '@Url.Action("AllMenuList", "RightsMaster")',
+            type: 'Post',
+            traditional: true,
+            success: function (ilist) {
+                var data = [];
+                if (ilist.length > 0) {
+                    $.each(ilist,
+                        function (k, ilist) {
+                            var menuselection = ilist.MenuId;
+                            //Add
+                            var isExists = document.getElementById(ilist.MenuId + '+Add');
+                            if (isExists) {
+                                if (isExists.checked === true) {
+                                    menuselection += "," + true;
+                                } else {
+                                    menuselection += "," + false;
+                                }
+                            }
+                            //Edit
+                            isExists = document.getElementById(ilist.MenuId + '+Edit');
+                            if (isExists) {
+                                if (isExists.checked === true) {
+                                    menuselection += "," + true;
+                                } else {
+                                    menuselection += "," + false;
+                                }
+                            }
+                            //Delete
+                            isExists = document.getElementById(ilist.MenuId + '+Delete');
+                            if (isExists) {
+                                if (isExists.checked === true) {
+                                    menuselection += "," + true;
+                                } else {
+                                    menuselection += "," + false;
+                                }
+                            }
+                            //Display
+                            isExists = document.getElementById(ilist.MenuId + '+Display');
+                            if (isExists) {
+                                if (isExists.checked === true) {
+                                    menuselection += "," + true;
+                                } else {
+                                    menuselection += "," + false;
+                                }
+                            }
+                            data.push(menuselection);
+                        });
+                }
+                SaveRightsData(roleid, data);
+            },
+            error: function () {
+                ShowError("Something goes wrong! :(");
+            }
+        });
+        return true;
+    }
+
+    function SaveRightsData(role, data) {
+        $.ajax({
+            cache: false,
+            url: '@Url.Action("AddRights", "RightsMaster")',
+            type: 'Post',
+            data: {
+                'roleId': role,
+                'menuData': data
+            },
+            traditional: true,
+            success: function (status) {
+                if (status) {
+                    ShowSuccess("Rights updated successfully. :)");
+                    fnReset();
+                } else {
+                    ShowError("Something goes wrong! :(");
+                    fnReset();
+                }
+            },
+            error: function () {
+                ShowError("Something goes wrong! :(");
+            }
+        });
+    }
+
+    function ManageRootMenu(menuid) {
+        var roleid = document.getElementById("RoleId").value;
+        if (roleid === "") {
+            ShowError("Please select role first. :(");
+            $('input:checkbox').prop('checked', false);
+            return false;
+        }
+        $.ajax({
+            cache: false,
+            url: '@Url.Action("ManageRootMenu", "RightsMaster")',
+            type: 'Post',
+            data: {
+                'roleId': roleid,
+                'menuId': menuid
+            },
+            traditional: true,
+            success: function (ilist) {
+
+                if (ilist.length > 0) {
+                    var i = 0;
+                    var parent = "";
+                    $.each(ilist, function (k, ilist) {
+                        parent = ilist.ParentId;
+                        var isExists = document.getElementById(ilist.MenuId + '+Add');
+                        // ReSharper disable once DeclarationHides
+                        var all;
+                        // ReSharper disable once DeclarationHides
+                        var add;
+                        // ReSharper disable once DeclarationHides
+                        var edit;
+                        // ReSharper disable once DeclarationHides
+                        var del;
+                        // ReSharper disable once DeclarationHides
+                        var display;
+                        if (isExists) {
+                            if (isExists.checked === true) {
+                                i = 1;
+                                all = parent + '+All';
+                                add = parent + '+Add';
+                                edit = parent + '+Edit';
+                                del = parent + '+Delete';
+                                display = parent + '+Display';
+                                document.getElementById(all).checked = true;
+                                document.getElementById(add).checked = true;
+                                document.getElementById(edit).checked = true;
+                                document.getElementById(del).checked = true;
+                                document.getElementById(display).checked = true;
+                                return;
+                            }
+                        }
+                        //Edit
+                        isExists = document.getElementById(ilist.MenuId + '+Edit');
+                        if (isExists) {
+                            if (isExists.checked === true) {
+                                i = 1;
+                                all = parent + '+All';
+                                add = parent + '+Add';
+                                edit = parent + '+Edit';
+                                del = parent + '+Delete';
+                                display = parent + '+Display';
+                                document.getElementById(all).checked = true;
+                                document.getElementById(add).checked = true;
+                                document.getElementById(edit).checked = true;
+                                document.getElementById(del).checked = true;
+                                document.getElementById(display).checked = true;
+                                return;
+                            }
+                        }
+                        //Delete
+                        isExists = document.getElementById(ilist.MenuId + '+Delete');
+                        if (isExists) {
+                            if (isExists.checked === true) {
+                                i = 1;
+                                all = parent + '+All';
+                                add = parent + '+Add';
+                                edit = parent + '+Edit';
+                                del = parent + '+Delete';
+                                display = parent + '+Display';
+                                document.getElementById(all).checked = true;
+                                document.getElementById(add).checked = true;
+                                document.getElementById(edit).checked = true;
+                                document.getElementById(del).checked = true;
+                                document.getElementById(display).checked = true;
+                                return;
+                            }
+                        }
+                        //Display
+                        isExists = document.getElementById(ilist.MenuId + '+Display');
+                        if (isExists) {
+                            if (isExists.checked === true) {
+                                i = 1;
+                                all = parent + '+All';
+                                add = parent + '+Add';
+                                edit = parent + '+Edit';
+                                del = parent + '+Delete';
+                                display = parent + '+Display';
+                                document.getElementById(all).checked = true;
+                                document.getElementById(add).checked = true;
+                                document.getElementById(edit).checked = true;
+                                document.getElementById(del).checked = true;
+                                document.getElementById(display).checked = true;
+                                return;
+                            }
+                        }
+                    });
+
+                    if (i === 0) {
+                        var all = parent + '+All';
+                        var add = parent + '+Add';
+                        var edit = parent + '+Edit';
+                        var del = parent + '+Delete';
+                        var display = parent + '+Display';
+                        document.getElementById(all).checked = false;
+                        document.getElementById(add).checked = false;
+                        document.getElementById(edit).checked = false;
+                        document.getElementById(del).checked = false;
+                        document.getElementById(display).checked = false;
+                    }
+                }
+            },
+            error: function () {
+                ShowError("Something goes wrong! :(");
+                $("#loading").css("display", "none");
+            }
+        });
+        return true;
+    }
+</script>

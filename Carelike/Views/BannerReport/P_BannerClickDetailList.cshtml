@@ -1,0 +1,68 @@
+﻿<input type="hidden" id="hdnAPIId" value="@ViewBag.APIId"/>
+<input type="hidden" id="hdnClickDate" value="@ViewBag.ClickDate" />
+<input type="hidden" id="hdnBannerName" value="@ViewBag.BannerName" />
+
+<div class="table-responsive">
+    <table id="datatableBannerClickGrid" class="display table table-bordered table-striped table-condensed">
+        <thead>
+            <tr>
+                <th>Date (UTC Time)</th>
+                <th class="text-center">IP</th>
+                <th>Browser</th>
+            </tr>
+        </thead>
+        <tbody class="tbodycheckbox"></tbody>
+    </table>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        datatableClickDetaillist();
+    });
+
+    function datatableClickDetaillist() {
+        $('#errormsg').empty();
+        $('#datatableBannerClickGrid').dataTable({
+            "filter": true,
+            "aoColumnDefs": [
+                //{ 'bSortable': false, 'aTargets': [3] },
+                { "sClass": "text-center", "aTargets": [1] }
+            ],
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bDestroy": true,
+            "pagingType": "full_numbers",
+            "orderClasses": false,
+            "order": [[0, "desc"]],
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": "/BannerReport/fnBannerClickDetailPaging",
+            "fnServerData": function (sSource, aoData, fnCallback) {
+                aoData.push(
+                    { "name": "APIId", "value": $("#hdnAPIId").val() },
+                    { "name": "ClickDate", "value": $("#hdnClickDate").val() },
+                    { "name": "BannerName", "value": $("#hdnBannerName").val() }
+                );
+                $.ajax({
+                    "dataType": 'json',
+                    "contentType": "application/json; charset=utf-8",
+                    "type": "GET",
+                    "url": "/BannerReport/fnBannerClickDetailPaging",
+                    "data": aoData,
+                    "success": function (sb) {
+                        oldfeeds = sb.recordsTotal;
+                        fnCallback(sb);
+                        $("#datatableBannerClickGrid").show();
+                        $('#_manualcount').empty();
+                        $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+                    },
+                    error: function (xhr, textStatus, error) {
+                        if (typeof console == "object") {
+                            console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>

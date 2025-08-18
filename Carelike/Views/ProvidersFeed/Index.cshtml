@@ -1,0 +1,174 @@
+﻿@model Carelike.Models.CustomerAPI
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+}
+
+<link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+<script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+@*<link href="~/Content/carelike/css/apistats.css" rel="stylesheet" />*@
+<style>
+    .setRadioPosition {
+        margin: 25px 0 0 75px;
+    }
+
+    .countrytext {
+        margin-left: 5px;
+        display: initial;
+        width: 75%;
+    }
+</style>
+<div class=" forms CheckActive1" id="@ViewBag.ParentMenuId+@ViewBag.MenuId">
+    <div class="form-grids row widget-shadow" id="divEdit">
+        <div class="form-title">
+            <h4>ProvidersFeed</h4>
+        </div>
+        <div class="form-body">
+            <div id="P_Main">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <label for="Category">Select Category </label>
+                                @Html.DropDownList("Category", (IEnumerable<SelectListItem>)ViewBag.CategoryData, "Select", new { @id = "ddlCategory", @class = "form-control", onchange = "" })
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="form-group">
+                                    <label for="FromDate">Start Date </label>
+                                    @Html.TextBox("FromDate", "", new { @class = "form-control", @placeholder = "Start Date", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="form-group">
+                                    <label for="ToDate">End Date </label>
+                                    @Html.TextBox("ToDate", "", new { @class = "form-control", @placeholder = "End Date", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-sm-2">
+                                <label>
+                                    <input type="checkbox" id="MemoryCare" name="MemoryCare" value="MemoryCare" onclick="" />
+                                    Memory Care
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="card-actionbar">
+                            <div class="card-actionbar-row">
+                                <div class="col-lg-4">
+                                    <button id="btnDownload" class="btn ink-reaction btn-raised btn-primary" type="button" onclick="DownloadExcelFile()">Download</button>
+                                    <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="ClearAll()">Clear</button>
+                                </div>
+                                <div class="col-lg-4 fileProgress" style="font-weight:bold;color:purple;font-size:15px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#apigenerator").text("Providers Feed");
+        //$("#showLeftPush").click();
+        //$("#showLeftPush").hide();
+        if ($("#P_Dashboard")) {
+            $("#P_Dashboard").hide();
+        }
+        if ($("#P_ClientApplication")) {
+            $("#P_ClientApplication").hide();
+        }
+        if ($("#P_ImporterCompany")) {
+            $("#P_ImporterCompany").hide();
+        }
+        if ($("#P_ResourceProvider")) {
+            $("#P_ResourceProvider").hide();
+        }
+        if ($("#P_AnalyticsAllbusiness")) {
+            $("#P_AnalyticsAllbusiness").hide();
+        }
+        if ($("#P_Customer")) {
+            $("#P_Customer").hide();
+        }
+        if ($("#P_39")) {
+            $("#P_39").hide();
+        }
+    });
+
+    function DatePicker() {
+        var start = new Date();
+        $('#FromDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            //minDate: 0,
+            //startDate: start
+        }).on('changeDate', function () {
+            // set the "toDate" start to not be later than "fromDate" ends:
+            $('#ToDate').datepicker('setStartDate', new Date($(this).val()));
+        });
+        $('#ToDate').datepicker({
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            calendarWeeks: true,
+            autoclose: true,
+            format: "mm/dd/yyyy",
+            todayHighlight: true,
+            //startDate: start,
+            maxDate: start,
+        }).on('changeDate', function () {
+            $('#FromDate').datepicker('setEndDate', new Date($(this).val()));
+        });
+    }
+    DatePicker();
+
+    function ClearAll() {
+        DatePicker();
+        $("#MemoryCare").removeAttr("checked");
+        $("#ddlCategory").val("");
+    }
+
+    function DownloadExcelFile() {
+        debugger;
+        let sDate = $("#FromDate").val();
+        let eDate = $("#ToDate").val();
+        if (sDate == '' || eDate == '') {
+            ShowError("Please select Dates.");
+            return false;
+        }
+        let categoryId = $("#ddlCategory").val();
+        if (categoryId == ""){
+            ShowError("Please select Category.");
+            return false;
+        }
+
+        let hasMemoryCare = $("#MemoryCare").prop('checked');
+
+        $.ajax({
+                type: 'Post',
+                url: '@Url.Action("ExportExcel")',
+                datatype: 'json',
+                data: { hasMemoryCare: hasMemoryCare, sDate: sDate, eDate: eDate, categoryId: parseInt(categoryId) },
+            success: function (data) {
+                debugger;
+                        window.location.href = '/ProvidersFeed/Download?fileGuid=' + data.FileGuid + '&fileName=' + data.FileName;
+                },
+                error: function () {
+                    $("#dvLoading").css("display", "none");
+                }
+            });
+    }
+</script>

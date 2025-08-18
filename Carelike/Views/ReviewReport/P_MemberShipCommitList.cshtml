@@ -1,0 +1,44 @@
+﻿<div class="table-responsive">
+    <table id="tblMembership" class="table order-column hover table-striped" style="width: 100% !important;">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="checkAll" /> Select All</th>
+                <th>Party&nbsp;Name</th>
+                <th>Mailing&nbsp;Address</th>
+                <th>Action</th>
+                <th>Action&nbsp;Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.MembershipCommitData != null)
+            {
+                foreach (var item in ViewBag.MembershipCommitData)
+                {
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="checkBox" id="@item.ProviderId" alt="@item.CategoryIds" title="@item.EpmtIds">
+                        </td>
+                        <td>
+                            <a href="javascript:void(0);" data-toggle="modal" data-target="#MembershipDetailModal" style="display: block;" onclick="MembershipDetail('@item.ProviderId')">@item.DBAName</a>
+                        </td>
+                        <td>
+                            @if (item.Address != "")
+                            {
+                                <span>@item.Address, </span>
+                                <span>@item.City, </span>
+                                <span>@item.State </span>
+                                <span>- @item.PostalCode</span>
+                            }
+                        </td>
+                        <td>
+                            @item.Action
+                        </td>
+                        <td>
+                            @item.CreatedDate
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,36 @@
+﻿<ul class="nav" id="side-menu">
+    @if (ViewBag.MenuRightsList != null && ViewBag.MenuRightsList.Count > 0)
+    {
+        foreach (var item in ViewBag.MenuRightsList)
+        {
+            if (item.ParentId == null && item.ControllerName == null)
+            {
+                <li class="Lilist" id="P_@item.MenuId">
+                    <a href="#"><i class="@item.MenuIcon nav_icon"></i>@item.MenuName <span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level collapse">
+                        @foreach (var chielditem in ViewBag.MenuRightsList)
+                        {
+                            if (chielditem.ParentId == item.MenuId)
+                            {
+                                <li class="SubLilist" id="P_@chielditem.MenuId">
+                                    @if (chielditem.ActionName != null)
+                                    {
+                                        <a title="@chielditem.MenuName" href='@Url.Action(chielditem.ActionName, chielditem.ControllerName)'>
+                                            @chielditem.MenuName
+                                        </a>
+                                    }
+                                </li>
+                            }
+                        }
+                    </ul>
+                </li>
+            }
+            else if (item.ParentId == null && item.ControllerName != null)
+            {
+                <li class="Lilist" id="P_@item.ControllerName">
+                    <a title="@item.MenuName" href='@Url.Action(item.ActionName, @item.ControllerName)'><i class="@item.MenuIcon nav_icon"></i>@item.MenuName</a>
+                </li>
+            }
+        }
+    }
+</ul>

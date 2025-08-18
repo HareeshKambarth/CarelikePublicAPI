@@ -1,0 +1,73 @@
+﻿@model Carelike.Models.AdminModel.AwardApiModel
+
+@if (Model != null)
+{
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-10"></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Award Id</div>
+                <div class="col-lg-10">@Model.Id</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Alias</div>
+                <div class="col-lg-10">@Model.Alias</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Pre Title</div>
+                <div class="col-lg-10">@Model.PreTitle</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Title</div>
+                <div class="col-lg-10">@Model.Title</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Description</div>
+                <div class="col-lg-10">@Model.Description</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Description Adjective</div>
+                <div class="col-lg-10">@Model.DescriptionAdjective</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Summary</div>
+                <div class="col-lg-10">@Model.Summary</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Basis</div>
+                <div class="col-lg-10">@Model.AwardBasis</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Qualification</div>
+                <div class="col-lg-10">@Model.QualificationText</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Logo</div>
+                <div class="col-lg-10"><img src="https://www.bestofhomecare.com/bestofhomecare/img/@Model.LogoImage" height="100" width="100"/></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Color</div>
+                <div class="col-lg-10"><div style="background-color:@Model.Color; height:20px;width:20px;"></div></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Display Order</div>
+                <div class="col-lg-10">@Model.Order</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Overview Order</div>
+                <div class="col-lg-10">@Model.OverviewOrder</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">IsAward</div>
+                <div class="col-lg-10">@Model.Is_Award</div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2">Seo Url</div>
+                <div class="col-lg-10">@Model.SeoUrl</div>
+            </div>
+        </div>
+    </div>
+}

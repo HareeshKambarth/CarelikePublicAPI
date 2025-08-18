@@ -1,0 +1,133 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+
+<html>
+<head>
+    <title>Carelike</title>
+    <link href='https://fonts.googleapis.com/css?family=Roboto:300italic,400italic,300,400,500,700,900' rel='stylesheet' type='text/css' />
+    <link href="~/Content/carelike/css/bootstrap.css" rel='stylesheet' type='text/css' />
+    <link href="~/Content/carelike/css/style.css" rel='stylesheet' type='text/css' />
+    <link href="~/Content/carelike/css/font-awesome.css" rel="stylesheet">
+    <link href="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/Scripts/prettyPhoto/css/prettyPhoto.min.css"/>
+</head>
+
+<body style="background:#FFFFFF;">
+
+    <div class="row" style="margin:10px auto;">
+        <div class="logo">
+            <a href="javascript:void(0);">
+                <img alt="Home" src="..\Content\carelike\images\logo.png">
+            </a>
+        </div>
+    </div>
+
+    <input type="hidden" id="hdnAPIKey" value="@ViewBag.Id" />
+    <div class="P_List">
+        @Html.Partial("P_List")
+    </div>
+
+    <!--Banner Click Details-->
+    <div class="modal fade" id="bannerClickDetailModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" style="width:80%;" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span>
+                        <span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="BannerTitle"></h4>
+                </div>
+                <div id="divBannerClickDetails" class="modal-body" style="position: relative; line-height: 25px; max-height: 91vh;">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Scripts/jquery-1.11.2.min.js"></script>
+    <script src="~/Scripts/jquery-migrate-1.2.1.min.js"></script>
+    <script src="~/Content/carelike/js/bootstrap.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/jquery.dataTables.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/js/dataTables.bootstrap.js"></script>
+    <script src="~/Content/carelike/plugins/jquery-datatable/skin/bootstrap/js/jquery-datatable.js"></script>
+    <script type="text/javascript" src="~/Scripts/prettyPhoto/js/jquery.prettyPhoto.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            datatablelist();
+        });
+
+        function datatablelist() {
+            $('#errormsg').empty();
+            $('#datatableGrid').dataTable({
+                "filter": true,
+                "aoColumnDefs": [
+                    { 'bSortable': false, 'aTargets': [3] },
+                    { "sClass": "text-center", "aTargets": [2, 3, 4] }
+                ],
+                "bPaginate": true,
+                "bLengthChange": true,
+                "bDestroy": true,
+                "pagingType": "full_numbers",
+                "orderClasses": false,
+                "order": [[0, "desc"]],
+                "bProcessing": true,
+                "bServerSide": true,
+                "sAjaxSource": "/BannerReport/fnPaging",
+                "fnServerData": function (sSource, aoData, fnCallback) {
+                    aoData.push(
+                        { "name": "Id", "value": $("#hdnAPIKey").val() },
+                    );
+                    $.ajax({
+                        "dataType": 'json',
+                        "contentType": "application/json; charset=utf-8",
+                        "type": "GET",
+                        "url": "/BannerReport/fnPaging",
+                        "data": aoData,
+                        "success": function (sb) {
+                            oldfeeds = sb.recordsTotal;
+                            fnCallback(sb);
+                            $("#datatableGrid").show();
+                            $('#_manualcount').empty();
+                            $('#_manualcount').append('New(0), Retrived(' + oldfeeds + ')');
+
+                            //Popup image
+                            $("a[rel^='prettyPhoto']").prettyPhoto({
+                                social_tools: false
+                            });
+                        },
+                        error: function (xhr, textStatus, error) {
+                            if (typeof console == "object") {
+                                console.log(xhr.status + "," + xhr.responseText + "," + textStatus + "," + error);
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        //GetBannerClickDetails
+        function GetBannerClickDetails(APIId, ClickDate, BannerName) {
+            $("#BannerTitle").empty().text(BannerName + " Click Details");
+            $("#bannerClickDetailModal").modal("show");
+
+            $.ajax({
+                type: 'Post',
+                datatype: 'html',
+                url: '/BannerReport/BannerClickDetail',
+                data: { APIId: APIId, ClickDate: ClickDate, BannerName: BannerName },
+                success: function (i) {
+                    $('#divBannerClickDetails').empty();
+                    $('#divBannerClickDetails').append(i);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

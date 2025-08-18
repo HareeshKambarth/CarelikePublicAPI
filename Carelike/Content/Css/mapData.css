@@ -1,0 +1,505 @@
+﻿/*custom css*/
+h3.title1 {
+    font-size: 2em;
+    color: #e94e02;
+    margin-bottom: 0.8em !important;
+}
+
+h1, h2, h3, h4, h5 {
+    color: #e94e02;
+}
+
+.uploadfile #exampleInputFile {
+    margin-top: 5px;
+}
+
+.forms .settingsicn {
+    float: right;
+    font-size: 30px;
+}
+
+.forms .form-body {
+    display: table;
+    width: 100%;
+    padding: 10px;
+}
+
+hr {
+    border-top: 2px solid #eee;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.uploadfile .center-block {
+    text-align: center;
+}
+
+.settingsicn {
+    float: right;
+    font-size: 30px;
+}
+
+/*.forms .dataTables_wrapper > .row:first-child {
+    display: none;
+}
+
+.forms .dataTables_wrapper > .row {
+    margin: 1em 0 0;
+}*/
+
+.forms .DeferData table span {
+    min-width: 95%;
+    display: inline-block;
+}
+/*.exceptiondetail .comparedata{height:261px;overflow:hidden;}*/
+#morecompare {
+    margin-bottom: 20px;
+    float: right;
+}
+
+
+
+.forms .DeferData table tr th, .mapdata .DeferData table tr td {
+    text-align: center;
+}
+
+.actionfordefer form label {
+    font-weight: 400;
+}
+
+.actionfordefer form input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.actionfordefer {
+    border: 2px solid #ddd;
+    padding: 18px 15px 3px;
+    display: table;
+    width: 100%;
+    position: relative;
+    margin-top: 9px;
+    float: left;
+    margin-bottom: 20px;
+}
+
+    .actionfordefer span {
+        background: #fff;
+        position: absolute;
+        top: -12px;
+        padding: 0px 12px;
+        left: 18px;
+    }
+
+.matchdata .form-body {
+    display: table;
+    width: 100%;
+    padding: 10px;
+}
+
+.matchdata .settings {
+    float: right;
+    font-size: 30px;
+}
+
+/*.matchdata.dataTables_wrapper > .row:first-child {
+    display: none;
+}
+
+.matchdata .dataTables_wrapper > .row {
+    margin: 1em 0 0;
+}*/
+
+.matchdata ul.instructions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+    .matchdata ul.instructions li {
+        float: left;
+        line-height: 20px;
+        margin-right: 15px;
+    }
+
+        .matchdata ul.instructions li span {
+            float: left;
+        }
+
+            .matchdata ul.instructions li span:first-child {
+                height: 20px;
+                width: 20px;
+                border: 1px solid #ddd;
+                display: inline-block;
+                margin-right: 5px;
+            }
+
+        .matchdata ul.instructions li:first-child span {
+            background: #f9f9f9;
+        }
+
+        .matchdata ul.instructions li:last-child span {
+            background: #ffffff;
+        }
+
+.datadifferrule table tr td:first-child {
+    text-align: center;
+}
+
+.datadifferrule table tr td {
+    border-left: 0;
+}
+
+.datadifferrule table tr td {
+    border-left: none;
+    border-right: none;
+}
+
+.datadifferrule table tr th {
+    border-left: none;
+    border-right: none;
+}
+
+.datadifferrule button {
+    margin-bottom: 20px;
+    float: right;
+}
+
+.ExceptionManager .form-body {
+    padding: 10px 10px;
+}
+
+.ExceptionManager .dataTables_wrapper {
+    float: left;
+    width: 100%;
+}
+
+    .ExceptionManager .dataTables_wrapper > .row:first-child {
+        display: none;
+    }
+
+    .ExceptionManager .dataTables_wrapper > .row {
+        margin-top: 0;
+    }
+/*.ExceptionManager .form-horizontal .form-group{margin:0 15px;}*/
+.ExceptionManager table tr td:first-child, td:nth-child(5), td:nth-child(6), td:nth-child(7), td:nth-child(8) {
+    text-align: center;
+}
+
+.ExceptionManager table tr th:first-child, th:nth-child(5), th:nth-child(6), th:nth-child(7), th:nth-child(8) {
+    text-align: center;
+}
+
+.ExceptionManager table tr.esc td:nth-child(8) {
+    color: #f5bb1e;
+}
+
+.ExceptionManager table tr.inuse td:nth-child(7) {
+    color: #3291ea;
+}
+
+.ExceptionManager table tr.esc {
+    background: #fefdb1;
+}
+
+.ExceptionManager table tr.inuse {
+    background: #cbf0fb;
+}
+
+.exceptiondetail .form-body {
+    display: table;
+    width: 100%;
+    padding: 10px 0;
+}
+
+.exceptiondetail table {
+    margin: 20px 0;
+}
+
+.exceptiondetail .bottombuttons {
+    clear: both;
+    float: left;
+    width: 100%;
+}
+
+
+.fieldreview .form-horizontal .form-group {
+    margin: 0;
+}
+
+
+.uploadfile {
+    display: table;
+    width: 100%;
+}
+
+.uploadmapdata {
+    clear: both;
+}
+
+    .uploadmapdata .dataTables_wrapper > .row:first-child {
+        display: none;
+    }
+
+.searchdata {
+    display: table;
+    width: 100%;
+}
+
+    .searchdata .center-block {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .searchdata .dataTables_wrapper > .row:first-child {
+        display: none;
+    }
+
+    .searchdata h4 {
+        margin-bottom: 20px;
+    }
+
+.addlicense {
+    display: table;
+    width: 100%;
+}
+
+.addmember {
+    display: table;
+    width: 100%;
+}
+
+    .addmember textarea {
+        width: 100%;
+        padding: 5px;
+    }
+
+
+
+.newTab {
+    border: 0 none;
+    margin-bottom: -20px;
+    padding: 0.7rem;
+    position: relative;
+    z-index: 2;
+    border-radius: 2px;
+    box-shadow: 0 8px 17px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    background-color: #19b1e4;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+    .newTab li {
+        width: 25%;
+        color: #fff;
+    }
+
+.nav-tabs.newTab > li > a {
+    color: #fff;
+    text-align: center;
+    border: 0;
+    background: none;
+}
+
+.nav-tabs.newTab > li.active > a, .nav-tabs.newTab > li.active > a:hover, .nav-tabs.newTab > li.active > a:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    color: #fff;
+    transition: all 1s ease 0s;
+    outline: none;
+    border: none;
+}
+
+.tabcard {
+    background-color: #fff;
+    position: relative;
+    box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+    border-radius: 2px;
+    padding: 4rem 1rem 1rem;
+    z-index: 1;
+}
+
+.detailBox {
+    border: 1px solid #000;
+    float: left;
+    padding: 1rem;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+    .detailBox .control-label {
+        background: white none repeat scroll 0 0;
+        float: left;
+        margin-top: -28px;
+        padding: 0 5px;
+    }
+
+    .detailBox .detailBoxCheck {
+        padding-top: 0.2rem;
+    }
+
+        .detailBox .detailBoxCheck label {
+            font-weight: normal;
+        }
+
+.detailsText {
+    /*margin-top: 1rem;*/
+}
+
+    .detailsText > label {
+        width: 20%;
+    }
+
+    .detailsText > input {
+        width: 79%;
+        padding: 0.5rem;
+        background: #eee;
+        border: 1px solid;
+    }
+
+.que i {
+    color: #489fdf;
+    font-size: 22px;
+    vertical-align: middle;
+}
+
+@media (max-width:480px) {
+    .checkbox-inline {
+        display: block;
+        margin-left: 0 !important;
+    }
+}
+
+@media (max-width:1024px) {
+    .detailsText > input {
+        width: 49%;
+    }
+
+    .detailsText > label {
+        width: 50%;
+    }
+}
+
+@media (max-width:900px) {
+    .detailsText > input {
+        width: 100%;
+    }
+
+    .detailsText > label {
+        width: 100%;
+    }
+}
+
+.rwd-table {
+    min-width: 100%;
+}
+
+    .rwd-table tr {
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .rwd-table th {
+        display: none;
+    }
+
+    .rwd-table td {
+        display: block;
+    }
+
+        .rwd-table td:first-child {
+            padding-top: .5em;
+        }
+
+        .rwd-table td:last-child {
+            padding-bottom: .5em;
+        }
+
+        .rwd-table td:before {
+            content: attr(data-th) ": ";
+            font-weight: bold;
+            width: 7.5em;
+            display: inline-block;
+        }
+
+@media (min-width: 480px) {
+    .rwd-table td:before {
+        display: none;
+    }
+}
+
+.rwd-table th, .rwd-table td {
+    text-align: left !important;
+}
+
+@media (min-width: 480px) {
+    .rwd-table th, .rwd-table td {
+        display: table-cell;
+        padding: .25em .5em;
+    }
+
+        .rwd-table th:first-child, .rwd-table td:first-child {
+            /* padding-left: 0; */
+        }
+
+        .rwd-table th:last-child, .rwd-table td:last-child {
+            padding-right: 0;
+        }
+}
+
+.rwd-table th, .rwd-table td {
+    margin: .5em 1em;
+    text-align: center;
+}
+
+@media (min-width: 480px) {
+    .rwd-table th, .rwd-table td {
+        /* padding: 1em !important; */
+    }
+}
+
+.sthrought {
+    text-decoration: line-through;
+}
+
+.uline {
+    text-decoration: underline;
+}
+
+.rwd-table td.title::before {
+    content: "";
+}
+
+.settings {
+    width: 80%;
+}
+
+.bigTable tr:nth-child(even) {
+    background-color: #f6f3df;
+}
+
+.bigTable {
+    max-width: 150%;
+    width: 150%;
+}
+
+.red {
+    color: red;
+}
+
+.green {
+    color: green;
+}
+
+.table-border .table > thead > tr > th {
+        vertical-align: middle;
+    border: 1px solid #ddd !important;
+    text-align: center;
+}
+
+.display-none {
+    display: none;
+}
+
+.blank-page {
+    padding: 1em !important;
+}

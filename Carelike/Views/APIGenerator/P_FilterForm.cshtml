@@ -1,0 +1,195 @@
+﻿@model Carelike.Models.APIProviderLabel
+
+<style>
+    .mediumcheckbox {
+        margin: -24px 0 0 60px !important;
+        height: 25px !important;
+    }
+    .orpadleftright {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .orpadright {
+        padding-right: 0;
+    }
+</style>
+@if (!string.IsNullOrEmpty(Session["UserId"].ToString()))
+{
+    using (Ajax.BeginForm("EpicFilter", "APIGenerator", FormMethod.Post, new AjaxOptions { OnComplete = "OnFilterComplete();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "filterList" }, new { @class = "form form-validate", enctype = "multipart/form-data", id = "defaultForm" }))
+    {
+        if (ViewBag.HasQuestions == true)
+        {
+            <div class="card">
+                <div class="card-body">
+                    @Html.HiddenFor(x => x.ProviderLableID)
+                    @Html.HiddenFor(x => x.APIId)
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="CategoryId">Category </label>
+                                @Html.DropDownListFor(model => model.CategoryId, (IEnumerable<SelectListItem>)ViewBag.CategoryData, "Select", new { @class = "form-control", required = "required", name = "CategoryId", title = "Category is required.", @onChange = "GetQuestionList();" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="QuestionId">Question </label>
+                                @Html.DropDownListFor(model => model.QuestionId, (IEnumerable<SelectListItem>)ViewBag.QuestionData, new { @class = "form-control", required = "required", name = "QuestionId", title = "Question is required.", @onChange = "GetResponseList();" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="ResponseOptionId">Response </label>
+                                @Html.DropDownListFor(model => model.ResponseOptionId, (IEnumerable<SelectListItem>)ViewBag.ResponseData, "--Select--", new { @class = "form-control", name = "ResponseOptionId", title = "Response" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-sm-12 orpadleftright">
+                                    <div class="form-group">
+                                        <label for="BackgroundColorName">Background Color Name </label>
+                                        @Html.DropDownListFor(model => model.BackgroundColorName, (IEnumerable<SelectListItem>)ViewBag.BgColorName, "--Select--", new { @class = "form-control", name = "BackgroundColorName" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 orpadleftright">
+                                    <div class="form-group">
+                                        <label for="BackgroundColorCode">Background Color Code </label>
+                                        @Html.TextBoxFor(m => m.BackgroundColorCode, new { @class = "form-control", maxlength = "7" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 orpadright">
+                                    <div class="form-group">
+                                        <label for="FontColorCode">Font Color Code </label>
+                                        @Html.TextBoxFor(m => m.FontColorCode, new { @class = "form-control", maxlength = "7" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 orpadleftright">
+                                    <div class="form-group">
+                                        <label for="DisplayText">Display Text </label>
+                                        @Html.TextBoxFor(m => m.DisplayText, new { @class = "form-control", maxlength = "36" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 orpadright">
+                                    <div class="form-group">
+                                        <label for="DisplayOrder">Display Order </label>
+                                        @Html.TextBoxFor(m => m.DisplayOrder, new { @class = "form-control", maxlength = "5", type = "number" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-sm-12 orpadleftright">
+                                    <div class="form-group">
+                                        <label for="Description">Description </label>
+                                        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", maxlength = "1000", @rows = 6 })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 orpadleftright">
+                                    <div class="form-group">
+                                        <label for="IsOnTop">Is On Top?</label>
+                                        @Html.CheckBoxFor(model => model.IsOnTop, new { @class = "form-control mediumcheckbox", name = "IsOnTop" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="uploadicontemp">Upload Icon</label>
+                                <input type="file" class="default" id="uploadicontemp" onchange="readIconURL(this);" accept="image/png, image/jpeg" />
+                                @Html.HiddenFor(m => m.Icon)
+                            </div>
+                            <div class="fileupload-preview fileupload-exists thumbnail" style="max-width: 200px; max-height: 150px; line-height: 20px; margin-top: 15px;">
+                                @if (Model != null)
+                                {
+                                    if (Model.Icon != null)
+                                    {
+                                        <img src="@Model.Icon" alt="" id="IconImage" />
+                                    }
+                                    else
+                                    {
+                                        <img src="../../Content/images/notavailable.png" alt="no image" id="IconImage" />
+                                    }
+                                }
+                                else
+                                {
+                                    <img src="../../Content/images/notavailable.png" alt="no image" id="IconImage" />
+                                }
+                            </div>
+                            @*<span>Required logo size is 300 x 200.</span>*@
+                            <div id="diviconchange">
+                                <span class="btn btn-info btn-file">
+                                    <span class="fileupload-exists" onclick="$('#uploadicontemp').click();"><i class="fa fa-undo"></i> Change</span>
+                                </span>&nbsp;
+                                <a href="javascript:void(0);" class="btn btn-danger fileupload-exists" onclick="RemoveIconImage();"><i class="fa fa-trash-o"></i> Remove</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <br />
+                <div class="card-actionbar">
+                    <div class="card-actionbar-row">
+                        <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                        <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="ClearFilterForm();">Clear</button>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card">
+                <div class="card-body">
+                    <h2>Please first select questions from 'Mapping' tab and save.</h2>
+                </div>
+            </div>
+        }
+    }
+}
+
+<script>
+    function GetResponseList() {
+        let questionId = $("#QuestionId").val();
+        $.ajax({
+            type: 'Get',
+            url: '@Url.Action("GetResponseList")',
+            datatype: 'json',
+            data: { questionId: questionId },
+            success: function (data) {
+                $("#ResponseOptionId").html("");
+                $.each($.parseJSON(data), function (i, res) {
+                    $("#ResponseOptionId").append($('<option></option>').val(res.ResponseOptionId).html(res.ResponseOptionText))
+                });
+            },
+            error: function () {
+                $("#dvLoading").css("display", "none");
+            }
+        });
+    }
+
+    function ClearFilterForm() {
+        $("#DisplayText").val('');
+        $("#DisplayOrder").val('');
+        $("#BackgroundColorCode").val('');
+        $("#FontColorCode").val('');
+        $("#IsOnTop").removeAttr("checked");
+        $('#IconImage').attr('src', '../Content/images/notavailable.png');
+
+        $("#QuestionId").val('');
+        $("#ResponseOptionId").val('');
+        $("#BackgroundColorName").val('');
+    }
+</script>

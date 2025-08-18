@@ -1,0 +1,55 @@
+﻿@model Carelike.Models.APIPDFQuestionMapping
+
+@if (!string.IsNullOrEmpty(Session["UserId"].ToString()))
+{
+    using (Ajax.BeginForm("PdfQuestion", "APIGenerator", FormMethod.Post, new AjaxOptions { OnComplete = "OnPdfQueComplete();", InsertionMode = InsertionMode.Replace, UpdateTargetId = "pdfQueList" }, new { @class = "form form-validate", enctype = "multipart/form-data", id = "pdfQueForm" }))
+    {
+        <div class="card">
+            <div class="card-body">
+                @Html.HiddenFor(x => x.APIPDFQuestionMapId)
+                @Html.HiddenFor(x => x.APIId)
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="CategoryId">Category </label>
+                            @Html.DropDownListFor(model => model.CategoryId, (IEnumerable<SelectListItem>)ViewBag.CategoryData, "Select", new { @class = "form-control", required = "required", name = "CategoryId", title = "Category is required.", @onChange = "GetPdfQuestionList();" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="QuestionId">Question </label>
+                            @Html.DropDownListFor(model => model.QuestionId, (IEnumerable<SelectListItem>)ViewBag.QuestionData, new { @class = "form-control", required = "required", name = "QuestionId", title = "Question is required." })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="DisplayOrder">Display Order </label>
+                            @Html.TextBoxFor(m => m.DisplayOrder, new { @class = "form-control", maxlength = "50", type = "number", required = "required", title = "Display Order is required." })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                    </div>
+                </div>
+            </div>
+            <br />
+            <br />
+            <div class="card-actionbar">
+                <div class="card-actionbar-row">
+                    <button class="btn ink-reaction btn-raised btn-primary" type="submit">Submit</button>
+                    <button class="btn ink-reaction btn-raised btn-danger" type="button" onclick="ClearPdfQueForm();">Clear</button>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+<script>
+    function ClearPdfQueForm() {
+        $("#DisplayOrder").val('');
+        $("#QuestionId").val('');
+    }
+</script>

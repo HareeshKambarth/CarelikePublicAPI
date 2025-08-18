@@ -1,0 +1,339 @@
+﻿@model Carelike.Models.AdminModel.ImporterProviderDetail
+@if (Model != null)
+{
+    <style>
+        #datatableProviderDetails thead th {
+            color: #fff;
+            background-color: #337ab7;
+            border: 1px solid #2e6da4;
+        }
+
+        #datatableProviderDetails tbody td {
+            color: #333;
+            background-color: #e5eef9;
+            border: 1px solid #ccc;
+        }
+    </style>
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <table id="legacyData" class="table table-bordered">
+                <thead>
+                    <tr>
+                        <td style="background: #B5D5FF; color: #fff; width: 30%;">Field</td>
+                        <td style="background: #B5D5FF; color: #fff; width: 70%;">Production</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Carelike Id</td>
+                        <td>
+                            @Model.ProviderId
+                            @if (Model.IsClaimed)
+                            {
+                                <div class="pull-left">
+                                    <span class="btn btn-danger">Already Claimed</span>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Party Name</td>
+                        <td>@Model.Provider</td>
+                    </tr>
+                    <tr>
+                        <td>Category</td>
+                        <td>@Model.Category
+                            <input type="hidden" id="hdnCategoryIds" value="@Model.CategoryId" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Physical Attention</td>
+                        <td>@Model.Attention</td>
+                    </tr>
+                    <tr>
+                        <td>Physical Address</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(Model.Address))
+                            {
+                                <span>@Model.Address, </span>
+                                <span>@Model.City, </span>
+                                <span>@Model.State </span>
+                                <span>- @Model.PostalCode</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Mailing Address</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(Model.MAddress))
+                            {
+                                <span>@Model.MAddress, </span>
+                                <span>@Model.MCity, </span>
+                                <span>@Model.MState </span>
+                                <span>- @Model.MPostalCode</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Phone</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(Model.PhoneNumber))
+                            {
+                                <span class="formatPhone">@Model.PhoneNumber</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Fax</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(Model.Fax))
+                            {
+                                <span class="formatPhone">@Model.Fax</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td>@Model.EmailId</td>
+                    </tr>
+                    <tr>
+                        <td>EpmtId</td>
+                        <td>@Model.EmptId
+                            <input type="hidden" id="hdnEpmtIds" value="@Model.EmptId" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Licence No.</td>
+                        <td>@Model.LicenceNo</td>
+                    </tr>
+                    <tr>
+                        <td>Issuer</td>
+                        <td>@Model.Issuer</td>
+                    </tr>
+                    <tr>
+                        <td>Abbreviation</td>
+                        <td>@Model.Abbreviation</td>
+                    </tr>
+                    <tr>
+                        <td>Licence Expiry Date</td>
+                        <td>
+                            @Model.ExpiryDate
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td style="background: #B5D5FF; color: #fff; width: 30%;">Field</td>
+                        <td style="background: #B5D5FF; color: #fff; width: 70%;">Production</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="clearfix"></div>
+
+            <form class="form-horizontal">
+                <div class="text-center clearfix form-body">
+                    <button id="btnPExtend" type="button" class="btn btn-primary btn-lg" onclick="Extend('@Model.ProviderId');">Do Not Remove</button>
+                    <button id="btnPRemove" type="button" class="btn btn-primary btn-lg" onclick="Remove('@Model.ProviderId');">Remove Membership and Service Type</button>
+                    <button id="btnPRemoveEmpt" type="button" class="btn btn-primary btn-lg" onclick="RemoveEmpt('@Model.ProviderId');">Remove License Only</button>
+                    <button id="btnPExpire" type="button" class="btn btn-primary btn-lg" onclick="Expire('@Model.ProviderId');">Remove from ALL Membership Types & Expire&nbsp;&nbsp;&nbsp; <img src="../../Content/Images/CareLike-Nuke-Option2.png" alt="Remove from ALL Membership Types & Expire" style="width: 4%;" /></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('.formatPhone').each(function () {
+                var phoneno = $(this);
+                formatLabelPhone(phoneno);
+            });
+        });
+
+        function formatLabelPhone(obj) {
+            if (obj.length > 0) {
+                if (obj.id == undefined && obj.text() == undefined) {
+                    obj = obj[0];
+                }
+                var numbers = obj.text().replace(/\D/g, ''), char = { 0: '(', 3: ') ', 6: '-' };
+                obj.text('');
+                var value = "";
+                for (var i = 0; i < numbers.length; i++) {
+                    value += (char[i] || '') + numbers[i];
+                }
+                obj.text(value);
+                $("#" + obj.id).text(obj.text());
+            }
+        }
+
+        function Extend(providerId) {
+            $("#btnPExtend").attr("disabled", "disabled");
+            $("#btnPRemove").attr("disabled", "disabled");
+            $("#btnPRemoveEmpt").attr("disabled", "disabled");
+            $("#btnPExpire").attr("disabled", "disabled");
+
+            var fileId = $("#hdnFileId").val();
+            var categoryIds = $("#hdnCategoryIds").val();
+            var epmtIds = $("#hdnEpmtIds").val();
+            $.ajax({
+                url: "@Url.Action("Extend")",
+                datatype: 'json',
+                type: 'Get',
+                data: { providerId: providerId, categoryIds: categoryIds, epmtIds: epmtIds, fileId: fileId },
+                success: function (data) {
+                    if (data.isExtended) {
+                        ShowSuccess("Extended successfully. :)");
+                        //window.GetFilteredList();
+                        window.GetSavedMembershipReviewData();
+                    } else {
+                        ShowError('Some error occured. :(');
+                    }
+                    if ($('#MembershipDetailModal').hasClass('in')) {
+                        $('#MembershipDetailModal').modal("hide");
+                    }
+
+                    $('#btnPExtend').removeAttr('disabled');
+                    $('#btnPRemove').removeAttr('disabled');
+                    $('#btnPRemoveEmpt').removeAttr('disabled');
+                    $('#btnPExpire').removeAttr('disabled');
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+
+                    $('#btnPExtend').removeAttr('disabled');
+                    $('#btnPRemove').removeAttr('disabled');
+                    $('#btnPRemoveEmpt').removeAttr('disabled');
+                    $('#btnPExpire').removeAttr('disabled');
+                }
+            });
+            return true;
+        }
+
+        function Remove(providerId) {
+            $("#btnPExtend").attr("disabled", "disabled");
+            $("#btnPRemove").attr("disabled", "disabled");
+            $("#btnPRemoveEmpt").attr("disabled", "disabled");
+            $("#btnPExpire").attr("disabled", "disabled");
+
+            var fileId = $("#hdnFileId").val();
+            var categoryIds = $("#hdnCategoryIds").val();
+            var epmtIds = $("#hdnEpmtIds").val();
+            $.ajax({
+                url: "@Url.Action("Remove")",
+                datatype: 'json',
+                type: 'Get',
+                data: { providerId: providerId, categoryIds: categoryIds, epmtIds: epmtIds, fileId: fileId },
+                success: function (data) {
+                    if (data.isRemoved) {
+                        ShowSuccess("Membership and service type removed successfully. :)");
+                        //window.GetFilteredList();
+                        window.GetSavedMembershipReviewData();
+                    } else {
+                        ShowError('Some error occured. :(');
+                    }
+                    if ($('#MembershipDetailModal').hasClass('in')) {
+                        $('#MembershipDetailModal').modal("hide");
+                    }
+
+                    $('#btnPExtend').removeAttr('disabled');
+                    $('#btnPRemove').removeAttr('disabled');
+                    $('#btnPRemoveEmpt').removeAttr('disabled');
+                    $('#btnPExpire').removeAttr('disabled');
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+
+                    $('#btnPExtend').removeAttr('disabled');
+                    $('#btnPRemove').removeAttr('disabled');
+                    $('#btnPRemoveEmpt').removeAttr('disabled');
+                    $('#btnPExpire').removeAttr('disabled');
+                }
+            });
+        }
+
+        function RemoveEmpt(providerId) {
+            $("#btnPExtend").attr("disabled", "disabled");
+            $("#btnPRemove").attr("disabled", "disabled");
+            $("#btnPRemoveEmpt").attr("disabled", "disabled");
+            $("#btnPExpire").attr("disabled", "disabled");
+
+            var fileId = $("#hdnFileId").val();
+            var categoryIds = $("#hdnCategoryIds").val();
+            var epmtIds = $("#hdnEpmtIds").val();
+            $.ajax({
+                url: "@Url.Action("RemoveEmpt")",
+                datatype: 'json',
+                type: 'Get',
+                data: { providerId: providerId, categoryIds: categoryIds, epmtIds: epmtIds, fileId: fileId },
+                success: function (data) {
+                    if (data.isRemovedEpmt) {
+                        ShowSuccess("License removed successfully. :)");
+                        //window.GetFilteredList();
+                        window.GetSavedMembershipReviewData();
+                    } else {
+                        ShowError('Some error occured. :(');
+                    }
+                    if ($('#MembershipDetailModal').hasClass('in')) {
+                        $('#MembershipDetailModal').modal("hide");
+                    }
+
+                    $('#btnPExtend').removeAttr('disabled');
+                    $('#btnPRemove').removeAttr('disabled');
+                    $('#btnPRemoveEmpt').removeAttr('disabled');
+                    $('#btnPExpire').removeAttr('disabled');
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+
+                    $('#btnPExtend').removeAttr('disabled');
+                    $('#btnPRemove').removeAttr('disabled');
+                    $('#btnPRemoveEmpt').removeAttr('disabled');
+                    $('#btnPExpire').removeAttr('disabled');
+                }
+            });
+        }
+
+        function Expire(providerId) {
+            $("#btnPExtend").attr("disabled", "disabled");
+            $("#btnPRemove").attr("disabled", "disabled");
+            $("#btnPRemoveEmpt").attr("disabled", "disabled");
+            $("#btnPExpire").attr("disabled", "disabled");
+
+            var fileId = $("#hdnFileId").val();
+            var categoryIds = $("#hdnCategoryIds").val();
+            var epmtIds = $("#hdnEpmtIds").val();
+            $.ajax({
+                url: "@Url.Action("Expire")",
+                datatype: 'json',
+                type: 'Get',
+                data: { providerId: providerId, categoryIds: categoryIds, epmtIds: epmtIds, fileId: fileId },
+                success: function (data) {
+                    if (data.expire) {
+                        ShowSuccess("All membership types removed successfully. :)");
+                        //window.GetFilteredList();
+                        window.GetSavedMembershipReviewData();
+                    } else {
+                        ShowError('Some error occured. :(');
+                    }
+                    if ($('#MembershipDetailModal').hasClass('in')) {
+                        $('#MembershipDetailModal').modal("hide");
+                    }
+
+                    $('#btnPExtend').removeAttr('disabled');
+                    $('#btnPRemove').removeAttr('disabled');
+                    $('#btnPRemoveEmpt').removeAttr('disabled');
+                    $('#btnPExpire').removeAttr('disabled');
+                },
+                error: function () {
+                    ShowError('Some error occured. :(');
+
+                    $('#btnPExtend').removeAttr('disabled');
+                    $('#btnPRemove').removeAttr('disabled');
+                    $('#btnPRemoveEmpt').removeAttr('disabled');
+                    $('#btnPExpire').removeAttr('disabled');
+                }
+            });
+        }
+    </script>
+}

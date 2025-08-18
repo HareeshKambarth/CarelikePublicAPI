@@ -1,0 +1,47 @@
+﻿<form class="form-edit">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="form-group">
+                <label for="ddlphoneType" class="col-sm-3 control-label">Purpose</label>
+                <div class="col-sm-9">
+                    <select name="phoneType" id="ddlphoneType" class="form-control">
+                        @*<option value="1">General</option>*@
+                        <option value="2" selected="selected">Phone</option>
+                        @*<option value="3">Mobile</option>*@
+                        <option value="4">Fax</option>
+                        <option value="5">Intake Fax</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="form-group">
+                <label for="txtNewPhoneNumber" class="col-sm-3 control-label">Phone&nbsp;Number</label>
+                <div class="col-sm-9">
+                    <input type="text" class="col-sm-12 col-xs-12" id="txtNewPhoneNumber" required onkeypress="return formatThisPhone(this);" maxlength="14">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="form-group">
+                <label for="txtNewExtension" class="col-sm-3 control-label">Extension</label>
+                <div class="col-sm-9">
+                    <input type="text" class="col-sm-12 col-xs-12" id="txtNewExtension" maxlength="5">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="form-group text-center">
+                <a class="button" href="javascript:void(0);" onclick="SavePhone();">Save</a>
+            </div>
+        </div>
+    </div>
+</form>

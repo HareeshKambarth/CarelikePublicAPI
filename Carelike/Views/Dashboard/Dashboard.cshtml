@@ -1,0 +1,473 @@
+﻿@using Carelike.Helper
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_CareLikeLayout.cshtml";
+    var roleId = Convert.ToInt32(HttpContext.Current.Session["RoleId"].ToString());
+    Carelike.Models.AdminModel.DashboardWidgetModel data = (Carelike.Models.AdminModel.DashboardWidgetModel)ViewBag.Widget;
+}
+
+@if (roleId != General.RoleId.SuperAdmin)
+{
+    <link href="~/Content/carelike/css/datepicker3.css" rel="stylesheet" />
+    <script src="~/Content/carelike/js/bootstrap-datepicker.js"></script>
+
+    <script src="~/Scripts/PieChart/highcharts.js"></script>
+    <script src="~/Scripts/PieChart/no-data-to-display.js"></script>
+    <script src="~/Scripts/PieChart/exporting.js"></script>
+
+    <div class="row CheckActive1" id="Dashboard">
+        <div class="row">
+            @foreach (var item in @data.TotalRecord)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="admin-content bg-blue text-light text-center">
+                        <span class="counter-icon counter-icon-big icon_cart">
+                            @*<img src="~/Content/Images/e-learning.png" alt="count"/>*@
+                        </span>
+                        <span class="counter">@item.RecordCount</span>
+                        <h5>@item.Title</h5>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-lg-12">
+                <div class="row" style="margin:0px -15px 0px;">
+                    <div class="col-lg-5">
+                        <label class="control-label">From Date </label>
+                        @Html.TextBox("Startdate", "", new { @class = "form-control", @placeholder = "Start Date" })
+                    </div>
+                    <div class="col-lg-5">
+                        <label class="control-label">To Date</label>
+                            @Html.TextBox("Enddate", "", new { @class = "form-control", @placeholder = "End Date" })
+                        </div>
+                        <div class="col-lg-2" style="margin-top:22px;">
+                            <button class="btn btn-sm btn-primary btn-lg" onclick="GetCharts(); GetWidgetCharts();">Go</button>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="row">
+            @foreach (var item in @data.DateRangRecord)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="admin-content bg-blue text-light text-center">
+                        <span class="counter-icon counter-icon-big icon_cart">
+                            @*<img src="~/Content/Images/e-learning.png" alt="count" />*@
+                        </span>
+                        <span id="spn_@item.Id" class="counter">@item.RecordCount</span>
+                        <h5>@item.Title</h5>
+                    </div>
+                </div>
+            }
+
+        </div>
+        <div class="row">
+            <div class="charts">
+                <div class="col-md-12 col-sm-12">
+                    @if (roleId == General.RoleId.ImporterCompany)
+                    {
+                        <h4 class="title">Imported Files</h4>
+                    }
+                    else
+                    {
+                        <h4 class="title">API Usage</h4>
+                    }
+                    @*<canvas id="bar" height="300" width="600"> </canvas>*@
+                    <div id="divColletionChart"></div>
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+            <br />
+            <div class="charts">
+                <div class="col-md-12 col-sm-12">
+                    <h4 class="title">File uploaded and completed</h4>
+                    <div id="divFileUploadAndCompletedChart"></div>
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+
+        </div>
+    </div>
+    if (roleId == General.RoleId.ImporterCompany)
+    {
+        <script>
+            $(document).ready(function () {
+                GetCharts();
+                GetWidgetCharts();
+            });
+
+            $('#Startdate').datepicker({
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                calendarWeeks: true,
+                autoclose: true,
+                format: "mm/dd/yyyy",
+                todayHighlight: true
+            });
+            $('#Enddate').datepicker({
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                calendarWeeks: true,
+                autoclose: true,
+                format: "mm/dd/yyyy",
+                todayHighlight: true
+            });
+
+
+            function GetCharts() {
+                var startDate = $("#Startdate").val();
+                var endDate = $("#Enddate").val();
+                $.ajax({
+                    type: 'Post',
+                    url: '@Url.Action("GetOverallUsage", "CompanyDashboard")',
+                    datatype: 'json',
+                    data: { startDate: startDate, endDate: endDate },
+                    success: function (result) {
+                        var first = result.usageList;
+                        var data = [], labelData = [];
+                        $.each(first, function (key, val) {
+                            var datestring = val.RetrivedOn.replace('(', '');
+                            datestring = datestring.replace(')', '');
+                            datestring = datestring.replace('/', '');
+                            datestring = datestring.replace('Date', '');
+                            var date = new Date(parseInt(datestring));
+                            data.push({ name: date.toDateString(), y: val.UsageTotal });
+                            labelData.push(date.toDateString());
+                        });
+
+                        MonthlyColletionChart(data, labelData);
+                    }
+                });
+            }
+
+            function MonthlyColletionChart(series, labelData) {
+                $('#divColletionChart').empty().highcharts({
+                    chart: {
+                        type: 'column',
+                        height: 500
+                    },
+                    title: {
+                        text: 'Imported Files'
+                    },
+                    subtitle: {
+                        text: ''
+                    },
+                    xAxis: {
+                        categories: labelData
+                    },
+                    yAxis: {
+                        title: {
+                            text: 'Total Imports'
+                        }
+                    },
+                    legend: {
+                        enabled: false
+                    },
+                    plotOptions: {
+                        line: {
+                            dataLabels: {
+                                enabled: false
+                            }
+                        },
+                        series: {
+                            pointWidth: 40
+                        }
+                    },
+                    tooltip: {
+                        headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                        pointFormat: '<tr><td style="color:{series.color};padding:0">Usage: </td>' + '<td style="padding:0"><b>{point.y:.0f}</b></td></tr>',
+                        footerFormat: '</table>',
+                        shared: true,
+                        useHTML: true
+                    },
+                    series: [{
+                        name: 'Usage',
+                        colorByPoint: true,
+                        data: series,
+                        maxPointWidth: 50
+                    }]
+                });
+            }
+        </script>
+    }
+    else
+    {
+        <script>
+            $(document).ready(function () {
+                GetCharts();
+                GetWidgetCharts();
+            });
+
+            $('#Startdate').datepicker({
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                calendarWeeks: true,
+                autoclose: true,
+                format: "mm/dd/yyyy",
+                todayHighlight: true
+            });
+            $('#Enddate').datepicker({
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                calendarWeeks: true,
+                autoclose: true,
+                format: "mm/dd/yyyy",
+                todayHighlight: true
+            });
+
+
+            function GetCharts() {
+                var startDate = $("#Startdate").val();
+                var endDate = $("#Enddate").val();
+                $.ajax({
+                    type: 'Post',
+                    url: '@Url.Action("GetOverallUsage", "Dashboard")',
+                    datatype: 'json',
+                    data: { startDate: startDate, endDate: endDate },
+                    success: function (result) {
+                        var first = result.usageList;
+                        var data = [], labelData = [];
+                        $.each(first, function (key, val) {
+                            var datestring = val.RetrivedOn.replace('(', '');
+                            datestring = datestring.replace(')', '');
+                            datestring = datestring.replace('/', '');
+                            datestring = datestring.replace('Date', '');
+                            var date = new Date(parseInt(datestring));
+                            data.push({ name: date.toDateString(), y: val.UsageTotal });
+                            labelData.push(date.toDateString());
+                        });
+
+                        MonthlyColletionChart(data, labelData);
+                    }
+                });
+            }
+
+            function MonthlyColletionChart(series, labelData) {
+                $('#divColletionChart').empty().highcharts({
+                    chart: {
+                        type: 'column',
+                        height: 500
+                    },
+                    title: {
+                        text: 'Api Usage'
+                    },
+                    subtitle: {
+                        text: ''
+                    },
+                    xAxis: {
+                        categories: labelData
+                    },
+                    yAxis: {
+                        title: {
+                            text: 'Total Usage'
+                        }
+                    },
+                    legend: {
+                        enabled: false
+                    },
+                    plotOptions: {
+                        line: {
+                            dataLabels: {
+                                enabled: false
+                            }
+                        },
+                        series: {
+                            pointWidth: 40
+                        }
+                    },
+                    tooltip: {
+                        headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                        pointFormat: '<tr><td style="color:{series.color};padding:0">Usage: </td>' + '<td style="padding:0"><b>{point.y:.0f}</b></td></tr>',
+                        footerFormat: '</table>',
+                        shared: true,
+                        useHTML: true
+                    },
+                    series: [{
+                        name: 'Usage',
+                        colorByPoint: true,
+                        data: series,
+                        maxPointWidth: 50
+                    }]
+                });
+            }
+        </script>
+    }
+
+
+
+    <script type="text/javascript">
+        function GetWidgetCharts() {
+                var startDate = $("#Startdate").val();
+                var endDate = $("#Enddate").val();
+                $.ajax({
+                    type: 'Post',
+                    url: '@Url.Action("GetDashboardChartData", "CompanyDashboard")',
+                    datatype: 'json',
+                    data: { startDate: startDate, endDate: endDate },
+                    success: function (result) {
+                        var first = result.usageList;
+                        var Uploaded = [], Completed = [], labelData = [];
+                        $.each(first, function (key, val) {
+                            var datestring = val.Title.replace('(', '');
+                            datestring = datestring.replace(')', '');
+                            datestring = datestring.replace('/', '');
+                            datestring = datestring.replace('Date', '');
+                            var date = new Date(parseInt(datestring));
+
+
+                            Uploaded.push(val.FileImportCount);
+                            Completed.push(val.CompletedFileCOunt);
+                            labelData.push(date.toDateString());
+                        });
+
+                        MonthlyWidgetColletionChart(labelData, Uploaded, Completed);
+                        debugger;
+                        var second = result.Widget;
+
+                        $.each(second, function (key, val) {
+                            var id = val.Id;
+                            var value = val.RecordCount;
+                            $('#spn_' + id + '').text(value);
+                        });
+
+                    }
+                });
+            }
+
+        function MonthlyWidgetColletionChart(labelData, Uploaded, Completed) {
+            $('#divFileUploadAndCompletedChart').empty().highcharts({
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'File uploaded and completed details'
+                },
+                subtitle: {
+                    text: ''
+                },
+                xAxis: {
+                    categories: labelData,
+                    crosshair: true
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: 'Total Record'
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y:.0f}</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    column: {
+                        pointPadding: 0.2,
+                        borderWidth: 0
+                    }
+                },
+                series: [{
+                    name: 'Uploaded File',
+                    data: Uploaded
+
+                }, {
+                        name: 'Completed File',
+                        data: Completed
+
+                }]
+            });
+        }
+    </script>
+    <!-- Chart -->
+    <script type="text/javascript">
+        $(document).ready(function () {
+            Highcharts.getOptions().colors = Highcharts.map(Highcharts.getOptions().colors, function (color) {
+                return {
+                    radialGradient: {
+                        cx: 0.5,
+                        cy: 0.3,
+                        r: 0.7
+                    },
+                    stops: [
+                        [0, color],
+                        [1, Highcharts.Color(color).brighten(-0.3).get('rgb')] // darken
+                    ]
+                };
+            });
+
+            Highcharts.theme = {
+                chart: {
+                    style: {
+                        fontFamily: "'Roboto Condensed', sans-serif"
+                    }
+                }
+            };
+            Highcharts.setOptions(Highcharts.theme);
+
+
+            $('.counter').each(function () {
+                $(this).prop('Counter', 0).animate({
+                    Counter: parseFloat($(this).text().replace(/,/g, ''))
+                }, {
+                    duration: 5000,
+                    easing: 'swing',
+                    step: function (now) {
+                        $(this).text(getRupeesFormat(Math.ceil(now)));
+                    }
+                });
+            });
+
+
+            function getRupeesFormat(val) {
+                while (/(\d+)(\d{3})/.test(val.toString())) {
+                    val = val.toString().replace(/(\d+)(\d{3})/, '$1' + ',' + '$2');
+                }
+                return val;
+            }
+        });
+    </script>
+
+    if (roleId == General.RoleId.Client)
+    {
+        <script>
+            $(document).ready(function () {
+                if ($("#P_Customer")) {
+                    $("#P_Customer").hide();
+                }
+                if ($("#P_ImporterCompany")) {
+                    $("#P_ImporterCompany").hide();
+                }
+                if ($("#P_ResourceProvider")) {
+                    $("#P_ResourceProvider").hide();
+                }
+                if ($("#P_AnalyticsAllbusiness")) {
+                    $("#P_AnalyticsAllbusiness").hide();
+                }
+                if ($("#P_41")) {
+                    $("#P_41").hide();
+                }
+                if ($("#P_39")) {
+                    $("#P_39").hide();
+                }
+            });
+        </script>
+    }
+}
+else
+{
+    <div class="col-lg-12 text-center">
+        <img src="~/ComingSoon/images/carelikelogo.png" style="" />
+    </div>
+}
+
+
